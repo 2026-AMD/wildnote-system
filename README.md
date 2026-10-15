@@ -3,4 +3,4 @@ AI online của chị là sẽ ko cố định 1 link. Khi nào xong và muốn 
 Mọi người tự tìm hiểu về file chị đưa sẵn nha, có gì ko hiểu thì hỏi nè
 
 
-Phát code trước authen nhé, thắng code tính năng authen, anh phúc code db cho authen nhé. Thứ 2 em test nha
+Phát code trước UI authen nhé, thắng code tính năng authen, anh phúc code db cho authen nhé. Thứ 2 em test nha
