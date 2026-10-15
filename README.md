@@ -5,4 +5,4 @@ Mọi người tự tìm hiểu về file chị đưa sẵn nha, có gì ko hi�
 
 Tuần 1: viết doc, low-fide, train AI
 
-Tuần 2: Phát code trước UI authen nhé, thắng code tính năng authen, anh phúc code db cho authen nhé. Thứ 2 em test nha
+Tuần 2: Phát code trước UI authen và home nhé, thắng code tính năng authen và admin nào quản lý user(customer), anh phúc code db cho authen nhé. Thứ 2 em test nha
