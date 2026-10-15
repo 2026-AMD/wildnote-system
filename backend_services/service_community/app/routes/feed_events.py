@@ -1,0 +1,2 @@
+# Microservice Module: feed_events.py
+#Định nghĩa các API endpoint phục vụ tính năng mạng xã hội của ứng dụng. Nó xử lý việc lấy danh sách bài viết từ cộng đồng (Community Feed), hiển thị các sự kiện, thử thách bảo tồn sinh học hoặc bảng xếp hạng người dùng.

@@ -1,0 +1,1995 @@
+
+{
+    "crepe_myrtle": {
+        "species_id": "crepe_myrtle",
+        "ten_loai": "Crepe myrtle",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Lagerstroemia, commonly known as crape myrtle, is a genus of deciduous and evergreen trees and shrubs native to the Indian subcontinent, southeast Asia, northern Australia, and other parts of Oceania, cultivated in warmer climates around the world. It is a member of the family Lythraceae, which is also known as the loosestrife family. These flowering trees are often planted both privately and commercially as ornamentals."
+    },
+    "king_cobra": {
+        "species_id": "king_cobra",
+        "ten_loai": "King cobra",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "The king cobra is a species complex of snakes endemic to Asia. With an average length of 3.18 to 4 m and a record length of 5.85 m (19.2 ft), it is the world's longest venomous snake and among the heaviest. Under the genus Ophiophagus, it is not phylogenetically a true cobra despite its common name and some resemblance. Spanning from the Indian subcontinent through Southeastern Asia to Southern China, the king cobra is widely distributed albeit not commonly seen."
+    },
+    "longan_tree": {
+        "species_id": "longan_tree",
+        "ten_loai": "Longan tree",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Longan tree có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "white_eye": {
+        "species_id": "white_eye",
+        "ten_loai": "White eye",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài White eye có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "aedes_mosquito": {
+        "species_id": "aedes_mosquito",
+        "ten_loai": "Aedes mosquito",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Aedes mosquito có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "tea_plant": {
+        "species_id": "tea_plant",
+        "ten_loai": "Tea plant",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Tea plant có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "giant_freshwater_prawn": {
+        "species_id": "giant_freshwater_prawn",
+        "ten_loai": "Giant freshwater prawn",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Giant freshwater prawn có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "mugwort": {
+        "species_id": "mugwort",
+        "ten_loai": "Mugwort",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Mugwort có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "orchid": {
+        "species_id": "orchid",
+        "ten_loai": "Orchid",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Orchid có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "water_mimosa": {
+        "species_id": "water_mimosa",
+        "ten_loai": "Water mimosa",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Water mimosa có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "dugong": {
+        "species_id": "dugong",
+        "ten_loai": "Dugong",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Dugong có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "jellyfish": {
+        "species_id": "jellyfish",
+        "ten_loai": "Jellyfish",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Jellyfish có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "striped_dolphin": {
+        "species_id": "striped_dolphin",
+        "ten_loai": "Striped dolphin",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Striped dolphin có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "cryptocoryne": {
+        "species_id": "cryptocoryne",
+        "ten_loai": "Cryptocoryne",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Cryptocoryne có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "dalbergia": {
+        "species_id": "dalbergia",
+        "ten_loai": "Dalbergia",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Dalbergia có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "water_fern_plant": {
+        "species_id": "water_fern_plant",
+        "ten_loai": "Water fern plant",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Water fern plant có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "corbicula": {
+        "species_id": "corbicula",
+        "ten_loai": "Corbicula",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Corbicula có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "banded_krait": {
+        "species_id": "banded_krait",
+        "ten_loai": "Banded krait",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Banded krait có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "indochinese_tiger": {
+        "species_id": "indochinese_tiger",
+        "ten_loai": "Indochinese tiger",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Indochinese tiger có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "red_algae": {
+        "species_id": "red_algae",
+        "ten_loai": "Red algae",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Red algae có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "forest_scorpion": {
+        "species_id": "forest_scorpion",
+        "ten_loai": "Forest scorpion",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Forest scorpion có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "lychee_tree": {
+        "species_id": "lychee_tree",
+        "ten_loai": "Lychee tree",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Lychee tree có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "pearl_weed": {
+        "species_id": "pearl_weed",
+        "ten_loai": "Pearl weed",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Pearl weed có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "red_squirrel": {
+        "species_id": "red_squirrel",
+        "ten_loai": "Red squirrel",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Red squirrel có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "freshwater_mussel": {
+        "species_id": "freshwater_mussel",
+        "ten_loai": "Freshwater mussel",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Freshwater mussel có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "ri_chicken": {
+        "species_id": "ri_chicken",
+        "ten_loai": "Ri chicken",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Ri chicken có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "yellow_apricot_blossom": {
+        "species_id": "yellow_apricot_blossom",
+        "ten_loai": "Yellow apricot blossom",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Yellow apricot blossom có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "kingfisher": {
+        "species_id": "kingfisher",
+        "ten_loai": "Kingfisher",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Kingfisher có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "golden_apple_snail": {
+        "species_id": "golden_apple_snail",
+        "ten_loai": "Golden apple snail",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Golden apple snail có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "water_hyacinth": {
+        "species_id": "water_hyacinth",
+        "ten_loai": "Water hyacinth",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Water hyacinth có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "eucheuma": {
+        "species_id": "eucheuma",
+        "ten_loai": "Eucheuma",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Eucheuma có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "perilla": {
+        "species_id": "perilla",
+        "ten_loai": "Perilla",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Perilla có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "indigenuous_pig": {
+        "species_id": "indigenuous_pig",
+        "ten_loai": "Indigenuous pig",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Indigenuous pig có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "chinese_ferret_badger": {
+        "species_id": "chinese_ferret_badger",
+        "ten_loai": "Chinese ferret badger",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Chinese ferret badger có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "termite": {
+        "species_id": "termite",
+        "ten_loai": "Termite",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Termite có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "bougainvillea": {
+        "species_id": "bougainvillea",
+        "ten_loai": "Bougainvillea",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Bougainvillea có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "sedge": {
+        "species_id": "sedge",
+        "ten_loai": "Sedge",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Sedge có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "reticulated_python": {
+        "species_id": "reticulated_python",
+        "ten_loai": "Reticulated python",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Reticulated python có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "thalassia": {
+        "species_id": "thalassia",
+        "ten_loai": "Thalassia",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Thalassia có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "turmeric": {
+        "species_id": "turmeric",
+        "ten_loai": "Turmeric",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Turmeric có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "pigeon": {
+        "species_id": "pigeon",
+        "ten_loai": "Pigeon",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Pigeon có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "clouded_leopard": {
+        "species_id": "clouded_leopard",
+        "ten_loai": "Clouded leopard",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Clouded leopard có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "duckweed": {
+        "species_id": "duckweed",
+        "ten_loai": "Duckweed",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Duckweed có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "halophila": {
+        "species_id": "halophila",
+        "ten_loai": "Halophila",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Halophila có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "hog_badger": {
+        "species_id": "hog_badger",
+        "ten_loai": "Hog badger",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Hog badger có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "shrew": {
+        "species_id": "shrew",
+        "ten_loai": "Shrew",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Shrew có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "beach_morning_glory": {
+        "species_id": "beach_morning_glory",
+        "ten_loai": "Beach morning glory",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Beach morning glory có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "sea_grapes": {
+        "species_id": "sea_grapes",
+        "ten_loai": "Sea grapes",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Sea grapes có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "asian_small_clawed_otter": {
+        "species_id": "asian_small_clawed_otter",
+        "ten_loai": "Asian small clawed otter",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Asian small clawed otter có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "black_tiger_shrimp": {
+        "species_id": "black_tiger_shrimp",
+        "ten_loai": "Black tiger shrimp",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Black tiger shrimp có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "tokay_gecko": {
+        "species_id": "tokay_gecko",
+        "ten_loai": "Tokay gecko",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Tokay gecko có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "muntjac": {
+        "species_id": "muntjac",
+        "ten_loai": "Muntjac",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Muntjac có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "aegiceras": {
+        "species_id": "aegiceras",
+        "ten_loai": "Aegiceras",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Aegiceras có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "anubias": {
+        "species_id": "anubias",
+        "ten_loai": "Anubias",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Anubias có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "brown_algae": {
+        "species_id": "brown_algae",
+        "ten_loai": "Brown algae",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Brown algae có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "enhalus": {
+        "species_id": "enhalus",
+        "ten_loai": "Enhalus",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Enhalus có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "grass_carp": {
+        "species_id": "grass_carp",
+        "ten_loai": "Grass carp",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Grass carp có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "moss_rose": {
+        "species_id": "moss_rose",
+        "ten_loai": "Moss rose",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Moss rose có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "dragonfly": {
+        "species_id": "dragonfly",
+        "ten_loai": "Dragonfly",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Dragonfly có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "lotus": {
+        "species_id": "lotus",
+        "ten_loai": "Lotus",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Lotus có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "cymodocea": {
+        "species_id": "cymodocea",
+        "ten_loai": "Cymodocea",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Cymodocea có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "myna": {
+        "species_id": "myna",
+        "ten_loai": "Myna",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Myna có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "sunbird": {
+        "species_id": "sunbird",
+        "ten_loai": "Sunbird",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Sunbird có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "blue_swimmer_crab": {
+        "species_id": "blue_swimmer_crab",
+        "ten_loai": "Blue swimmer crab",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Blue swimmer crab có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "yellowfin_tuna": {
+        "species_id": "yellowfin_tuna",
+        "ten_loai": "Yellowfin tuna",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Yellowfin tuna có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "aloe_vera": {
+        "species_id": "aloe_vera",
+        "ten_loai": "Aloe vera",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Aloe vera có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "rice_field_crab": {
+        "species_id": "rice_field_crab",
+        "ten_loai": "Rice field crab",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Rice field crab có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "water_caltrop": {
+        "species_id": "water_caltrop",
+        "ten_loai": "Water caltrop",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Water caltrop có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "orange_tree": {
+        "species_id": "orange_tree",
+        "ten_loai": "Orange tree",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Orange tree có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "rubber_tree": {
+        "species_id": "rubber_tree",
+        "ten_loai": "Rubber tree",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Rubber tree có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "weeping_fig": {
+        "species_id": "weeping_fig",
+        "ten_loai": "Weeping fig",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Weeping fig có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "corn": {
+        "species_id": "corn",
+        "ten_loai": "Corn",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Corn có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "fruit_bat": {
+        "species_id": "fruit_bat",
+        "ten_loai": "Fruit bat",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Fruit bat có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "acacia": {
+        "species_id": "acacia",
+        "ten_loai": "Acacia",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Acacia có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "wild_boar": {
+        "species_id": "wild_boar",
+        "ten_loai": "Wild boar",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Wild boar có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "tabby_cat": {
+        "species_id": "tabby_cat",
+        "ten_loai": "Tabby cat",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Tabby cat có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "peach_blossom": {
+        "species_id": "peach_blossom",
+        "ten_loai": "Peach blossom",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Peach blossom có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "cactus": {
+        "species_id": "cactus",
+        "ten_loai": "Cactus",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Cactus có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "grass_duck": {
+        "species_id": "grass_duck",
+        "ten_loai": "Grass duck",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Grass duck có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "eleocharis": {
+        "species_id": "eleocharis",
+        "ten_loai": "Eleocharis",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Eleocharis có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "anchovy": {
+        "species_id": "anchovy",
+        "ten_loai": "Anchovy",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Anchovy có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "snail": {
+        "species_id": "snail",
+        "ten_loai": "Snail",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Snail có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "cockroach": {
+        "species_id": "cockroach",
+        "ten_loai": "Cockroach",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Cockroach có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "star_gooseberry": {
+        "species_id": "star_gooseberry",
+        "ten_loai": "Star gooseberry",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Star gooseberry có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "white_lipped_pit_viper": {
+        "species_id": "white_lipped_pit_viper",
+        "ten_loai": "White lipped pit viper",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài White lipped pit viper có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "cobia": {
+        "species_id": "cobia",
+        "ten_loai": "Cobia",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Cobia có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "syringodium": {
+        "species_id": "syringodium",
+        "ten_loai": "Syringodium",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Syringodium có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "white_horse": {
+        "species_id": "white_horse",
+        "ten_loai": "White horse",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài White horse có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "hmong_bobtail_dog": {
+        "species_id": "hmong_bobtail_dog",
+        "ten_loai": "Hmong bobtail dog",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Hmong bobtail dog có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "cassava": {
+        "species_id": "cassava",
+        "ten_loai": "Cassava",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Cassava có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "ironwood": {
+        "species_id": "ironwood",
+        "ten_loai": "Ironwood",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Ironwood có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "mrigal_carp": {
+        "species_id": "mrigal_carp",
+        "ten_loai": "Mrigal carp",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Mrigal carp có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "centipede": {
+        "species_id": "centipede",
+        "ten_loai": "Centipede",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Centipede có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "pomelo_tree": {
+        "species_id": "pomelo_tree",
+        "ten_loai": "Pomelo tree",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Pomelo tree có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "ninh_thuan_sheep": {
+        "species_id": "ninh_thuan_sheep",
+        "ten_loai": "Ninh thuan sheep",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Ninh thuan sheep có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "elongated_tortoise": {
+        "species_id": "elongated_tortoise",
+        "ten_loai": "Elongated tortoise",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Elongated tortoise có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "lemongrass": {
+        "species_id": "lemongrass",
+        "ten_loai": "Lemongrass",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Lemongrass có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "pomfret": {
+        "species_id": "pomfret",
+        "ten_loai": "Pomfret",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Pomfret có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "rock_oyster": {
+        "species_id": "rock_oyster",
+        "ten_loai": "Rock oyster",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Rock oyster có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "swiftlet": {
+        "species_id": "swiftlet",
+        "ten_loai": "Swiftlet",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Swiftlet có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "oriole": {
+        "species_id": "oriole",
+        "ten_loai": "Oriole",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Oriole có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "vietnamese_native_dog": {
+        "species_id": "vietnamese_native_dog",
+        "ten_loai": "Vietnamese native dog",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Vietnamese native dog có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "swamp_eel": {
+        "species_id": "swamp_eel",
+        "ten_loai": "Swamp eel",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Swamp eel có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "spirulina": {
+        "species_id": "spirulina",
+        "ten_loai": "Spirulina",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Spirulina có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "banyan_tree": {
+        "species_id": "banyan_tree",
+        "ten_loai": "Banyan tree",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Banyan tree có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "african_mahogany": {
+        "species_id": "african_mahogany",
+        "ten_loai": "African mahogany",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài African mahogany có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "atlas_moth": {
+        "species_id": "atlas_moth",
+        "ten_loai": "Atlas moth",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Atlas moth có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "seahorse": {
+        "species_id": "seahorse",
+        "ten_loai": "Seahorse",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Seahorse có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "gaur": {
+        "species_id": "gaur",
+        "ten_loai": "Gaur",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Gaur có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "pangolin": {
+        "species_id": "pangolin",
+        "ten_loai": "Pangolin",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Pangolin có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "mackerel": {
+        "species_id": "mackerel",
+        "ten_loai": "Mackerel",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Mackerel có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "vallisneria": {
+        "species_id": "vallisneria",
+        "ten_loai": "Vallisneria",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Vallisneria có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "barringtonia": {
+        "species_id": "barringtonia",
+        "ten_loai": "Barringtonia",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Barringtonia có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "skink": {
+        "species_id": "skink",
+        "ten_loai": "Skink",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Skink có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "whiteleg_shrimp": {
+        "species_id": "whiteleg_shrimp",
+        "ten_loai": "Whiteleg shrimp",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Whiteleg shrimp có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "tree_frog": {
+        "species_id": "tree_frog",
+        "ten_loai": "Tree frog",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Tree frog có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "water_dropwort": {
+        "species_id": "water_dropwort",
+        "ten_loai": "Water dropwort",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Water dropwort có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "indian_almond": {
+        "species_id": "indian_almond",
+        "ten_loai": "Indian almond",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Indian almond có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "softshell_turtle": {
+        "species_id": "softshell_turtle",
+        "ten_loai": "Softshell turtle",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Softshell turtle có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "mudskipper": {
+        "species_id": "mudskipper",
+        "ten_loai": "Mudskipper",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Mudskipper có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "dung_beetle": {
+        "species_id": "dung_beetle",
+        "ten_loai": "Dung beetle",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Dung beetle có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "sonneratia": {
+        "species_id": "sonneratia",
+        "ten_loai": "Sonneratia",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Sonneratia có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "apple_snail": {
+        "species_id": "apple_snail",
+        "ten_loai": "Apple snail",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Apple snail có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "rotala": {
+        "species_id": "rotala",
+        "ten_loai": "Rotala",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Rotala có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "ferret": {
+        "species_id": "ferret",
+        "ten_loai": "Ferret",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Ferret có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "freshwater_clam": {
+        "species_id": "freshwater_clam",
+        "ten_loai": "Freshwater clam",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Freshwater clam có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "egret": {
+        "species_id": "egret",
+        "ten_loai": "Egret",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Egret có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "amaranth": {
+        "species_id": "amaranth",
+        "ten_loai": "Amaranth",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Amaranth có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "black_eagle": {
+        "species_id": "black_eagle",
+        "ten_loai": "Black eagle",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Black eagle có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "tilapia": {
+        "species_id": "tilapia",
+        "ten_loai": "Tilapia",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Tilapia có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "silver_carp": {
+        "species_id": "silver_carp",
+        "ten_loai": "Silver carp",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Silver carp có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "bamboo": {
+        "species_id": "bamboo",
+        "ten_loai": "Bamboo",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Bamboo có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "blood_cockle": {
+        "species_id": "blood_cockle",
+        "ten_loai": "Blood cockle",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Blood cockle có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "hydrangea": {
+        "species_id": "hydrangea",
+        "ten_loai": "Hydrangea",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Hydrangea có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "lily": {
+        "species_id": "lily",
+        "ten_loai": "Lily",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Lily có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "rice_field_frog": {
+        "species_id": "rice_field_frog",
+        "ten_loai": "Rice field frog",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Rice field frog có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "water_buffalo": {
+        "species_id": "water_buffalo",
+        "ten_loai": "Water buffalo",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Water buffalo có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "sargassum": {
+        "species_id": "sargassum",
+        "ten_loai": "Sargassum",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Sargassum có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "green_spiny_lobster": {
+        "species_id": "green_spiny_lobster",
+        "ten_loai": "Green spiny lobster",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Green spiny lobster có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "papaya_tree": {
+        "species_id": "papaya_tree",
+        "ten_loai": "Papaya tree",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Papaya tree có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "bulbul": {
+        "species_id": "bulbul",
+        "ten_loai": "Bulbul",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Bulbul có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "water_lily": {
+        "species_id": "water_lily",
+        "ten_loai": "Water lily",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Water lily có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "octopus": {
+        "species_id": "octopus",
+        "ten_loai": "Octopus",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Octopus có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "red_grouper": {
+        "species_id": "red_grouper",
+        "ten_loai": "Red grouper",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Red grouper có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "white_cheeked_gibbon": {
+        "species_id": "white_cheeked_gibbon",
+        "ten_loai": "White cheeked gibbon",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài White cheeked gibbon có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "wild_rabbit": {
+        "species_id": "wild_rabbit",
+        "ten_loai": "Wild rabbit",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Wild rabbit có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "zostera": {
+        "species_id": "zostera",
+        "ten_loai": "Zostera",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Zostera có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "phu_quoc_ridgeback": {
+        "species_id": "phu_quoc_ridgeback",
+        "ten_loai": "Phu quoc ridgeback",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Phu quoc ridgeback có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "night_heron": {
+        "species_id": "night_heron",
+        "ten_loai": "Night heron",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Night heron có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "pig_tailed_macaque": {
+        "species_id": "pig_tailed_macaque",
+        "ten_loai": "Pig tailed macaque",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Pig tailed macaque có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "rove_beetle": {
+        "species_id": "rove_beetle",
+        "ten_loai": "Rove beetle",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Rove beetle có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "tailorbird": {
+        "species_id": "tailorbird",
+        "ten_loai": "Tailorbird",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Tailorbird có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "white_rose": {
+        "species_id": "white_rose",
+        "ten_loai": "White rose",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài White rose có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "man_pig_vietnam": {
+        "species_id": "man_pig_vietnam",
+        "ten_loai": "Man pig vietnam",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Man pig vietnam có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "halodule": {
+        "species_id": "halodule",
+        "ten_loai": "Halodule",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Halodule có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "huntsman_spider": {
+        "species_id": "huntsman_spider",
+        "ten_loai": "Huntsman spider",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Huntsman spider có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "spotted_dove": {
+        "species_id": "spotted_dove",
+        "ten_loai": "Spotted dove",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Spotted dove có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "owl": {
+        "species_id": "owl",
+        "ten_loai": "Owl",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Owl có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "red_crowned_crane": {
+        "species_id": "red_crowned_crane",
+        "ten_loai": "Red crowned crane",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Red crowned crane có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "hairgrass": {
+        "species_id": "hairgrass",
+        "ten_loai": "Hairgrass",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Hairgrass có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "vietnamese_balm": {
+        "species_id": "vietnamese_balm",
+        "ten_loai": "Vietnamese balm",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Vietnamese balm có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "ground_squirrel": {
+        "species_id": "ground_squirrel",
+        "ten_loai": "Ground squirrel",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Ground squirrel có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "cattail": {
+        "species_id": "cattail",
+        "ten_loai": "Cattail",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Cattail có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "yellow_burr_head": {
+        "species_id": "yellow_burr_head",
+        "ten_loai": "Yellow burr head",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Yellow burr head có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "woodpecker": {
+        "species_id": "woodpecker",
+        "ten_loai": "Woodpecker",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Woodpecker có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "hawk": {
+        "species_id": "hawk",
+        "ten_loai": "Hawk",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Hawk có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "red_shanked_douc": {
+        "species_id": "red_shanked_douc",
+        "ten_loai": "Red shanked douc",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Red shanked douc có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "asian_palm_civet": {
+        "species_id": "asian_palm_civet",
+        "ten_loai": "Asian palm civet",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Asian palm civet có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "asian_painted_frog": {
+        "species_id": "asian_painted_frog",
+        "ten_loai": "Asian painted frog",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Asian painted frog có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "mouse_deer": {
+        "species_id": "mouse_deer",
+        "ten_loai": "Mouse deer",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Mouse deer có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "scallop": {
+        "species_id": "scallop",
+        "ten_loai": "Scallop",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Scallop có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "nipa_palm": {
+        "species_id": "nipa_palm",
+        "ten_loai": "Nipa palm",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Nipa palm có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "cricket": {
+        "species_id": "cricket",
+        "ten_loai": "Cricket",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Cricket có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "rice_plant": {
+        "species_id": "rice_plant",
+        "ten_loai": "Rice plant",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Rice is a cereal grain and, in its domesticated form, is the staple food of over half of the world's population, particularly in Africa and Asia. Rice is the seed of the grass species Oryza sativa —or, less commonly, Oryza glaberrima. Asian rice was domesticated in China some 13,500 to 8,200 years ago; African rice was domesticated independently in West Africa about 3,000 years ago. Rice has become commonplace in many cultures worldwide; in 2023, 800 million tons were produced, placing it third after sugarcane and maize. Only some 8% of rice is traded internationally. China, India, and Indonesia are the largest consumers of rice. A substantial amount of the rice produced in developing nations is lost after harvest through factors such as poor transport and storage. Rice yields can be reduced by pests including insects, rodents, and birds, as well as by weeds, and by diseases such as rice blast. Traditional rice polycultures such as rice-duck farming, and modern integrated pest management seek to control damage from pests in a sustainable way."
+    },
+    "hornet": {
+        "species_id": "hornet",
+        "ten_loai": "Hornet",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Hornets are wasps of the genus Vespa in the subfamily Vespinae. They are the largest of the eusocial wasps. Species like the European hornet can grow to 35 mm (1.4 in) in length, while other species like the Asian giant hornet can exceed 50 mm (2.0 in). They are similar in appearance to their close relatives, the yellowjackets, but are distinguished from other vespine wasps by the relatively large top margin of the head, or vertex. Worldwide, 22 species of Vespa are recognized. Most species only occur in the tropics of Asia, though the European hornet is widely distributed throughout Europe, Russia, North America, and north-eastern Asia. Wasps of the genus Dolichovespula native to North America are commonly called hornets, but are actually yellowjackets."
+    },
+    "porcupine": {
+        "species_id": "porcupine",
+        "ten_loai": "Porcupine",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Porcupines are large rodents with coats of sharp spines, or quills, that protect them against predators. The term covers two families of animals, the Old World porcupines in the family Hystricidae, and the New World porcupines in the family Erethizontidae. Both families display superficially similar coats of rigid or semirigid quills, which are modified hairs composed of keratin, and belong to the infraorder Hystricognathi within the diverse order Rodentia. The two groups are distinct and are not closely related to each other within the Hystricognathi. The largest species of porcupine is the third-largest living rodent in the world, after the capybara and beaver."
+    },
+    "black_pepper_plant": {
+        "species_id": "black_pepper_plant",
+        "ten_loai": "Black pepper plant",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Black pepper plant có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "yellow_chrysanthemum": {
+        "species_id": "yellow_chrysanthemum",
+        "ten_loai": "Yellow chrysanthemum",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Yellow chrysanthemum có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "water_wisteria": {
+        "species_id": "water_wisteria",
+        "ten_loai": "Water wisteria",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Hygrophila difformis, commonly known as water wisteria, is an aquatic plant in the acanthus family. It is found in marshy habitats on the Indian subcontinent in Bangladesh, Bhutan, India and Nepal. It grows to a height of 20 to 50 cm with a width of 15 to 25 cm."
+    },
+    "honey_bee": {
+        "species_id": "honey_bee",
+        "ten_loai": "Honey bee",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Honey bee có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "gracilaria": {
+        "species_id": "gracilaria",
+        "ten_loai": "Gracilaria",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Gracilaria có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "scad": {
+        "species_id": "scad",
+        "ten_loai": "Scad",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Scad có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "bruguiera": {
+        "species_id": "bruguiera",
+        "ten_loai": "Bruguiera",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Bruguiera có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "swallow": {
+        "species_id": "swallow",
+        "ten_loai": "Swallow",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Swallow có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "starfish": {
+        "species_id": "starfish",
+        "ten_loai": "Starfish",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Starfish or sea stars are a class of echinoderms generally shaped like a star polygon. Starfish are also known as asteroids because they form the taxonomic class Asteroidea. About 1,900 species of starfish live on the seabed, and are found in all the world's oceans, from warm, tropical zones to frigid, polar regions. They can occur from the intertidal zone down to abyssal depths, at 6,000 m (20,000 ft) below the surface."
+    },
+    "great_white_shark": {
+        "species_id": "great_white_shark",
+        "ten_loai": "Great white shark",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Great white shark có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "eucalyptus": {
+        "species_id": "eucalyptus",
+        "ten_loai": "Eucalyptus",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Eucalyptus có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "asian_black_bear": {
+        "species_id": "asian_black_bear",
+        "ten_loai": "Asian black bear",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "The Asian black bear, also known as the Asiatic black bear, moon bear and white-chested bear, is a medium-sized bear species native to Asia that is largely adapted to an arboreal lifestyle. It is distributed from southeastern Iran, Pakistan, India and the Himalayas to mainland Southeast Asia, the Korean Peninsula, Taiwan, China and the Russian Far East to the islands of Honshū and Shikoku in Japan. It is listed as vulnerable on the IUCN Red List, and is threatened by deforestation and poaching for its body parts, which are used in traditional medicine."
+    },
+    "red_dragonfly": {
+        "species_id": "red_dragonfly",
+        "ten_loai": "Red dragonfly",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Red dragonfly có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "squid": {
+        "species_id": "squid",
+        "ten_loai": "Squid",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Squid có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "flamboyant_tree": {
+        "species_id": "flamboyant_tree",
+        "ten_loai": "Flamboyant tree",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Flamboyant tree có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "giant_salvinia": {
+        "species_id": "giant_salvinia",
+        "ten_loai": "Giant salvinia",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Giant salvinia có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "sun_bear": {
+        "species_id": "sun_bear",
+        "ten_loai": "Sun bear",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Sun bear có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "pandanus": {
+        "species_id": "pandanus",
+        "ten_loai": "Pandanus",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Pandanus có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "loach": {
+        "species_id": "loach",
+        "ten_loai": "Loach",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Loach có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "moon_snail": {
+        "species_id": "moon_snail",
+        "ten_loai": "Moon snail",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Moon snail có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "mango_tree": {
+        "species_id": "mango_tree",
+        "ten_loai": "Mango tree",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Mango tree có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "sea_cucumber": {
+        "species_id": "sea_cucumber",
+        "ten_loai": "Sea cucumber",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Sea cucumber có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "avicennia": {
+        "species_id": "avicennia",
+        "ten_loai": "Avicennia",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Avicennia có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "mud_crab": {
+        "species_id": "mud_crab",
+        "ten_loai": "Mud crab",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Mud crab có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "common_carp": {
+        "species_id": "common_carp",
+        "ten_loai": "Common carp",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Common carp có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "firefly": {
+        "species_id": "firefly",
+        "ten_loai": "Firefly",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Firefly có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "ginger": {
+        "species_id": "ginger",
+        "ten_loai": "Ginger",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Ginger có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "babylonia_areolata": {
+        "species_id": "babylonia_areolata",
+        "ten_loai": "Babylonia areolata",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Babylonia areolata có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "earthworm": {
+        "species_id": "earthworm",
+        "ten_loai": "Earthworm",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Earthworm có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "saola": {
+        "species_id": "saola",
+        "ten_loai": "Saola",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Saola có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "sambar_deer": {
+        "species_id": "sambar_deer",
+        "ten_loai": "Sambar deer",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Sambar deer có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "dong_tao_chicken": {
+        "species_id": "dong_tao_chicken",
+        "ten_loai": "Dong tao chicken",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Dong tao chicken có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "coffee_tree": {
+        "species_id": "coffee_tree",
+        "ten_loai": "Coffee tree",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Coffee tree có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "kelp": {
+        "species_id": "kelp",
+        "ten_loai": "Kelp",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Kelp có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "hornwort": {
+        "species_id": "hornwort",
+        "ten_loai": "Hornwort",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Hornwort có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "weaver_ant": {
+        "species_id": "weaver_ant",
+        "ten_loai": "Weaver ant",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Weaver ant có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "malabar_spinach": {
+        "species_id": "malabar_spinach",
+        "ten_loai": "Malabar spinach",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Malabar spinach có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "pine_tree": {
+        "species_id": "pine_tree",
+        "ten_loai": "Pine tree",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Pine tree có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "asian_elephant": {
+        "species_id": "asian_elephant",
+        "ten_loai": "Asian elephant",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Asian elephant có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "millipede": {
+        "species_id": "millipede",
+        "ten_loai": "Millipede",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Millipede có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "swallowtail_butterfly": {
+        "species_id": "swallowtail_butterfly",
+        "ten_loai": "Swallowtail butterfly",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Swallowtail butterfly có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "goby": {
+        "species_id": "goby",
+        "ten_loai": "Goby",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Goby có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "diatom": {
+        "species_id": "diatom",
+        "ten_loai": "Diatom",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Diatom có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "whale": {
+        "species_id": "whale",
+        "ten_loai": "Whale",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Whale có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "mangrove": {
+        "species_id": "mangrove",
+        "ten_loai": "Mangrove",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Mangrove có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "banana_tree": {
+        "species_id": "banana_tree",
+        "ten_loai": "Banana tree",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Banana tree có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "bengal_monitor": {
+        "species_id": "bengal_monitor",
+        "ten_loai": "Bengal monitor",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Bengal monitor có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "mountain_goat": {
+        "species_id": "mountain_goat",
+        "ten_loai": "Mountain goat",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Mountain goat có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "field_mouse": {
+        "species_id": "field_mouse",
+        "ten_loai": "Field mouse",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Field mouse có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "sweet_potato": {
+        "species_id": "sweet_potato",
+        "ten_loai": "Sweet potato",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Sweet potato có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "water_spinach": {
+        "species_id": "water_spinach",
+        "ten_loai": "Water spinach",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Water spinach có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "sparrow": {
+        "species_id": "sparrow",
+        "ten_loai": "Sparrow",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Sparrow có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "bulrush": {
+        "species_id": "bulrush",
+        "ten_loai": "Bulrush",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Bulrush có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "large_antlered_muntjac": {
+        "species_id": "large_antlered_muntjac",
+        "ten_loai": "Large antlered muntjac",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Large antlered muntjac có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "yellow_cattle": {
+        "species_id": "yellow_cattle",
+        "ten_loai": "Yellow cattle",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Yellow cattle có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "jackfruit_tree": {
+        "species_id": "jackfruit_tree",
+        "ten_loai": "Jackfruit tree",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Jackfruit tree có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "ladybug": {
+        "species_id": "ladybug",
+        "ten_loai": "Ladybug",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Ladybug có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "cuttlefish": {
+        "species_id": "cuttlefish",
+        "ten_loai": "Cuttlefish",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Cuttlefish có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "snakehead_fish": {
+        "species_id": "snakehead_fish",
+        "ten_loai": "Snakehead fish",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Snakehead fish có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "sea_urchin": {
+        "species_id": "sea_urchin",
+        "ten_loai": "Sea urchin",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Sea urchin có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "green_algae": {
+        "species_id": "green_algae",
+        "ten_loai": "Green algae",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Green algae có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "rhesus_macaque": {
+        "species_id": "rhesus_macaque",
+        "ten_loai": "Rhesus macaque",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Rhesus macaque có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "magpie_robin": {
+        "species_id": "magpie_robin",
+        "ten_loai": "Magpie robin",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Magpie robin có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "bamboo_rat": {
+        "species_id": "bamboo_rat",
+        "ten_loai": "Bamboo rat",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Bamboo rat có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "sea_turtle": {
+        "species_id": "sea_turtle",
+        "ten_loai": "Sea turtle",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Sea turtle có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "walking_catfish": {
+        "species_id": "walking_catfish",
+        "ten_loai": "Walking catfish",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Walking catfish có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "british_shorthair": {
+        "species_id": "british_shorthair",
+        "ten_loai": "British shorthair",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài British shorthair có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "wild_rice": {
+        "species_id": "wild_rice",
+        "ten_loai": "Wild rice",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Wild rice có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "microbat": {
+        "species_id": "microbat",
+        "ten_loai": "Microbat",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Microbat có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "hibiscus": {
+        "species_id": "hibiscus",
+        "ten_loai": "Hibiscus",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Hibiscus có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "stingray": {
+        "species_id": "stingray",
+        "ten_loai": "Stingray",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Stingray có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "fire_bellied_toad": {
+        "species_id": "fire_bellied_toad",
+        "ten_loai": "Fire bellied toad",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Fire bellied toad có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    },
+    "sika_deer": {
+        "species_id": "sika_deer",
+        "ten_loai": "Sika deer",
+        "color": "Đặc trưng theo hình thái tự nhiên của loài",
+        "location": "Phân bố tự nhiên tại các sinh cảnh và khu vực địa lý thích hợp.",
+        "warning": "Cần duy trì khoảng cách quan sát an toàn và bảo vệ môi trường sống tự nhiên của loài.",
+        "description": "Loài Sika deer có đặc điểm sinh học và sinh thái thích nghi tốt với môi trường sống tự nhiên. Đây là một mắt xích quan trọng trong hệ sinh thái địa phương, góp phần duy trì sự đa dạng sinh học."
+    }
+}

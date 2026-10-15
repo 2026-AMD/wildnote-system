@@ -1,0 +1,2 @@
+# Microservice Module: journal.py
+#Chứa các API endpoint cho phép người dùng ghi lại và quản lý cuốn nhật ký thám hiểm cá nhân (Field Journal), lưu lại các loài sinh vật mà họ từng phát hiện kèm theo tọa độ, hình ảnh và thời gian.

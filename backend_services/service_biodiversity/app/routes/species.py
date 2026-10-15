@@ -1,0 +1,2 @@
+# Microservice Module: species.py
+#Định nghĩa các API endpoint liên quan đến việc tra cứu thông tin loài (ví dụ: nhận species_key từ service AI gửi sang, sau đó tra cứu và trả về trọn bộ thông tin chi tiết như tên tiếng Việt, mô tả sinh thái, nơi phân bố, cảnh báo cho Frontend hiển thị).

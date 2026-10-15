@@ -1,0 +1,2 @@
+# Microservice Module: models_species.py
+#Chứa định nghĩa cấu trúc dữ liệu hoặc các hàm thao tác kết nối cơ sở dữ liệu (Database Models). File này chịu trách nhiệm tải, truy vấn hoặc ánh xạ dữ liệu từ tệp JSON hoặc Database chính để các API khác có thể gọi dùng.

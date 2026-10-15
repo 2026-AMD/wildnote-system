@@ -1,0 +1,1 @@
+#Cấu hình kết nối, prompt hệ thống (system prompt) cho Qwen

@@ -1,0 +1,2 @@
+# Microservice Module: models_social.py
+#Chứa định nghĩa cấu trúc cơ sở dữ liệu (Database Models) dành cho phần cộng đồng. File này quản lý các bảng lưu trữ bài đăng chia sẻ của người dùng, điểm kinh nghiệm (XP), huy hiệu (Badges), bảng xếp hạng, hoặc lịch sử nhật ký thám hiểm thực địa (Field Journal).

@@ -1,0 +1,2 @@
+# Microservice Module: admin_mod.py
+#Chứa các API dành riêng cho quản trị viên hoặc kiểm lâm/nhà khoa học (Science Mod), cho phép thực hiện các thao tác quản lý dữ liệu sinh học như thêm mới, chỉnh sửa hoặc duyệt các đề xuất loài sinh vật mới.
