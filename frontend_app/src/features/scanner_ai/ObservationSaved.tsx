@@ -1,0 +1,182 @@
+// ObservationSaved — +XP + badge sau khi lưu quan sát, khớp thiết kế
+import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { useEffect, useRef } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
+import Animated, { FadeInDown } from 'react-native-reanimated';
+
+import { AppScreen } from '../../components/app/AppScreen';
+import { ProgressBar } from '../../components/app/ProgressBar';
+import { Button } from '../../components/common/Button';
+import { ScanStackScreenProps } from '../../navigation/types';
+import { useCitizenStore } from '../../store/citizenStore';
+import { colors } from '../../theme/colors';
+import { radius, shadows, spacing } from '../../theme/layout';
+import { fontFamilies, typography } from '../../theme/typography';
+
+export default function ObservationSaved({
+  navigation,
+}: ScanStackScreenProps<'ObservationSaved'>) {
+  const profile = useCitizenStore((s) => s.profile);
+  const addXp = useCitizenStore((s) => s.addXp);
+  const rewarded = useRef(false);
+
+  useEffect(() => {
+    if (rewarded.current) return;
+    rewarded.current = true;
+    addXp(50);
+  }, [addXp]);
+
+  return (
+    <AppScreen title="Observation" showBack={false} centerContent>
+      <View style={styles.body}>
+        <View style={styles.iconCircle}>
+          <MaterialCommunityIcons name="sprout" size={34} color={colors.primary} />
+        </View>
+
+        <Text style={[typography.h1, styles.center]}>Observation Saved!</Text>
+
+        <Animated.View entering={FadeInDown.delay(150).springify()} style={styles.xpPill}>
+          <MaterialCommunityIcons name="leaf" size={14} color={colors.primary} />
+          <Text style={styles.xpText}>You earned 50 XP</Text>
+        </Animated.View>
+
+        <Text style={[typography.subtitle, styles.center, styles.sub]}>
+          New species discovered!
+        </Text>
+
+        <View style={styles.levelRow}>
+          <Text style={styles.levelLabel}>Level {profile.level}</Text>
+          <Text style={styles.levelXp}>
+            {profile.xp}/{profile.xpMax} XP
+          </Text>
+        </View>
+        <ProgressBar progress={profile.xp / profile.xpMax} />
+
+        <Animated.View entering={FadeInDown.delay(300).springify()} style={styles.badge}>
+          <View style={styles.badgeIcon}>
+            <MaterialCommunityIcons
+              name="certificate-outline"
+              size={22}
+              color={colors.primary}
+            />
+          </View>
+          <View style={styles.badgeTexts}>
+            <Text style={styles.badgeCaps}>NEW BADGE</Text>
+            <Text style={styles.badgeName}>Plant Explorer</Text>
+          </View>
+        </Animated.View>
+
+        <Button
+          label="View Journal"
+          icon="book"
+          onPress={() =>
+            navigation.navigate('Journal', {
+              screen: 'JournalMain',
+            } as never)
+          }
+          style={styles.btn}
+        />
+        <Button
+          label="Back to Home"
+          variant="outline"
+          onPress={() =>
+            navigation.navigate('Home', { screen: 'HomeMain' } as never)
+          }
+          style={styles.btn}
+        />
+      </View>
+    </AppScreen>
+  );
+}
+
+const styles = StyleSheet.create({
+  body: {
+    alignItems: 'center',
+    paddingTop: spacing.xxl,
+  },
+  iconCircle: {
+    width: 92,
+    height: 92,
+    borderRadius: 46,
+    backgroundColor: colors.primaryLight,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: spacing.xl,
+  },
+  center: {
+    textAlign: 'center',
+  },
+  xpPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    marginTop: spacing.lg,
+    backgroundColor: colors.accentSoft,
+    borderRadius: radius.pill,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.sm,
+  },
+  xpText: {
+    fontFamily: fontFamilies.bodySemi,
+    fontSize: 13,
+    color: colors.primary,
+  },
+  sub: {
+    marginTop: spacing.md,
+    marginBottom: spacing.xxl,
+  },
+  levelRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    width: '100%',
+    marginBottom: spacing.sm,
+  },
+  levelLabel: {
+    fontFamily: fontFamilies.bodySemi,
+    fontSize: 13,
+    color: colors.textPrimary,
+  },
+  levelXp: {
+    fontFamily: fontFamilies.body,
+    fontSize: 13,
+    color: colors.textMuted,
+  },
+  badge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+    width: '100%',
+    backgroundColor: colors.accentSoft,
+    borderRadius: radius.xl,
+    padding: spacing.lg,
+    marginTop: spacing.xxl,
+    ...shadows.card,
+  },
+  badgeIcon: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: '#FFFFFF',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  badgeTexts: {
+    flex: 1,
+  },
+  badgeCaps: {
+    fontFamily: fontFamilies.bodySemi,
+    fontSize: 10,
+    letterSpacing: 1,
+    color: colors.textSecondary,
+  },
+  badgeName: {
+    marginTop: 2,
+    fontFamily: fontFamilies.headingSemi,
+    fontSize: 20,
+    color: colors.textPrimary,
+  },
+  btn: {
+    width: '100%',
+    marginTop: spacing.lg,
+  },
+});

@@ -1,2 +1,0 @@
-khi phát pull về thì xóa file more.txt nha
-file này để nói là trong mục images chứa ảnh logo hay ảnh động màn hình các kiểu nha, icon luôn

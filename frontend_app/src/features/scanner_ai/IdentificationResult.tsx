@@ -1,1 +1,161 @@
-// React Native Component: IdentificationResult.tsx
+// IdentificationResult — kết quả nhận diện (mock: Lotus 95%), khớp thiết kế
+import { Feather } from '@expo/vector-icons';
+import { Image, StyleSheet, Text, View } from 'react-native';
+
+import { getSpeciesById, speciesImages } from '../../api/mock/mockData';
+import { AppScreen } from '../../components/app/AppScreen';
+import { SectionTitle } from '../../components/app/SectionTitle';
+import { Button } from '../../components/common/Button';
+import { ScanStackScreenProps } from '../../navigation/types';
+import { useCitizenStore } from '../../store/citizenStore';
+import { colors } from '../../theme/colors';
+import { radius, spacing } from '../../theme/layout';
+import { fontFamilies, typography } from '../../theme/typography';
+import { formatObservationDate } from '../../utils/dates';
+
+export default function IdentificationResult({
+  navigation,
+}: ScanStackScreenProps<'IdentificationResult'>) {
+  const addJournalEntry = useCitizenStore((s) => s.addJournalEntry);
+  const pickedPhotoUri = useCitizenStore((s) => s.pickedPhotoUri);
+  const species = getSpeciesById('lotus');
+
+  const photoSource = pickedPhotoUri
+    ? { uri: pickedPhotoUri }
+    : speciesImages.lotusBig;
+
+  const saveToJournal = () => {
+    const now = new Date();
+    addJournalEntry({
+      id: `jr-${Date.now()}`,
+      speciesId: species.id,
+      date: formatObservationDate(now),
+      createdAt: now.toISOString(),
+      location: species.locationText,
+      notes: 'Found near the pond, many flowers in bloom.',
+      photos: pickedPhotoUri
+        ? [{ uri: pickedPhotoUri }, speciesImages.lotusJournal]
+        : [speciesImages.lotusJournal, speciesImages.lotus],
+    });
+    navigation.replace('ObservationSaved', { journal: true });
+  };
+
+  return (
+    <AppScreen title="Identification Result">
+      <View style={styles.imageWrap}>
+        <Image source={photoSource} style={styles.image} resizeMode="cover" />
+        <View style={styles.confidence}>
+          <Feather name="check-circle" size={13} color={colors.primary} />
+          <Text style={styles.confidenceText}>95% confidence</Text>
+        </View>
+      </View>
+
+      <Text style={styles.name}>{species.common}</Text>
+      <Text style={styles.scientific}>{species.scientific}</Text>
+
+      <View style={styles.tags}>
+        {species.tags.map((tag, i) => (
+          <View key={tag} style={[styles.tag, i === 0 && styles.tagDark]}>
+            <Text style={[styles.tagText, i === 0 && styles.tagTextDark]}>
+              {tag}
+            </Text>
+          </View>
+        ))}
+      </View>
+
+      <SectionTitle small style={styles.quickFacts}>
+        Quick Facts
+      </SectionTitle>
+      <Text style={typography.subtitle}>{species.quickFacts}</Text>
+
+      <Button
+        label="Confirm Species"
+        onPress={() => navigation.navigate('SaveObservation', {})}
+        style={styles.btn}
+      />
+      <Button
+        label="Try another photo"
+        variant="outline"
+        onPress={() => navigation.navigate('Camera')}
+        style={styles.btn}
+      />
+      <Button
+        label="Save to Journal"
+        variant="outline"
+        icon="book"
+        onPress={saveToJournal}
+        style={styles.btn}
+      />
+    </AppScreen>
+  );
+}
+
+const styles = StyleSheet.create({
+  imageWrap: {
+    borderRadius: radius.xl,
+    overflow: 'hidden',
+    marginTop: spacing.sm,
+  },
+  image: {
+    width: '100%',
+    aspectRatio: 4 / 3,
+    backgroundColor: colors.skeleton,
+  },
+  confidence: {
+    position: 'absolute',
+    left: spacing.md,
+    bottom: spacing.md,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    backgroundColor: 'rgba(255,255,255,0.88)',
+    borderRadius: radius.pill,
+    paddingHorizontal: spacing.md,
+    paddingVertical: 6,
+  },
+  confidenceText: {
+    fontFamily: fontFamilies.bodySemi,
+    fontSize: 12,
+    color: colors.textPrimary,
+  },
+  name: {
+    marginTop: spacing.lg,
+    fontFamily: fontFamilies.heading,
+    fontSize: 28,
+    color: colors.textPrimary,
+  },
+  scientific: {
+    marginTop: 2,
+    fontFamily: fontFamilies.body,
+    fontSize: 13,
+    color: colors.textSecondary,
+  },
+  tags: {
+    flexDirection: 'row',
+    gap: spacing.sm,
+    marginTop: spacing.md,
+  },
+  tag: {
+    paddingHorizontal: spacing.md,
+    paddingVertical: 6,
+    borderRadius: radius.pill,
+    backgroundColor: colors.skeleton,
+  },
+  tagDark: {
+    backgroundColor: colors.primary,
+  },
+  tagText: {
+    fontFamily: fontFamilies.bodyMedium,
+    fontSize: 12,
+    color: colors.textSecondary,
+  },
+  tagTextDark: {
+    color: '#FFFFFF',
+  },
+  quickFacts: {
+    marginTop: spacing.xl,
+  },
+  btn: {
+    marginTop: spacing.md,
+  },
+});

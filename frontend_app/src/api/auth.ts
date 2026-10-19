@@ -1,0 +1,44 @@
+import {
+  AuthSession,
+  OtpPurpose,
+  TokenPair,
+  User,
+  VerifyOtpResult,
+} from '../types/auth';
+import { authDriver, RegisterInput } from './drivers';
+
+export function register(input: RegisterInput) {
+  return authDriver.register(input);
+}
+
+export function verifyOtp(email: string, otp: string, purpose: OtpPurpose) {
+  return authDriver.verifyOtp(email, otp, purpose);
+}
+
+export function resendOtp(email: string, purpose: OtpPurpose) {
+  return authDriver.resendOtp(email, purpose);
+}
+
+export function forgotPassword(email: string) {
+  return authDriver.forgotPassword(email);
+}
+
+export function login(email: string, password: string): Promise<AuthSession> {
+  return authDriver.login(email, password);
+}
+
+export function refresh(refreshToken: string): Promise<TokenPair> {
+  return authDriver.refresh(refreshToken);
+}
+
+export function logout(refreshToken: string): Promise<void> {
+  return authDriver.logout(refreshToken);
+}
+
+export function resetPassword(resetToken: string, newPassword: string): Promise<void> {
+  return authDriver.resetPassword(resetToken, newPassword);
+}
+
+export function me(accessToken: string): Promise<User> {
+  return authDriver.me(accessToken);
+}
