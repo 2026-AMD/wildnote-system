@@ -5,3 +5,10 @@ torchvision==0.16.0
 numpy==1.26.4
 pillow==10.2.0
 python-multipart==0.0.9
+
+# Authentication and database
+SQLAlchemy==2.0.40
+psycopg[binary]==3.2.6 # add to use PostgreSQL database
+python-jose[cryptography]==3.4.0 # add to use JWT authentication
+pwdlib[argon2]==0.2.1 # add to hash password
+email-validator==2.2.0 # add to validate email address
