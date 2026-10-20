@@ -1,7 +1,8 @@
 import { Feather } from '@expo/vector-icons';
+import { useMemo } from 'react';
 import { StyleSheet, View, ViewStyle } from 'react-native';
 
-import { colors } from '../../theme/colors';
+import { useTheme } from '../../theme/useTheme';
 import { sizes } from '../../theme/layout';
 
 interface IconCircleProps {
@@ -15,26 +16,33 @@ interface IconCircleProps {
 export function IconCircle({
   name,
   size = sizes.iconCircle,
-  color = colors.primary,
-  backgroundColor = colors.accentSoft,
+  color,
+  backgroundColor,
   style,
 }: IconCircleProps) {
+  const { colors, mode } = useTheme();
+  const iconColor = color ?? (mode === 'dark' ? colors.lime : colors.primary);
+  const bgColor = backgroundColor ?? colors.accentSoft;
+  const styles = useMemo(
+    () =>
+      StyleSheet.create({
+        circle: {
+          alignItems: 'center',
+          justifyContent: 'center',
+        },
+      }),
+    [],
+  );
+
   return (
     <View
       style={[
         styles.circle,
-        { width: size, height: size, borderRadius: size / 2, backgroundColor },
+        { width: size, height: size, borderRadius: size / 2, backgroundColor: bgColor },
         style,
       ]}
     >
-      <Feather name={name} size={size * 0.4} color={color} strokeWidth={1.8} />
+      <Feather name={name} size={size * 0.4} color={iconColor} strokeWidth={1.8} />
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  circle: {
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});

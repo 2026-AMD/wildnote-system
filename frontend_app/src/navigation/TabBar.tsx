@@ -3,10 +3,11 @@
 import { Feather } from '@expo/vector-icons';
 import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import * as Haptics from 'expo-haptics';
+import { useMemo } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { colors } from '../theme/colors';
+import { useTheme } from '../theme/useTheme';
 import { radius, spacing } from '../theme/layout';
 import { fontFamilies } from '../theme/typography';
 
@@ -42,6 +43,57 @@ export default function TabBar({
   navigation,
 }: BottomTabBarProps) {
   const insets = useSafeAreaInsets();
+  const { colors, mode } = useTheme();
+
+  const styles = useMemo(
+    () =>
+      StyleSheet.create({
+        wrap: {
+          position: 'absolute',
+          left: 0,
+          right: 0,
+          bottom: 0,
+          paddingHorizontal: spacing.lg,
+          paddingTop: spacing.sm,
+        },
+        pillHolder: {
+          borderRadius: radius.pill,
+          shadowColor: mode === 'dark' ? '#000000' : '#034001',
+          shadowOffset: { width: 0, height: 6 },
+          shadowOpacity: mode === 'dark' ? 0.4 : 0.14,
+          shadowRadius: 16,
+          elevation: 10,
+        },
+        pill: {
+          flexDirection: 'row',
+          alignItems: 'center',
+          height: 56,
+          borderRadius: radius.pill,
+          overflow: 'hidden',
+          backgroundColor:
+            mode === 'dark' ? 'rgba(22,36,23,0.94)' : 'rgba(255,255,255,0.94)',
+          borderWidth: StyleSheet.hairlineWidth,
+          borderColor: colors.border,
+        },
+        tabItem: {
+          flex: 1,
+          height: 52,
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: 3,
+        },
+        tabLabel: {
+          fontFamily: fontFamilies.bodyBold,
+          fontSize: 10,
+          lineHeight: 13,
+          color: colors.textMuted,
+        },
+        tabLabelActive: {
+          color: colors.primary,
+        },
+      }),
+    [colors, mode],
+  );
 
   const onPressTab = (
     routeKey: string,
@@ -101,48 +153,3 @@ export default function TabBar({
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  wrap: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    bottom: 0,
-    paddingHorizontal: spacing.lg,
-    paddingTop: spacing.sm,
-  },
-  pillHolder: {
-    borderRadius: radius.pill,
-    shadowColor: '#034001',
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.14,
-    shadowRadius: 16,
-    elevation: 10,
-  },
-  pill: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    height: 56,
-    borderRadius: radius.pill,
-    overflow: 'hidden',
-    backgroundColor: 'rgba(255,255,255,0.94)',
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: colors.border,
-  },
-  tabItem: {
-    flex: 1,
-    height: 52,
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 3,
-  },
-  tabLabel: {
-    fontFamily: fontFamilies.bodyBold,
-    fontSize: 10,
-    lineHeight: 13,
-    color: colors.textMuted,
-  },
-  tabLabelActive: {
-    color: colors.primary,
-  },
-});

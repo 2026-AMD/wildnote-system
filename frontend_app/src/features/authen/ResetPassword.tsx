@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Alert, StyleSheet, Text } from 'react-native';
 
 import { AuthLayout } from '../../components/common/AuthLayout';
@@ -8,7 +8,7 @@ import { InputField } from '../../components/common/InputField';
 import { PasswordRules, isPasswordValid } from '../../components/common/PasswordRules';
 import { AuthScreenProps } from '../../navigation/types';
 import { useAuthStore } from '../../store/authStore';
-import { colors } from '../../theme/colors';
+import { useTheme } from '../../theme/useTheme';
 import { radius, spacing } from '../../theme/layout';
 import { messageForError } from '../../types/auth';
 import { typography } from '../../theme/typography';
@@ -25,6 +25,38 @@ export default function ResetPassword({
   const [errors, setErrors] = useState<Record<string, string | undefined>>({});
   const [formError, setFormError] = useState<string>();
   const [loading, setLoading] = useState(false);
+
+  const colors = useTheme().colors;
+  const styles = useMemo(() => StyleSheet.create({
+  content: {
+    flexGrow: 1,
+    justifyContent: 'center',
+  },
+  icon: {
+    marginBottom: spacing.xl,
+    alignSelf: 'center',
+  },
+  title: {
+    ...typography.h1,
+    textAlign: 'center',
+    marginBottom: spacing.md,
+  },
+  subtitle: {
+    ...typography.subtitle,
+    textAlign: 'center',
+    marginBottom: spacing.xxxl,
+  },
+  formError: {
+    ...typography.caption,
+    color: colors.error,
+    marginBottom: spacing.lg,
+    textAlign: 'center',
+  },
+  button: {
+    width: '100%',
+    marginTop: spacing.sm,
+  },
+}), [colors]);
 
   const canSubmit = isPasswordValid(password) && confirm.length > 0 && password === confirm;
 
@@ -104,34 +136,3 @@ export default function ResetPassword({
     </AuthLayout>
   );
 }
-
-const styles = StyleSheet.create({
-  content: {
-    flexGrow: 1,
-    justifyContent: 'center',
-  },
-  icon: {
-    marginBottom: spacing.xl,
-    alignSelf: 'center',
-  },
-  title: {
-    ...typography.h1,
-    textAlign: 'center',
-    marginBottom: spacing.md,
-  },
-  subtitle: {
-    ...typography.subtitle,
-    textAlign: 'center',
-    marginBottom: spacing.xxxl,
-  },
-  formError: {
-    ...typography.caption,
-    color: colors.error,
-    marginBottom: spacing.lg,
-    textAlign: 'center',
-  },
-  button: {
-    width: '100%',
-    marginTop: spacing.sm,
-  },
-});

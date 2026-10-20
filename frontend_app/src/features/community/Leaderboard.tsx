@@ -1,6 +1,6 @@
 // Leaderboard — bảng xếp hạng tuần, khớp thiết kế
 import { Feather } from '@expo/vector-icons';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { fetchLeaderboard } from '../../api/mock/mockApi';
@@ -8,7 +8,7 @@ import { AppScreen } from '../../components/app/AppScreen';
 import { EmptyState } from '../../components/app/EmptyState';
 import { ErrorState } from '../../components/app/ErrorState';
 import { ProfileStackScreenProps } from '../../navigation/types';
-import { colors } from '../../theme/colors';
+import { useTheme } from '../../theme/useTheme';
 import { radius, spacing } from '../../theme/layout';
 import { fontFamilies } from '../../theme/typography';
 import { LeaderboardUser } from '../../types/app';
@@ -35,6 +35,130 @@ export default function Leaderboard({
       alive = false;
     };
   }, [retryTick]);
+
+  const colors = useTheme().colors;
+  const styles = useMemo(() => StyleSheet.create({
+    topRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      marginTop: spacing.sm,
+    },
+    weekPill: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.sm,
+      backgroundColor: colors.textPrimary,
+      borderRadius: radius.pill,
+      paddingHorizontal: spacing.lg,
+      paddingVertical: spacing.sm,
+    },
+    weekText: {
+      fontFamily: fontFamilies.bodySemi,
+      fontSize: 14,
+      color: '#FFFFFF',
+    },
+    trophy: {
+      width: 40,
+      height: 40,
+      borderRadius: 20,
+      backgroundColor: colors.accentSoft,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    tagline: {
+      fontFamily: fontFamilies.bodySemi,
+      fontSize: 11,
+      letterSpacing: 1.4,
+      color: colors.textMuted,
+      marginTop: spacing.lg,
+      marginBottom: spacing.md,
+      marginLeft: spacing.xs,
+    },
+    list: {
+      gap: spacing.sm,
+    },
+    row: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.md,
+      backgroundColor: colors.surface,
+      borderRadius: radius.xl,
+      borderWidth: 1,
+      borderColor: colors.border,
+      paddingVertical: spacing.md,
+      paddingHorizontal: spacing.md,
+    },
+    rowTop: {
+      backgroundColor: colors.primary,
+      borderColor: colors.primary,
+    },
+    rowGap: {
+      marginTop: spacing.xs,
+    },
+    rank: {
+      width: 34,
+      fontFamily: fontFamilies.bodySemi,
+      fontSize: 14,
+      color: colors.textSecondary,
+    },
+    avatar: {
+      width: 38,
+      height: 38,
+      borderRadius: 19,
+      backgroundColor: colors.primaryLight,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    avatarTop: {
+      backgroundColor: '#FFFFFF',
+    },
+    initials: {
+      fontFamily: fontFamilies.bodySemi,
+      fontSize: 14,
+      color: colors.primary,
+    },
+    initialsTop: {
+      color: colors.primary,
+    },
+    name: {
+      flex: 1,
+      fontFamily: fontFamilies.bodyMedium,
+      fontSize: 15,
+      color: colors.textPrimary,
+    },
+    xp: {
+      fontFamily: fontFamilies.bodySemi,
+      fontSize: 13,
+      color: colors.textSecondary,
+    },
+    textOnDark: {
+      color: '#FFFFFF',
+    },
+    xpOnDark: {
+      color: colors.primaryLight,
+    },
+    back: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: spacing.sm,
+      marginTop: spacing.xl,
+      height: 46,
+      borderRadius: radius.pill,
+      borderWidth: 1,
+      borderColor: colors.border,
+      backgroundColor: colors.surface,
+    },
+    backPressed: {
+      backgroundColor: colors.accentSoft,
+    },
+    backText: {
+      fontFamily: fontFamilies.bodyMedium,
+      fontSize: 14,
+      color: colors.textPrimary,
+    },
+  }), [colors]);
 
   return (
     <AppScreen title="Leaderboard">
@@ -102,126 +226,3 @@ export default function Leaderboard({
     </AppScreen>
   );
 }
-
-const styles = StyleSheet.create({
-  topRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    marginTop: spacing.sm,
-  },
-  weekPill: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.sm,
-    backgroundColor: colors.textPrimary,
-    borderRadius: radius.pill,
-    paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.sm,
-  },
-  weekText: {
-    fontFamily: fontFamilies.bodySemi,
-    fontSize: 14,
-    color: '#FFFFFF',
-  },
-  trophy: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: colors.accentSoft,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  tagline: {
-    fontFamily: fontFamilies.bodySemi,
-    fontSize: 11,
-    letterSpacing: 1.4,
-    color: colors.textMuted,
-    marginTop: spacing.lg,
-    marginBottom: spacing.md,
-    marginLeft: spacing.xs,
-  },
-  list: {
-    gap: spacing.sm,
-  },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.md,
-    backgroundColor: colors.surface,
-    borderRadius: radius.xl,
-    borderWidth: 1,
-    borderColor: colors.border,
-    paddingVertical: spacing.md,
-    paddingHorizontal: spacing.md,
-  },
-  rowTop: {
-    backgroundColor: colors.primary,
-    borderColor: colors.primary,
-  },
-  rowGap: {
-    marginTop: spacing.xs,
-  },
-  rank: {
-    width: 34,
-    fontFamily: fontFamilies.bodySemi,
-    fontSize: 14,
-    color: colors.textSecondary,
-  },
-  avatar: {
-    width: 38,
-    height: 38,
-    borderRadius: 19,
-    backgroundColor: colors.primaryLight,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  avatarTop: {
-    backgroundColor: '#FFFFFF',
-  },
-  initials: {
-    fontFamily: fontFamilies.bodySemi,
-    fontSize: 14,
-    color: colors.primary,
-  },
-  initialsTop: {
-    color: colors.primary,
-  },
-  name: {
-    flex: 1,
-    fontFamily: fontFamilies.bodyMedium,
-    fontSize: 15,
-    color: colors.textPrimary,
-  },
-  xp: {
-    fontFamily: fontFamilies.bodySemi,
-    fontSize: 13,
-    color: colors.textSecondary,
-  },
-  textOnDark: {
-    color: '#FFFFFF',
-  },
-  xpOnDark: {
-    color: colors.primaryLight,
-  },
-  back: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: spacing.sm,
-    marginTop: spacing.xl,
-    height: 46,
-    borderRadius: radius.pill,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.surface,
-  },
-  backPressed: {
-    backgroundColor: colors.accentSoft,
-  },
-  backText: {
-    fontFamily: fontFamilies.bodyMedium,
-    fontSize: 14,
-    color: colors.textPrimary,
-  },
-});

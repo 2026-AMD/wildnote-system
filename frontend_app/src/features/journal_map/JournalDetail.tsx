@@ -1,5 +1,6 @@
 // JournalDetail — chi tiết 1 entry nhật ký, khớp thiết kế
 import { Feather } from '@expo/vector-icons';
+import { useMemo } from 'react';
 import { Alert, Image, StyleSheet, Text, View } from 'react-native';
 
 import { getSpeciesById } from '../../api/mock/mockData';
@@ -9,7 +10,7 @@ import { SectionTitle } from '../../components/app/SectionTitle';
 import { Button } from '../../components/common/Button';
 import { JournalStackScreenProps } from '../../navigation/types';
 import { useCitizenStore } from '../../store/citizenStore';
-import { colors } from '../../theme/colors';
+import { useTheme } from '../../theme/useTheme';
 import { radius, spacing } from '../../theme/layout';
 import { fontFamilies, typography } from '../../theme/typography';
 
@@ -19,6 +20,74 @@ export default function JournalDetail({
 }: JournalStackScreenProps<'JournalDetail'>) {
   const journal = useCitizenStore((s) => s.journal);
   const removeJournalEntry = useCitizenStore((s) => s.removeJournalEntry);
+
+  const colors = useTheme().colors;
+  const styles = useMemo(
+    () =>
+      StyleSheet.create({
+        hero: {
+          width: '100%',
+          aspectRatio: 376 / 241,
+          borderRadius: radius.xl,
+          marginTop: spacing.sm,
+          backgroundColor: colors.skeleton,
+        },
+        name: {
+          marginTop: spacing.lg,
+          fontFamily: fontFamilies.heading,
+          fontSize: 30,
+          color: colors.textPrimary,
+        },
+        scientific: {
+          marginTop: 2,
+          fontFamily: fontFamilies.body,
+          fontSize: 13,
+          color: colors.textSecondary,
+        },
+        metaRow: {
+          flexDirection: 'row',
+          alignItems: 'center',
+          gap: spacing.sm,
+          marginTop: spacing.sm,
+        },
+        metaText: {
+          fontFamily: fontFamilies.body,
+          fontSize: 13,
+          color: colors.textPrimary,
+        },
+        notesLabel: {
+          marginTop: spacing.xl,
+        },
+        notesCard: {
+          backgroundColor: colors.surface,
+          borderRadius: radius.lg,
+          borderWidth: 1,
+          borderColor: colors.border,
+          padding: spacing.md,
+        },
+        photoStrip: {
+          flexDirection: 'row',
+          gap: spacing.sm,
+          marginTop: spacing.md,
+          flexWrap: 'wrap',
+        },
+        photo: {
+          width: 64,
+          height: 64,
+          borderRadius: radius.md,
+          backgroundColor: colors.skeleton,
+        },
+        actions: {
+          flexDirection: 'row',
+          gap: spacing.md,
+          marginTop: spacing.xl,
+        },
+        actionBtn: {
+          flex: 1,
+        },
+      }),
+    [colors],
+  );
 
   const entry = journal.find((j) => j.id === route.params?.entryId) ?? journal[0];
   if (!entry) {
@@ -103,66 +172,3 @@ export default function JournalDetail({
     </AppScreen>
   );
 }
-
-const styles = StyleSheet.create({
-  hero: {
-    width: '100%',
-    aspectRatio: 376 / 241,
-    borderRadius: radius.xl,
-    marginTop: spacing.sm,
-    backgroundColor: colors.skeleton,
-  },
-  name: {
-    marginTop: spacing.lg,
-    fontFamily: fontFamilies.heading,
-    fontSize: 30,
-    color: colors.textPrimary,
-  },
-  scientific: {
-    marginTop: 2,
-    fontFamily: fontFamilies.body,
-    fontSize: 13,
-    color: colors.textSecondary,
-  },
-  metaRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.sm,
-    marginTop: spacing.sm,
-  },
-  metaText: {
-    fontFamily: fontFamilies.body,
-    fontSize: 13,
-    color: colors.textPrimary,
-  },
-  notesLabel: {
-    marginTop: spacing.xl,
-  },
-  notesCard: {
-    backgroundColor: colors.surface,
-    borderRadius: radius.lg,
-    borderWidth: 1,
-    borderColor: colors.border,
-    padding: spacing.md,
-  },
-  photoStrip: {
-    flexDirection: 'row',
-    gap: spacing.sm,
-    marginTop: spacing.md,
-    flexWrap: 'wrap',
-  },
-  photo: {
-    width: 64,
-    height: 64,
-    borderRadius: radius.md,
-    backgroundColor: colors.skeleton,
-  },
-  actions: {
-    flexDirection: 'row',
-    gap: spacing.md,
-    marginTop: spacing.xl,
-  },
-  actionBtn: {
-    flex: 1,
-  },
-});

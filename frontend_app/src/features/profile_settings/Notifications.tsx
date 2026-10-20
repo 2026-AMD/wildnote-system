@@ -1,6 +1,6 @@
 // Notifications — thông báo, khớp thiết kế
 import { Feather } from '@expo/vector-icons';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 
 import { fetchNotifications } from '../../api/mock/mockApi';
@@ -8,7 +8,7 @@ import { AppScreen } from '../../components/app/AppScreen';
 import { EmptyState } from '../../components/app/EmptyState';
 import { ErrorState } from '../../components/app/ErrorState';
 import { PillTabs } from '../../components/app/PillTabs';
-import { colors } from '../../theme/colors';
+import { useTheme } from '../../theme/useTheme';
 import { radius, shadows, spacing } from '../../theme/layout';
 import { fontFamilies } from '../../theme/typography';
 import { NotificationItem } from '../../types/app';
@@ -40,6 +40,81 @@ export default function Notifications() {
       alive = false;
     };
   }, [retryTick]);
+
+  const colors = useTheme().colors;
+  const styles = useMemo(() => StyleSheet.create({
+    group: {
+      fontFamily: fontFamilies.bodySemi,
+      fontSize: 11,
+      letterSpacing: 1.4,
+      color: colors.textMuted,
+      marginTop: spacing.lg,
+      marginBottom: spacing.md,
+      marginLeft: spacing.xs,
+    },
+    list: {
+      gap: spacing.sm,
+    },
+    card: {
+      flexDirection: 'row',
+      alignItems: 'flex-start',
+      gap: spacing.md,
+      backgroundColor: colors.surface,
+      borderRadius: radius.xl,
+      borderWidth: 1,
+      borderColor: colors.border,
+      padding: spacing.md,
+      ...shadows.card,
+    },
+    cardUnread: {
+      backgroundColor: colors.accentSoft,
+      borderColor: colors.primaryLight,
+    },
+    iconBox: {
+      width: 36,
+      height: 36,
+      borderRadius: radius.md,
+      backgroundColor: colors.accentSoft,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    iconBoxUnread: {
+      backgroundColor: colors.primaryLight,
+    },
+    body: {
+      flex: 1,
+      gap: 2,
+    },
+    titleRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: spacing.sm,
+    },
+    title: {
+      flex: 1,
+      fontFamily: fontFamilies.bodySemi,
+      fontSize: 14,
+      color: colors.textPrimary,
+    },
+    time: {
+      fontFamily: fontFamilies.body,
+      fontSize: 11,
+      color: colors.textMuted,
+    },
+    subtitle: {
+      fontFamily: fontFamilies.body,
+      fontSize: 12,
+      color: colors.textSecondary,
+    },
+    dot: {
+      width: 8,
+      height: 8,
+      borderRadius: 4,
+      backgroundColor: colors.lime,
+      marginTop: 6,
+    },
+  }), [colors]);
 
   const list = (all ?? []).filter((n) => tab === 'all' || n.kind === tab);
 
@@ -94,77 +169,3 @@ export default function Notifications() {
     </AppScreen>
   );
 }
-
-const styles = StyleSheet.create({
-  group: {
-    fontFamily: fontFamilies.bodySemi,
-    fontSize: 11,
-    letterSpacing: 1.4,
-    color: colors.textMuted,
-    marginTop: spacing.lg,
-    marginBottom: spacing.md,
-    marginLeft: spacing.xs,
-  },
-  list: {
-    gap: spacing.sm,
-  },
-  card: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: spacing.md,
-    backgroundColor: colors.surface,
-    borderRadius: radius.xl,
-    borderWidth: 1,
-    borderColor: colors.border,
-    padding: spacing.md,
-    ...shadows.card,
-  },
-  cardUnread: {
-    backgroundColor: colors.accentSoft,
-    borderColor: colors.primaryLight,
-  },
-  iconBox: {
-    width: 36,
-    height: 36,
-    borderRadius: radius.md,
-    backgroundColor: colors.accentSoft,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  iconBoxUnread: {
-    backgroundColor: colors.primaryLight,
-  },
-  body: {
-    flex: 1,
-    gap: 2,
-  },
-  titleRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: spacing.sm,
-  },
-  title: {
-    flex: 1,
-    fontFamily: fontFamilies.bodySemi,
-    fontSize: 14,
-    color: colors.textPrimary,
-  },
-  time: {
-    fontFamily: fontFamilies.body,
-    fontSize: 11,
-    color: colors.textMuted,
-  },
-  subtitle: {
-    fontFamily: fontFamilies.body,
-    fontSize: 12,
-    color: colors.textSecondary,
-  },
-  dot: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: colors.lime,
-    marginTop: 6,
-  },
-});

@@ -1,12 +1,12 @@
 // MySubmissions — các bài gửi loài, khớp thiết kế
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
 
 import { AppScreen } from '../../components/app/AppScreen';
 import { PillTabs } from '../../components/app/PillTabs';
 import { ProfileStackScreenProps } from '../../navigation/types';
 import { useCitizenStore } from '../../store/citizenStore';
-import { colors } from '../../theme/colors';
+import { useTheme } from '../../theme/useTheme';
 import { radius, shadows, spacing } from '../../theme/layout';
 import { fontFamilies } from '../../theme/typography';
 
@@ -16,17 +16,82 @@ const STATUS_TABS = [
   { key: 'rejected', label: 'Rejected' },
 ];
 
-const STATUS_META: Record<string, { label: string; color: string; bg: string }> = {
-  pending: { label: 'Pending', color: '#8A6A00', bg: '#FFF3CF' },
-  approved: { label: 'Approved', color: colors.primary, bg: colors.primaryLight },
-  rejected: { label: 'Rejected', color: colors.error, bg: '#FDECEC' },
-};
-
 export default function MySubmissions({
   navigation,
 }: ProfileStackScreenProps<'MySubmissions'>) {
   const submissions = useCitizenStore((s) => s.submissions);
   const [tab, setTab] = useState('pending');
+
+  const colors = useTheme().colors;
+  const STATUS_META: Record<string, { label: string; color: string; bg: string }> = {
+    pending: { label: 'Pending', color: '#8A6A00', bg: '#FFF3CF' },
+    approved: { label: 'Approved', color: colors.primary, bg: colors.primaryLight },
+    rejected: { label: 'Rejected', color: colors.error, bg: '#FDECEC' },
+  };
+  const styles = useMemo(() => StyleSheet.create({
+    group: {
+      fontFamily: fontFamilies.bodySemi,
+      fontSize: 11,
+      letterSpacing: 1.4,
+      color: colors.textMuted,
+      marginTop: spacing.lg,
+      marginBottom: spacing.md,
+      marginLeft: spacing.xs,
+    },
+    list: {
+      gap: spacing.md,
+    },
+    card: {
+      flexDirection: 'row',
+      gap: spacing.md,
+      backgroundColor: colors.surface,
+      borderRadius: radius.xl,
+      borderWidth: 1,
+      borderColor: colors.border,
+      padding: spacing.md,
+      ...shadows.card,
+    },
+    thumb: {
+      width: 76,
+      height: 76,
+      borderRadius: radius.lg,
+      backgroundColor: colors.skeleton,
+    },
+    cardTexts: {
+      flex: 1,
+      gap: 3,
+    },
+    name: {
+      fontFamily: fontFamilies.headingSemi,
+      fontSize: 17,
+      color: colors.textPrimary,
+    },
+    date: {
+      fontFamily: fontFamilies.body,
+      fontSize: 12,
+      color: colors.textSecondary,
+    },
+    statusChip: {
+      alignSelf: 'flex-start',
+      borderRadius: radius.pill,
+      paddingHorizontal: spacing.sm,
+      paddingVertical: 3,
+      marginTop: 4,
+    },
+    statusText: {
+      fontFamily: fontFamilies.bodySemi,
+      fontSize: 11,
+    },
+    empty: {
+      alignItems: 'center',
+      paddingVertical: spacing.xxl,
+    },
+    emptyText: {
+      fontFamily: fontFamilies.body,
+      fontSize: 13,
+      color: colors.textMuted,
+    },
+  }), [colors]);
 
   const list = submissions.filter((s) => s.status === tab);
 
@@ -63,68 +128,3 @@ export default function MySubmissions({
     </AppScreen>
   );
 }
-
-const styles = StyleSheet.create({
-  group: {
-    fontFamily: fontFamilies.bodySemi,
-    fontSize: 11,
-    letterSpacing: 1.4,
-    color: colors.textMuted,
-    marginTop: spacing.lg,
-    marginBottom: spacing.md,
-    marginLeft: spacing.xs,
-  },
-  list: {
-    gap: spacing.md,
-  },
-  card: {
-    flexDirection: 'row',
-    gap: spacing.md,
-    backgroundColor: colors.surface,
-    borderRadius: radius.xl,
-    borderWidth: 1,
-    borderColor: colors.border,
-    padding: spacing.md,
-    ...shadows.card,
-  },
-  thumb: {
-    width: 76,
-    height: 76,
-    borderRadius: radius.lg,
-    backgroundColor: colors.skeleton,
-  },
-  cardTexts: {
-    flex: 1,
-    gap: 3,
-  },
-  name: {
-    fontFamily: fontFamilies.headingSemi,
-    fontSize: 17,
-    color: colors.textPrimary,
-  },
-  date: {
-    fontFamily: fontFamilies.body,
-    fontSize: 12,
-    color: colors.textSecondary,
-  },
-  statusChip: {
-    alignSelf: 'flex-start',
-    borderRadius: radius.pill,
-    paddingHorizontal: spacing.sm,
-    paddingVertical: 3,
-    marginTop: 4,
-  },
-  statusText: {
-    fontFamily: fontFamilies.bodySemi,
-    fontSize: 11,
-  },
-  empty: {
-    alignItems: 'center',
-    paddingVertical: spacing.xxl,
-  },
-  emptyText: {
-    fontFamily: fontFamilies.body,
-    fontSize: 13,
-    color: colors.textMuted,
-  },
-});

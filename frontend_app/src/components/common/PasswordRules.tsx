@@ -1,7 +1,8 @@
 import { Feather } from '@expo/vector-icons';
+import { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { colors } from '../../theme/colors';
+import { useTheme } from '../../theme/useTheme';
 import { spacing } from '../../theme/layout';
 import { typography } from '../../theme/typography';
 
@@ -28,26 +29,8 @@ interface PasswordRulesProps {
 }
 
 export function PasswordRules({ password }: PasswordRulesProps) {
-  const rules = evaluatePasswordRules(password);
-
-  return (
-    <View style={styles.wrap}>
-      {rules.map((rule) => (
-        <View key={rule.key} style={styles.row}>
-          <Feather
-            name={rule.ok ? 'check' : 'minus'}
-            size={14}
-            color={rule.ok ? colors.success : colors.textMuted}
-            style={styles.icon}
-          />
-          <Text style={[styles.text, rule.ok && styles.textOk]}>{rule.label}</Text>
-        </View>
-      ))}
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
+  const colors = useTheme().colors;
+  const styles = useMemo(() => StyleSheet.create({
   wrap: {
     marginTop: -spacing.sm,
     marginBottom: spacing.lg,
@@ -66,4 +49,23 @@ const styles = StyleSheet.create({
   textOk: {
     color: colors.success,
   },
-});
+}), [colors]);
+
+  const rules = evaluatePasswordRules(password);
+
+  return (
+    <View style={styles.wrap}>
+      {rules.map((rule) => (
+        <View key={rule.key} style={styles.row}>
+          <Feather
+            name={rule.ok ? 'check' : 'minus'}
+            size={14}
+            color={rule.ok ? colors.success : colors.textMuted}
+            style={styles.icon}
+          />
+          <Text style={[styles.text, rule.ok && styles.textOk]}>{rule.label}</Text>
+        </View>
+      ))}
+    </View>
+  );
+}

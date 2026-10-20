@@ -1,6 +1,7 @@
+import { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { colors } from '../../theme/colors';
+import { useTheme } from '../../theme/useTheme';
 import { spacing } from '../../theme/layout';
 import { typography } from '../../theme/typography';
 
@@ -9,6 +10,29 @@ interface DividerTextProps {
 }
 
 export function DividerText({ text }: DividerTextProps) {
+  const colors = useTheme().colors;
+  const styles = useMemo(
+    () =>
+      StyleSheet.create({
+        row: {
+          flexDirection: 'row',
+          alignItems: 'center',
+          marginVertical: spacing.xl,
+        },
+        line: {
+          flex: 1,
+          height: 1,
+          backgroundColor: colors.border,
+        },
+        text: {
+          ...typography.caption,
+          color: colors.textMuted,
+          marginHorizontal: spacing.md,
+        },
+      }),
+    [colors],
+  );
+
   return (
     <View style={styles.row}>
       <View style={styles.line} />
@@ -17,20 +41,3 @@ export function DividerText({ text }: DividerTextProps) {
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginVertical: spacing.xl,
-  },
-  line: {
-    flex: 1,
-    height: 1,
-    backgroundColor: colors.border,
-  },
-  text: {
-    ...typography.caption,
-    marginHorizontal: spacing.md,
-  },
-});

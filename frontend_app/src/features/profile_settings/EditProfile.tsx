@@ -1,14 +1,23 @@
 // EditProfile — sửa hồ sơ, khớp thiết kế
 import { Feather } from '@expo/vector-icons';
-import { useState } from 'react';
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import * as ImagePicker from 'expo-image-picker';
+import { useMemo, useState } from 'react';
+import {
+  Alert,
+  Image,
+  Linking,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 
 import { AppScreen } from '../../components/app/AppScreen';
 import { Button } from '../../components/common/Button';
 import { InputField } from '../../components/common/InputField';
 import { ProfileStackScreenProps } from '../../navigation/types';
 import { useCitizenStore } from '../../store/citizenStore';
-import { colors } from '../../theme/colors';
+import { useTheme } from '../../theme/useTheme';
 import { radius, spacing } from '../../theme/layout';
 import { fontFamilies } from '../../theme/typography';
 
@@ -16,22 +25,141 @@ export default function EditProfile({
   navigation,
 }: ProfileStackScreenProps<'EditProfile'>) {
   const profile = useCitizenStore((s) => s.profile);
+  const updateProfile = useCitizenStore((s) => s.updateProfile);
   const [name, setName] = useState(profile.name);
-  const [email, setEmail] = useState(profile.email);
+  const [phone, setPhone] = useState(profile.phone ?? '');
   const [location, setLocation] = useState(profile.location);
+  const [avatarUri, setAvatarUri] = useState<string | null>(
+    profile.avatarUri ?? null,
+  );
+
+  const [permission, requestPermission] = ImagePicker.useMediaLibraryPermissions();
+
+  const colors = useTheme().colors;
+  const styles = useMemo(() => StyleSheet.create({
+    avatarWrap: {
+      alignItems: 'center',
+      marginTop: spacing.md,
+      marginBottom: spacing.xl,
+    },
+    avatar: {
+      width: 96,
+      height: 96,
+      borderRadius: 48,
+      backgroundColor: colors.skeleton,
+    },
+    cameraBadge: {
+      position: 'absolute',
+      top: 66,
+      left: '50%',
+      marginLeft: 20,
+      width: 26,
+      height: 26,
+      borderRadius: 13,
+      backgroundColor: colors.primary,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderWidth: 2,
+      borderColor: colors.bg,
+    },
+    changePhoto: {
+      marginTop: spacing.sm,
+      fontFamily: fontFamilies.body,
+      fontSize: 12,
+      color: colors.textSecondary,
+    },
+    label: {
+      fontFamily: fontFamilies.bodyMedium,
+      fontSize: 13,
+      color: colors.textPrimary,
+      marginBottom: spacing.sm,
+    },
+    select: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.sm,
+      backgroundColor: colors.surface,
+      borderWidth: 1,
+      borderColor: colors.border,
+      borderRadius: radius.lg,
+      height: 52,
+      paddingHorizontal: spacing.lg,
+    },
+    selectText: {
+      flex: 1,
+      fontFamily: fontFamilies.body,
+      fontSize: 15,
+      color: colors.textPrimary,
+    },
+    save: {
+      marginTop: spacing.xl,
+    },
+    cancel: {
+      marginTop: spacing.sm,
+    },
+  }), [colors]);
+
+  const pickAvatar = async () => {
+    if (!permission?.granted) {
+      const req = await requestPermission();
+      if (!req.granted) {
+        if (!req.canAskAgain) {
+          Alert.alert(
+            'Photo access is off',
+            'Enable photo access in Settings to change your profile photo.',
+            [
+              { text: 'Open Settings', onPress: () => void Linking.openSettings() },
+              { text: 'Cancel', style: 'cancel' },
+            ],
+          );
+        }
+        return;
+      }
+    }
+    const result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ['images'],
+      quality: 1,
+    });
+    if (!result.canceled && result.assets?.[0]) {
+      setAvatarUri(result.assets[0].uri);
+    }
+  };
+
+  const save = () => {
+    updateProfile({
+      name: name.trim().length > 0 ? name.trim() : profile.name,
+      phone: phone.trim(),
+      location,
+      avatarUri,
+    });
+    navigation.goBack();
+  };
 
   return (
     <AppScreen title="Edit Profile">
-      <View style={styles.avatarWrap}>
-        <Image source={profile.avatar} style={styles.avatar} resizeMode="cover" />
+      <Pressable style={styles.avatarWrap} onPress={() => void pickAvatar()}>
+        <Image
+          source={avatarUri ? { uri: avatarUri } : profile.avatar}
+          style={styles.avatar}
+          resizeMode="cover"
+        />
         <View style={styles.cameraBadge}>
           <Feather name="camera" size={14} color="#FFFFFF" />
         </View>
         <Text style={styles.changePhoto}>Change profile photo</Text>
-      </View>
+      </Pressable>
 
       <InputField label="Name" value={name} onChangeText={setName} icon="user" autoCapitalize="words" />
-      <InputField label="Email" value={email} onChangeText={setEmail} icon="mail" keyboardType="email-address" editable={false} />
+      <InputField label="Email" value={profile.email} onChangeText={() => {}} icon="mail" keyboardType="email-address" editable={false} />
+      <InputField
+        label="Phone"
+        value={phone}
+        onChangeText={setPhone}
+        placeholder="Add phone number"
+        icon="phone"
+        keyboardType="phone-pad"
+        autoCapitalize="none"
+      />
 
       <Text style={styles.label}>Location</Text>
       <Pressable style={styles.select}>
@@ -43,7 +171,7 @@ export default function EditProfile({
       <Button
         label="Save Changes"
         icon="check"
-        onPress={() => navigation.goBack()}
+        onPress={save}
         style={styles.save}
       />
       <Button
@@ -55,66 +183,3 @@ export default function EditProfile({
     </AppScreen>
   );
 }
-
-const styles = StyleSheet.create({
-  avatarWrap: {
-    alignItems: 'center',
-    marginTop: spacing.md,
-    marginBottom: spacing.xl,
-  },
-  avatar: {
-    width: 96,
-    height: 96,
-    borderRadius: 48,
-    backgroundColor: colors.skeleton,
-  },
-  cameraBadge: {
-    position: 'absolute',
-    top: 66,
-    left: '50%',
-    marginLeft: 20,
-    width: 26,
-    height: 26,
-    borderRadius: 13,
-    backgroundColor: colors.primary,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 2,
-    borderColor: colors.bg,
-  },
-  changePhoto: {
-    marginTop: spacing.sm,
-    fontFamily: fontFamilies.body,
-    fontSize: 12,
-    color: colors.textSecondary,
-  },
-  label: {
-    fontFamily: fontFamilies.bodyMedium,
-    fontSize: 13,
-    color: colors.textPrimary,
-    marginBottom: spacing.sm,
-  },
-  select: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.sm,
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: radius.lg,
-    height: 52,
-    paddingHorizontal: spacing.lg,
-  },
-  selectText: {
-    flex: 1,
-    fontFamily: fontFamilies.body,
-    fontSize: 15,
-    color: colors.textPrimary,
-  },
-  save: {
-    marginTop: spacing.xl,
-  },
-  cancel: {
-    marginTop: spacing.sm,
-  },
-});

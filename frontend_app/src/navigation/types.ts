@@ -59,6 +59,7 @@ export type ProfileStackParamList = {
   ProfileMain: undefined;
   Settings: undefined;
   EditProfile: undefined;
+  SavedItems: undefined;
   DeleteAccount: undefined;
   SubmitSpecies: undefined;
   MySubmissions: undefined;

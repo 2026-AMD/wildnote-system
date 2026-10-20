@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { AuthLayout } from '../../components/common/AuthLayout';
@@ -8,7 +8,7 @@ import { InputField } from '../../components/common/InputField';
 import { SocialAuthButtons } from '../../components/common/SocialAuthButtons';
 import { AuthScreenProps } from '../../navigation/types';
 import { useAuthStore } from '../../store/authStore';
-import { colors } from '../../theme/colors';
+import { useTheme } from '../../theme/useTheme';
 import { radius, spacing } from '../../theme/layout';
 import { messageForError } from '../../types/auth';
 import { typography } from '../../theme/typography';
@@ -23,6 +23,56 @@ export default function SignIn({ navigation }: AuthScreenProps<'SignIn'>) {
   const [passwordError, setPasswordError] = useState<string>();
   const [formError, setFormError] = useState<string>();
   const [loading, setLoading] = useState(false);
+
+  const colors = useTheme().colors;
+  const styles = useMemo(() => StyleSheet.create({
+  hero: {
+    width: '100%',
+    height: 150,
+    borderRadius: radius.lg,
+    marginTop: spacing.sm,
+    marginBottom: spacing.xxl,
+  },
+  title: {
+    ...typography.h1,
+    marginBottom: spacing.xs,
+  },
+  subtitle: {
+    ...typography.subtitle,
+    marginBottom: spacing.xxl,
+  },
+  form: {
+    width: '100%',
+  },
+  forgot: {
+    alignSelf: 'flex-end',
+    marginTop: -spacing.sm,
+    marginBottom: spacing.xl,
+  },
+  forgotText: {
+    ...typography.link,
+    fontSize: 13,
+  },
+  errorBox: {
+    backgroundColor: colors.errorBg,
+    borderRadius: radius.md,
+    padding: spacing.md,
+    marginBottom: spacing.lg,
+  },
+  errorText: {
+    ...typography.caption,
+    color: colors.error,
+  },
+  footerRow: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  footerLink: {
+    ...typography.link,
+    fontFamily: 'Inter_600SemiBold',
+  },
+}), [colors]);
 
   const submit = async () => {
     const nextEmailError = !email
@@ -119,52 +169,3 @@ export default function SignIn({ navigation }: AuthScreenProps<'SignIn'>) {
     </AuthLayout>
   );
 }
-
-const styles = StyleSheet.create({
-  hero: {
-    width: '100%',
-    height: 150,
-    borderRadius: radius.lg,
-    marginTop: spacing.sm,
-    marginBottom: spacing.xxl,
-  },
-  title: {
-    ...typography.h1,
-    marginBottom: spacing.xs,
-  },
-  subtitle: {
-    ...typography.subtitle,
-    marginBottom: spacing.xxl,
-  },
-  form: {
-    width: '100%',
-  },
-  forgot: {
-    alignSelf: 'flex-end',
-    marginTop: -spacing.sm,
-    marginBottom: spacing.xl,
-  },
-  forgotText: {
-    ...typography.link,
-    fontSize: 13,
-  },
-  errorBox: {
-    backgroundColor: colors.errorBg,
-    borderRadius: radius.md,
-    padding: spacing.md,
-    marginBottom: spacing.lg,
-  },
-  errorText: {
-    ...typography.caption,
-    color: colors.error,
-  },
-  footerRow: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  footerLink: {
-    ...typography.link,
-    fontFamily: 'Inter_600SemiBold',
-  },
-});

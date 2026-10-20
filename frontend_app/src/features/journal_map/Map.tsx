@@ -1,11 +1,12 @@
 // Map — placeholder tĩnh theo thiết kế (API map thật sẽ thay Image sau)
+import { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { Image } from 'react-native';
 
 import { getSpeciesById, speciesImages } from '../../api/mock/mockData';
 import { AppScreen } from '../../components/app/AppScreen';
 import { PillTabs } from '../../components/app/PillTabs';
-import { colors } from '../../theme/colors';
+import { useTheme } from '../../theme/useTheme';
 import { radius, shadows, spacing } from '../../theme/layout';
 import { fontFamilies } from '../../theme/typography';
 
@@ -15,6 +16,66 @@ const AREA_TABS = [
 ];
 
 export function MapPlaceholder() {
+  const colors = useTheme().colors;
+  const styles = useMemo(
+    () =>
+      StyleSheet.create({
+        root: {
+          marginTop: spacing.sm,
+        },
+        filters: {
+          marginBottom: spacing.md,
+        },
+        mapWrap: {
+          borderRadius: radius.xl,
+          overflow: 'hidden',
+          backgroundColor: colors.skeleton,
+          height: 420,
+        },
+        map: {
+          width: '100%',
+          height: '100%',
+        },
+        bottomCard: {
+          flexDirection: 'row',
+          alignItems: 'center',
+          gap: spacing.md,
+          backgroundColor: colors.surface,
+          borderRadius: radius.xl,
+          borderWidth: 1,
+          borderColor: colors.border,
+          padding: spacing.md,
+          marginTop: spacing.md,
+          ...shadows.card,
+        },
+        thumb: {
+          width: 48,
+          height: 48,
+          borderRadius: radius.md,
+          backgroundColor: colors.skeleton,
+        },
+        cardTexts: {
+          flex: 1,
+        },
+        cardName: {
+          fontFamily: fontFamilies.headingSemi,
+          fontSize: 16,
+          color: colors.textPrimary,
+        },
+        cardSub: {
+          marginTop: 2,
+          fontFamily: fontFamilies.body,
+          fontSize: 12,
+          color: colors.textSecondary,
+        },
+        chevron: {
+          fontSize: 24,
+          color: colors.textMuted,
+        },
+      }),
+    [colors],
+  );
+
   const species = getSpeciesById('lotus');
 
   return (
@@ -47,58 +108,3 @@ export default function Map({ title = 'Map' }: { title?: string }) {
     </AppScreen>
   );
 }
-
-const styles = StyleSheet.create({
-  root: {
-    marginTop: spacing.sm,
-  },
-  filters: {
-    marginBottom: spacing.md,
-  },
-  mapWrap: {
-    borderRadius: radius.xl,
-    overflow: 'hidden',
-    backgroundColor: colors.skeleton,
-    height: 420,
-  },
-  map: {
-    width: '100%',
-    height: '100%',
-  },
-  bottomCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.md,
-    backgroundColor: colors.surface,
-    borderRadius: radius.xl,
-    borderWidth: 1,
-    borderColor: colors.border,
-    padding: spacing.md,
-    marginTop: spacing.md,
-    ...shadows.card,
-  },
-  thumb: {
-    width: 48,
-    height: 48,
-    borderRadius: radius.md,
-    backgroundColor: colors.skeleton,
-  },
-  cardTexts: {
-    flex: 1,
-  },
-  cardName: {
-    fontFamily: fontFamilies.headingSemi,
-    fontSize: 16,
-    color: colors.textPrimary,
-  },
-  cardSub: {
-    marginTop: 2,
-    fontFamily: fontFamilies.body,
-    fontSize: 12,
-    color: colors.textSecondary,
-  },
-  chevron: {
-    fontSize: 24,
-    color: colors.textMuted,
-  },
-});

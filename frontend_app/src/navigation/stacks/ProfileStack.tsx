@@ -10,6 +10,7 @@ import EditProfile from '../../features/profile_settings/EditProfile';
 import MySubmissions from '../../features/profile_settings/MySubmissions';
 import Notifications from '../../features/profile_settings/Notifications';
 import Profile from '../../features/profile_settings/Profile';
+import SavedItems from '../../features/profile_settings/SavedItems';
 import Settings from '../../features/profile_settings/Settings';
 import SubmitSpecies from '../../features/profile_settings/SubmitSpecies';
 import ScanHistory from '../../features/scanner_ai/ScanHistory';
@@ -22,6 +23,7 @@ export function ProfileStack() {
     <Stack.Navigator screenOptions={{ headerShown: false }}>
       <Stack.Screen name="ProfileMain" component={Profile} />
       <Stack.Screen name="Settings" component={Settings} />
+      <Stack.Screen name="SavedItems" component={SavedItems} />
       <Stack.Screen name="EditProfile" component={EditProfile} />
       <Stack.Screen name="DeleteAccount" component={DeleteAccount} />
       <Stack.Screen name="SubmitSpecies" component={SubmitSpecies} />

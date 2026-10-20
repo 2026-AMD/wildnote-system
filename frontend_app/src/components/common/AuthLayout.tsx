@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
@@ -9,7 +10,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useContentWidth } from '../../hooks/useContentWidth';
-import { colors } from '../../theme/colors';
+import { useTheme } from '../../theme/useTheme';
 import { sizes, spacing } from '../../theme/layout';
 import { Logo } from './Logo';
 
@@ -25,50 +26,15 @@ interface AuthLayoutProps {
 export function AuthLayout({
   children,
   scroll = true,
-  logoColor = colors.primary,
+  logoColor,
   logoUppercase = true,
   footer,
   contentStyle,
 }: AuthLayoutProps) {
   // phone: full width; tablet/laptop: thu về cột giữa (maxContentWidth + padding)
   const columnWidth = useContentWidth() + sizes.screenPaddingX * 2;
-  const column: ViewStyle = {
-    maxWidth: columnWidth,
-    width: '100%',
-    alignSelf: 'center',
-  };
-
-  return (
-    <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
-      <KeyboardAvoidingView
-        style={styles.flex}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-      >
-        <View style={[styles.logoWrap, column]}>
-          <Logo color={logoColor} uppercase={logoUppercase} />
-        </View>
-        {scroll ? (
-          <ScrollView
-            style={styles.scrollHost}
-            contentContainerStyle={styles.scrollContent}
-            keyboardShouldPersistTaps="handled"
-            showsVerticalScrollIndicator={false}
-            contentInsetAdjustmentBehavior="never"
-          >
-            <View style={[column, contentStyle]}>{children}</View>
-          </ScrollView>
-        ) : (
-          <View style={[styles.content, styles.flex, column, contentStyle]}>
-            {children}
-          </View>
-        )}
-        {footer ? <View style={[styles.footer, column]}>{footer}</View> : null}
-      </KeyboardAvoidingView>
-    </SafeAreaView>
-  );
-}
-
-const styles = StyleSheet.create({
+  const colors = useTheme().colors;
+  const styles = useMemo(() => StyleSheet.create({
   safe: {
     flex: 1,
     backgroundColor: colors.bg,
@@ -99,4 +65,40 @@ const styles = StyleSheet.create({
     paddingBottom: spacing.md,
     paddingTop: spacing.sm,
   },
-});
+}), [colors]);
+  const resolvedLogoColor = logoColor ?? colors.primary;
+  const column: ViewStyle = {
+    maxWidth: columnWidth,
+    width: '100%',
+    alignSelf: 'center',
+  };
+
+  return (
+    <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
+      <KeyboardAvoidingView
+        style={styles.flex}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      >
+        <View style={[styles.logoWrap, column]}>
+          <Logo color={resolvedLogoColor} uppercase={logoUppercase} />
+        </View>
+        {scroll ? (
+          <ScrollView
+            style={styles.scrollHost}
+            contentContainerStyle={styles.scrollContent}
+            keyboardShouldPersistTaps="handled"
+            showsVerticalScrollIndicator={false}
+            contentInsetAdjustmentBehavior="never"
+          >
+            <View style={[column, contentStyle]}>{children}</View>
+          </ScrollView>
+        ) : (
+          <View style={[styles.content, styles.flex, column, contentStyle]}>
+            {children}
+          </View>
+        )}
+        {footer ? <View style={[styles.footer, column]}>{footer}</View> : null}
+      </KeyboardAvoidingView>
+    </SafeAreaView>
+  );
+}

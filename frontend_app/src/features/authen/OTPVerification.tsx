@@ -7,7 +7,7 @@ import { IconCircle } from '../../components/common/IconCircle';
 import { OtpInput } from '../../components/common/OtpInput';
 import { AuthScreenProps } from '../../navigation/types';
 import { getDevOtpHint, isDevDriver, useAuthStore } from '../../store/authStore';
-import { colors } from '../../theme/colors';
+import { useTheme } from '../../theme/useTheme';
 import { radius, spacing } from '../../theme/layout';
 import { messageForError } from '../../types/auth';
 import { typography } from '../../theme/typography';
@@ -44,6 +44,72 @@ export default function OTPVerification({
     const ss = (secondsLeft % 60).toString().padStart(2, '0');
     return `${mm.toString().padStart(2, '0')}:${ss}`;
   }, [secondsLeft]);
+
+  const colors = useTheme().colors;
+  const styles = useMemo(() => StyleSheet.create({
+  content: {
+    flexGrow: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  icon: {
+    marginBottom: spacing.xl,
+    alignSelf: 'center',
+  },
+  title: {
+    ...typography.h1,
+    textAlign: 'center',
+    marginBottom: spacing.md,
+  },
+  subtitle: {
+    ...typography.subtitle,
+    textAlign: 'center',
+    marginBottom: spacing.xxxl,
+  },
+  email: {
+    fontFamily: 'Inter_600SemiBold',
+    color: colors.textPrimary,
+  },
+  otp: {
+    marginBottom: spacing.lg,
+  },
+  error: {
+    ...typography.caption,
+    color: colors.error,
+    marginBottom: spacing.md,
+    textAlign: 'center',
+  },
+  devHint: {
+    borderWidth: 1,
+    borderStyle: 'dashed',
+    borderColor: colors.lime,
+    borderRadius: radius.md,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.sm,
+    marginBottom: spacing.lg,
+    backgroundColor: colors.accentSoft,
+  },
+  devHintText: {
+    ...typography.caption,
+    color: colors.olive,
+    fontFamily: 'Inter_600SemiBold',
+  },
+  resendRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: spacing.xxxl,
+  },
+  resendLink: {
+    ...typography.link,
+    fontSize: 13,
+  },
+  resendDisabled: {
+    color: colors.textMuted,
+  },
+  button: {
+    width: '100%',
+  },
+}), [colors]);
 
   const verify = async (code: string) => {
     setLoading(true);
@@ -124,68 +190,3 @@ export default function OTPVerification({
     </AuthLayout>
   );
 }
-
-const styles = StyleSheet.create({
-  content: {
-    flexGrow: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  icon: {
-    marginBottom: spacing.xl,
-    alignSelf: 'center',
-  },
-  title: {
-    ...typography.h1,
-    textAlign: 'center',
-    marginBottom: spacing.md,
-  },
-  subtitle: {
-    ...typography.subtitle,
-    textAlign: 'center',
-    marginBottom: spacing.xxxl,
-  },
-  email: {
-    fontFamily: 'Inter_600SemiBold',
-    color: colors.textPrimary,
-  },
-  otp: {
-    marginBottom: spacing.lg,
-  },
-  error: {
-    ...typography.caption,
-    color: colors.error,
-    marginBottom: spacing.md,
-    textAlign: 'center',
-  },
-  devHint: {
-    borderWidth: 1,
-    borderStyle: 'dashed',
-    borderColor: colors.lime,
-    borderRadius: radius.md,
-    paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.sm,
-    marginBottom: spacing.lg,
-    backgroundColor: colors.accentSoft,
-  },
-  devHintText: {
-    ...typography.caption,
-    color: colors.olive,
-    fontFamily: 'Inter_600SemiBold',
-  },
-  resendRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: spacing.xxxl,
-  },
-  resendLink: {
-    ...typography.link,
-    fontSize: 13,
-  },
-  resendDisabled: {
-    color: colors.textMuted,
-  },
-  button: {
-    width: '100%',
-  },
-});

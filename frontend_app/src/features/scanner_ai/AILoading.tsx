@@ -1,6 +1,6 @@
 // AILoading — màn "Analyzing your image..." (mock AI, tự chuyển màn sau ~2.4s)
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated, {
   Easing,
@@ -15,7 +15,7 @@ import { identifySpecies } from '../../api/mock/mockApi';
 import { Button } from '../../components/common/Button';
 import { ScanStackScreenProps } from '../../navigation/types';
 import { useCitizenStore } from '../../store/citizenStore';
-import { colors } from '../../theme/colors';
+import { useTheme } from '../../theme/useTheme';
 import { radius, spacing } from '../../theme/layout';
 import { fontFamilies, typography } from '../../theme/typography';
 
@@ -65,6 +65,103 @@ export default function AILoading({
   const progressStyle = useAnimatedStyle(() => ({
     width: `${progress.value * 100}%`,
   }));
+
+  const colors = useTheme().colors;
+  const styles = useMemo(
+    () =>
+      StyleSheet.create({
+        root: {
+          flex: 1,
+          backgroundColor: colors.bg,
+          paddingHorizontal: spacing.xxl,
+        },
+        body: {
+          flex: 1,
+          alignItems: 'center',
+          justifyContent: 'center',
+        },
+        spinnerWrap: {
+          width: 150,
+          height: 150,
+          alignItems: 'center',
+          justifyContent: 'center',
+          marginBottom: spacing.xxl,
+        },
+        ring: {
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          borderRadius: 75,
+          borderWidth: 1.5,
+          borderStyle: 'dashed',
+          borderColor: colors.accent,
+        },
+        dot: {
+          position: 'absolute',
+          top: -5,
+          left: 68,
+          width: 11,
+          height: 11,
+          borderRadius: 6,
+          backgroundColor: colors.lime,
+        },
+        centerCircle: {
+          width: 78,
+          height: 78,
+          borderRadius: 39,
+          backgroundColor: colors.primaryLight,
+          alignItems: 'center',
+          justifyContent: 'center',
+        },
+        center: {
+          textAlign: 'center',
+        },
+        errorBlock: {
+          alignItems: 'center',
+          paddingHorizontal: spacing.lg,
+        },
+        errorCircle: {
+          width: 78,
+          height: 78,
+          borderRadius: 39,
+          backgroundColor: colors.errorBg,
+          alignItems: 'center',
+          justifyContent: 'center',
+          marginBottom: spacing.xxl,
+        },
+        retryBtn: {
+          alignSelf: 'center',
+          minWidth: 200,
+          marginTop: spacing.xl,
+        },
+        progressWrap: {
+          width: '70%',
+          height: 6,
+          borderRadius: radius.pill,
+          backgroundColor: colors.skeleton,
+          overflow: 'hidden',
+          marginTop: spacing.xxl,
+        },
+        progressFill: {
+          height: '100%',
+          borderRadius: radius.pill,
+          backgroundColor: colors.lime,
+        },
+        caps: {
+          marginTop: spacing.md,
+          fontFamily: fontFamilies.bodySemi,
+          fontSize: 10,
+          letterSpacing: 1.2,
+          color: colors.textMuted,
+        },
+        footer: {
+          paddingBottom: spacing.xxl,
+        },
+      }),
+    [colors],
+  );
 
   return (
     <SafeAreaView style={styles.root}>
@@ -128,95 +225,3 @@ export default function AILoading({
     </SafeAreaView>
   );
 }
-
-const styles = StyleSheet.create({
-  root: {
-    flex: 1,
-    backgroundColor: colors.bg,
-    paddingHorizontal: spacing.xxl,
-  },
-  body: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  spinnerWrap: {
-    width: 150,
-    height: 150,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: spacing.xxl,
-  },
-  ring: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    borderRadius: 75,
-    borderWidth: 1.5,
-    borderStyle: 'dashed',
-    borderColor: colors.accent,
-  },
-  dot: {
-    position: 'absolute',
-    top: -5,
-    left: 68,
-    width: 11,
-    height: 11,
-    borderRadius: 6,
-    backgroundColor: colors.lime,
-  },
-  centerCircle: {
-    width: 78,
-    height: 78,
-    borderRadius: 39,
-    backgroundColor: colors.primaryLight,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  center: {
-    textAlign: 'center',
-  },
-  errorBlock: {
-    alignItems: 'center',
-    paddingHorizontal: spacing.lg,
-  },
-  errorCircle: {
-    width: 78,
-    height: 78,
-    borderRadius: 39,
-    backgroundColor: colors.errorBg,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: spacing.xxl,
-  },
-  retryBtn: {
-    alignSelf: 'center',
-    minWidth: 200,
-    marginTop: spacing.xl,
-  },
-  progressWrap: {
-    width: '70%',
-    height: 6,
-    borderRadius: radius.pill,
-    backgroundColor: colors.skeleton,
-    overflow: 'hidden',
-    marginTop: spacing.xxl,
-  },
-  progressFill: {
-    height: '100%',
-    borderRadius: radius.pill,
-    backgroundColor: colors.lime,
-  },
-  caps: {
-    marginTop: spacing.md,
-    fontFamily: fontFamilies.bodySemi,
-    fontSize: 10,
-    letterSpacing: 1.2,
-    color: colors.textMuted,
-  },
-  footer: {
-    paddingBottom: spacing.xxl,
-  },
-});

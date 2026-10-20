@@ -1,6 +1,6 @@
 // Chatbot — trợ lý AI (MiMo-V2.6 nếu có key, không thì mock), khớp thiết kế
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
@@ -14,7 +14,7 @@ import {
 
 import { sendChatMessage } from '../../api/chat';
 import { AppScreen } from '../../components/app/AppScreen';
-import { colors } from '../../theme/colors';
+import { useTheme } from '../../theme/useTheme';
 import { radius, shadows, spacing } from '../../theme/layout';
 import { fontFamilies } from '../../theme/typography';
 import { useCitizenStore } from '../../store/citizenStore';
@@ -30,121 +30,8 @@ export default function Chatbot() {
     scrollRef.current?.scrollToEnd({ animated: true });
   }, [chat.length, typing]);
 
-  const send = () => {
-    const text = draft.trim();
-    if (!text || typing) return;
-    setDraft('');
-    pushChat({
-      id: `user-${Date.now()}`,
-      role: 'user',
-      text,
-      time: 'Now',
-    });
-    setTyping(true);
-    sendChatMessage(text, chat)
-      .then((reply) => {
-        pushChat(reply);
-      })
-      .catch(() => {
-        pushChat({
-          id: `bot-error-${Date.now()}`,
-          role: 'bot',
-          text: 'Sorry, something went wrong. Please try again.',
-          time: 'Now',
-        });
-      })
-      .finally(() => {
-        setTyping(false);
-      });
-  };
-
-  return (
-    <AppScreen title="Chatbot" showBell={false} fab={false} scroll={false}>
-      <KeyboardAvoidingView
-        style={styles.kav}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-        keyboardVerticalOffset={90}
-      >
-        <ScrollView
-          ref={scrollRef}
-          style={styles.messages}
-          contentContainerStyle={styles.messagesContent}
-          showsVerticalScrollIndicator={false}
-          keyboardShouldPersistTaps="handled"
-        >
-          <View style={styles.introCard}>
-            <View style={styles.introIcon}>
-              <MaterialCommunityIcons name="robot" size={24} color="#FFFFFF" />
-            </View>
-            <View style={styles.introTexts}>
-              <Text style={styles.introTitle}>Your nature companion</Text>
-              <Text style={styles.introSub}>Explore with a little help</Text>
-            </View>
-          </View>
-
-          {chat.map((msg) =>
-            msg.role === 'bot' ? (
-              <View key={msg.id} style={styles.botRow}>
-                <View style={styles.botAvatar}>
-                  <MaterialCommunityIcons
-                    name="robot-outline"
-                    size={15}
-                    color={colors.primary}
-                  />
-                </View>
-                <View style={styles.botBubble}>
-                  <Text style={styles.botText}>{msg.text}</Text>
-                </View>
-              </View>
-            ) : (
-              <View key={msg.id} style={styles.userRow}>
-                <View style={styles.userBubble}>
-                  <Text style={styles.userText}>{msg.text}</Text>
-                </View>
-              </View>
-            ),
-          )}
-
-          {typing ? (
-            <View style={styles.botRow}>
-              <View style={styles.botAvatar}>
-                <MaterialCommunityIcons
-                  name="robot-outline"
-                  size={15}
-                  color={colors.primary}
-                />
-              </View>
-              <View style={styles.botBubble}>
-                <Text style={styles.typingText}>Typing…</Text>
-              </View>
-            </View>
-          ) : null}
-        </ScrollView>
-
-        <View style={styles.inputBar}>
-          <TextInput
-            style={styles.input}
-            value={draft}
-            onChangeText={setDraft}
-            placeholder="Type a message..."
-            placeholderTextColor={colors.textMuted}
-            returnKeyType="send"
-            onSubmitEditing={send}
-          />
-          <Pressable
-            onPress={send}
-            style={({ pressed }) => [styles.sendBtn, pressed && styles.sendPressed]}
-            hitSlop={6}
-          >
-            <Feather name="arrow-up" size={18} color="#FFFFFF" />
-          </Pressable>
-        </View>
-      </KeyboardAvoidingView>
-    </AppScreen>
-  );
-}
-
-const styles = StyleSheet.create({
+  const colors = useTheme().colors;
+  const styles = useMemo(() => StyleSheet.create({
   kav: {
     flex: 1,
   },
@@ -268,4 +155,118 @@ const styles = StyleSheet.create({
   sendPressed: {
     opacity: 0.75,
   },
-});
+}), [colors]);
+
+  const send = () => {
+    const text = draft.trim();
+    if (!text || typing) return;
+    setDraft('');
+    pushChat({
+      id: `user-${Date.now()}`,
+      role: 'user',
+      text,
+      time: 'Now',
+    });
+    setTyping(true);
+    sendChatMessage(text, chat)
+      .then((reply) => {
+        pushChat(reply);
+      })
+      .catch(() => {
+        pushChat({
+          id: `bot-error-${Date.now()}`,
+          role: 'bot',
+          text: 'Sorry, something went wrong. Please try again.',
+          time: 'Now',
+        });
+      })
+      .finally(() => {
+        setTyping(false);
+      });
+  };
+
+  return (
+    <AppScreen title="Chatbot" showBell={false} fab={false} scroll={false}>
+      <KeyboardAvoidingView
+        style={styles.kav}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        keyboardVerticalOffset={90}
+      >
+        <ScrollView
+          ref={scrollRef}
+          style={styles.messages}
+          contentContainerStyle={styles.messagesContent}
+          showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
+        >
+          <View style={styles.introCard}>
+            <View style={styles.introIcon}>
+              <MaterialCommunityIcons name="robot" size={24} color="#FFFFFF" />
+            </View>
+            <View style={styles.introTexts}>
+              <Text style={styles.introTitle}>Your nature companion</Text>
+              <Text style={styles.introSub}>Explore with a little help</Text>
+            </View>
+          </View>
+
+          {chat.map((msg) =>
+            msg.role === 'bot' ? (
+              <View key={msg.id} style={styles.botRow}>
+                <View style={styles.botAvatar}>
+                  <MaterialCommunityIcons
+                    name="robot-outline"
+                    size={15}
+                    color={colors.primary}
+                  />
+                </View>
+                <View style={styles.botBubble}>
+                  <Text style={styles.botText}>{msg.text}</Text>
+                </View>
+              </View>
+            ) : (
+              <View key={msg.id} style={styles.userRow}>
+                <View style={styles.userBubble}>
+                  <Text style={styles.userText}>{msg.text}</Text>
+                </View>
+              </View>
+            ),
+          )}
+
+          {typing ? (
+            <View style={styles.botRow}>
+              <View style={styles.botAvatar}>
+                <MaterialCommunityIcons
+                  name="robot-outline"
+                  size={15}
+                  color={colors.primary}
+                />
+              </View>
+              <View style={styles.botBubble}>
+                <Text style={styles.typingText}>Typing…</Text>
+              </View>
+            </View>
+          ) : null}
+        </ScrollView>
+
+        <View style={styles.inputBar}>
+          <TextInput
+            style={styles.input}
+            value={draft}
+            onChangeText={setDraft}
+            placeholder="Type a message..."
+            placeholderTextColor={colors.textMuted}
+            returnKeyType="send"
+            onSubmitEditing={send}
+          />
+          <Pressable
+            onPress={send}
+            style={({ pressed }) => [styles.sendBtn, pressed && styles.sendPressed]}
+            hitSlop={6}
+          >
+            <Feather name="arrow-up" size={18} color="#FFFFFF" />
+          </Pressable>
+        </View>
+      </KeyboardAvoidingView>
+    </AppScreen>
+  );
+}

@@ -1,7 +1,7 @@
 // UploadPhoto — chọn ảnh THẬT từ thư viện (xin quyền) + loại cây, khớp thiết kế
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
 import * as ImagePicker from 'expo-image-picker';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   Alert,
   Image,
@@ -17,7 +17,7 @@ import { SectionTitle } from '../../components/app/SectionTitle';
 import { Button } from '../../components/common/Button';
 import { ScanStackScreenProps } from '../../navigation/types';
 import { useCitizenStore } from '../../store/citizenStore';
-import { colors } from '../../theme/colors';
+import { useTheme } from '../../theme/useTheme';
 import { radius, spacing } from '../../theme/layout';
 import { fontFamilies, typography } from '../../theme/typography';
 import { PlantGroup } from '../../types/app';
@@ -37,6 +37,88 @@ export default function UploadPhoto({
   const setPickedPhotoUri = useCitizenStore((s) => s.setPickedPhotoUri);
   const [permission, requestPermission] = ImagePicker.useMediaLibraryPermissions();
   const [pickedUri, setPickedUri] = useState<string | null>(null);
+
+  const colors = useTheme().colors;
+  const styles = useMemo(
+    () =>
+      StyleSheet.create({
+        dropZone: {
+          minHeight: 250,
+          borderRadius: radius.xl,
+          borderWidth: 1.5,
+          borderStyle: 'dashed',
+          borderColor: colors.accent,
+          backgroundColor: colors.accentSoft,
+          overflow: 'hidden',
+          marginTop: spacing.sm,
+        },
+        pressed: {
+          opacity: 0.8,
+        },
+        dropInner: {
+          flex: 1,
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: spacing.sm,
+        },
+        cameraCircle: {
+          width: 58,
+          height: 58,
+          borderRadius: 29,
+          backgroundColor: colors.primaryLight,
+          alignItems: 'center',
+          justifyContent: 'center',
+          marginBottom: spacing.xs,
+        },
+        dropTitle: {
+          fontFamily: fontFamilies.headingSemi,
+          fontSize: 20,
+          color: colors.textPrimary,
+        },
+        pickedImage: {
+          width: '100%',
+          height: 250,
+        },
+        label: {
+          marginTop: spacing.xl,
+          marginBottom: spacing.md,
+          fontFamily: fontFamilies.bodySemi,
+          fontSize: 14,
+          color: colors.textPrimary,
+        },
+        typesRow: {
+          flexDirection: 'row',
+          gap: spacing.sm,
+        },
+        typeCard: {
+          flex: 1,
+          height: 78,
+          borderRadius: radius.lg,
+          borderWidth: 1.5,
+          borderColor: colors.border,
+          backgroundColor: colors.surface,
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: 6,
+        },
+        typeCardActive: {
+          borderColor: colors.primary,
+          backgroundColor: colors.accentSoft,
+        },
+        typeLabel: {
+          fontFamily: fontFamilies.bodyMedium,
+          fontSize: 11,
+          color: colors.textSecondary,
+        },
+        typeLabelActive: {
+          color: colors.primary,
+        },
+        next: {
+          marginTop: spacing.xxxl,
+        },
+      }),
+    [colors],
+  );
 
   const permissionDeniedForever =
     !!permission && !permission.granted && !permission.canAskAgain;
@@ -144,80 +226,3 @@ export default function UploadPhoto({
     </AppScreen>
   );
 }
-
-const styles = StyleSheet.create({
-  dropZone: {
-    minHeight: 250,
-    borderRadius: radius.xl,
-    borderWidth: 1.5,
-    borderStyle: 'dashed',
-    borderColor: colors.accent,
-    backgroundColor: colors.accentSoft,
-    overflow: 'hidden',
-    marginTop: spacing.sm,
-  },
-  pressed: {
-    opacity: 0.8,
-  },
-  dropInner: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: spacing.sm,
-  },
-  cameraCircle: {
-    width: 58,
-    height: 58,
-    borderRadius: 29,
-    backgroundColor: colors.primaryLight,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: spacing.xs,
-  },
-  dropTitle: {
-    fontFamily: fontFamilies.headingSemi,
-    fontSize: 20,
-    color: colors.textPrimary,
-  },
-  pickedImage: {
-    width: '100%',
-    height: 250,
-  },
-  label: {
-    marginTop: spacing.xl,
-    marginBottom: spacing.md,
-    fontFamily: fontFamilies.bodySemi,
-    fontSize: 14,
-    color: colors.textPrimary,
-  },
-  typesRow: {
-    flexDirection: 'row',
-    gap: spacing.sm,
-  },
-  typeCard: {
-    flex: 1,
-    height: 78,
-    borderRadius: radius.lg,
-    borderWidth: 1.5,
-    borderColor: colors.border,
-    backgroundColor: colors.surface,
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 6,
-  },
-  typeCardActive: {
-    borderColor: colors.primary,
-    backgroundColor: colors.accentSoft,
-  },
-  typeLabel: {
-    fontFamily: fontFamilies.bodyMedium,
-    fontSize: 11,
-    color: colors.textSecondary,
-  },
-  typeLabelActive: {
-    color: colors.primary,
-  },
-  next: {
-    marginTop: spacing.xxxl,
-  },
-});

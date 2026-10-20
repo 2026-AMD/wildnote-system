@@ -1,6 +1,6 @@
 // ScanHistory — danh sách quan sát gần đây (All/Success/Fail), khớp thiết kế
 import { useNavigation } from '@react-navigation/native';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { getSpeciesById } from '../../api/mock/mockData';
@@ -10,7 +10,7 @@ import { ListRowCard } from '../../components/app/ListRowCard';
 import { PillTabs } from '../../components/app/PillTabs';
 import { SectionTitle } from '../../components/app/SectionTitle';
 import { useCitizenStore } from '../../store/citizenStore';
-import { colors } from '../../theme/colors';
+import { useTheme } from '../../theme/useTheme';
 import { spacing } from '../../theme/layout';
 import { ObservationStatus } from '../../types/app';
 
@@ -29,6 +29,21 @@ export function ScanHistoryBody({ showBack = true }: ScanHistoryProps) {
   const observations = useCitizenStore((s) => s.observations);
   const [filter, setFilter] = useState('all');
   const navigation = useNavigation<any>();
+
+  const colors = useTheme().colors;
+  const styles = useMemo(
+    () =>
+      StyleSheet.create({
+        tabs: {
+          marginBottom: spacing.lg,
+        },
+        list: {
+          gap: spacing.md,
+          marginTop: spacing.sm,
+        },
+      }),
+    [colors],
+  );
 
   const visible = observations.filter((o) =>
     filter === 'all' ? true : o.status === (filter as ObservationStatus),
@@ -96,13 +111,3 @@ export default function ScanHistory({ showBack = true }: ScanHistoryProps) {
     </AppScreen>
   );
 }
-
-const styles = StyleSheet.create({
-  tabs: {
-    marginBottom: spacing.lg,
-  },
-  list: {
-    gap: spacing.md,
-    marginTop: spacing.sm,
-  },
-});

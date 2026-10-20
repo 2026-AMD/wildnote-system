@@ -1,4 +1,5 @@
 import { Feather } from '@expo/vector-icons';
+import { useMemo } from 'react';
 import {
   ActivityIndicator,
   Pressable,
@@ -8,7 +9,7 @@ import {
   ViewStyle,
 } from 'react-native';
 
-import { colors } from '../../theme/colors';
+import { useTheme } from '../../theme/useTheme';
 import { radius, sizes, spacing } from '../../theme/layout';
 import { fontFamilies } from '../../theme/typography';
 
@@ -39,8 +40,73 @@ export function Button({
   style,
   testID,
 }: ButtonProps) {
+  const colors = useTheme().colors;
   const isDisabled = disabled || loading;
-  const palette = VARIANT_PALETTE[variant];
+
+  const { palette, styles } = useMemo(() => {
+    const variantPalette: Record<
+      ButtonVariant,
+      { bg: string; pressed: string; text: string; border: string }
+    > = {
+      primary: {
+        bg: colors.primary,
+        pressed: colors.primaryPressed,
+        text: colors.onPrimary,
+        border: colors.primary,
+      },
+      light: {
+        bg: colors.primaryLight,
+        pressed: colors.accent,
+        text: colors.onPrimaryLight,
+        border: colors.primaryLight,
+      },
+      outline: {
+        bg: colors.surface,
+        pressed: colors.accentSoft,
+        text: colors.textPrimary,
+        border: colors.border,
+      },
+      text: {
+        bg: 'transparent',
+        pressed: colors.accentSoft,
+        text: colors.primary,
+        border: 'transparent',
+      },
+    };
+    return {
+      palette: variantPalette[variant],
+      styles: StyleSheet.create({
+        base: {
+          height: sizes.buttonHeight,
+          borderRadius: radius.pill,
+          borderWidth: 1,
+          alignItems: 'center',
+          justifyContent: 'center',
+          paddingHorizontal: spacing.xl,
+        },
+        disabled: {
+          backgroundColor: colors.disabled,
+          borderColor: colors.disabled,
+        },
+        content: {
+          flexDirection: 'row',
+          alignItems: 'center',
+          justifyContent: 'center',
+        },
+        label: {
+          fontFamily: fontFamilies.bodySemi,
+          fontSize: 16,
+          lineHeight: 20,
+        },
+        iconLeft: {
+          marginRight: spacing.sm,
+        },
+        iconRight: {
+          marginLeft: spacing.sm,
+        },
+      }),
+    };
+  }, [colors, variant]);
 
   return (
     <Pressable
@@ -85,64 +151,3 @@ export function Button({
     </Pressable>
   );
 }
-
-const VARIANT_PALETTE: Record<
-  ButtonVariant,
-  { bg: string; pressed: string; text: string; border: string }
-> = {
-  primary: {
-    bg: colors.primary,
-    pressed: colors.primaryPressed,
-    text: colors.onPrimary,
-    border: colors.primary,
-  },
-  light: {
-    bg: colors.primaryLight,
-    pressed: colors.accent,
-    text: colors.onPrimaryLight,
-    border: colors.primaryLight,
-  },
-  outline: {
-    bg: colors.surface,
-    pressed: colors.accentSoft,
-    text: colors.textPrimary,
-    border: colors.border,
-  },
-  text: {
-    bg: 'transparent',
-    pressed: colors.accentSoft,
-    text: colors.primary,
-    border: 'transparent',
-  },
-};
-
-const styles = StyleSheet.create({
-  base: {
-    height: sizes.buttonHeight,
-    borderRadius: radius.pill,
-    borderWidth: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: spacing.xl,
-  },
-  disabled: {
-    backgroundColor: colors.disabled,
-    borderColor: colors.disabled,
-  },
-  content: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  label: {
-    fontFamily: fontFamilies.bodySemi,
-    fontSize: 16,
-    lineHeight: 20,
-  },
-  iconLeft: {
-    marginRight: spacing.sm,
-  },
-  iconRight: {
-    marginLeft: spacing.sm,
-  },
-});

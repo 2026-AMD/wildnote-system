@@ -120,11 +120,24 @@ export interface CitizenProfile {
   name: string;
   title: string;
   email: string;
+  phone?: string;
   location: string;
   avatar: ImageSourcePropType;
+  /** Ảnh avatar người dùng chọn (persist); null → dùng avatar mặc định */
+  avatarUri?: string | null;
   level: number;
   xp: number;
   xpMax: number;
   observations: number;
   speciesCount: number;
+}
+
+export interface SavedScan {
+  speciesId: string;
+  common: string;
+  scientific: string;
+  confidence: number;
+  /** Ảnh chụp thật (file://) — có thể hết hạn sau restart; fallback asset loài */
+  imageUri?: string | null;
+  savedAt: string;
 }

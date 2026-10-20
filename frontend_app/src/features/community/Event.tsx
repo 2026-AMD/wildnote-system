@@ -1,5 +1,5 @@
 // Event — sự kiện + Today's Challenge, khớp thiết kế
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { fetchChallenges, fetchEvents } from '../../api/mock/mockApi';
@@ -8,7 +8,7 @@ import { EmptyState } from '../../components/app/EmptyState';
 import { ErrorState } from '../../components/app/ErrorState';
 import { PillTabs } from '../../components/app/PillTabs';
 import { SectionTitle } from '../../components/app/SectionTitle';
-import { colors } from '../../theme/colors';
+import { useTheme } from '../../theme/useTheme';
 import { radius, shadows, spacing } from '../../theme/layout';
 import { fontFamilies } from '../../theme/typography';
 import { Challenge, EventItem } from '../../types/app';
@@ -51,6 +51,116 @@ export default function Event() {
       alive = false;
     };
   }, [retryTick]);
+
+  const colors = useTheme().colors;
+  const styles = useMemo(() => StyleSheet.create({
+    list: {
+      gap: spacing.md,
+      marginTop: spacing.md,
+    },
+    card: {
+      backgroundColor: colors.surface,
+      borderRadius: radius.xl,
+      borderWidth: 1,
+      borderColor: colors.border,
+      overflow: 'hidden',
+      ...shadows.card,
+    },
+    image: {
+      width: '100%',
+      height: 160,
+      backgroundColor: colors.skeleton,
+    },
+    cardBody: {
+      padding: spacing.md,
+    },
+    title: {
+      fontFamily: fontFamilies.headingSemi,
+      fontSize: 17,
+      color: colors.textPrimary,
+    },
+    metaRow: {
+      marginTop: 3,
+    },
+    meta: {
+      fontFamily: fontFamilies.body,
+      fontSize: 12,
+      color: colors.textSecondary,
+    },
+    savePill: {
+      alignSelf: 'flex-start',
+      marginTop: spacing.sm,
+      borderWidth: 1,
+      borderColor: colors.primary,
+      borderRadius: radius.pill,
+      paddingHorizontal: spacing.lg,
+      paddingVertical: 6,
+    },
+    savedPill: {
+      backgroundColor: colors.primary,
+    },
+    pressed: {
+      opacity: 0.7,
+    },
+    saveText: {
+      fontFamily: fontFamilies.bodySemi,
+      fontSize: 12,
+      color: colors.primary,
+    },
+    savedText: {
+      color: '#FFFFFF',
+    },
+    section: {
+      marginTop: spacing.xl,
+      marginBottom: spacing.md,
+    },
+    challengeRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.md,
+      backgroundColor: colors.accentSoft,
+      borderRadius: radius.xl,
+      padding: spacing.md,
+      ...shadows.card,
+    },
+    challengeThumb: {
+      width: 54,
+      height: 54,
+      borderRadius: radius.lg,
+      backgroundColor: colors.skeleton,
+    },
+    challengeBody: {
+      flex: 1,
+      gap: 2,
+    },
+    challengeTitle: {
+      fontFamily: fontFamilies.headingSemi,
+      fontSize: 15,
+      color: colors.textPrimary,
+    },
+    challengeSub: {
+      fontFamily: fontFamilies.body,
+      fontSize: 11,
+      color: colors.textSecondary,
+    },
+    joinPill: {
+      backgroundColor: colors.primary,
+      borderRadius: radius.pill,
+      paddingHorizontal: spacing.lg,
+      paddingVertical: 7,
+    },
+    joinedPill: {
+      backgroundColor: '#FFFFFF',
+    },
+    joinText: {
+      fontFamily: fontFamilies.bodySemi,
+      fontSize: 12,
+      color: '#FFFFFF',
+    },
+    joinedText: {
+      color: colors.primary,
+    },
+  }), [colors]);
 
   const list =
     events == null
@@ -146,112 +256,3 @@ export default function Event() {
     </AppScreen>
   );
 }
-
-const styles = StyleSheet.create({
-  list: {
-    gap: spacing.md,
-    marginTop: spacing.md,
-  },
-  card: {
-    backgroundColor: colors.surface,
-    borderRadius: radius.xl,
-    borderWidth: 1,
-    borderColor: colors.border,
-    overflow: 'hidden',
-    ...shadows.card,
-  },
-  image: {
-    width: '100%',
-    height: 160,
-    backgroundColor: colors.skeleton,
-  },
-  cardBody: {
-    padding: spacing.md,
-  },
-  title: {
-    fontFamily: fontFamilies.headingSemi,
-    fontSize: 17,
-    color: colors.textPrimary,
-  },
-  metaRow: {
-    marginTop: 3,
-  },
-  meta: {
-    fontFamily: fontFamilies.body,
-    fontSize: 12,
-    color: colors.textSecondary,
-  },
-  savePill: {
-    alignSelf: 'flex-start',
-    marginTop: spacing.sm,
-    borderWidth: 1,
-    borderColor: colors.primary,
-    borderRadius: radius.pill,
-    paddingHorizontal: spacing.lg,
-    paddingVertical: 6,
-  },
-  savedPill: {
-    backgroundColor: colors.primary,
-  },
-  pressed: {
-    opacity: 0.7,
-  },
-  saveText: {
-    fontFamily: fontFamilies.bodySemi,
-    fontSize: 12,
-    color: colors.primary,
-  },
-  savedText: {
-    color: '#FFFFFF',
-  },
-  section: {
-    marginTop: spacing.xl,
-    marginBottom: spacing.md,
-  },
-  challengeRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.md,
-    backgroundColor: colors.accentSoft,
-    borderRadius: radius.xl,
-    padding: spacing.md,
-    ...shadows.card,
-  },
-  challengeThumb: {
-    width: 54,
-    height: 54,
-    borderRadius: radius.lg,
-    backgroundColor: colors.skeleton,
-  },
-  challengeBody: {
-    flex: 1,
-    gap: 2,
-  },
-  challengeTitle: {
-    fontFamily: fontFamilies.headingSemi,
-    fontSize: 15,
-    color: colors.textPrimary,
-  },
-  challengeSub: {
-    fontFamily: fontFamilies.body,
-    fontSize: 11,
-    color: colors.textSecondary,
-  },
-  joinPill: {
-    backgroundColor: colors.primary,
-    borderRadius: radius.pill,
-    paddingHorizontal: spacing.lg,
-    paddingVertical: 7,
-  },
-  joinedPill: {
-    backgroundColor: '#FFFFFF',
-  },
-  joinText: {
-    fontFamily: fontFamilies.bodySemi,
-    fontSize: 12,
-    color: '#FFFFFF',
-  },
-  joinedText: {
-    color: colors.primary,
-  },
-});

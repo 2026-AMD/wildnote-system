@@ -1,5 +1,6 @@
 // IdentificationResult — kết quả nhận diện (mock: Lotus 95%), khớp thiết kế
 import { Feather } from '@expo/vector-icons';
+import { useMemo } from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
 
 import { getSpeciesById, speciesImages } from '../../api/mock/mockData';
@@ -8,7 +9,8 @@ import { SectionTitle } from '../../components/app/SectionTitle';
 import { Button } from '../../components/common/Button';
 import { ScanStackScreenProps } from '../../navigation/types';
 import { useCitizenStore } from '../../store/citizenStore';
-import { colors } from '../../theme/colors';
+import { useSavedItemsStore } from '../../store/savedItemsStore';
+import { useTheme } from '../../theme/useTheme';
 import { radius, spacing } from '../../theme/layout';
 import { fontFamilies, typography } from '../../theme/typography';
 import { formatObservationDate } from '../../utils/dates';
@@ -18,7 +20,86 @@ export default function IdentificationResult({
 }: ScanStackScreenProps<'IdentificationResult'>) {
   const addJournalEntry = useCitizenStore((s) => s.addJournalEntry);
   const pickedPhotoUri = useCitizenStore((s) => s.pickedPhotoUri);
+  const savedScans = useSavedItemsStore((s) => s.savedScans);
+  const toggleSaveScan = useSavedItemsStore((s) => s.toggleSaveScan);
+
+  const colors = useTheme().colors;
+  const styles = useMemo(
+    () =>
+      StyleSheet.create({
+        imageWrap: {
+          borderRadius: radius.xl,
+          overflow: 'hidden',
+          marginTop: spacing.sm,
+        },
+        image: {
+          width: '100%',
+          aspectRatio: 4 / 3,
+          backgroundColor: colors.skeleton,
+        },
+        confidence: {
+          position: 'absolute',
+          left: spacing.md,
+          bottom: spacing.md,
+          flexDirection: 'row',
+          alignItems: 'center',
+          gap: 5,
+          backgroundColor: 'rgba(255,255,255,0.88)',
+          borderRadius: radius.pill,
+          paddingHorizontal: spacing.md,
+          paddingVertical: 6,
+        },
+        confidenceText: {
+          fontFamily: fontFamilies.bodySemi,
+          fontSize: 12,
+          color: colors.textPrimary,
+        },
+        name: {
+          marginTop: spacing.lg,
+          fontFamily: fontFamilies.heading,
+          fontSize: 28,
+          color: colors.textPrimary,
+        },
+        scientific: {
+          marginTop: 2,
+          fontFamily: fontFamilies.body,
+          fontSize: 13,
+          color: colors.textSecondary,
+        },
+        tags: {
+          flexDirection: 'row',
+          gap: spacing.sm,
+          marginTop: spacing.md,
+        },
+        tag: {
+          paddingHorizontal: spacing.md,
+          paddingVertical: 6,
+          borderRadius: radius.pill,
+          backgroundColor: colors.skeleton,
+        },
+        tagDark: {
+          backgroundColor: colors.primary,
+        },
+        tagText: {
+          fontFamily: fontFamilies.bodyMedium,
+          fontSize: 12,
+          color: colors.textSecondary,
+        },
+        tagTextDark: {
+          color: '#FFFFFF',
+        },
+        quickFacts: {
+          marginTop: spacing.xl,
+        },
+        btn: {
+          marginTop: spacing.md,
+        },
+      }),
+    [colors],
+  );
+
   const species = getSpeciesById('lotus');
+  const saved = !!savedScans[species.id];
 
   const photoSource = pickedPhotoUri
     ? { uri: pickedPhotoUri }
@@ -86,76 +167,22 @@ export default function IdentificationResult({
         onPress={saveToJournal}
         style={styles.btn}
       />
+      <Button
+        label={saved ? 'Saved' : 'Save result'}
+        variant="outline"
+        icon="bookmark"
+        onPress={() =>
+          toggleSaveScan({
+            speciesId: species.id,
+            common: species.common,
+            scientific: species.scientific,
+            confidence: 95,
+            imageUri: pickedPhotoUri,
+            savedAt: new Date().toISOString(),
+          })
+        }
+        style={styles.btn}
+      />
     </AppScreen>
   );
 }
-
-const styles = StyleSheet.create({
-  imageWrap: {
-    borderRadius: radius.xl,
-    overflow: 'hidden',
-    marginTop: spacing.sm,
-  },
-  image: {
-    width: '100%',
-    aspectRatio: 4 / 3,
-    backgroundColor: colors.skeleton,
-  },
-  confidence: {
-    position: 'absolute',
-    left: spacing.md,
-    bottom: spacing.md,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 5,
-    backgroundColor: 'rgba(255,255,255,0.88)',
-    borderRadius: radius.pill,
-    paddingHorizontal: spacing.md,
-    paddingVertical: 6,
-  },
-  confidenceText: {
-    fontFamily: fontFamilies.bodySemi,
-    fontSize: 12,
-    color: colors.textPrimary,
-  },
-  name: {
-    marginTop: spacing.lg,
-    fontFamily: fontFamilies.heading,
-    fontSize: 28,
-    color: colors.textPrimary,
-  },
-  scientific: {
-    marginTop: 2,
-    fontFamily: fontFamilies.body,
-    fontSize: 13,
-    color: colors.textSecondary,
-  },
-  tags: {
-    flexDirection: 'row',
-    gap: spacing.sm,
-    marginTop: spacing.md,
-  },
-  tag: {
-    paddingHorizontal: spacing.md,
-    paddingVertical: 6,
-    borderRadius: radius.pill,
-    backgroundColor: colors.skeleton,
-  },
-  tagDark: {
-    backgroundColor: colors.primary,
-  },
-  tagText: {
-    fontFamily: fontFamilies.bodyMedium,
-    fontSize: 12,
-    color: colors.textSecondary,
-  },
-  tagTextDark: {
-    color: '#FFFFFF',
-  },
-  quickFacts: {
-    marginTop: spacing.xl,
-  },
-  btn: {
-    marginTop: spacing.md,
-  },
-});
