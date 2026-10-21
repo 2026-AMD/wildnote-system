@@ -12,6 +12,7 @@ import { useTheme } from '../../theme/useTheme';
 import { ThemeMode } from '../../theme/palettes';
 import { radius, shadows, spacing } from '../../theme/layout';
 import { fontFamilies } from '../../theme/typography';
+import { messageForError } from '../../types/auth';
 
 type RowDef = {
   key: string;
@@ -34,6 +35,20 @@ export default function Settings({
   const mode = useThemeStore((s) => s.mode);
   const setMode = useThemeStore((s) => s.setMode);
   const colors = useTheme().colors;
+
+  // Web chặn sign-out với tài khoản mới (cooldown 7 ngày) — giữ phiên
+  // và báo lý do thay vì out "im lặng" rồi token vẫn sống trên server.
+  const handleSignOut = async () => {
+    try {
+      await signOut();
+    } catch (error) {
+      Alert.alert(
+        'Cannot sign out yet',
+        messageForError(error),
+        [{ text: 'OK' }],
+      );
+    }
+  };
 
   const styles = useMemo(
     () =>
@@ -179,7 +194,7 @@ export default function Settings({
       </View>
 
       <Pressable
-        onPress={() => signOut()}
+        onPress={() => void handleSignOut()}
         style={({ pressed }) => [styles.signOut, pressed && styles.rowPressed]}
       >
         <Feather name="log-out" size={17} color={colors.error} />

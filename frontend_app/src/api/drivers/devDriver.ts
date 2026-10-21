@@ -1,3 +1,5 @@
+import { Platform } from 'react-native';
+
 import {
   ApiError,
   AuthSession,
@@ -13,10 +15,13 @@ const REFRESH_TTL_MS = 14 * 24 * 60 * 60 * 1000; // 14 ngày
 const OTP_TTL_MS = 5 * 60 * 1000; // 5 phút
 const OTP_MAX_ATTEMPTS = 3;
 const RESEND_COOLDOWN_MS = 60 * 1000;
+// Khớp AUTH_SIGNOUT_COOLDOWN_DAYS=7 của service_auth (chỉ áp trên web).
+const SIGN_OUT_COOLDOWN_MS = 7 * 24 * 60 * 60 * 1000;
 
 interface StoredUser {
   user: User;
   password: string;
+  createdAt: number;
 }
 
 interface OtpRecord {
@@ -36,6 +41,7 @@ const lastOtpHint = new Map<string, string>(); // email -> code mới nhất (de
 // Seed tài khoản demo
 users.set('demo@wildnote.app', {
   password: 'Demo123!',
+  createdAt: Date.now() - 30 * 24 * 60 * 60 * 1000, // >7 ngày → sign-out web OK
   user: {
     id: 'user_demo',
     email: 'demo@wildnote.app',
@@ -122,7 +128,7 @@ export const devDriver: AuthDriver = {
       role: 'CITIZEN',
       emailVerified: false,
     };
-    users.set(key, { user, password });
+    users.set(key, { user, password, createdAt: Date.now() });
     issueOtp(key, 'signup');
     return { userId: user.id };
   },
@@ -226,6 +232,20 @@ export const devDriver: AuthDriver = {
   },
 
   async logout(refreshToken) {
+    const record = refreshTokens.get(refreshToken);
+    // Khớp backend: chặn sign-out trên WEB khi tài khoản < 7 ngày.
+    // Mobile (ios/android) unrestricted. Xem service_auth /auth/logout.
+    if (record && Platform.OS === 'web') {
+      const stored = findByUserId(record.userId);
+      const age = Date.now() - (stored?.createdAt ?? 0);
+      if (stored && age < SIGN_OUT_COOLDOWN_MS) {
+        throw new ApiError(
+          'SIGN_OUT_RESTRICTED',
+          'Sign-out is not allowed until 7 days after account creation.',
+          403,
+        );
+      }
+    }
     refreshTokens.delete(refreshToken);
   },
 

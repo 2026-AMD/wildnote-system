@@ -5,6 +5,7 @@ import { setAuthTokenProvider, setUnauthorizedHandler } from '../api/client';
 import { getDevOtpHint, isDevDriver } from '../api/drivers';
 import { tokenStorage } from '../storage/tokenStorage';
 import {
+  ApiError,
   AuthSession,
   OtpPurpose,
   TokenPair,
@@ -128,13 +129,18 @@ export const useAuthStore = create<AuthState>((set, get) => {
     },
 
     async signOut() {
-      try {
-        const refreshToken = await tokenStorage.getRefreshToken();
-        if (refreshToken) {
+      const refreshToken = await tokenStorage.getRefreshToken();
+      if (refreshToken) {
+        try {
           await api.logout(refreshToken);
+        } catch (error) {
+          // Web chặn sign-out với tài khoản mới (SIGN_OUT_RESTRICTED):
+          // GIỮ phiên và ném lỗi để UI hiển thị lý do. Các lỗi khác
+          // (mạng, 500...) vẫn đăng xuất cục bộ như cũ.
+          if (error instanceof ApiError && error.code === 'SIGN_OUT_RESTRICTED') {
+            throw error;
+          }
         }
-      } catch {
-        // vẫn đăng xuất cục bộ dù server fail
       }
       await clearSession();
     },
