@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { forgotPassword } from '../../api/auth';
@@ -7,7 +7,7 @@ import { Button } from '../../components/common/Button';
 import { IconCircle } from '../../components/common/IconCircle';
 import { InputField } from '../../components/common/InputField';
 import { AuthScreenProps } from '../../navigation/types';
-import { colors } from '../../theme/colors';
+import { useTheme } from '../../theme/useTheme';
 import { radius, spacing } from '../../theme/layout';
 import { messageForError } from '../../types/auth';
 import { typography } from '../../theme/typography';
@@ -20,6 +20,50 @@ export default function ForgotPassword({
   const [emailError, setEmailError] = useState<string>();
   const [formError, setFormError] = useState<string>();
   const [loading, setLoading] = useState(false);
+
+  const colors = useTheme().colors;
+  const styles = useMemo(() => StyleSheet.create({
+  content: {
+    flexGrow: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  icon: {
+    marginBottom: spacing.xl,
+    alignSelf: 'center',
+  },
+  title: {
+    ...typography.h1,
+    textAlign: 'center',
+    marginBottom: spacing.md,
+  },
+  subtitle: {
+    ...typography.subtitle,
+    textAlign: 'center',
+    marginBottom: spacing.xxxl,
+  },
+  form: {
+    width: '100%',
+  },
+  errorBox: {
+    backgroundColor: colors.errorBg,
+    borderRadius: radius.md,
+    padding: spacing.md,
+    marginBottom: spacing.lg,
+  },
+  errorText: {
+    ...typography.caption,
+    color: colors.error,
+  },
+  back: {
+    alignItems: 'center',
+    marginTop: spacing.xl,
+  },
+  backText: {
+    ...typography.link,
+    fontFamily: 'Inter_600SemiBold',
+  },
+}), [colors]);
 
   const submit = async () => {
     const nextEmailError = !email
@@ -89,46 +133,3 @@ export default function ForgotPassword({
     </AuthLayout>
   );
 }
-
-const styles = StyleSheet.create({
-  content: {
-    flexGrow: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  icon: {
-    marginBottom: spacing.xl,
-    alignSelf: 'center',
-  },
-  title: {
-    ...typography.h1,
-    textAlign: 'center',
-    marginBottom: spacing.md,
-  },
-  subtitle: {
-    ...typography.subtitle,
-    textAlign: 'center',
-    marginBottom: spacing.xxxl,
-  },
-  form: {
-    width: '100%',
-  },
-  errorBox: {
-    backgroundColor: colors.errorBg,
-    borderRadius: radius.md,
-    padding: spacing.md,
-    marginBottom: spacing.lg,
-  },
-  errorText: {
-    ...typography.caption,
-    color: colors.error,
-  },
-  back: {
-    alignItems: 'center',
-    marginTop: spacing.xl,
-  },
-  backText: {
-    ...typography.link,
-    fontFamily: 'Inter_600SemiBold',
-  },
-});

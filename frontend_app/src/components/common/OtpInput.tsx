@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Pressable,
   StyleSheet,
@@ -9,7 +9,7 @@ import {
   ViewStyle,
 } from 'react-native';
 
-import { colors } from '../../theme/colors';
+import { useTheme } from '../../theme/useTheme';
 import { calcOtpBoxSize, radius, spacing } from '../../theme/layout';
 import { fontFamilies } from '../../theme/typography';
 
@@ -48,6 +48,44 @@ export function OtpInput({
     }
     return undefined;
   }, [autoFocus]);
+
+  const colors = useTheme().colors;
+  const styles = useMemo(() => StyleSheet.create({
+  wrap: {
+    alignItems: 'center',
+  },
+  row: {
+    flexDirection: 'row',
+    gap: spacing.md,
+  },
+  box: {
+    borderRadius: radius.lg,
+    borderWidth: 1.5,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  boxActive: {
+    borderColor: colors.borderFocused,
+  },
+  boxError: {
+    borderColor: colors.error,
+  },
+  boxFilled: {
+    borderColor: colors.primary,
+  },
+  digit: {
+    fontFamily: fontFamilies.bodySemi,
+    color: colors.textPrimary,
+  },
+  hiddenInput: {
+    position: 'absolute',
+    width: 1,
+    height: 1,
+    opacity: 0,
+  },
+}), [colors]);
 
   const digits = Array.from({ length }, (_, i) => value[i] ?? '');
 
@@ -101,40 +139,3 @@ export function OtpInput({
     </Pressable>
   );
 }
-
-const styles = StyleSheet.create({
-  wrap: {
-    alignItems: 'center',
-  },
-  row: {
-    flexDirection: 'row',
-    gap: spacing.md,
-  },
-  box: {
-    borderRadius: radius.lg,
-    borderWidth: 1.5,
-    borderColor: colors.border,
-    backgroundColor: colors.surface,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  boxActive: {
-    borderColor: colors.borderFocused,
-  },
-  boxError: {
-    borderColor: colors.error,
-  },
-  boxFilled: {
-    borderColor: colors.primary,
-  },
-  digit: {
-    fontFamily: fontFamilies.bodySemi,
-    color: colors.textPrimary,
-  },
-  hiddenInput: {
-    position: 'absolute',
-    width: 1,
-    height: 1,
-    opacity: 0,
-  },
-});

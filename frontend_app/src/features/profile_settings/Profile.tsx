@@ -1,5 +1,6 @@
 // Profile — hồ sơ citizen (stats, badges, activity), khớp thiết kế
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
+import { useMemo } from 'react';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { citizenBadges, getSpeciesById, speciesImages } from '../../api/mock/mockData';
@@ -9,7 +10,7 @@ import { ListRowCard } from '../../components/app/ListRowCard';
 import { SectionTitle } from '../../components/app/SectionTitle';
 import { ProfileStackScreenProps } from '../../navigation/types';
 import { useCitizenStore } from '../../store/citizenStore';
-import { colors } from '../../theme/colors';
+import { useTheme } from '../../theme/useTheme';
 import { radius, shadows, spacing } from '../../theme/layout';
 import { fontFamilies, typography } from '../../theme/typography';
 
@@ -21,10 +22,120 @@ export default function Profile({
   const recent = journal[0];
   const recentSpecies = recent ? getSpeciesById(recent.speciesId) : null;
 
+  const colors = useTheme().colors;
+  const styles = useMemo(() => StyleSheet.create({
+    headRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.md,
+      marginTop: spacing.sm,
+    },
+    avatar: {
+      width: 72,
+      height: 72,
+      borderRadius: 36,
+      backgroundColor: colors.skeleton,
+    },
+    headTexts: {
+      flex: 1,
+    },
+    name: {
+      fontFamily: fontFamilies.heading,
+      fontSize: 26,
+      color: colors.textPrimary,
+    },
+    title: {
+      fontFamily: fontFamilies.body,
+      fontSize: 12,
+      color: colors.textSecondary,
+      marginBottom: spacing.sm,
+    },
+    editPill: {
+      alignSelf: 'flex-start',
+      borderWidth: 1,
+      borderColor: colors.border,
+      backgroundColor: colors.surface,
+      borderRadius: radius.pill,
+      paddingHorizontal: spacing.md,
+      paddingVertical: 5,
+    },
+    editPillText: {
+      fontFamily: fontFamilies.bodyMedium,
+      fontSize: 12,
+      color: colors.textPrimary,
+    },
+    pressed: {
+      opacity: 0.6,
+    },
+    stats: {
+      flexDirection: 'row',
+      backgroundColor: colors.accentSoft,
+      borderRadius: radius.xl,
+      paddingVertical: spacing.lg,
+      marginTop: spacing.xl,
+      ...shadows.card,
+    },
+    stat: {
+      flex: 1,
+      alignItems: 'center',
+      gap: 2,
+    },
+    statDivider: {
+      width: StyleSheet.hairlineWidth,
+      backgroundColor: 'rgba(3,64,1,0.15)',
+    },
+    statValue: {
+      fontFamily: fontFamilies.headingSemi,
+      fontSize: 19,
+      color: colors.textPrimary,
+    },
+    statLabel: {
+      fontFamily: fontFamilies.body,
+      fontSize: 11,
+      color: colors.textSecondary,
+    },
+    section: {
+      marginTop: spacing.xl,
+      marginBottom: spacing.md,
+    },
+    sectionRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      marginTop: spacing.xl,
+      marginBottom: spacing.md,
+    },
+    badges: {
+      flexDirection: 'row',
+      justifyContent: 'space-around',
+    },
+    badgeItem: {
+      alignItems: 'center',
+      gap: 6,
+    },
+    badgeCircle: {
+      width: 62,
+      height: 62,
+      borderRadius: 31,
+      backgroundColor: colors.primaryLight,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    badgeName: {
+      fontFamily: fontFamilies.bodyMedium,
+      fontSize: 11,
+      color: colors.textPrimary,
+    },
+  }), [colors]);
+
   return (
     <AppScreen title="Profile" showBack={false}>
       <View style={styles.headRow}>
-        <Image source={profile.avatar} style={styles.avatar} resizeMode="cover" />
+        <Image
+          source={profile.avatarUri ? { uri: profile.avatarUri } : profile.avatar}
+          style={styles.avatar}
+          resizeMode="cover"
+        />
         <View style={styles.headTexts}>
           <Text style={styles.name}>{profile.name}</Text>
           <Text style={styles.title}>{profile.title}</Text>
@@ -111,111 +222,13 @@ export default function Profile({
         subtitle="+2 notifications"
         onPress={() => navigation.navigate('CommunityFeed')}
       />
+
+      <SectionTitle style={styles.section}>Saved</SectionTitle>
+      <ListRowCard
+        title="Saved Items"
+        subtitle="Posts & scans you've saved"
+        onPress={() => navigation.navigate('SavedItems')}
+      />
     </AppScreen>
   );
 }
-
-const styles = StyleSheet.create({
-  headRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.md,
-    marginTop: spacing.sm,
-  },
-  avatar: {
-    width: 72,
-    height: 72,
-    borderRadius: 36,
-    backgroundColor: colors.skeleton,
-  },
-  headTexts: {
-    flex: 1,
-  },
-  name: {
-    fontFamily: fontFamilies.heading,
-    fontSize: 26,
-    color: colors.textPrimary,
-  },
-  title: {
-    fontFamily: fontFamilies.body,
-    fontSize: 12,
-    color: colors.textSecondary,
-    marginBottom: spacing.sm,
-  },
-  editPill: {
-    alignSelf: 'flex-start',
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.surface,
-    borderRadius: radius.pill,
-    paddingHorizontal: spacing.md,
-    paddingVertical: 5,
-  },
-  editPillText: {
-    fontFamily: fontFamilies.bodyMedium,
-    fontSize: 12,
-    color: colors.textPrimary,
-  },
-  pressed: {
-    opacity: 0.6,
-  },
-  stats: {
-    flexDirection: 'row',
-    backgroundColor: colors.accentSoft,
-    borderRadius: radius.xl,
-    paddingVertical: spacing.lg,
-    marginTop: spacing.xl,
-    ...shadows.card,
-  },
-  stat: {
-    flex: 1,
-    alignItems: 'center',
-    gap: 2,
-  },
-  statDivider: {
-    width: StyleSheet.hairlineWidth,
-    backgroundColor: 'rgba(3,64,1,0.15)',
-  },
-  statValue: {
-    fontFamily: fontFamilies.headingSemi,
-    fontSize: 19,
-    color: colors.textPrimary,
-  },
-  statLabel: {
-    fontFamily: fontFamilies.body,
-    fontSize: 11,
-    color: colors.textSecondary,
-  },
-  section: {
-    marginTop: spacing.xl,
-    marginBottom: spacing.md,
-  },
-  sectionRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    marginTop: spacing.xl,
-    marginBottom: spacing.md,
-  },
-  badges: {
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-  },
-  badgeItem: {
-    alignItems: 'center',
-    gap: 6,
-  },
-  badgeCircle: {
-    width: 62,
-    height: 62,
-    borderRadius: 31,
-    backgroundColor: colors.primaryLight,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  badgeName: {
-    fontFamily: fontFamilies.bodyMedium,
-    fontSize: 11,
-    color: colors.textPrimary,
-  },
-});

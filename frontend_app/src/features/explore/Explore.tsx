@@ -1,6 +1,6 @@
 // Explore — lưới tìm kiếm loài ("Wildnote"), khớp thiết kế
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { fetchSpeciesList } from '../../api/mock/mockApi';
@@ -12,7 +12,7 @@ import { SearchBar } from '../../components/app/SearchBar';
 import { SpeciesCard } from '../../components/app/SpeciesCard';
 import { ExploreStackScreenProps } from '../../navigation/types';
 import { useCitizenStore } from '../../store/citizenStore';
-import { colors } from '../../theme/colors';
+import { useTheme } from '../../theme/useTheme';
 import { spacing } from '../../theme/layout';
 import { fontFamilies } from '../../theme/typography';
 import { PlantGroup, Species } from '../../types/app';
@@ -51,6 +51,49 @@ export default function Explore({
       alive = false;
     };
   }, [retryTick]);
+
+  const colors = useTheme().colors;
+  const styles = useMemo(() => StyleSheet.create({
+    topRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      marginTop: spacing.sm,
+      marginBottom: spacing.md,
+    },
+    brandRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 6,
+    },
+    brand: {
+      fontFamily: fontFamilies.headingSemi,
+      fontSize: 22,
+      color: colors.textPrimary,
+    },
+    topIcons: {
+      flexDirection: 'row',
+      gap: spacing.lg,
+      alignItems: 'center',
+    },
+    tabs: {
+      marginTop: spacing.md,
+      marginBottom: spacing.md,
+    },
+    grid: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: spacing.md,
+    },
+    stateBox: {
+      paddingVertical: spacing.huge,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    cell: {
+      width: '47.6%',
+    },
+  }), [colors]);
 
   const visible = (list ?? []).filter((s) => {
     const groupOk = tab === 'all' || s.group === (tab as PlantGroup);
@@ -124,45 +167,3 @@ export default function Explore({
     </AppScreen>
   );
 }
-
-const styles = StyleSheet.create({
-  topRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    marginTop: spacing.sm,
-    marginBottom: spacing.md,
-  },
-  brandRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-  },
-  brand: {
-    fontFamily: fontFamilies.headingSemi,
-    fontSize: 22,
-    color: colors.textPrimary,
-  },
-  topIcons: {
-    flexDirection: 'row',
-    gap: spacing.lg,
-    alignItems: 'center',
-  },
-  tabs: {
-    marginTop: spacing.md,
-    marginBottom: spacing.md,
-  },
-  grid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: spacing.md,
-  },
-  stateBox: {
-    paddingVertical: spacing.huge,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  cell: {
-    width: '47.6%',
-  },
-});

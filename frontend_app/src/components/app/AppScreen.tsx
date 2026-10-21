@@ -1,12 +1,24 @@
-import { ReactNode } from 'react';
+import { ReactNode, useMemo } from 'react';
 import { ScrollView, StyleSheet, View, ViewStyle } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useTabBarSpace } from '../../hooks/useTabBarSpace';
-import { colors } from '../../theme/colors';
+import { useTheme } from '../../theme/useTheme';
 import { sizes, spacing } from '../../theme/layout';
 import { AppHeader } from './AppHeader';
 import { ChatFAB } from './ChatFAB';
+
+type NavState = {
+  routes?: Array<{ name: string; state?: NavState }>;
+};
+
+/** Tìm route theo tên trong cây navigator hiện tại (kể cả nested) */
+function hasRoute(state: NavState | undefined, name: string): boolean {
+  if (!state?.routes) return false;
+  if (state.routes.some((r) => r.name === name)) return true;
+  return state.routes.some((r) => hasRoute(r.state, name));
+}
 
 interface AppScreenProps {
   children: ReactNode;
@@ -42,8 +54,59 @@ export function AppScreen({
   centerContent = false,
   style,
 }: AppScreenProps) {
+  const colors = useTheme().colors;
+  const navigation = useNavigation<any>();
+  const styles = useMemo(
+    () =>
+      StyleSheet.create({
+        root: {
+          flex: 1,
+          backgroundColor: colors.bg,
+        },
+        safe: {
+          flex: 1,
+        },
+        column: {
+          flex: 1,
+          width: '100%',
+          maxWidth: sizes.maxContentWidth,
+          alignSelf: 'center',
+          paddingHorizontal: spacing.xl,
+        },
+        scroll: {
+          flex: 1,
+        },
+        scrollContent: {
+          paddingTop: spacing.sm,
+        },
+        scrollCentered: {
+          flexGrow: 1,
+          justifyContent: 'center',
+        },
+        flexFill: {
+          flex: 1,
+        },
+      }),
+    [colors],
+  );
+
   const tabBarSpace = useTabBarSpace();
   const bottomPad = tabBarSpace + spacing.xl + contentBottomSpace;
+
+  /** Back mặc định: về màn trước (màn không có gì để về thì im lặng) */
+  const handleBack = () => {
+    if (navigation.canGoBack()) navigation.goBack();
+  };
+
+  /** Chuông mặc định: mở Notifications (stack hiện tại có màn đó, không thì nhảy Home stack) */
+  const handleBell = () => {
+    const state = navigation.getState?.() as NavState | undefined;
+    if (hasRoute(state, 'Notifications')) {
+      navigation.navigate('Notifications');
+    } else {
+      navigation.navigate('Home', { screen: 'Notifications' });
+    }
+  };
 
   return (
     <View style={[styles.root, style]}>
@@ -53,9 +116,9 @@ export function AppScreen({
             <AppHeader
               title={title}
               showBack={showBack ?? true}
-              onBack={onBack}
+              onBack={onBack ?? handleBack}
               showBell={showBell ?? true}
-              onBell={onBell}
+              onBell={onBell ?? handleBell}
               right={headerRight}
             />
           ) : null}
@@ -85,33 +148,3 @@ export function AppScreen({
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  root: {
-    flex: 1,
-    backgroundColor: colors.bg,
-  },
-  safe: {
-    flex: 1,
-  },
-  column: {
-    flex: 1,
-    width: '100%',
-    maxWidth: sizes.maxContentWidth,
-    alignSelf: 'center',
-    paddingHorizontal: spacing.xl,
-  },
-  scroll: {
-    flex: 1,
-  },
-  scrollContent: {
-    paddingTop: spacing.sm,
-  },
-  scrollCentered: {
-    flexGrow: 1,
-    justifyContent: 'center',
-  },
-  flexFill: {
-    flex: 1,
-  },
-});

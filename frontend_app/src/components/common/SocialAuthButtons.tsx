@@ -1,7 +1,8 @@
 import { FontAwesome5 } from '@expo/vector-icons';
+import { useMemo } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { colors } from '../../theme/colors';
+import { useTheme } from '../../theme/useTheme';
 import { radius, sizes, spacing } from '../../theme/layout';
 import { fontFamilies } from '../../theme/typography';
 
@@ -17,37 +18,8 @@ const SOCIALS = [
 
 // Backend chưa hỗ trợ OAuth — hiển thị disabled theo design, bật lại khi có credentials
 export function SocialAuthButtons({ layout = 'row', disabled = true }: SocialAuthButtonsProps) {
-  return (
-    <View style={[styles.wrap, layout === 'row' ? styles.row : styles.column]}>
-      {SOCIALS.map((social) => (
-        <Pressable
-          key={social.key}
-          disabled={disabled}
-          accessibilityRole="button"
-          accessibilityLabel={`Continue with ${social.label}`}
-          style={({ pressed }) => [
-            styles.button,
-            layout === 'row' ? styles.flex : styles.fullWidth,
-            pressed && !disabled && styles.pressed,
-            disabled && styles.disabled,
-          ]}
-        >
-          <FontAwesome5
-            name={social.icon}
-            size={16}
-            color={disabled ? colors.textMuted : social.color}
-            style={styles.icon}
-          />
-          <Text style={[styles.label, disabled && styles.labelDisabled]}>
-            {layout === 'row' ? social.label : `Continue with ${social.label}`}
-          </Text>
-        </Pressable>
-      ))}
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
+  const colors = useTheme().colors;
+  const styles = useMemo(() => StyleSheet.create({
   wrap: {
     width: '100%',
   },
@@ -92,4 +64,33 @@ const styles = StyleSheet.create({
   labelDisabled: {
     color: colors.textMuted,
   },
-});
+}), [colors]);
+  return (
+    <View style={[styles.wrap, layout === 'row' ? styles.row : styles.column]}>
+      {SOCIALS.map((social) => (
+        <Pressable
+          key={social.key}
+          disabled={disabled}
+          accessibilityRole="button"
+          accessibilityLabel={`Continue with ${social.label}`}
+          style={({ pressed }) => [
+            styles.button,
+            layout === 'row' ? styles.flex : styles.fullWidth,
+            pressed && !disabled && styles.pressed,
+            disabled && styles.disabled,
+          ]}
+        >
+          <FontAwesome5
+            name={social.icon}
+            size={16}
+            color={disabled ? colors.textMuted : social.color}
+            style={styles.icon}
+          />
+          <Text style={[styles.label, disabled && styles.labelDisabled]}>
+            {layout === 'row' ? social.label : `Continue with ${social.label}`}
+          </Text>
+        </Pressable>
+      ))}
+    </View>
+  );
+}

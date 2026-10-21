@@ -7,7 +7,7 @@ import { useFocusEffect, useIsFocused } from '@react-navigation/native';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import { LinearGradient } from 'expo-linear-gradient';
 import * as Haptics from 'expo-haptics';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Linking,
   Pressable,
@@ -28,7 +28,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ScanStackScreenProps } from '../../navigation/types';
 import { useCitizenStore } from '../../store/citizenStore';
-import { colors } from '../../theme/colors';
+import { useTheme } from '../../theme/useTheme';
 import { fontFamilies } from '../../theme/typography';
 
 const FRAME_W = 240;
@@ -163,6 +163,239 @@ export default function Camera({
       if (captureTimer.current) clearTimeout(captureTimer.current);
     },
     [],
+  );
+
+  const colors = useTheme().colors;
+  const styles = useMemo(
+    () =>
+      StyleSheet.create({
+        root: {
+          flex: 1,
+          backgroundColor: '#000000',
+        },
+        preview: {
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          width: '100%',
+          height: '100%',
+        },
+        previewBlack: {
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          backgroundColor: '#000000',
+        },
+        scrim: {
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          backgroundColor: 'rgba(2, 20, 3, 0.28)',
+        },
+        flashLight: {
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          backgroundColor: 'rgba(255, 255, 255, 0.10)',
+        },
+        topScrim: {
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          height: 150,
+        },
+        topBar: {
+          flexDirection: 'row',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          paddingHorizontal: 16,
+        },
+        topSlot: {
+          width: 44,
+          alignItems: 'flex-end',
+          justifyContent: 'center',
+        },
+        toggle: {
+          flexDirection: 'row',
+          backgroundColor: 'rgba(255,255,255,0.22)',
+          borderRadius: 999,
+          padding: 3,
+        },
+        toggleSeg: {
+          paddingHorizontal: 18,
+          paddingVertical: 7,
+          borderRadius: 999,
+        },
+        toggleActive: {
+          backgroundColor: colors.primaryLight,
+        },
+        toggleText: {
+          fontFamily: fontFamilies.bodyMedium,
+          fontSize: 13,
+          color: 'rgba(255,255,255,0.9)',
+        },
+        toggleTextActive: {
+          color: colors.primary,
+        },
+        frameWrap: {
+          flex: 1,
+          alignItems: 'center',
+          justifyContent: 'center',
+        },
+        frame: {
+          width: FRAME_W,
+          height: FRAME_H,
+          borderRadius: 32,
+          borderWidth: 1.5,
+          borderColor: 'rgba(255,255,255,0.85)',
+          overflow: 'hidden',
+          alignItems: 'center',
+        },
+        scanLine: {
+          position: 'absolute',
+          top: 0,
+          width: '78%',
+          height: 2,
+          backgroundColor: colors.lime,
+          borderRadius: 1,
+        },
+        detectBorder: {
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          borderRadius: 32,
+          borderWidth: 2,
+          borderColor: colors.lime,
+        },
+        hintPill: {
+          marginTop: 28,
+          backgroundColor: 'rgba(2,20,3,0.55)',
+          borderRadius: 999,
+          paddingHorizontal: 16,
+          paddingVertical: 8,
+        },
+        hintSteady: {
+          borderWidth: 1,
+          borderColor: 'rgba(151,191,4,0.7)',
+        },
+        hintDetected: {
+          backgroundColor: colors.primaryLight,
+        },
+        hintText: {
+          color: 'rgba(255,255,255,0.92)',
+          fontFamily: fontFamilies.body,
+          fontSize: 13,
+        },
+        hintTextDetected: {
+          color: colors.primary,
+          fontFamily: fontFamilies.bodySemi,
+        },
+        permCard: {
+          alignItems: 'center',
+          gap: 12,
+          paddingHorizontal: 32,
+          maxWidth: 420,
+        },
+        permTitle: {
+          color: '#FFFFFF',
+          fontFamily: fontFamilies.bodyBold,
+          fontSize: 17,
+        },
+        permMsg: {
+          color: 'rgba(255,255,255,0.75)',
+          fontFamily: fontFamilies.body,
+          fontSize: 13,
+          lineHeight: 19,
+          textAlign: 'center',
+        },
+        permBtnPrimary: {
+          flexDirection: 'row',
+          alignItems: 'center',
+          gap: 8,
+          backgroundColor: colors.lime,
+          borderRadius: 999,
+          paddingHorizontal: 22,
+          paddingVertical: 12,
+          marginTop: 4,
+        },
+        permBtnPrimaryText: {
+          color: colors.primary,
+          fontFamily: fontFamilies.bodySemi,
+          fontSize: 14,
+        },
+        permBtnGhost: {
+          borderRadius: 999,
+          paddingHorizontal: 22,
+          paddingVertical: 12,
+          borderWidth: 1,
+          borderColor: 'rgba(255,255,255,0.35)',
+        },
+        permBtnGhostText: {
+          color: 'rgba(255,255,255,0.9)',
+          fontFamily: fontFamilies.body,
+          fontSize: 14,
+        },
+        permBtnPressed: {
+          opacity: 0.75,
+        },
+        bottomBar: {
+          flexDirection: 'row',
+          alignItems: 'center',
+          justifyContent: 'space-around',
+          backgroundColor: 'rgba(4, 48, 2, 0.85)',
+          paddingTop: 18,
+          paddingHorizontal: 24,
+        },
+        sideBtn: {
+          alignItems: 'center',
+          gap: 4,
+          width: 64,
+        },
+        sideLabel: {
+          color: '#FFFFFF',
+          fontFamily: fontFamilies.body,
+          fontSize: 11,
+        },
+        shutterOuter: {
+          width: 68,
+          height: 68,
+          borderRadius: 34,
+          borderWidth: 4,
+          borderColor: 'rgba(255,255,255,0.9)',
+          alignItems: 'center',
+          justifyContent: 'center',
+        },
+        shutterPressed: {
+          transform: [{ scale: 0.94 }],
+          borderColor: 'rgba(255,255,255,0.6)',
+        },
+        shutterInner: {
+          width: 54,
+          height: 54,
+          borderRadius: 27,
+          backgroundColor: '#FFFFFF',
+        },
+        shutterFlash: {
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          backgroundColor: '#FFFFFF',
+        },
+      }),
+    [colors],
   );
 
   const choosePlantType = (value: 'flowers' | 'other') => {
@@ -374,231 +607,3 @@ export default function Camera({
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  root: {
-    flex: 1,
-    backgroundColor: '#000000',
-  },
-  preview: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    width: '100%',
-    height: '100%',
-  },
-  previewBlack: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    backgroundColor: '#000000',
-  },
-  scrim: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    backgroundColor: 'rgba(2, 20, 3, 0.28)',
-  },
-  flashLight: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    backgroundColor: 'rgba(255, 255, 255, 0.10)',
-  },
-  topScrim: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    height: 150,
-  },
-  topBar: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 16,
-  },
-  topSlot: {
-    width: 44,
-    alignItems: 'flex-end',
-    justifyContent: 'center',
-  },
-  toggle: {
-    flexDirection: 'row',
-    backgroundColor: 'rgba(255,255,255,0.22)',
-    borderRadius: 999,
-    padding: 3,
-  },
-  toggleSeg: {
-    paddingHorizontal: 18,
-    paddingVertical: 7,
-    borderRadius: 999,
-  },
-  toggleActive: {
-    backgroundColor: colors.primaryLight,
-  },
-  toggleText: {
-    fontFamily: fontFamilies.bodyMedium,
-    fontSize: 13,
-    color: 'rgba(255,255,255,0.9)',
-  },
-  toggleTextActive: {
-    color: colors.primary,
-  },
-  frameWrap: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  frame: {
-    width: FRAME_W,
-    height: FRAME_H,
-    borderRadius: 32,
-    borderWidth: 1.5,
-    borderColor: 'rgba(255,255,255,0.85)',
-    overflow: 'hidden',
-    alignItems: 'center',
-  },
-  scanLine: {
-    position: 'absolute',
-    top: 0,
-    width: '78%',
-    height: 2,
-    backgroundColor: colors.lime,
-    borderRadius: 1,
-  },
-  detectBorder: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    borderRadius: 32,
-    borderWidth: 2,
-    borderColor: colors.lime,
-  },
-  hintPill: {
-    marginTop: 28,
-    backgroundColor: 'rgba(2,20,3,0.55)',
-    borderRadius: 999,
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-  },
-  hintSteady: {
-    borderWidth: 1,
-    borderColor: 'rgba(151,191,4,0.7)',
-  },
-  hintDetected: {
-    backgroundColor: colors.primaryLight,
-  },
-  hintText: {
-    color: 'rgba(255,255,255,0.92)',
-    fontFamily: fontFamilies.body,
-    fontSize: 13,
-  },
-  hintTextDetected: {
-    color: colors.primary,
-    fontFamily: fontFamilies.bodySemi,
-  },
-  permCard: {
-    alignItems: 'center',
-    gap: 12,
-    paddingHorizontal: 32,
-    maxWidth: 420,
-  },
-  permTitle: {
-    color: '#FFFFFF',
-    fontFamily: fontFamilies.bodyBold,
-    fontSize: 17,
-  },
-  permMsg: {
-    color: 'rgba(255,255,255,0.75)',
-    fontFamily: fontFamilies.body,
-    fontSize: 13,
-    lineHeight: 19,
-    textAlign: 'center',
-  },
-  permBtnPrimary: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    backgroundColor: colors.lime,
-    borderRadius: 999,
-    paddingHorizontal: 22,
-    paddingVertical: 12,
-    marginTop: 4,
-  },
-  permBtnPrimaryText: {
-    color: colors.primary,
-    fontFamily: fontFamilies.bodySemi,
-    fontSize: 14,
-  },
-  permBtnGhost: {
-    borderRadius: 999,
-    paddingHorizontal: 22,
-    paddingVertical: 12,
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.35)',
-  },
-  permBtnGhostText: {
-    color: 'rgba(255,255,255,0.9)',
-    fontFamily: fontFamilies.body,
-    fontSize: 14,
-  },
-  permBtnPressed: {
-    opacity: 0.75,
-  },
-  bottomBar: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-around',
-    backgroundColor: 'rgba(4, 48, 2, 0.85)',
-    paddingTop: 18,
-    paddingHorizontal: 24,
-  },
-  sideBtn: {
-    alignItems: 'center',
-    gap: 4,
-    width: 64,
-  },
-  sideLabel: {
-    color: '#FFFFFF',
-    fontFamily: fontFamilies.body,
-    fontSize: 11,
-  },
-  shutterOuter: {
-    width: 68,
-    height: 68,
-    borderRadius: 34,
-    borderWidth: 4,
-    borderColor: 'rgba(255,255,255,0.9)',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  shutterPressed: {
-    transform: [{ scale: 0.94 }],
-    borderColor: 'rgba(255,255,255,0.6)',
-  },
-  shutterInner: {
-    width: 54,
-    height: 54,
-    borderRadius: 27,
-    backgroundColor: '#FFFFFF',
-  },
-  shutterFlash: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    backgroundColor: '#FFFFFF',
-  },
-});

@@ -1,4 +1,6 @@
 // citizenStore — state dùng chung cho các màn citizen (mock, không đụng authStore)
+import * as SecureStore from 'expo-secure-store';
+import { Platform } from 'react-native';
 import { create } from 'zustand';
 
 import {
@@ -17,6 +19,35 @@ import {
   speciesImages,
 } from '../api/mock/mockData';
 import { formatObservationDate } from '../utils/dates';
+
+const PROFILE_KEY = 'wildnote.profile';
+
+const memory = new Map<string, string>();
+
+async function getItem(key: string): Promise<string | null> {
+  if (Platform.OS === 'web') return memory.get(key) ?? null;
+  return SecureStore.getItemAsync(key);
+}
+
+async function setItem(key: string, value: string): Promise<void> {
+  if (Platform.OS === 'web') {
+    memory.set(key, value);
+    return;
+  }
+  await SecureStore.setItemAsync(key, value);
+}
+
+type ProfilePatch = Partial<Pick<CitizenProfile, 'name' | 'phone' | 'location' | 'avatarUri'>>;
+
+function persistProfile(profile: CitizenProfile): void {
+  const payload: ProfilePatch = {
+    name: profile.name,
+    phone: profile.phone,
+    location: profile.location,
+    avatarUri: profile.avatarUri,
+  };
+  setItem(PROFILE_KEY, JSON.stringify(payload)).catch(() => {});
+}
 
 interface CitizenState {
   profile: CitizenProfile;
@@ -40,6 +71,10 @@ interface CitizenState {
   setScanPlantType: (v: PlantGroup) => void;
   setPendingScan: (v: CitizenState['pendingScan']) => void;
   setPickedPhotoUri: (v: string | null) => void;
+  /** Cập nhật hồ sơ (name/phone/location/avatarUri) + persist qua restart */
+  updateProfile: (patch: ProfilePatch) => void;
+  /** Nạp hồ sơ đã lưu từ SecureStore (gọi lúc boot) */
+  hydrateProfile: () => Promise<void>;
   addXp: (amount: number) => void;
   addObservation: (obs: Observation) => void;
   addJournalEntry: (entry: JournalEntry) => void;
@@ -80,6 +115,22 @@ export const useCitizenStore = create<CitizenState>((set) => ({
   setScanPlantType: (v) => set({ scanPlantType: v }),
   setPendingScan: (v) => set({ pendingScan: v }),
   setPickedPhotoUri: (v) => set({ pickedPhotoUri: v }),
+  updateProfile: (patch) =>
+    set((s) => {
+      const profile = { ...s.profile, ...patch };
+      persistProfile(profile);
+      return { profile };
+    }),
+  hydrateProfile: async () => {
+    const raw = await getItem(PROFILE_KEY);
+    if (!raw) return;
+    try {
+      const saved = JSON.parse(raw) as ProfilePatch;
+      set((s) => ({ profile: { ...s.profile, ...saved } }));
+    } catch {
+      // bỏ qua dữ liệu hỏng
+    }
+  },
   addXp: (amount) =>
     set((s) => {
       let xp = s.profile.xp + amount;

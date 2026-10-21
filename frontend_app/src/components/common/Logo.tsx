@@ -1,7 +1,8 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { colors } from '../../theme/colors';
+import { useTheme } from '../../theme/useTheme';
 import { spacing } from '../../theme/layout';
 
 interface LogoProps {
@@ -10,24 +11,9 @@ interface LogoProps {
   uppercase?: boolean;
 }
 
-export function Logo({ color = colors.primary, size = 16, uppercase = true }: LogoProps) {
-  return (
-    <View style={styles.row}>
-      <MaterialCommunityIcons name="leaf" size={size + 2} color={color} style={styles.icon} />
-      <Text
-        style={[
-          styles.text,
-          { color, fontSize: size },
-          uppercase ? styles.uppercase : styles.normalcase,
-        ]}
-      >
-        Wildnote
-      </Text>
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
+export function Logo({ color, size = 16, uppercase = true }: LogoProps) {
+  const colors = useTheme().colors;
+  const styles = useMemo(() => StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -45,4 +31,20 @@ const styles = StyleSheet.create({
   normalcase: {
     textTransform: 'none',
   },
-});
+}), [colors]);
+  const resolvedColor = color ?? colors.primary;
+  return (
+    <View style={styles.row}>
+      <MaterialCommunityIcons name="leaf" size={size + 2} color={resolvedColor} style={styles.icon} />
+      <Text
+        style={[
+          styles.text,
+          { color: resolvedColor, fontSize: size },
+          uppercase ? styles.uppercase : styles.normalcase,
+        ]}
+      >
+        Wildnote
+      </Text>
+    </View>
+  );
+}

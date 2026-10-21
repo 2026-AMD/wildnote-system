@@ -1,7 +1,7 @@
 // SubmitSpecies — gửi loài mới, khớp thiết kế
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
 import * as ImagePicker from 'expo-image-picker';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   Alert,
   Image,
@@ -19,7 +19,7 @@ import { Button } from '../../components/common/Button';
 import { InputField } from '../../components/common/InputField';
 import { ProfileStackScreenProps } from '../../navigation/types';
 import { useCitizenStore } from '../../store/citizenStore';
-import { colors } from '../../theme/colors';
+import { useTheme } from '../../theme/useTheme';
 import { radius, spacing } from '../../theme/layout';
 import { fontFamilies } from '../../theme/typography';
 import { formatLongDate } from '../../utils/dates';
@@ -41,6 +41,134 @@ export default function SubmitSpecies({
   const [location, setLocation] = useState('');
   const [permission, requestPermission] = ImagePicker.useMediaLibraryPermissions();
   const [photoUri, setPhotoUri] = useState<string | null>(null);
+
+  const colors = useTheme().colors;
+  const styles = useMemo(
+    () =>
+      StyleSheet.create({
+        photoCard: {
+          backgroundColor: colors.surface,
+          borderWidth: 1.5,
+          borderStyle: 'dashed',
+          borderColor: colors.primary,
+          borderRadius: radius.xl,
+          paddingVertical: spacing.xl,
+          alignItems: 'center',
+          marginTop: spacing.sm,
+          marginBottom: spacing.lg,
+        },
+        pressed: {
+          opacity: 0.7,
+        },
+        photoIcons: {
+          marginBottom: spacing.sm,
+        },
+        plusBadge: {
+          position: 'absolute',
+          right: -14,
+          bottom: -6,
+          width: 20,
+          height: 20,
+          borderRadius: 10,
+          backgroundColor: colors.lime,
+          alignItems: 'center',
+          justifyContent: 'center',
+        },
+        plusText: {
+          color: '#FFFFFF',
+          fontSize: 14,
+          fontWeight: '700',
+          lineHeight: 17,
+        },
+        photoTitle: {
+          fontFamily: fontFamilies.bodySemi,
+          fontSize: 15,
+          color: colors.textPrimary,
+        },
+        photoSub: {
+          fontFamily: fontFamilies.body,
+          fontSize: 11,
+          color: colors.textMuted,
+          marginTop: 2,
+        },
+        requiredTag: {
+          position: 'absolute',
+          top: spacing.sm,
+          right: spacing.sm,
+          backgroundColor: colors.accentSoft,
+          borderRadius: radius.pill,
+          paddingHorizontal: spacing.sm,
+          paddingVertical: 3,
+        },
+        requiredText: {
+          fontFamily: fontFamilies.bodySemi,
+          fontSize: 10,
+          color: colors.primary,
+        },
+        pickedRow: {
+          flexDirection: 'row',
+          alignItems: 'center',
+          gap: spacing.md,
+        },
+        pickedThumb: {
+          width: 52,
+          height: 52,
+          borderRadius: radius.md,
+          backgroundColor: colors.skeleton,
+        },
+        pickedName: {
+          fontFamily: fontFamilies.bodySemi,
+          fontSize: 14,
+          color: colors.textPrimary,
+        },
+        pickedHint: {
+          fontFamily: fontFamilies.body,
+          fontSize: 11,
+          color: colors.textMuted,
+        },
+        label: {
+          fontFamily: fontFamilies.bodyMedium,
+          fontSize: 13,
+          color: colors.textPrimary,
+          marginBottom: spacing.sm,
+          marginTop: spacing.sm,
+        },
+        select: {
+          flexDirection: 'row',
+          alignItems: 'center',
+          gap: spacing.sm,
+          backgroundColor: colors.surface,
+          borderWidth: 1,
+          borderColor: colors.border,
+          borderRadius: radius.lg,
+          height: 52,
+          paddingHorizontal: spacing.lg,
+          marginBottom: spacing.lg,
+        },
+        selectText: {
+          flex: 1,
+          fontFamily: fontFamilies.body,
+          fontSize: 14,
+          color: colors.textMuted,
+        },
+        submit: {
+          marginTop: spacing.md,
+        },
+        tipRow: {
+          flexDirection: 'row',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: 6,
+          marginTop: spacing.md,
+        },
+        tip: {
+          fontFamily: fontFamilies.body,
+          fontSize: 12,
+          color: colors.textMuted,
+        },
+      }),
+    [colors],
+  );
 
   const pickImage = async () => {
     if (!permission?.granted) {
@@ -146,126 +274,3 @@ export default function SubmitSpecies({
     </AppScreen>
   );
 }
-
-const styles = StyleSheet.create({
-  photoCard: {
-    backgroundColor: colors.surface,
-    borderWidth: 1.5,
-    borderStyle: 'dashed',
-    borderColor: colors.primary,
-    borderRadius: radius.xl,
-    paddingVertical: spacing.xl,
-    alignItems: 'center',
-    marginTop: spacing.sm,
-    marginBottom: spacing.lg,
-  },
-  pressed: {
-    opacity: 0.7,
-  },
-  photoIcons: {
-    marginBottom: spacing.sm,
-  },
-  plusBadge: {
-    position: 'absolute',
-    right: -14,
-    bottom: -6,
-    width: 20,
-    height: 20,
-    borderRadius: 10,
-    backgroundColor: colors.lime,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  plusText: {
-    color: '#FFFFFF',
-    fontSize: 14,
-    fontWeight: '700',
-    lineHeight: 17,
-  },
-  photoTitle: {
-    fontFamily: fontFamilies.bodySemi,
-    fontSize: 15,
-    color: colors.textPrimary,
-  },
-  photoSub: {
-    fontFamily: fontFamilies.body,
-    fontSize: 11,
-    color: colors.textMuted,
-    marginTop: 2,
-  },
-  requiredTag: {
-    position: 'absolute',
-    top: spacing.sm,
-    right: spacing.sm,
-    backgroundColor: colors.accentSoft,
-    borderRadius: radius.pill,
-    paddingHorizontal: spacing.sm,
-    paddingVertical: 3,
-  },
-  requiredText: {
-    fontFamily: fontFamilies.bodySemi,
-    fontSize: 10,
-    color: colors.primary,
-  },
-  pickedRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.md,
-  },
-  pickedThumb: {
-    width: 52,
-    height: 52,
-    borderRadius: radius.md,
-    backgroundColor: colors.skeleton,
-  },
-  pickedName: {
-    fontFamily: fontFamilies.bodySemi,
-    fontSize: 14,
-    color: colors.textPrimary,
-  },
-  pickedHint: {
-    fontFamily: fontFamilies.body,
-    fontSize: 11,
-    color: colors.textMuted,
-  },
-  label: {
-    fontFamily: fontFamilies.bodyMedium,
-    fontSize: 13,
-    color: colors.textPrimary,
-    marginBottom: spacing.sm,
-    marginTop: spacing.sm,
-  },
-  select: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.sm,
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: radius.lg,
-    height: 52,
-    paddingHorizontal: spacing.lg,
-    marginBottom: spacing.lg,
-  },
-  selectText: {
-    flex: 1,
-    fontFamily: fontFamilies.body,
-    fontSize: 14,
-    color: colors.textMuted,
-  },
-  submit: {
-    marginTop: spacing.md,
-  },
-  tipRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 6,
-    marginTop: spacing.md,
-  },
-  tip: {
-    fontFamily: fontFamilies.body,
-    fontSize: 12,
-    color: colors.textMuted,
-  },
-});

@@ -12,7 +12,7 @@ import { ListRowCard } from '../../components/app/ListRowCard';
 import { SectionTitle } from '../../components/app/SectionTitle';
 import { JournalStackScreenProps } from '../../navigation/types';
 import { useCitizenStore } from '../../store/citizenStore';
-import { colors } from '../../theme/colors';
+import { useTheme } from '../../theme/useTheme';
 import { radius, shadows, spacing } from '../../theme/layout';
 import { fontFamilies } from '../../theme/typography';
 import {
@@ -44,6 +44,76 @@ function CalendarGrid({
   obsDayKeys,
   onSelectDay,
 }: CalendarGridProps) {
+  const colors = useTheme().colors;
+  const styles = useMemo(
+    () =>
+      StyleSheet.create({
+        calendarCard: {
+          backgroundColor: colors.surface,
+          borderRadius: radius.xl,
+          borderWidth: 1,
+          borderColor: colors.border,
+          padding: spacing.md,
+          ...shadows.card,
+        },
+        weekRow: {
+          flexDirection: 'row',
+          marginBottom: spacing.xs,
+        },
+        weekday: {
+          flex: 1,
+          textAlign: 'center',
+          fontFamily: fontFamilies.bodySemi,
+          fontSize: 12,
+          color: colors.textMuted,
+        },
+        dayRow: {
+          flexDirection: 'row',
+        },
+        dayCell: {
+          flex: 1,
+          alignItems: 'center',
+        },
+        dayCircle: {
+          width: 34,
+          height: 34,
+          borderRadius: 17,
+          alignItems: 'center',
+          justifyContent: 'center',
+        },
+        dayToday: {
+          borderWidth: 1.5,
+          borderColor: colors.primary,
+        },
+        daySelected: {
+          backgroundColor: colors.primary,
+        },
+        dayText: {
+          fontFamily: fontFamilies.bodyMedium,
+          fontSize: 13,
+          color: colors.textPrimary,
+        },
+        dayTextToday: {
+          color: colors.primary,
+        },
+        dayTextSelected: {
+          color: '#FFFFFF',
+        },
+        obsDot: {
+          width: 4,
+          height: 4,
+          borderRadius: 2,
+          backgroundColor: colors.lime,
+          marginTop: 2,
+        },
+        dotSpace: {
+          height: 4,
+          marginTop: 2,
+        },
+      }),
+    [colors],
+  );
+
   const cells: (number | null)[] = [
     ...Array(mondayOffset(year, month)).fill(null),
     ...Array.from({ length: daysInMonth(year, month) }, (_, i) => i + 1),
@@ -136,6 +206,52 @@ export default function FieldJournal({
         return d != null && isSameDay(d, selected);
       }),
     [journal, selected],
+  );
+
+  const colors = useTheme().colors;
+  const styles = useMemo(
+    () =>
+      StyleSheet.create({
+        monthRow: {
+          flexDirection: 'row',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          marginTop: spacing.sm,
+          marginBottom: spacing.md,
+        },
+        month: {
+          fontFamily: fontFamilies.heading,
+          fontSize: 24,
+          color: colors.textPrimary,
+        },
+        monthArrows: {
+          flexDirection: 'row',
+          alignItems: 'center',
+          gap: spacing.lg,
+        },
+        todayPill: {
+          backgroundColor: colors.accentSoft,
+          borderRadius: radius.pill,
+          paddingHorizontal: spacing.md,
+          paddingVertical: 4,
+        },
+        todayPillText: {
+          fontFamily: fontFamilies.bodySemi,
+          fontSize: 12,
+          color: colors.primary,
+        },
+        pressed: {
+          opacity: 0.7,
+        },
+        section: {
+          marginTop: spacing.xl,
+          marginBottom: spacing.md,
+        },
+        list: {
+          gap: spacing.md,
+        },
+      }),
+    [colors],
   );
 
   const selectedIsToday = isSameDay(selected, today);
@@ -236,106 +352,3 @@ export default function FieldJournal({
     </AppScreen>
   );
 }
-
-const styles = StyleSheet.create({
-  monthRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    marginTop: spacing.sm,
-    marginBottom: spacing.md,
-  },
-  month: {
-    fontFamily: fontFamilies.heading,
-    fontSize: 24,
-    color: colors.textPrimary,
-  },
-  monthArrows: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.lg,
-  },
-  todayPill: {
-    backgroundColor: colors.accentSoft,
-    borderRadius: radius.pill,
-    paddingHorizontal: spacing.md,
-    paddingVertical: 4,
-  },
-  todayPillText: {
-    fontFamily: fontFamilies.bodySemi,
-    fontSize: 12,
-    color: colors.primary,
-  },
-  pressed: {
-    opacity: 0.7,
-  },
-  calendarCard: {
-    backgroundColor: colors.surface,
-    borderRadius: radius.xl,
-    borderWidth: 1,
-    borderColor: colors.border,
-    padding: spacing.md,
-    ...shadows.card,
-  },
-  weekRow: {
-    flexDirection: 'row',
-    marginBottom: spacing.xs,
-  },
-  weekday: {
-    flex: 1,
-    textAlign: 'center',
-    fontFamily: fontFamilies.bodySemi,
-    fontSize: 12,
-    color: colors.textMuted,
-  },
-  dayRow: {
-    flexDirection: 'row',
-  },
-  dayCell: {
-    flex: 1,
-    alignItems: 'center',
-  },
-  dayCircle: {
-    width: 34,
-    height: 34,
-    borderRadius: 17,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  dayToday: {
-    borderWidth: 1.5,
-    borderColor: colors.primary,
-  },
-  daySelected: {
-    backgroundColor: colors.primary,
-  },
-  dayText: {
-    fontFamily: fontFamilies.bodyMedium,
-    fontSize: 13,
-    color: colors.textPrimary,
-  },
-  dayTextToday: {
-    color: colors.primary,
-  },
-  dayTextSelected: {
-    color: '#FFFFFF',
-  },
-  obsDot: {
-    width: 4,
-    height: 4,
-    borderRadius: 2,
-    backgroundColor: colors.lime,
-    marginTop: 2,
-  },
-  dotSpace: {
-    height: 4,
-    marginTop: 2,
-  },
-  section: {
-    marginTop: spacing.xl,
-    marginBottom: spacing.md,
-  },
-  list: {
-    gap: spacing.md,
-  },
-});

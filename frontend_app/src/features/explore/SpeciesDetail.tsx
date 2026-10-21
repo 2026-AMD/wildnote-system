@@ -1,4 +1,5 @@
 // SpeciesDetail — chi tiết loài (Overview/Color/Warning/Location), khớp thiết kế
+import { useMemo } from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
 
 import { getSpeciesById } from '../../api/mock/mockData';
@@ -7,7 +8,7 @@ import { SectionTitle } from '../../components/app/SectionTitle';
 import { Button } from '../../components/common/Button';
 import { ExploreStackScreenProps } from '../../navigation/types';
 import { useCitizenStore } from '../../store/citizenStore';
-import { colors } from '../../theme/colors';
+import { useTheme } from '../../theme/useTheme';
 import { radius, spacing } from '../../theme/layout';
 import { fontFamilies, typography } from '../../theme/typography';
 import { formatObservationDate } from '../../utils/dates';
@@ -18,6 +19,51 @@ export default function SpeciesDetail({
 }: ExploreStackScreenProps<'SpeciesDetail'>) {
   const species = getSpeciesById(route.params?.speciesId ?? 'sunflower');
   const addJournalEntry = useCitizenStore((s) => s.addJournalEntry);
+
+  const colors = useTheme().colors;
+  const styles = useMemo(() => StyleSheet.create({
+    heroWrap: {
+      marginTop: spacing.sm,
+      borderRadius: radius.xl,
+      overflow: 'hidden',
+      backgroundColor: colors.skeleton,
+      height: 210,
+    },
+    hero: {
+      width: '100%',
+      height: '100%',
+    },
+    heroName: {
+      marginTop: spacing.lg,
+      fontFamily: fontFamilies.heading,
+      fontSize: 30,
+      color: colors.textPrimary,
+    },
+    scientific: {
+      marginTop: 2,
+      fontFamily: fontFamilies.body,
+      fontSize: 13,
+      color: colors.textSecondary,
+    },
+    label: {
+      marginTop: spacing.xl,
+      marginBottom: spacing.sm,
+    },
+    swatches: {
+      flexDirection: 'row',
+      gap: spacing.sm,
+    },
+    swatch: {
+      width: 28,
+      height: 28,
+      borderRadius: 14,
+      borderWidth: 1,
+      borderColor: 'rgba(0,0,0,0.06)',
+    },
+    addBtn: {
+      marginTop: spacing.xxl,
+    },
+  }), [colors]);
 
   const addToJournal = () => {
     const now = new Date();
@@ -82,47 +128,3 @@ export default function SpeciesDetail({
     </AppScreen>
   );
 }
-
-const styles = StyleSheet.create({
-  heroWrap: {
-    marginTop: spacing.sm,
-    borderRadius: radius.xl,
-    overflow: 'hidden',
-    backgroundColor: colors.skeleton,
-    height: 210,
-  },
-  hero: {
-    width: '100%',
-    height: '100%',
-  },
-  heroName: {
-    marginTop: spacing.lg,
-    fontFamily: fontFamilies.heading,
-    fontSize: 30,
-    color: colors.textPrimary,
-  },
-  scientific: {
-    marginTop: 2,
-    fontFamily: fontFamilies.body,
-    fontSize: 13,
-    color: colors.textSecondary,
-  },
-  label: {
-    marginTop: spacing.xl,
-    marginBottom: spacing.sm,
-  },
-  swatches: {
-    flexDirection: 'row',
-    gap: spacing.sm,
-  },
-  swatch: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-    borderWidth: 1,
-    borderColor: 'rgba(0,0,0,0.06)',
-  },
-  addBtn: {
-    marginTop: spacing.xxl,
-  },
-});

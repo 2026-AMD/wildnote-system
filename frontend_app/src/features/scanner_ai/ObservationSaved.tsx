@@ -1,6 +1,6 @@
 // ObservationSaved — +XP + badge sau khi lưu quan sát, khớp thiết kế
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 
@@ -9,7 +9,7 @@ import { ProgressBar } from '../../components/app/ProgressBar';
 import { Button } from '../../components/common/Button';
 import { ScanStackScreenProps } from '../../navigation/types';
 import { useCitizenStore } from '../../store/citizenStore';
-import { colors } from '../../theme/colors';
+import { useTheme } from '../../theme/useTheme';
 import { radius, shadows, spacing } from '../../theme/layout';
 import { fontFamilies, typography } from '../../theme/typography';
 
@@ -25,6 +25,103 @@ export default function ObservationSaved({
     rewarded.current = true;
     addXp(50);
   }, [addXp]);
+
+  const colors = useTheme().colors;
+  const styles = useMemo(
+    () =>
+      StyleSheet.create({
+        body: {
+          alignItems: 'center',
+          paddingTop: spacing.xxl,
+        },
+        iconCircle: {
+          width: 92,
+          height: 92,
+          borderRadius: 46,
+          backgroundColor: colors.primaryLight,
+          alignItems: 'center',
+          justifyContent: 'center',
+          marginBottom: spacing.xl,
+        },
+        center: {
+          textAlign: 'center',
+        },
+        xpPill: {
+          flexDirection: 'row',
+          alignItems: 'center',
+          gap: 6,
+          marginTop: spacing.lg,
+          backgroundColor: colors.accentSoft,
+          borderRadius: radius.pill,
+          paddingHorizontal: spacing.lg,
+          paddingVertical: spacing.sm,
+        },
+        xpText: {
+          fontFamily: fontFamilies.bodySemi,
+          fontSize: 13,
+          color: colors.primary,
+        },
+        sub: {
+          marginTop: spacing.md,
+          marginBottom: spacing.xxl,
+        },
+        levelRow: {
+          flexDirection: 'row',
+          justifyContent: 'space-between',
+          width: '100%',
+          marginBottom: spacing.sm,
+        },
+        levelLabel: {
+          fontFamily: fontFamilies.bodySemi,
+          fontSize: 13,
+          color: colors.textPrimary,
+        },
+        levelXp: {
+          fontFamily: fontFamilies.body,
+          fontSize: 13,
+          color: colors.textMuted,
+        },
+        badge: {
+          flexDirection: 'row',
+          alignItems: 'center',
+          gap: spacing.md,
+          width: '100%',
+          backgroundColor: colors.accentSoft,
+          borderRadius: radius.xl,
+          padding: spacing.lg,
+          marginTop: spacing.xxl,
+          ...shadows.card,
+        },
+        badgeIcon: {
+          width: 44,
+          height: 44,
+          borderRadius: 22,
+          backgroundColor: '#FFFFFF',
+          alignItems: 'center',
+          justifyContent: 'center',
+        },
+        badgeTexts: {
+          flex: 1,
+        },
+        badgeCaps: {
+          fontFamily: fontFamilies.bodySemi,
+          fontSize: 10,
+          letterSpacing: 1,
+          color: colors.textSecondary,
+        },
+        badgeName: {
+          marginTop: 2,
+          fontFamily: fontFamilies.headingSemi,
+          fontSize: 20,
+          color: colors.textPrimary,
+        },
+        btn: {
+          width: '100%',
+          marginTop: spacing.lg,
+        },
+      }),
+    [colors],
+  );
 
   return (
     <AppScreen title="Observation" showBack={false} centerContent>
@@ -88,95 +185,3 @@ export default function ObservationSaved({
     </AppScreen>
   );
 }
-
-const styles = StyleSheet.create({
-  body: {
-    alignItems: 'center',
-    paddingTop: spacing.xxl,
-  },
-  iconCircle: {
-    width: 92,
-    height: 92,
-    borderRadius: 46,
-    backgroundColor: colors.primaryLight,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: spacing.xl,
-  },
-  center: {
-    textAlign: 'center',
-  },
-  xpPill: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    marginTop: spacing.lg,
-    backgroundColor: colors.accentSoft,
-    borderRadius: radius.pill,
-    paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.sm,
-  },
-  xpText: {
-    fontFamily: fontFamilies.bodySemi,
-    fontSize: 13,
-    color: colors.primary,
-  },
-  sub: {
-    marginTop: spacing.md,
-    marginBottom: spacing.xxl,
-  },
-  levelRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    width: '100%',
-    marginBottom: spacing.sm,
-  },
-  levelLabel: {
-    fontFamily: fontFamilies.bodySemi,
-    fontSize: 13,
-    color: colors.textPrimary,
-  },
-  levelXp: {
-    fontFamily: fontFamilies.body,
-    fontSize: 13,
-    color: colors.textMuted,
-  },
-  badge: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.md,
-    width: '100%',
-    backgroundColor: colors.accentSoft,
-    borderRadius: radius.xl,
-    padding: spacing.lg,
-    marginTop: spacing.xxl,
-    ...shadows.card,
-  },
-  badgeIcon: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: '#FFFFFF',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  badgeTexts: {
-    flex: 1,
-  },
-  badgeCaps: {
-    fontFamily: fontFamilies.bodySemi,
-    fontSize: 10,
-    letterSpacing: 1,
-    color: colors.textSecondary,
-  },
-  badgeName: {
-    marginTop: 2,
-    fontFamily: fontFamilies.headingSemi,
-    fontSize: 20,
-    color: colors.textPrimary,
-  },
-  btn: {
-    width: '100%',
-    marginTop: spacing.lg,
-  },
-});

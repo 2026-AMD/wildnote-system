@@ -1,5 +1,5 @@
 // Challenges — thử thách, khớp thiết kế
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { fetchChallenges } from '../../api/mock/mockApi';
@@ -8,7 +8,7 @@ import { EmptyState } from '../../components/app/EmptyState';
 import { ErrorState } from '../../components/app/ErrorState';
 import { PillTabs } from '../../components/app/PillTabs';
 import { ProgressBar } from '../../components/app/ProgressBar';
-import { colors } from '../../theme/colors';
+import { useTheme } from '../../theme/useTheme';
 import { radius, shadows, spacing } from '../../theme/layout';
 import { fontFamilies } from '../../theme/typography';
 import { Challenge } from '../../types/app';
@@ -44,6 +44,93 @@ export default function Challenges() {
       alive = false;
     };
   }, [retryTick]);
+
+  const colors = useTheme().colors;
+  const styles = useMemo(() => StyleSheet.create({
+    list: {
+      gap: spacing.md,
+      marginTop: spacing.md,
+    },
+    card: {
+      flexDirection: 'row',
+      gap: spacing.md,
+      backgroundColor: colors.surface,
+      borderRadius: radius.xl,
+      borderWidth: 1,
+      borderColor: colors.border,
+      padding: spacing.md,
+      ...shadows.card,
+    },
+    thumb: {
+      width: 84,
+      height: 104,
+      borderRadius: radius.lg,
+      backgroundColor: colors.skeleton,
+    },
+    body: {
+      flex: 1,
+      gap: 3,
+    },
+    headRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: spacing.sm,
+    },
+    title: {
+      flex: 1,
+      fontFamily: fontFamilies.headingSemi,
+      fontSize: 16,
+      color: colors.textPrimary,
+    },
+    xp: {
+      fontFamily: fontFamilies.bodySemi,
+      fontSize: 13,
+      color: colors.lime,
+    },
+    subtitle: {
+      fontFamily: fontFamilies.body,
+      fontSize: 12,
+      color: colors.textSecondary,
+    },
+    daysLeft: {
+      fontFamily: fontFamilies.bodyMedium,
+      fontSize: 11,
+      color: colors.textMuted,
+      marginBottom: 2,
+    },
+    cardFooter: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      marginTop: spacing.sm,
+    },
+    progressText: {
+      fontFamily: fontFamilies.bodyMedium,
+      fontSize: 12,
+      color: colors.textSecondary,
+    },
+    joinPill: {
+      backgroundColor: colors.primary,
+      borderRadius: radius.pill,
+      paddingHorizontal: spacing.lg,
+      paddingVertical: 6,
+    },
+    joinedPill: {
+      backgroundColor: colors.primaryLight,
+    },
+    pressed: {
+      opacity: 0.7,
+    },
+    joinText: {
+      fontFamily: fontFamilies.bodySemi,
+      fontSize: 12,
+      color: '#FFFFFF',
+    },
+    joinedText: {
+      color: colors.primary,
+    },
+  }), [colors]);
 
   const list = (all ?? []).filter(
     (c) => c.period === tab || (tab === 'completed' && c.period === 'past' && c.progress >= c.total),
@@ -110,89 +197,3 @@ export default function Challenges() {
     </AppScreen>
   );
 }
-
-const styles = StyleSheet.create({
-  list: {
-    gap: spacing.md,
-    marginTop: spacing.md,
-  },
-  card: {
-    flexDirection: 'row',
-    gap: spacing.md,
-    backgroundColor: colors.surface,
-    borderRadius: radius.xl,
-    borderWidth: 1,
-    borderColor: colors.border,
-    padding: spacing.md,
-    ...shadows.card,
-  },
-  thumb: {
-    width: 84,
-    height: 104,
-    borderRadius: radius.lg,
-    backgroundColor: colors.skeleton,
-  },
-  body: {
-    flex: 1,
-    gap: 3,
-  },
-  headRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: spacing.sm,
-  },
-  title: {
-    flex: 1,
-    fontFamily: fontFamilies.headingSemi,
-    fontSize: 16,
-    color: colors.textPrimary,
-  },
-  xp: {
-    fontFamily: fontFamilies.bodySemi,
-    fontSize: 13,
-    color: colors.lime,
-  },
-  subtitle: {
-    fontFamily: fontFamilies.body,
-    fontSize: 12,
-    color: colors.textSecondary,
-  },
-  daysLeft: {
-    fontFamily: fontFamilies.bodyMedium,
-    fontSize: 11,
-    color: colors.textMuted,
-    marginBottom: 2,
-  },
-  cardFooter: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    marginTop: spacing.sm,
-  },
-  progressText: {
-    fontFamily: fontFamilies.bodyMedium,
-    fontSize: 12,
-    color: colors.textSecondary,
-  },
-  joinPill: {
-    backgroundColor: colors.primary,
-    borderRadius: radius.pill,
-    paddingHorizontal: spacing.lg,
-    paddingVertical: 6,
-  },
-  joinedPill: {
-    backgroundColor: colors.primaryLight,
-  },
-  pressed: {
-    opacity: 0.7,
-  },
-  joinText: {
-    fontFamily: fontFamilies.bodySemi,
-    fontSize: 12,
-    color: '#FFFFFF',
-  },
-  joinedText: {
-    color: colors.primary,
-  },
-});

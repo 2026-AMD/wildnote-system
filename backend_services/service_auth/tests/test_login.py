@@ -36,6 +36,30 @@ def test_community_admin_login_success(client, community_admin):
     assert body["user_id"] == str(community_admin.id)
 
 
+# Đăng nhập qua OAuth2 form (Swagger UI của origin/main) vẫn hoạt động
+# POST /auth/login nhận cả application/x-www-form-urlencoded
+def test_login_with_oauth2_form(client, science_admin):
+    resp = client.post(
+        "/auth/login",
+        data={
+            "username": "science@wildnote.test",
+            "password": "Correct-Horse-123!",
+        },
+    )
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["token_type"] == "bearer"
+    assert body["roles"] == ["science_moderator"]
+
+
+def test_login_with_oauth2_form_wrong_password(client, science_admin):
+    resp = client.post(
+        "/auth/login",
+        data={"username": "science@wildnote.test", "password": "sai-mat-khau"},
+    )
+    assert resp.status_code == 401
+
+
 # 3. Sai mật khẩu
 def test_wrong_password(client, science_admin):
     resp = login(client, "science@wildnote.test", "sai-mat-khau-123")

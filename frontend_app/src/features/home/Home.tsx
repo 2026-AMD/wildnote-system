@@ -1,5 +1,6 @@
 // Home — màn hình chính citizen, khớp thiết kế (greeting, search, hero, tiles, categories, highlights)
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
+import { useMemo } from 'react';
 import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { getSpeciesById, highlights, speciesImages } from '../../api/mock/mockData';
@@ -8,7 +9,7 @@ import { SearchBar } from '../../components/app/SearchBar';
 import { SectionTitle } from '../../components/app/SectionTitle';
 import { HomeStackScreenProps } from '../../navigation/types';
 import { useCitizenStore } from '../../store/citizenStore';
-import { colors } from '../../theme/colors';
+import { useTheme } from '../../theme/useTheme';
 import { radius, shadows, spacing } from '../../theme/layout';
 import { fontFamilies, typography } from '../../theme/typography';
 
@@ -43,17 +44,168 @@ const CATEGORIES = [
   { key: 'trees' as const, label: 'Trees', icon: 'tree' as const },
   { key: 'flowers' as const, label: 'Flowers', icon: 'flower' as const },
   { key: 'herbs' as const, label: 'Herbs', icon: 'sprout' as const },
+  { key: 'animal' as const, label: 'Animals', icon: 'dog' as const },
 ];
 
 export default function Home({ navigation }: HomeStackScreenProps<'HomeMain'>) {
   const profile = useCitizenStore((s) => s.profile);
   const setScanPlantType = useCitizenStore((s) => s.setScanPlantType);
 
+  const colors = useTheme().colors;
+  const styles = useMemo(() => StyleSheet.create({
+    greetRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.md,
+      marginTop: spacing.sm,
+    },
+    logoCircle: {
+      width: 46,
+      height: 46,
+      borderRadius: 23,
+      backgroundColor: colors.primaryLight,
+      alignItems: 'center',
+      justifyContent: 'center',
+      overflow: 'hidden',
+    },
+    logoAvatar: {
+      width: 46,
+      height: 46,
+      borderRadius: 23,
+      backgroundColor: colors.skeleton,
+    },
+    greetTexts: {
+      flex: 1,
+    },
+    greetName: {
+      fontFamily: fontFamilies.heading,
+      fontSize: 24,
+      color: colors.textPrimary,
+    },
+    focusBtn: {
+      width: 38,
+      height: 38,
+      borderRadius: 19,
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: colors.accentSoft,
+    },
+    pressed: {
+      opacity: 0.7,
+    },
+    tagline: {
+      marginTop: spacing.sm,
+      marginBottom: spacing.md,
+    },
+    heroWrap: {
+      marginTop: spacing.lg,
+      borderRadius: radius.xl,
+      overflow: 'hidden',
+      ...shadows.card,
+    },
+    hero: {
+      width: '100%',
+      aspectRatio: 380 / 138,
+      backgroundColor: colors.skeleton,
+    },
+    tiles: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: spacing.md,
+      marginTop: spacing.lg,
+    },
+    tile: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      width: '47.5%',
+      backgroundColor: colors.surface,
+      borderRadius: radius.lg,
+      borderWidth: 1,
+      borderColor: colors.border,
+      padding: spacing.md,
+      gap: spacing.sm,
+      ...shadows.card,
+    },
+    tileIcon: {
+      width: 36,
+      height: 36,
+      borderRadius: 18,
+      backgroundColor: colors.accentSoft,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    tileTexts: {
+      flex: 1,
+    },
+    tileTitle: {
+      fontFamily: fontFamilies.bodySemi,
+      fontSize: 14,
+      color: colors.textPrimary,
+    },
+    tileSub: {
+      fontFamily: fontFamilies.body,
+      fontSize: 10,
+      color: colors.textMuted,
+    },
+    section: {
+      marginTop: spacing.xl,
+      marginBottom: spacing.md,
+    },
+    categories: {
+      flexDirection: 'row',
+      gap: spacing.md,
+    },
+    category: {
+      flex: 1,
+      height: 80,
+      borderRadius: radius.lg,
+      backgroundColor: colors.accentSoft,
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: 6,
+    },
+    categoryLabel: {
+      fontFamily: fontFamilies.bodyMedium,
+      fontSize: 12,
+      color: colors.textPrimary,
+    },
+    highlightsRow: {
+      gap: spacing.md,
+      paddingVertical: spacing.xs,
+      paddingRight: spacing.xl,
+    },
+    highlight: {
+      width: 140,
+    },
+    highlightImage: {
+      width: 140,
+      height: 80,
+      borderRadius: radius.md,
+      backgroundColor: colors.skeleton,
+    },
+    highlightName: {
+      marginTop: spacing.sm,
+      fontFamily: fontFamilies.headingSemi,
+      fontSize: 14,
+      color: colors.primary,
+    },
+    highlightTag: {
+      marginTop: 2,
+      fontFamily: fontFamilies.body,
+      fontSize: 11,
+      color: colors.textMuted,
+    },
+  }), [colors]);
+
   return (
     <AppScreen showBack={false} showBell={false}>
       <View style={styles.greetRow}>
         <View style={styles.logoCircle}>
-          <MaterialCommunityIcons name="sprout" size={24} color={colors.primary} />
+          <Image
+            source={profile.avatarUri ? { uri: profile.avatarUri } : profile.avatar}
+            style={styles.logoAvatar}
+            resizeMode="cover"
+          />
         </View>
         <View style={styles.greetTexts}>
           <Text style={typography.caption}>Good morning,</Text>
@@ -116,7 +268,7 @@ export default function Home({ navigation }: HomeStackScreenProps<'HomeMain'>) {
           <Pressable
             key={cat.key}
             onPress={() => {
-              setScanPlantType(cat.key);
+              setScanPlantType(cat.key as never);
               navigation.navigate('Explore', {} as never);
             }}
             style={({ pressed }) => [styles.category, pressed && styles.pressed]}
@@ -159,141 +311,3 @@ export default function Home({ navigation }: HomeStackScreenProps<'HomeMain'>) {
     </AppScreen>
   );
 }
-
-const styles = StyleSheet.create({
-  greetRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.md,
-    marginTop: spacing.sm,
-  },
-  logoCircle: {
-    width: 46,
-    height: 46,
-    borderRadius: 23,
-    backgroundColor: colors.primaryLight,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  greetTexts: {
-    flex: 1,
-  },
-  greetName: {
-    fontFamily: fontFamilies.heading,
-    fontSize: 24,
-    color: colors.textPrimary,
-  },
-  focusBtn: {
-    width: 38,
-    height: 38,
-    borderRadius: 19,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: colors.accentSoft,
-  },
-  pressed: {
-    opacity: 0.7,
-  },
-  tagline: {
-    marginTop: spacing.sm,
-    marginBottom: spacing.md,
-  },
-  heroWrap: {
-    marginTop: spacing.lg,
-    borderRadius: radius.xl,
-    overflow: 'hidden',
-    ...shadows.card,
-  },
-  hero: {
-    width: '100%',
-    aspectRatio: 380 / 138,
-    backgroundColor: colors.skeleton,
-  },
-  tiles: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: spacing.md,
-    marginTop: spacing.lg,
-  },
-  tile: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    width: '47.5%',
-    backgroundColor: colors.surface,
-    borderRadius: radius.lg,
-    borderWidth: 1,
-    borderColor: colors.border,
-    padding: spacing.md,
-    gap: spacing.sm,
-    ...shadows.card,
-  },
-  tileIcon: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: colors.accentSoft,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  tileTexts: {
-    flex: 1,
-  },
-  tileTitle: {
-    fontFamily: fontFamilies.bodySemi,
-    fontSize: 14,
-    color: colors.textPrimary,
-  },
-  tileSub: {
-    fontFamily: fontFamilies.body,
-    fontSize: 10,
-    color: colors.textMuted,
-  },
-  section: {
-    marginTop: spacing.xl,
-    marginBottom: spacing.md,
-  },
-  categories: {
-    flexDirection: 'row',
-    gap: spacing.md,
-  },
-  category: {
-    flex: 1,
-    height: 80,
-    borderRadius: radius.lg,
-    backgroundColor: colors.accentSoft,
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 6,
-  },
-  categoryLabel: {
-    fontFamily: fontFamilies.bodyMedium,
-    fontSize: 12,
-    color: colors.textPrimary,
-  },
-  highlightsRow: {
-    gap: spacing.md,
-    paddingVertical: spacing.xs,
-    paddingRight: spacing.xl,
-  },
-  highlight: {
-    width: 140,
-  },
-  highlightImage: {
-    width: 140,
-    height: 80,
-    borderRadius: radius.md,
-    backgroundColor: colors.skeleton,
-  },
-  highlightName: {
-    marginTop: spacing.sm,
-    fontFamily: fontFamilies.headingSemi,
-    fontSize: 14,
-    color: colors.primary,
-  },
-  highlightTag: {
-    marginTop: 2,
-    fontFamily: fontFamilies.body,
-    fontSize: 11,
-    color: colors.textMuted,
-  },
-});

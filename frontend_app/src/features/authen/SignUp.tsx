@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { AuthLayout } from '../../components/common/AuthLayout';
@@ -9,7 +9,7 @@ import { PasswordRules, isPasswordValid } from '../../components/common/Password
 import { SocialAuthButtons } from '../../components/common/SocialAuthButtons';
 import { AuthScreenProps } from '../../navigation/types';
 import { useAuthStore } from '../../store/authStore';
-import { colors } from '../../theme/colors';
+import { useTheme } from '../../theme/useTheme';
 import { radius, spacing } from '../../theme/layout';
 import { messageForError } from '../../types/auth';
 import { typography } from '../../theme/typography';
@@ -25,6 +25,38 @@ export default function SignUp({ navigation }: AuthScreenProps<'SignUp'>) {
   const [errors, setErrors] = useState<Record<string, string | undefined>>({});
   const [formError, setFormError] = useState<string>();
   const [loading, setLoading] = useState(false);
+
+  const colors = useTheme().colors;
+  const styles = useMemo(() => StyleSheet.create({
+  title: {
+    ...typography.h1,
+    marginTop: spacing.sm,
+    marginBottom: spacing.sm,
+  },
+  subtitle: {
+    ...typography.subtitle,
+    marginBottom: spacing.xxl,
+  },
+  errorBox: {
+    backgroundColor: colors.errorBg,
+    borderRadius: radius.md,
+    padding: spacing.md,
+    marginBottom: spacing.lg,
+  },
+  errorText: {
+    ...typography.caption,
+    color: colors.error,
+  },
+  footerRow: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  footerLink: {
+    ...typography.link,
+    fontFamily: 'Inter_600SemiBold',
+  },
+}), [colors]);
 
   const submit = async () => {
     const next: Record<string, string | undefined> = {
@@ -140,34 +172,3 @@ export default function SignUp({ navigation }: AuthScreenProps<'SignUp'>) {
     </AuthLayout>
   );
 }
-
-const styles = StyleSheet.create({
-  title: {
-    ...typography.h1,
-    marginTop: spacing.sm,
-    marginBottom: spacing.sm,
-  },
-  subtitle: {
-    ...typography.subtitle,
-    marginBottom: spacing.xxl,
-  },
-  errorBox: {
-    backgroundColor: colors.errorBg,
-    borderRadius: radius.md,
-    padding: spacing.md,
-    marginBottom: spacing.lg,
-  },
-  errorText: {
-    ...typography.caption,
-    color: colors.error,
-  },
-  footerRow: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  footerLink: {
-    ...typography.link,
-    fontFamily: 'Inter_600SemiBold',
-  },
-});

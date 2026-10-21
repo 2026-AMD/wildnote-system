@@ -1,11 +1,16 @@
 # Microservice Module: models_user.py
+# Kết hợp giữa feature/auth-service và origin/main:
+# - feature/auth-service: schema "auth" khớp PostgreSQL thật, khóa UUID,
+#   cột is_internal_admin, bảng Permission/RolePermission (RBAC).
+# - origin/main: relationship User.roles / Role.users (user_payload),
+#   Role.name/is_system, UserRole.assigned_by/assigned_at.
 
 import uuid
 from datetime import datetime
 
 from sqlalchemy import Boolean, DateTime, ForeignKey, String, Text, func, text
 from sqlalchemy.dialects.postgresql import UUID
-from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 
 class Base(DeclarativeBase):
@@ -76,6 +81,16 @@ class User(Base):
         server_default=func.now()
     )
 
+    # relationship cho user_payload() của origin/main (lazy="selectin")
+    roles: Mapped[list["Role"]] = relationship(
+        secondary="auth.user_roles",
+        primaryjoin="User.id == UserRole.user_id",
+        secondaryjoin="Role.id == UserRole.role_id",
+        back_populates="users",
+        lazy="selectin",
+    )
+
+
 # Bảng auth.roles: Danh sách vai trò
 class Role(Base):
     __tablename__ = "roles"
@@ -89,6 +104,38 @@ class Role(Base):
     code: Mapped[str] = mapped_column(
         String(50),
         nullable=False
+    )
+
+    # Các cột sau có sẵn trong PostgreSQL thật và được origin/main sử dụng
+    name: Mapped[str] = mapped_column(
+        String(100),
+        nullable=False,
+    )
+
+    description: Mapped[str | None] = mapped_column(
+        Text,
+        nullable=True
+    )
+
+    is_system: Mapped[bool] = mapped_column(
+        Boolean,
+        nullable=False,
+        server_default=text("true")
+    )
+
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=False,
+        server_default=func.now()
+    )
+
+    # back_populates cho relationship phía User
+    users: Mapped[list["User"]] = relationship(
+        secondary="auth.user_roles",
+        primaryjoin="Role.id == UserRole.role_id",
+        secondaryjoin="User.id == UserRole.user_id",
+        back_populates="roles",
+        lazy="selectin",
     )
 
 
@@ -107,6 +154,19 @@ class UserRole(Base):
         UUID(as_uuid=True),
         ForeignKey("auth.roles.id"),
         primary_key=True
+    )
+
+    # Các cột có sẵn trong PostgreSQL thật (origin/main khai thác)
+    assigned_by: Mapped[uuid.UUID | None] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("auth.users.id"),
+        nullable=True
+    )
+
+    assigned_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=False,
+        server_default=func.now()
     )
 
 

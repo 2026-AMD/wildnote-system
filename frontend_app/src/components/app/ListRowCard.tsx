@@ -1,12 +1,13 @@
 import { Feather } from '@expo/vector-icons';
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { useMemo } from 'react';
+import { Image, ImageSourcePropType, Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { colors } from '../../theme/colors';
+import { useTheme } from '../../theme/useTheme';
 import { radius, shadows, spacing } from '../../theme/layout';
 import { fontFamilies } from '../../theme/typography';
 
 interface ListRowCardProps {
-  image?: number;
+  image?: ImageSourcePropType;
   title: string;
   subtitle?: string;
   meta?: string;
@@ -23,10 +24,64 @@ export function ListRowCard({
   subtitle,
   meta,
   statusText,
-  statusColor = colors.success,
+  statusColor,
   showChevron = true,
   onPress,
 }: ListRowCardProps) {
+  const { colors } = useTheme();
+  const statusC = statusColor ?? colors.success;
+  const styles = useMemo(
+    () =>
+      StyleSheet.create({
+        card: {
+          flexDirection: 'row',
+          alignItems: 'center',
+          backgroundColor: colors.surface,
+          borderRadius: radius.lg,
+          borderWidth: 1,
+          borderColor: colors.border,
+          padding: spacing.md,
+          gap: spacing.md,
+          ...shadows.card,
+        },
+        pressed: {
+          opacity: 0.85,
+        },
+        thumb: {
+          width: 56,
+          height: 56,
+          borderRadius: radius.md,
+          backgroundColor: colors.skeleton,
+        },
+        body: {
+          flex: 1,
+        },
+        title: {
+          fontFamily: fontFamilies.bodyMedium,
+          fontSize: 15,
+          color: colors.textPrimary,
+        },
+        subtitle: {
+          marginTop: 2,
+          fontFamily: fontFamilies.body,
+          fontSize: 12,
+          color: colors.textSecondary,
+        },
+        meta: {
+          marginTop: 2,
+          fontFamily: fontFamilies.body,
+          fontSize: 12,
+          color: colors.textMuted,
+        },
+        status: {
+          marginTop: 4,
+          fontFamily: fontFamilies.bodySemi,
+          fontSize: 12,
+        },
+      }),
+    [colors],
+  );
+
   return (
     <Pressable
       onPress={onPress}
@@ -50,7 +105,7 @@ export function ListRowCard({
           </Text>
         ) : null}
         {statusText ? (
-          <Text style={[styles.status, { color: statusColor }]}>{statusText}</Text>
+          <Text style={[styles.status, { color: statusC }]}>{statusText}</Text>
         ) : null}
       </View>
       {showChevron ? (
@@ -59,51 +114,3 @@ export function ListRowCard({
     </Pressable>
   );
 }
-
-const styles = StyleSheet.create({
-  card: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: colors.surface,
-    borderRadius: radius.lg,
-    borderWidth: 1,
-    borderColor: colors.border,
-    padding: spacing.md,
-    gap: spacing.md,
-    ...shadows.card,
-  },
-  pressed: {
-    opacity: 0.85,
-  },
-  thumb: {
-    width: 56,
-    height: 56,
-    borderRadius: radius.md,
-    backgroundColor: colors.skeleton,
-  },
-  body: {
-    flex: 1,
-  },
-  title: {
-    fontFamily: fontFamilies.bodyMedium,
-    fontSize: 15,
-    color: colors.textPrimary,
-  },
-  subtitle: {
-    marginTop: 2,
-    fontFamily: fontFamilies.body,
-    fontSize: 12,
-    color: colors.textSecondary,
-  },
-  meta: {
-    marginTop: 2,
-    fontFamily: fontFamilies.body,
-    fontSize: 12,
-    color: colors.textMuted,
-  },
-  status: {
-    marginTop: 4,
-    fontFamily: fontFamilies.bodySemi,
-    fontSize: 12,
-  },
-});

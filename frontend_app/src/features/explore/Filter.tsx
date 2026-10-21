@@ -1,6 +1,6 @@
 // Filter — bộ lọc khám phá, khớp thiết kế
 import { Feather } from '@expo/vector-icons';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { AppScreen } from '../../components/app/AppScreen';
@@ -9,7 +9,7 @@ import { SectionTitle } from '../../components/app/SectionTitle';
 import { Button } from '../../components/common/Button';
 import { ExploreStackScreenProps } from '../../navigation/types';
 import { useCitizenStore } from '../../store/citizenStore';
-import { colors } from '../../theme/colors';
+import { useTheme } from '../../theme/useTheme';
 import { radius, spacing } from '../../theme/layout';
 import { fontFamilies } from '../../theme/typography';
 import { PlantGroup } from '../../types/app';
@@ -35,6 +35,42 @@ export default function Filter({
   const setScanPlantType = useCitizenStore((s) => s.setScanPlantType);
   const [group, setGroup] = useState('all');
   const [habitat, setHabitat] = useState('forest');
+
+  const colors = useTheme().colors;
+  const styles = useMemo(() => StyleSheet.create({
+    label: {
+      marginTop: spacing.xl,
+      marginBottom: spacing.sm,
+    },
+    field: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.sm,
+      backgroundColor: colors.surface,
+      borderWidth: 1,
+      borderColor: colors.border,
+      borderRadius: radius.lg,
+      height: 52,
+      paddingHorizontal: spacing.lg,
+    },
+    select: {
+      justifyContent: 'space-between',
+    },
+    fieldText: {
+      flex: 1,
+      fontFamily: fontFamilies.body,
+      fontSize: 14,
+      color: colors.textMuted,
+    },
+    actions: {
+      flexDirection: 'row',
+      gap: spacing.md,
+      marginTop: spacing.xxxl,
+    },
+    actionBtn: {
+      flex: 1,
+    },
+  }), [colors]);
 
   const apply = () => {
     if (group !== 'all') setScanPlantType(group as PlantGroup);
@@ -91,38 +127,3 @@ export default function Filter({
     </AppScreen>
   );
 }
-
-const styles = StyleSheet.create({
-  label: {
-    marginTop: spacing.xl,
-    marginBottom: spacing.sm,
-  },
-  field: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.sm,
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: radius.lg,
-    height: 52,
-    paddingHorizontal: spacing.lg,
-  },
-  select: {
-    justifyContent: 'space-between',
-  },
-  fieldText: {
-    flex: 1,
-    fontFamily: fontFamilies.body,
-    fontSize: 14,
-    color: colors.textMuted,
-  },
-  actions: {
-    flexDirection: 'row',
-    gap: spacing.md,
-    marginTop: spacing.xxxl,
-  },
-  actionBtn: {
-    flex: 1,
-  },
-});

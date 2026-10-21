@@ -8,6 +8,7 @@
 
 import os
 import uuid
+from unittest import mock
 
 # Phải set TRƯỚC khi import app.* để Settings ưu tiên biến môi trường
 os.environ.setdefault("JWT_SECRET_KEY", "unit-test-secret-not-real")
@@ -123,8 +124,13 @@ def client(fake_db: FakeAuthDB, monkeypatch: pytest.MonkeyPatch) -> TestClient:
     # Không tạo session thật; mọi truy vấn đã được patch
     app.dependency_overrides[get_db] = lambda: None
     login_rate_limiter._failures.clear()
-    with TestClient(app) as test_client:
-        yield test_client
+    # Tắt truy cập DB thật khi test: lifespan mới chỉ gọi
+    # verify_required_roles(SessionLocal) -> patch cả hai để test
+    # KHÔNG ghi/không đọc database Wildnote thật.
+    with mock.patch("app.main.verify_required_roles"), \
+            mock.patch("app.main.SessionLocal"):
+        with TestClient(app) as test_client:
+            yield test_client
     app.dependency_overrides.clear()
     login_rate_limiter._failures.clear()
 

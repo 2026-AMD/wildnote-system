@@ -1,5 +1,6 @@
 // ChangeFocus — chọn Plants / Animals, khớp thiết kế
 import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { useMemo } from 'react';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { speciesImages } from '../../api/mock/mockData';
@@ -7,7 +8,7 @@ import { AppHeader } from '../../components/app/AppHeader';
 import { Button } from '../../components/common/Button';
 import { HomeStackScreenProps } from '../../navigation/types';
 import { useCitizenStore } from '../../store/citizenStore';
-import { colors } from '../../theme/colors';
+import { useTheme } from '../../theme/useTheme';
 import { radius, shadows, sizes, spacing } from '../../theme/layout';
 import { fontFamilies, typography } from '../../theme/typography';
 
@@ -34,58 +35,8 @@ export default function ChangeFocus({
   const focus = useCitizenStore((s) => s.focus);
   const setFocus = useCitizenStore((s) => s.setFocus);
 
-  return (
-    <View style={styles.root}>
-      <View style={styles.headerWrap}>
-        <AppHeader showBell={false} />
-      </View>
-
-      <View style={styles.body}>
-        <Text style={[typography.h1, styles.center]}>Change your focus</Text>
-        <Text style={[typography.subtitle, styles.center, styles.sub]}>
-          Discover the life around you.
-        </Text>
-
-        <View style={styles.cards}>
-          {OPTIONS.map((opt) => {
-            const selected = focus === opt.key;
-            return (
-              <Pressable
-                key={opt.key}
-                onPress={() => setFocus(opt.key)}
-                style={({ pressed }) => [
-                  styles.card,
-                  selected && styles.cardSelected,
-                  pressed && styles.cardPressed,
-                ]}
-              >
-                <Image source={opt.image} style={styles.cardImage} resizeMode="cover" />
-                <View style={[styles.cardBody, selected && styles.cardBodySelected]}>
-                  <MaterialCommunityIcons
-                    name={opt.icon}
-                    size={22}
-                    color={colors.primary}
-                  />
-                  <Text style={styles.cardLabel}>{opt.label}</Text>
-                  <Text style={styles.cardSub}>{opt.sub}</Text>
-                </View>
-              </Pressable>
-            );
-          })}
-        </View>
-
-        <Button
-          label="Cancel"
-          variant="outline"
-          onPress={() => navigation.goBack()}
-          style={styles.cancel}
-        />
-      </View>
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
+  const colors = useTheme().colors;
+  const styles = useMemo(() => StyleSheet.create({
   root: {
     flex: 1,
     backgroundColor: colors.bg,
@@ -156,4 +107,55 @@ const styles = StyleSheet.create({
   cancel: {
     marginTop: spacing.xxl,
   },
-});
+}), [colors]);
+
+  return (
+    <View style={styles.root}>
+      <View style={styles.headerWrap}>
+        <AppHeader showBell={false} />
+      </View>
+
+      <View style={styles.body}>
+        <Text style={[typography.h1, styles.center]}>Change your focus</Text>
+        <Text style={[typography.subtitle, styles.center, styles.sub]}>
+          Discover the life around you.
+        </Text>
+
+        <View style={styles.cards}>
+          {OPTIONS.map((opt) => {
+            const selected = focus === opt.key;
+            return (
+              <Pressable
+                key={opt.key}
+                onPress={() => setFocus(opt.key)}
+                style={({ pressed }) => [
+                  styles.card,
+                  selected && styles.cardSelected,
+                  pressed && styles.cardPressed,
+                ]}
+              >
+                <Image source={opt.image} style={styles.cardImage} resizeMode="cover" />
+                <View style={[styles.cardBody, selected && styles.cardBodySelected]}>
+                  <MaterialCommunityIcons
+                    name={opt.icon}
+                    size={22}
+                    color={colors.primary}
+                  />
+                  <Text style={styles.cardLabel}>{opt.label}</Text>
+                  <Text style={styles.cardSub}>{opt.sub}</Text>
+                </View>
+              </Pressable>
+            );
+          })}
+        </View>
+
+        <Button
+          label="Cancel"
+          variant="outline"
+          onPress={() => navigation.goBack()}
+          style={styles.cancel}
+        />
+      </View>
+    </View>
+  );
+}

@@ -1,5 +1,5 @@
 import { Feather } from '@expo/vector-icons';
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import {
   KeyboardTypeOptions,
   Pressable,
@@ -9,7 +9,7 @@ import {
   View,
 } from 'react-native';
 
-import { colors } from '../../theme/colors';
+import { useTheme } from '../../theme/useTheme';
 import { radius, sizes, spacing } from '../../theme/layout';
 import { typography } from '../../theme/typography';
 
@@ -48,6 +48,54 @@ export function InputField({
 }: InputFieldProps) {
   const [focused, setFocused] = useState(false);
   const [hidden, setHidden] = useState(secure);
+  const colors = useTheme().colors;
+  const styles = useMemo(
+    () =>
+      StyleSheet.create({
+        wrap: {
+          marginBottom: spacing.lg,
+        },
+        label: {
+          ...typography.label,
+          marginBottom: spacing.sm,
+        },
+        field: {
+          flexDirection: 'row',
+          alignItems: 'center',
+          height: sizes.inputHeight,
+          borderRadius: radius.lg,
+          borderWidth: 1,
+          borderColor: colors.border,
+          backgroundColor: colors.surface,
+          paddingHorizontal: spacing.lg,
+        },
+        fieldFocused: {
+          borderColor: colors.borderFocused,
+        },
+        fieldError: {
+          borderColor: colors.error,
+        },
+        fieldDisabled: {
+          backgroundColor: colors.skeleton,
+        },
+        leadingIcon: {
+          marginRight: spacing.md,
+        },
+        input: {
+          flex: 1,
+          ...typography.input,
+          color: colors.textPrimary,
+          paddingVertical: 0,
+        },
+        error: {
+          ...typography.caption,
+          color: colors.error,
+          marginTop: spacing.xs,
+          marginLeft: spacing.xs,
+        },
+      }),
+    [colors],
+  );
 
   return (
     <View style={styles.wrap}>
@@ -107,46 +155,3 @@ export function InputField({
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  wrap: {
-    marginBottom: spacing.lg,
-  },
-  label: {
-    ...typography.label,
-    marginBottom: spacing.sm,
-  },
-  field: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    height: sizes.inputHeight,
-    borderRadius: radius.lg,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.surface,
-    paddingHorizontal: spacing.lg,
-  },
-  fieldFocused: {
-    borderColor: colors.borderFocused,
-  },
-  fieldError: {
-    borderColor: colors.error,
-  },
-  fieldDisabled: {
-    backgroundColor: colors.skeleton,
-  },
-  leadingIcon: {
-    marginRight: spacing.md,
-  },
-  input: {
-    flex: 1,
-    ...typography.input,
-    paddingVertical: 0,
-  },
-  error: {
-    ...typography.caption,
-    color: colors.error,
-    marginTop: spacing.xs,
-    marginLeft: spacing.xs,
-  },
-});

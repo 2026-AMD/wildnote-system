@@ -1,45 +1,64 @@
-import { NavigationContainer, DefaultTheme } from '@react-navigation/native';
+import { NavigationContainer, DefaultTheme, Theme } from '@react-navigation/native';
 import { useEffect } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
 import { useLoadFonts } from '../theme/fonts';
-import { colors } from '../theme/colors';
+import { useTheme } from '../theme/useTheme';
 import { useAuthStore } from '../store/authStore';
 import { useCitizenStore } from '../store/citizenStore';
+import { useSavedItemsStore } from '../store/savedItemsStore';
+import { useThemeStore } from '../store/themeStore';
 import { AppStack } from './AppStack';
 import { AuthStack } from './AuthStack';
 
-const navTheme = {
-  ...DefaultTheme,
-  colors: {
-    ...DefaultTheme.colors,
-    background: colors.bg,
-    primary: colors.primary,
-    card: colors.surface,
-    text: colors.textPrimary,
-    border: colors.border,
-  },
-};
+function buildNavTheme(bg: string, primary: string, surface: string, text: string, border: string): Theme {
+  return {
+    ...DefaultTheme,
+    colors: {
+      ...DefaultTheme.colors,
+      background: bg,
+      primary,
+      card: surface,
+      text,
+      border,
+    },
+  };
+}
 
 export function RootNavigator() {
   const status = useAuthStore((s) => s.status);
   const initialize = useAuthStore((s) => s.initialize);
   const permissionsAsked = useCitizenStore((s) => s.permissionsAsked);
+  const hydrateTheme = useThemeStore((s) => s.hydrate);
+  const hydrateProfile = useCitizenStore((s) => s.hydrateProfile);
+  const hydrateSavedItems = useSavedItemsStore((s) => s.hydrate);
+  const { colors } = useTheme();
   const { loaded: fontsLoaded, error: fontsError } = useLoadFonts();
 
   useEffect(() => {
     void initialize();
-  }, [initialize]);
+    void hydrateTheme();
+    void hydrateProfile();
+    void hydrateSavedItems();
+  }, [initialize, hydrateTheme, hydrateProfile, hydrateSavedItems]);
 
   const fontsReady = fontsLoaded || !!fontsError;
 
   if (!fontsReady || status === 'loading') {
     return (
-      <View style={styles.splash}>
+      <View style={[styles.splash, { backgroundColor: colors.bg }]}>
         <ActivityIndicator color={colors.primary} size="large" />
       </View>
     );
   }
+
+  const navTheme = buildNavTheme(
+    colors.bg,
+    colors.primary,
+    colors.surface,
+    colors.textPrimary,
+    colors.border,
+  );
 
   return (
     <NavigationContainer theme={navTheme}>
@@ -55,7 +74,6 @@ export function RootNavigator() {
 const styles = StyleSheet.create({
   splash: {
     flex: 1,
-    backgroundColor: colors.bg,
     alignItems: 'center',
     justifyContent: 'center',
   },
