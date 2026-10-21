@@ -1,8 +1,9 @@
 # Microservice Module: main.py
 # Kết hợp giữa feature/auth-service và origin/main (add/add conflict),
 # sau đó rà soát khởi tạo role (không tự tạo role Admin khi khởi động).
-# Engine/SessionLocal lấy từ app.database (PostgreSQL qua .env) thay vì
-# app/db/database.py (fallback sqlite) để service chạy đúng database thật.
+# Engine/SessionLocal lấy từ app.database (PostgreSQL qua .env).
+# (Lưu ý: app/db/database.py — fallback sqlite của origin/main — đã được XÓA
+#  vì không file nào import; xem lịch sử git nếu cần khôi phục.)
 
 from contextlib import asynccontextmanager
 
