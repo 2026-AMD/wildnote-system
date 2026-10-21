@@ -1,0 +1,3 @@
+# Dependencies cho phát triển và chạy test (không dùng khi deploy)
+pytest>=8,<10
+httpx>=0.27,<1
