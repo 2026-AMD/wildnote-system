@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
+import { useOnGlass } from '../../theme/onGlass';
 import { useTheme } from '../../theme/useTheme';
 import { spacing } from '../../theme/layout';
 import { typography } from '../../theme/typography';
@@ -11,6 +12,7 @@ interface DividerTextProps {
 
 export function DividerText({ text }: DividerTextProps) {
   const colors = useTheme().colors;
+  const onGlass = useOnGlass();
   const styles = useMemo(
     () =>
       StyleSheet.create({
@@ -22,15 +24,15 @@ export function DividerText({ text }: DividerTextProps) {
         line: {
           flex: 1,
           height: 1,
-          backgroundColor: colors.border,
+          backgroundColor: onGlass ? 'rgba(255,255,255,0.35)' : colors.border,
         },
         text: {
           ...typography.caption,
-          color: colors.textMuted,
+          color: onGlass ? 'rgba(255,255,255,0.7)' : colors.textMuted,
           marginHorizontal: spacing.md,
         },
       }),
-    [colors],
+    [colors, onGlass],
   );
 
   return (

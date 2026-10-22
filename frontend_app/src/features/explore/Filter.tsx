@@ -1,4 +1,4 @@
-// Filter — bộ lọc khám phá, khớp thiết kế
+// Filter
 import { Feather } from '@expo/vector-icons';
 import { useMemo, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
@@ -7,6 +7,7 @@ import { AppScreen } from '../../components/app/AppScreen';
 import { PillTabs } from '../../components/app/PillTabs';
 import { SectionTitle } from '../../components/app/SectionTitle';
 import { Button } from '../../components/common/Button';
+import { useIsDesktop } from '../../hooks/useIsDesktop';
 import { ExploreStackScreenProps } from '../../navigation/types';
 import { useCitizenStore } from '../../store/citizenStore';
 import { useTheme } from '../../theme/useTheme';
@@ -37,6 +38,7 @@ export default function Filter({
   const [habitat, setHabitat] = useState('forest');
 
   const colors = useTheme().colors;
+  const isDesktop = useIsDesktop();
   const styles = useMemo(() => StyleSheet.create({
     label: {
       marginTop: spacing.xl,
@@ -70,7 +72,18 @@ export default function Filter({
     actionBtn: {
       flex: 1,
     },
-  }), [colors]);
+    columns: {
+      flexDirection: 'row',
+      gap: spacing.xxl,
+      alignItems: 'flex-start',
+    },
+    leftCol: {
+      flex: 1,
+    },
+    rightCol: {
+      width: 400,
+    },
+  }), [colors, isDesktop]);
 
   const apply = () => {
     if (group !== 'all') setScanPlantType(group as PlantGroup);
@@ -82,8 +95,8 @@ export default function Filter({
     setHabitat('forest');
   };
 
-  return (
-    <AppScreen title="Filter">
+  const leftBlock = (
+    <>
       <SectionTitle small style={styles.label}>
         Select Group
       </SectionTitle>
@@ -93,7 +106,11 @@ export default function Filter({
         Habitat
       </SectionTitle>
       <PillTabs items={HABITATS} value={habitat} onChange={setHabitat} />
+    </>
+  );
 
+  const rightBlock = (
+    <>
       <SectionTitle small style={styles.label}>
         Location
       </SectionTitle>
@@ -124,6 +141,24 @@ export default function Filter({
           style={styles.actionBtn}
         />
       </View>
+    </>
+  );
+
+  if (isDesktop) {
+    return (
+      <AppScreen title="Filter">
+        <View style={styles.columns}>
+          <View style={styles.leftCol}>{leftBlock}</View>
+          <View style={styles.rightCol}>{rightBlock}</View>
+        </View>
+      </AppScreen>
+    );
+  }
+
+  return (
+    <AppScreen title="Filter">
+      {leftBlock}
+      {rightBlock}
     </AppScreen>
   );
 }

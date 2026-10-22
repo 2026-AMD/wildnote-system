@@ -8,9 +8,9 @@ import {
 } from '../../types/auth';
 import { AuthDriver, RegisterInput } from './types';
 
-const ACCESS_TTL_SECONDS = 30 * 60; // 30 phút
-const REFRESH_TTL_MS = 14 * 24 * 60 * 60 * 1000; // 14 ngày
-const OTP_TTL_MS = 5 * 60 * 1000; // 5 phút
+const ACCESS_TTL_SECONDS = 30 * 60;
+const REFRESH_TTL_MS = 14 * 24 * 60 * 60 * 1000;
+const OTP_TTL_MS = 5 * 60 * 1000;
 const OTP_MAX_ATTEMPTS = 3;
 const RESEND_COOLDOWN_MS = 60 * 1000;
 
@@ -29,11 +29,10 @@ interface OtpRecord {
 const users = new Map<string, StoredUser>();
 const otps = new Map<string, OtpRecord>();
 const resetTokens = new Map<string, { email: string; expiresAt: number }>();
-const sessions = new Map<string, string>(); // accessToken -> userId
+const sessions = new Map<string, string>();
 const refreshTokens = new Map<string, { userId: string; expiresAt: number }>();
-const lastOtpHint = new Map<string, string>(); // email -> code mới nhất (dev only)
+const lastOtpHint = new Map<string, string>();
 
-// Seed tài khoản demo
 users.set('demo@wildnote.app', {
   password: 'Demo123!',
   user: {
@@ -58,7 +57,6 @@ function randomDigits(length: number): string {
 }
 
 function makeAccessToken(user: User): string {
-  // Token giả lập cho môi trường dev (không cần base64 thật)
   const payload = encodeURIComponent(
     JSON.stringify({
       sub: user.id,
@@ -100,7 +98,6 @@ function issueOtp(email: string, purpose: OtpPurpose) {
     lastSentAt: Date.now(),
   });
   lastOtpHint.set(email.toLowerCase(), code);
-  // Trong môi trường thật: gửi email tại đây (purpose=signup hoặc reset)
   console.log(`[DEV OTP] ${email} (${purpose}): ${code}`);
 }
 
@@ -177,7 +174,6 @@ export const devDriver: AuthDriver = {
     }
     const stored = findUserByEmail(key);
     if (!stored && purpose === 'reset') {
-      // Không tiết lộ email không tồn tại
       return;
     }
     if (!stored) {
@@ -191,7 +187,6 @@ export const devDriver: AuthDriver = {
     const key = email.trim().toLowerCase();
     const stored = findUserByEmail(key);
     if (!stored) {
-      // Không tiết lộ email không tồn tại — app vẫn chuyển sang màn OTP
       return;
     }
     issueOtp(key, 'reset');
@@ -256,7 +251,6 @@ export const devDriver: AuthDriver = {
   },
 };
 
-/** Dev-only: lấy mã OTP gần nhất để hiển thị trên màn hình (không có ở live driver) */
 export function getDevOtpHint(email: string): string | null {
   return lastOtpHint.get(email.trim().toLowerCase()) ?? null;
 }

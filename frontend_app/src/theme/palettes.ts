@@ -1,4 +1,4 @@
-// palettes — bảng màu 2 theme: light (Figma Auth, GIỮ NGUYÊN) + dark "Night Forest"
+// palettes
 export type ThemeMode = 'light' | 'dark' | 'system';
 
 export const lightColors = {
@@ -36,7 +36,6 @@ export const lightColors = {
   overlay: 'rgba(3, 64, 1, 0.55)',
 } as const;
 
-/** Tên token giữ nguyên giữa 2 theme; type widened về string để gán dark */
 export type ThemeColors = { [K in keyof typeof lightColors]: string };
 
 export const darkColors: ThemeColors = {

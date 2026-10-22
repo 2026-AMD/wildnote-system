@@ -1,4 +1,4 @@
-// Chatbot — trợ lý AI (MiMo-V2.6 nếu có key, không thì mock), khớp thiết kế
+// Chatbot
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -66,7 +66,7 @@ export default function Chatbot() {
   introTitle: {
     fontFamily: fontFamilies.headingSemi,
     fontSize: 16,
-    color: '#FFFFFF',
+    color: colors.onPrimary,
   },
   introSub: {
     fontFamily: fontFamilies.body,
@@ -124,7 +124,7 @@ export default function Chatbot() {
     fontFamily: fontFamilies.body,
     fontSize: 14,
     lineHeight: 21,
-    color: '#FFFFFF',
+    color: colors.onPrimary,
   },
   inputBar: {
     flexDirection: 'row',
@@ -201,7 +201,7 @@ export default function Chatbot() {
         >
           <View style={styles.introCard}>
             <View style={styles.introIcon}>
-              <MaterialCommunityIcons name="robot" size={24} color="#FFFFFF" />
+              <MaterialCommunityIcons name="robot" size={24} color={colors.onPrimary} />
             </View>
             <View style={styles.introTexts}>
               <Text style={styles.introTitle}>Your nature companion</Text>
@@ -263,7 +263,7 @@ export default function Chatbot() {
             style={({ pressed }) => [styles.sendBtn, pressed && styles.sendPressed]}
             hitSlop={6}
           >
-            <Feather name="arrow-up" size={18} color="#FFFFFF" />
+            <Feather name="arrow-up" size={18} color={colors.onPrimary} />
           </Pressable>
         </View>
       </KeyboardAvoidingView>

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { AuthLayout } from '../../components/common/AuthLayout';
 import { Button } from '../../components/common/Button';
@@ -26,20 +26,18 @@ export default function SignIn({ navigation }: AuthScreenProps<'SignIn'>) {
 
   const colors = useTheme().colors;
   const styles = useMemo(() => StyleSheet.create({
-  hero: {
-    width: '100%',
-    height: 150,
-    borderRadius: radius.lg,
-    marginTop: spacing.sm,
-    marginBottom: spacing.xxl,
-  },
   title: {
     ...typography.h1,
     marginBottom: spacing.xs,
   },
   subtitle: {
     ...typography.subtitle,
+    color: 'rgba(255,255,255,0.78)',
     marginBottom: spacing.xxl,
+  },
+  footerHint: {
+    ...typography.subtitle,
+    color: 'rgba(255,255,255,0.78)',
   },
   form: {
     width: '100%',
@@ -52,6 +50,8 @@ export default function SignIn({ navigation }: AuthScreenProps<'SignIn'>) {
   forgotText: {
     ...typography.link,
     fontSize: 13,
+    color: '#FFFFFF',
+    textDecorationLine: 'underline',
   },
   errorBox: {
     backgroundColor: colors.errorBg,
@@ -71,6 +71,8 @@ export default function SignIn({ navigation }: AuthScreenProps<'SignIn'>) {
   footerLink: {
     ...typography.link,
     fontFamily: 'Inter_600SemiBold',
+    color: '#FFFFFF',
+    textDecorationLine: 'underline',
   },
 }), [colors]);
 
@@ -89,7 +91,6 @@ export default function SignIn({ navigation }: AuthScreenProps<'SignIn'>) {
     setLoading(true);
     try {
       await signIn(email, password);
-      // RootNavigator tự chuyển sang CitizenShell khi store đổi trạng thái
     } catch (error) {
       setFormError(messageForError(error));
     } finally {
@@ -101,18 +102,13 @@ export default function SignIn({ navigation }: AuthScreenProps<'SignIn'>) {
     <AuthLayout
       footer={
         <View style={styles.footerRow}>
-          <Text style={typography.subtitle}>Don't have an account? </Text>
+          <Text style={styles.footerHint}>Don't have an account? </Text>
           <Pressable onPress={() => navigation.navigate('SignUp')} hitSlop={spacing.sm}>
             <Text style={styles.footerLink}>Sign up</Text>
           </Pressable>
         </View>
       }
     >
-      <Image
-        source={require('../../../assets/images/signin-hero.png')}
-        style={styles.hero}
-        resizeMode="cover"
-      />
       <Text style={styles.title}>Welcome back!</Text>
       <Text style={styles.subtitle}>Sign in to continue your journey.</Text>
 
@@ -157,6 +153,7 @@ export default function SignIn({ navigation }: AuthScreenProps<'SignIn'>) {
 
           <Button
             label="Log in"
+            variant="light"
             arrow
             loading={loading}
             onPress={() => void submit()}

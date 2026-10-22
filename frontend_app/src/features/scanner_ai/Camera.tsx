@@ -1,7 +1,4 @@
-// Camera — màn scan dùng camera THẬT (expo-camera) + xin quyền thiết bị.
-// Không có quyền → nền đen + card xin quyền (Allow / Open Settings / Gallery).
-// Tab bar hiển thị bình thường; cụm Gallery/Shutter/Flip được nâng lên trên pill.
-// Toggle giữa, khung dò (steady → detected), flash torch, flip, hiệu ứng nháy khi chụp.
+// Camera
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useFocusEffect, useIsFocused } from '@react-navigation/native';
 import { CameraView, useCameraPermissions } from 'expo-camera';
@@ -10,6 +7,7 @@ import * as Haptics from 'expo-haptics';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Linking,
+  Platform,
   Pressable,
   StyleSheet,
   Text,
@@ -54,7 +52,7 @@ function hapticSelect() {
   Haptics.selectionAsync().catch(() => {});
 }
 
-export default function Camera({
+function CameraNative({
   navigation,
 }: ScanStackScreenProps<'Camera'>) {
   const insets = useSafeAreaInsets();
@@ -70,14 +68,12 @@ export default function Camera({
 
   const granted = permission?.granted ?? false;
 
-  // Reset trạng thái dò khi quay lại Camera
   useFocusEffect(
     useCallback(() => {
       setDetect('idle');
     }, []),
   );
 
-  // Tự xin quyền camera lần đầu (chỉ khi hệ thống còn cho phép hỏi)
   useEffect(() => {
     if (permission && !permission.granted && permission.canAskAgain) {
       console.log('[Camera] requesting camera permission…');
@@ -85,7 +81,6 @@ export default function Camera({
     }
   }, [permission, requestPermission]);
 
-  // Giả lập dò loài: idle → steady → detected (chỉ chạy khi đang ở màn Camera)
   useEffect(() => {
     if (!isFocused) return;
     if (detect === 'idle') {
@@ -104,7 +99,6 @@ export default function Camera({
     }
   }, [detect, isFocused]);
 
-  // Line quét trong khung
   const line = useSharedValue(0);
   useEffect(() => {
     line.value = withRepeat(
@@ -117,7 +111,6 @@ export default function Camera({
     transform: [{ translateY: (FRAME_H - 3) * line.value }],
   }));
 
-  // Viền pulse khi đang dò
   const pulse = useSharedValue(0);
   useEffect(() => {
     if (detect === 'idle') {
@@ -137,7 +130,6 @@ export default function Camera({
     opacity: 0.3 + 0.7 * pulse.value,
   }));
 
-  // Scale khung: pop khi detected + co lại khi chụp
   const frameScale = useSharedValue(1);
   useEffect(() => {
     if (detect === 'detected') {
@@ -151,7 +143,6 @@ export default function Camera({
     transform: [{ scale: frameScale.value }],
   }));
 
-  // Nháy trắng khi chụp
   const shutterFlash = useSharedValue(0);
   const flashStyle = useAnimatedStyle(() => ({
     opacity: shutterFlash.value,
@@ -441,7 +432,7 @@ export default function Camera({
 
   return (
     <View style={styles.root}>
-      {/* Chỉ mount camera khi có quyền VÀ đang focus — rời tab/màn hình là tắt stream */}
+      {/* Chỉ mount khi có quyền + focus */}
       {granted && isFocused ? (
         <CameraView
           style={styles.preview}
@@ -565,7 +556,6 @@ export default function Camera({
         )}
       </View>
 
-      {/* Cụm điều khiển nâng cao để không bị tab bar pill đè (pill ≈ insets+72) */}
       <View style={[styles.bottomBar, { paddingBottom: insets.bottom + 90 }]}>
         <Pressable
           style={styles.sideBtn}
@@ -606,4 +596,16 @@ export default function Camera({
       />
     </View>
   );
+}
+
+function CameraWeb({ navigation }: ScanStackScreenProps<'Camera'>) {
+  useEffect(() => {
+    navigation.replace('UploadPhoto');
+  }, [navigation]);
+  return null;
+}
+
+export default function Camera(props: ScanStackScreenProps<'Camera'>) {
+  if (Platform.OS === 'web') return <CameraWeb {...props} />;
+  return <CameraNative {...props} />;
 }

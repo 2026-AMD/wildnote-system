@@ -12,11 +12,9 @@ interface SearchBarProps {
   editable?: boolean;
   onPress?: () => void;
   onChangeText?: (t: string) => void;
-  /** nhỏ — dùng trong header trang Explore */
   compact?: boolean;
 }
 
-/** Thanh tìm kiếm dạng input (hoặc ô bấm được khi onPress) */
 export function SearchBar({
   placeholder = 'Search plants, species, or features...',
   value,

@@ -13,7 +13,6 @@ export interface User {
 export interface TokenPair {
   accessToken: string;
   refreshToken: string;
-  /** seconds until access token expires */
   expiresIn: number;
 }
 

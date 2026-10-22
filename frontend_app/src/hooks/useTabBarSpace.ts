@@ -1,10 +1,9 @@
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-/**
- * Chiều cao vùng nội dung cần tránh để không bị tab bar pill nổi che
- * (pill 56 + padding 8 trên/dưới + insets bottom).
- */
+import { useIsDesktop } from './useIsDesktop';
+
 export function useTabBarSpace(): number {
   const insets = useSafeAreaInsets();
-  return insets.bottom + 72;
+  const isDesktop = useIsDesktop();
+  return isDesktop ? 0 : insets.bottom + 72;
 }

@@ -1,5 +1,4 @@
-// TabBar — thanh tab kiểu Apple Music: pill nổi, icon + nhãn bên dưới,
-// bấm để chuyển tab. Thay cho GlassTabBar liquid-glass (không blur, không gesture).
+// TabBar
 import { Feather } from '@expo/vector-icons';
 import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import * as Haptics from 'expo-haptics';
@@ -9,6 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useTheme } from '../theme/useTheme';
 import { radius, spacing } from '../theme/layout';
+import { useAuthStore } from '../store/authStore';
 import { fontFamilies } from '../theme/typography';
 
 console.log('[TabBar] apple-pill v4 loaded');
@@ -33,7 +33,6 @@ function hapticSelection() {
   Haptics.selectionAsync().catch(() => {});
 }
 
-/** Renderer mặc định — navigator dùng chung */
 export function renderTabBar(props: BottomTabBarProps) {
   return <TabBar {...props} />;
 }
@@ -44,6 +43,8 @@ export default function TabBar({
 }: BottomTabBarProps) {
   const insets = useSafeAreaInsets();
   const { colors, mode } = useTheme();
+  const isGuest = useAuthStore((s) => s.guest);
+  const setPaywallOpen = useAuthStore((s) => s.setPaywallOpen);
 
   const styles = useMemo(
     () =>
@@ -100,6 +101,11 @@ export default function TabBar({
     routeName: string,
     isFocusedTab: boolean,
   ) => {
+    if (isGuest && routeName === 'Scan') {
+      hapticSelection();
+      setPaywallOpen(true);
+      return;
+    }
     const event = navigation.emit({
       type: 'tabPress',
       target: routeKey,
@@ -117,7 +123,6 @@ export default function TabBar({
       style={[styles.wrap, { paddingBottom: insets.bottom + 8 }]}
       pointerEvents="box-none"
     >
-      {/* holder tách riêng để shadow không bị overflow:hidden của pill cắt (iOS) */}
       <View style={styles.pillHolder}>
         <View style={styles.pill}>
           {state.routes.map((route, index) => {

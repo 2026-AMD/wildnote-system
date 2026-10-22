@@ -1,4 +1,4 @@
-// AppStack — stack gốc sau khi đăng nhập: Permissions (1 lần) → CitizenShell
+// AppStack
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 import CitizenShell from './BottomTabNavigator';

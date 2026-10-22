@@ -28,9 +28,12 @@ export type HomeStackParamList = {
   Challenges: undefined;
   Event: undefined;
   CommunityFeed: undefined;
+  CreatePost: undefined;
+  EditPost: { postId: string };
   Notifications: undefined;
   Chatbot: undefined;
   ScanHistory: undefined;
+  SubmitSpecies: undefined;
 };
 
 export type ExploreStackParamList = {
@@ -60,6 +63,9 @@ export type ProfileStackParamList = {
   Settings: undefined;
   EditProfile: undefined;
   SavedItems: undefined;
+  HelpSupport: undefined;
+  NewTicket: { categoryKey: string } | undefined;
+  TicketSent: { category: string; submittedAt: string };
   DeleteAccount: undefined;
   SubmitSpecies: undefined;
   MySubmissions: undefined;
@@ -67,6 +73,8 @@ export type ProfileStackParamList = {
   Notifications: undefined;
   ScanHistory: undefined;
   CommunityFeed: undefined;
+  CreatePost: undefined;
+  EditPost: { postId: string };
   Event: undefined;
   Challenges: undefined;
   Map: undefined;

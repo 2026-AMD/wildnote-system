@@ -7,7 +7,6 @@ import { useTabBarSpace } from '../../hooks/useTabBarSpace';
 import { useTheme } from '../../theme/useTheme';
 import { shadows } from '../../theme/layout';
 
-/** FAB chatbot (robot xanh) — nổi phía trên tab bar, mở màn Chatbot */
 export function ChatFAB() {
   const navigation = useNavigation<any>();
   const tabBarSpace = useTabBarSpace();

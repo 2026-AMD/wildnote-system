@@ -2,6 +2,7 @@ import { Feather } from '@expo/vector-icons';
 import { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
+import { useOnGlass } from '../../theme/onGlass';
 import { useTheme } from '../../theme/useTheme';
 import { spacing } from '../../theme/layout';
 import { typography } from '../../theme/typography';
@@ -30,6 +31,7 @@ interface PasswordRulesProps {
 
 export function PasswordRules({ password }: PasswordRulesProps) {
   const colors = useTheme().colors;
+  const onGlass = useOnGlass();
   const styles = useMemo(() => StyleSheet.create({
   wrap: {
     marginTop: -spacing.sm,
@@ -45,11 +47,12 @@ export function PasswordRules({ password }: PasswordRulesProps) {
   },
   text: {
     ...typography.caption,
+    color: onGlass ? 'rgba(255,255,255,0.78)' : colors.textSecondary,
   },
   textOk: {
-    color: colors.success,
+    color: onGlass ? colors.lime : colors.success,
   },
-}), [colors]);
+}), [colors, onGlass]);
 
   const rules = evaluatePasswordRules(password);
 
@@ -60,7 +63,15 @@ export function PasswordRules({ password }: PasswordRulesProps) {
           <Feather
             name={rule.ok ? 'check' : 'minus'}
             size={14}
-            color={rule.ok ? colors.success : colors.textMuted}
+            color={
+              rule.ok
+                ? onGlass
+                  ? colors.lime
+                  : colors.success
+                : onGlass
+                  ? 'rgba(255,255,255,0.78)'
+                  : colors.textMuted
+            }
             style={styles.icon}
           />
           <Text style={[styles.text, rule.ok && styles.textOk]}>{rule.label}</Text>

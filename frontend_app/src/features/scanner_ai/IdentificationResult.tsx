@@ -1,4 +1,4 @@
-// IdentificationResult — kết quả nhận diện (mock: Lotus 95%), khớp thiết kế
+// IdentificationResult
 import { Feather } from '@expo/vector-icons';
 import { useMemo } from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
@@ -7,6 +7,7 @@ import { getSpeciesById, speciesImages } from '../../api/mock/mockData';
 import { AppScreen } from '../../components/app/AppScreen';
 import { SectionTitle } from '../../components/app/SectionTitle';
 import { Button } from '../../components/common/Button';
+import { useIsDesktop } from '../../hooks/useIsDesktop';
 import { ScanStackScreenProps } from '../../navigation/types';
 import { useCitizenStore } from '../../store/citizenStore';
 import { useSavedItemsStore } from '../../store/savedItemsStore';
@@ -24,6 +25,7 @@ export default function IdentificationResult({
   const toggleSaveScan = useSavedItemsStore((s) => s.toggleSaveScan);
 
   const colors = useTheme().colors;
+  const isDesktop = useIsDesktop();
   const styles = useMemo(
     () =>
       StyleSheet.create({
@@ -91,11 +93,28 @@ export default function IdentificationResult({
         quickFacts: {
           marginTop: spacing.xl,
         },
+        columns: {
+          flexDirection: 'row',
+          gap: spacing.xxl,
+          alignItems: 'flex-start',
+        },
+        leftCol: {
+          flex: 1,
+        },
+        actionsCard: {
+          width: 400,
+          backgroundColor: colors.surface,
+          borderRadius: radius.xl,
+          borderWidth: 1,
+          borderColor: colors.border,
+          padding: spacing.lg,
+          marginTop: spacing.sm,
+        },
         btn: {
           marginTop: spacing.md,
         },
       }),
-    [colors],
+    [colors, isDesktop],
   );
 
   const species = getSpeciesById('lotus');
@@ -121,8 +140,8 @@ export default function IdentificationResult({
     navigation.replace('ObservationSaved', { journal: true });
   };
 
-  return (
-    <AppScreen title="Identification Result">
+  const leftBlock = (
+    <>
       <View style={styles.imageWrap}>
         <Image source={photoSource} style={styles.image} resizeMode="cover" />
         <View style={styles.confidence}>
@@ -147,8 +166,12 @@ export default function IdentificationResult({
       <SectionTitle small style={styles.quickFacts}>
         Quick Facts
       </SectionTitle>
-      <Text style={typography.subtitle}>{species.quickFacts}</Text>
+      <Text style={[typography.subtitle, { color: colors.textSecondary }]}>{species.quickFacts}</Text>
+    </>
+  );
 
+  const actionsBlock = (
+    <>
       <Button
         label="Confirm Species"
         onPress={() => navigation.navigate('SaveObservation', {})}
@@ -183,6 +206,24 @@ export default function IdentificationResult({
         }
         style={styles.btn}
       />
+    </>
+  );
+
+  if (isDesktop) {
+    return (
+      <AppScreen title="Identification Result">
+        <View style={styles.columns}>
+          <View style={styles.leftCol}>{leftBlock}</View>
+          <View style={styles.actionsCard}>{actionsBlock}</View>
+        </View>
+      </AppScreen>
+    );
+  }
+
+  return (
+    <AppScreen title="Identification Result">
+      {leftBlock}
+      {actionsBlock}
     </AppScreen>
   );
 }

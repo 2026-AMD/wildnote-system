@@ -1,1 +1,1 @@
-// React Native Component: Card.tsx
+// Card

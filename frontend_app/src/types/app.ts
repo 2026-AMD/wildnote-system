@@ -36,9 +36,9 @@ export interface Observation {
 
 export interface JournalEntry {
   id: string;
-  speciesId: string;
+  speciesId?: string;
+  speciesName?: string;
   date: string;
-  /** ISO — nguồn sự thật cho calendar/dot; fallback parse chuỗi `date` cũ */
   createdAt?: string;
   location: string;
   notes: string;
@@ -62,6 +62,11 @@ export interface CommunityPost {
   likes: number;
   comments: number;
   tag?: string;
+  mine?: boolean;
+  speciesId?: string;
+  speciesName?: string;
+  location?: string;
+  shareToJournal?: boolean;
 }
 
 export interface EventItem {
@@ -123,7 +128,6 @@ export interface CitizenProfile {
   phone?: string;
   location: string;
   avatar: ImageSourcePropType;
-  /** Ảnh avatar người dùng chọn (persist); null → dùng avatar mặc định */
   avatarUri?: string | null;
   level: number;
   xp: number;
@@ -137,7 +141,14 @@ export interface SavedScan {
   common: string;
   scientific: string;
   confidence: number;
-  /** Ảnh chụp thật (file://) — có thể hết hạn sau restart; fallback asset loài */
   imageUri?: string | null;
   savedAt: string;
+}
+
+export interface HelpCategory {
+  key: string;
+  title: string;
+  subtitle: string;
+  icon: string;
+  subjects: string[];
 }

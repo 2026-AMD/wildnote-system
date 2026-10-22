@@ -7,7 +7,6 @@ export const ROLE_LABELS: Record<Role, string> = {
   SUPER_ADMIN: 'Super Admin',
 };
 
-// App mobile chỉ phục vụ Citizen — 3 role admin chạy trên web desktop
 export const APP_MOBILE_ROLES: Role[] = ['CITIZEN'];
 
 export function canUseMobileApp(role: Role): boolean {

@@ -17,7 +17,6 @@ interface ListRowCardProps {
   onPress?: () => void;
 }
 
-/** Card hàng dùng chung: Scan History, Journal obs, Submissions, Settings… */
 export function ListRowCard({
   image,
   title,

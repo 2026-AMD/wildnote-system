@@ -10,8 +10,11 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useContentWidth } from '../../hooks/useContentWidth';
+import { useIsDesktop } from '../../hooks/useIsDesktop';
+import { OnGlassProvider } from '../../theme/onGlass';
 import { useTheme } from '../../theme/useTheme';
 import { sizes, spacing } from '../../theme/layout';
+import { GlassPane } from './GlassPane';
 import { Logo } from './Logo';
 
 interface AuthLayoutProps {
@@ -31,74 +34,107 @@ export function AuthLayout({
   footer,
   contentStyle,
 }: AuthLayoutProps) {
-  // phone: full width; tablet/laptop: thu về cột giữa (maxContentWidth + padding)
   const columnWidth = useContentWidth() + sizes.screenPaddingX * 2;
+  const isDesktop = useIsDesktop();
   const colors = useTheme().colors;
   const styles = useMemo(() => StyleSheet.create({
+  root: {
+    flex: 1,
+  },
   safe: {
     flex: 1,
-    backgroundColor: colors.bg,
   },
-  logoWrap: {
-    paddingHorizontal: sizes.screenPaddingX,
-    paddingTop: spacing.lg,
-    paddingBottom: spacing.sm,
-  },
-  scrollHost: {
+  kav: {
     flex: 1,
   },
   scrollContent: {
-    paddingHorizontal: sizes.screenPaddingX,
-    paddingBottom: spacing.huge,
     flexGrow: 1,
   },
-  content: {
-    paddingHorizontal: sizes.screenPaddingX,
-    paddingBottom: spacing.huge,
-  },
-  flex: {
-    flex: 1,
+  scrollDesktop: {
+    flexDirection: 'row',
+    alignItems: 'center',
     justifyContent: 'center',
+    paddingHorizontal: 48,
+    paddingVertical: 40,
+  },
+  scrollMobile: {
+    justifyContent: 'flex-end',
+    paddingLeft: spacing.lg,
+    paddingRight: spacing.lg,
+    paddingBottom: spacing.lg,
+  },
+  paneDesktop: {
+    width: 640,
+    maxWidth: '100%',
+  },
+  paneMobile: {
+    width: '100%',
+    maxWidth: columnWidth,
+  },
+  paneColumn: {
+    width: '100%',
+    maxWidth: 500,
+    alignSelf: 'center',
+  },
+  logo: {
+    marginBottom: spacing.xxl,
+  },
+  content: {
+    marginTop: spacing.sm,
   },
   footer: {
-    paddingHorizontal: sizes.screenPaddingX,
+    marginTop: spacing.xl,
     paddingBottom: spacing.md,
-    paddingTop: spacing.sm,
   },
-}), [colors]);
-  const resolvedLogoColor = logoColor ?? colors.primary;
-  const column: ViewStyle = {
-    maxWidth: columnWidth,
-    width: '100%',
-    alignSelf: 'center',
-  };
+}), [colors, columnWidth]);
+
+  const resolvedLogoColor = logoColor ?? colors.textOnDark;
+
+  const pane = (
+    <GlassPane style={isDesktop ? styles.paneDesktop : styles.paneMobile}>
+      <OnGlassProvider>
+        <View style={isDesktop ? styles.paneColumn : undefined}>
+          <View style={styles.logo}>
+            <Logo color={resolvedLogoColor} uppercase={logoUppercase} />
+          </View>
+          <View style={[styles.content, contentStyle]}>{children}</View>
+          {footer ? <View style={styles.footer}>{footer}</View> : null}
+        </View>
+      </OnGlassProvider>
+    </GlassPane>
+  );
 
   return (
-    <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
-      <KeyboardAvoidingView
-        style={styles.flex}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-      >
-        <View style={[styles.logoWrap, column]}>
-          <Logo color={resolvedLogoColor} uppercase={logoUppercase} />
-        </View>
-        {scroll ? (
-          <ScrollView
-            style={styles.scrollHost}
-            contentContainerStyle={styles.scrollContent}
-            keyboardShouldPersistTaps="handled"
-            showsVerticalScrollIndicator={false}
-            contentInsetAdjustmentBehavior="never"
-          >
-            <View style={[column, contentStyle]}>{children}</View>
-          </ScrollView>
-        ) : (
-          <View style={[styles.content, styles.flex, column, contentStyle]}>
-            {children}
-          </View>
-        )}
-        {footer ? <View style={[styles.footer, column]}>{footer}</View> : null}
-      </KeyboardAvoidingView>
-    </SafeAreaView>
+    <View style={styles.root}>
+      <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
+        <KeyboardAvoidingView
+          style={styles.kav}
+          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        >
+          {scroll ? (
+            <ScrollView
+              contentContainerStyle={[
+                styles.scrollContent,
+                isDesktop ? styles.scrollDesktop : styles.scrollMobile,
+              ]}
+              keyboardShouldPersistTaps="handled"
+              showsVerticalScrollIndicator={false}
+              contentInsetAdjustmentBehavior="never"
+            >
+              {pane}
+            </ScrollView>
+          ) : (
+            <View
+              style={[
+                styles.scrollContent,
+                isDesktop ? styles.scrollDesktop : styles.scrollMobile,
+              ]}
+            >
+              {pane}
+            </View>
+          )}
+        </KeyboardAvoidingView>
+      </SafeAreaView>
+    </View>
   );
 }

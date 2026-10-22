@@ -1,4 +1,4 @@
-// Explore — lưới tìm kiếm loài ("Wildnote"), khớp thiết kế
+// Explore
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
@@ -10,6 +10,7 @@ import { ErrorState } from '../../components/app/ErrorState';
 import { PillTabs } from '../../components/app/PillTabs';
 import { SearchBar } from '../../components/app/SearchBar';
 import { SpeciesCard } from '../../components/app/SpeciesCard';
+import { useIsDesktop } from '../../hooks/useIsDesktop';
 import { ExploreStackScreenProps } from '../../navigation/types';
 import { useCitizenStore } from '../../store/citizenStore';
 import { useTheme } from '../../theme/useTheme';
@@ -35,6 +36,7 @@ export default function Explore({
   const [list, setList] = useState<Species[] | null>(null);
   const [error, setError] = useState(false);
   const [retryTick, setRetryTick] = useState(0);
+  const isDesktop = useIsDesktop();
 
   useEffect(() => {
     let alive = true;
@@ -80,6 +82,16 @@ export default function Explore({
       marginTop: spacing.md,
       marginBottom: spacing.md,
     },
+    searchRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.md,
+      marginTop: spacing.sm,
+      marginBottom: spacing.sm,
+    },
+    searchFill: {
+      flex: 1,
+    },
     grid: {
       flexDirection: 'row',
       flexWrap: 'wrap',
@@ -91,9 +103,9 @@ export default function Explore({
       justifyContent: 'center',
     },
     cell: {
-      width: '47.6%',
+      width: isDesktop ? '31.6%' : '47.6%',
     },
-  }), [colors]);
+  }), [colors, isDesktop]);
 
   const visible = (list ?? []).filter((s) => {
     const groupOk = tab === 'all' || s.group === (tab as PlantGroup);
@@ -107,27 +119,50 @@ export default function Explore({
 
   return (
     <AppScreen showBack={false} showBell={false}>
-      <View style={styles.topRow}>
-        <View style={styles.brandRow}>
-          <MaterialCommunityIcons name="leaf" size={20} color={colors.primary} />
-          <Text style={styles.brand}>Wildnote</Text>
+      {isDesktop ? (
+        <View style={styles.searchRow}>
+          <View style={styles.searchFill}>
+            <SearchBar
+              value={query}
+              onChangeText={setQuery}
+              editable
+              placeholder="Search plants, species, or features..."
+            />
+          </View>
+          <View style={styles.topIcons}>
+            <Pressable hitSlop={10} onPress={() => navigation.navigate('Filter')}>
+              <Feather name="sliders" size={20} color={colors.textPrimary} />
+            </Pressable>
+            <Pressable hitSlop={10}>
+              <Feather name="bell" size={20} color={colors.textPrimary} />
+            </Pressable>
+          </View>
         </View>
-        <View style={styles.topIcons}>
-          <Pressable hitSlop={10} onPress={() => navigation.navigate('Filter')}>
-            <Feather name="sliders" size={20} color={colors.textPrimary} />
-          </Pressable>
-          <Pressable hitSlop={10}>
-            <Feather name="bell" size={20} color={colors.textPrimary} />
-          </Pressable>
-        </View>
-      </View>
+      ) : (
+        <>
+          <View style={styles.topRow}>
+            <View style={styles.brandRow}>
+              <MaterialCommunityIcons name="leaf" size={20} color={colors.primary} />
+              <Text style={styles.brand}>Wildnote</Text>
+            </View>
+            <View style={styles.topIcons}>
+              <Pressable hitSlop={10} onPress={() => navigation.navigate('Filter')}>
+                <Feather name="sliders" size={20} color={colors.textPrimary} />
+              </Pressable>
+              <Pressable hitSlop={10}>
+                <Feather name="bell" size={20} color={colors.textPrimary} />
+              </Pressable>
+            </View>
+          </View>
 
-      <SearchBar
-        value={query}
-        onChangeText={setQuery}
-        editable
-        placeholder="Search plants, species, or features..."
-      />
+          <SearchBar
+            value={query}
+            onChangeText={setQuery}
+            editable
+            placeholder="Search plants, species, or features..."
+          />
+        </>
+      )}
 
       <View style={styles.tabs}>
         <PillTabs items={GROUP_TABS} value={tab} onChange={setTab} />

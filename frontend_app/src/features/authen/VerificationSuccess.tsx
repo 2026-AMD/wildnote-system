@@ -24,7 +24,6 @@ export default function VerificationSuccess({
       if (!session) return;
       setLoading(true);
       try {
-        // Bật trạng thái đăng nhập → RootNavigator chuyển sang CitizenShell
         await startSession(session);
       } finally {
         setLoading(false);
@@ -48,6 +47,7 @@ export default function VerificationSuccess({
       </Text>
       <Button
         label="Continue"
+        variant="light"
         arrow
         loading={loading}
         onPress={() => void onContinue()}
@@ -76,6 +76,7 @@ const styles = StyleSheet.create({
   subtitle: {
     ...typography.subtitle,
     textAlign: 'center',
+    color: 'rgba(255,255,255,0.78)',
     marginBottom: spacing.xxxl,
   },
   button: {

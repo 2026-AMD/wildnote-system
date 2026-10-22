@@ -1,4 +1,4 @@
-// Event — sự kiện + Today's Challenge, khớp thiết kế
+// Event
 import { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -8,8 +8,10 @@ import { EmptyState } from '../../components/app/EmptyState';
 import { ErrorState } from '../../components/app/ErrorState';
 import { PillTabs } from '../../components/app/PillTabs';
 import { SectionTitle } from '../../components/app/SectionTitle';
+import { useIsDesktop } from '../../hooks/useIsDesktop';
 import { useTheme } from '../../theme/useTheme';
 import { radius, shadows, spacing } from '../../theme/layout';
+import { useRequireAuth } from '../../hooks/useRequireAuth';
 import { fontFamilies } from '../../theme/typography';
 import { Challenge, EventItem } from '../../types/app';
 import { useCitizenStore } from '../../store/citizenStore';
@@ -31,6 +33,8 @@ export default function Event() {
   const toggleSave = useCitizenStore((s) => s.toggleSaveEvent);
   const joined = useCitizenStore((s) => s.joinedChallenges);
   const toggleJoin = useCitizenStore((s) => s.toggleJoinChallenge);
+  const requireAuth = useRequireAuth();
+  const isDesktop = useIsDesktop();
 
   useEffect(() => {
     let alive = true;
@@ -57,6 +61,7 @@ export default function Event() {
     list: {
       gap: spacing.md,
       marginTop: spacing.md,
+      ...(isDesktop && { flexDirection: 'row', flexWrap: 'wrap' }),
     },
     card: {
       backgroundColor: colors.surface,
@@ -65,6 +70,7 @@ export default function Event() {
       borderColor: colors.border,
       overflow: 'hidden',
       ...shadows.card,
+      ...(isDesktop && { flexGrow: 1, flexBasis: '47%' }),
     },
     image: {
       width: '100%',
@@ -108,7 +114,7 @@ export default function Event() {
       color: colors.primary,
     },
     savedText: {
-      color: '#FFFFFF',
+      color: colors.onPrimary,
     },
     section: {
       marginTop: spacing.xl,
@@ -150,17 +156,17 @@ export default function Event() {
       paddingVertical: 7,
     },
     joinedPill: {
-      backgroundColor: '#FFFFFF',
+      backgroundColor: colors.surface,
     },
     joinText: {
       fontFamily: fontFamilies.bodySemi,
       fontSize: 12,
-      color: '#FFFFFF',
+      color: colors.onPrimary,
     },
     joinedText: {
       color: colors.primary,
     },
-  }), [colors]);
+  }), [colors, isDesktop]);
 
   const list =
     events == null
@@ -182,15 +188,14 @@ export default function Event() {
           color={colors.primary}
           style={{ marginTop: spacing.xxl }}
         />
+      ) : list.length === 0 ? (
+        <EmptyState
+          icon="calendar"
+          title="No events in this period"
+          message="Try another tab — new events are added regularly."
+        />
       ) : (
         <View style={styles.list}>
-          {list.length === 0 ? (
-            <EmptyState
-              icon="calendar"
-              title="No events in this period"
-              message="Try another tab — new events are added regularly."
-            />
-          ) : null}
           {list.map((e) => {
             const saved = !!savedEvents[e.id];
             return (
@@ -204,7 +209,10 @@ export default function Event() {
                     </Text>
                   </View>
                   <Pressable
-                    onPress={() => toggleSave(e.id)}
+                    onPress={() => {
+                      if (!requireAuth()) return;
+                      toggleSave(e.id);
+                    }}
                     style={({ pressed }) => [
                       styles.savePill,
                       saved && styles.savedPill,
@@ -234,7 +242,10 @@ export default function Event() {
               </Text>
             </View>
             <Pressable
-              onPress={() => toggleJoin(todayChallenge.id)}
+              onPress={() => {
+                if (!requireAuth()) return;
+                toggleJoin(todayChallenge.id);
+              }}
               style={({ pressed }) => [
                 styles.joinPill,
                 joined[todayChallenge.id] && styles.joinedPill,

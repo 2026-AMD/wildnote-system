@@ -1,4 +1,4 @@
-// EmptyState — khối trạng thái rỗng dùng chung: icon + tiêu đề + CTA tùy chọn
+// EmptyState
 import { Feather } from '@expo/vector-icons';
 import { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';

@@ -11,7 +11,6 @@ interface SpeciesCardProps {
   onPress?: () => void;
 }
 
-/** Card loài trong lưới Explore: ảnh trên + tên serif + tên khoa học */
 export function SpeciesCard({ species, onPress }: SpeciesCardProps) {
   const colors = useTheme().colors;
   const styles = useMemo(

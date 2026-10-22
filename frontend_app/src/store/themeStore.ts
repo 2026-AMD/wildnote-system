@@ -1,34 +1,16 @@
-// themeStore — lựa chọn theme (light/dark/system), persist qua SecureStore
-import * as SecureStore from 'expo-secure-store';
-import { Platform } from 'react-native';
+// themeStore
 import { create } from 'zustand';
 
+import { getItem, setItem } from '../storage/persist';
 import { ThemeMode } from '../theme/palettes';
 
 const STORAGE_KEY = 'wildnote.theme.mode';
-
-// SecureStore không chạy trên web — fallback in-memory khi dev web
-const memory = new Map<string, string>();
-
-async function getItem(key: string): Promise<string | null> {
-  if (Platform.OS === 'web') return memory.get(key) ?? null;
-  return SecureStore.getItemAsync(key);
-}
-
-async function setItem(key: string, value: string): Promise<void> {
-  if (Platform.OS === 'web') {
-    memory.set(key, value);
-    return;
-  }
-  await SecureStore.setItemAsync(key, value);
-}
 
 function isThemeMode(v: unknown): v is ThemeMode {
   return v === 'light' || v === 'dark' || v === 'system';
 }
 
 interface ThemeState {
-  /** Lựa chọn của user; 'system' = theo cài đặt máy */
   mode: ThemeMode;
   hydrated: boolean;
   hydrate: () => Promise<void>;

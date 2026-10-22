@@ -1,4 +1,4 @@
-// Notifications — thông báo, khớp thiết kế
+// Notifications
 import { Feather } from '@expo/vector-icons';
 import { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
@@ -8,6 +8,7 @@ import { AppScreen } from '../../components/app/AppScreen';
 import { EmptyState } from '../../components/app/EmptyState';
 import { ErrorState } from '../../components/app/ErrorState';
 import { PillTabs } from '../../components/app/PillTabs';
+import { useIsDesktop } from '../../hooks/useIsDesktop';
 import { useTheme } from '../../theme/useTheme';
 import { radius, shadows, spacing } from '../../theme/layout';
 import { fontFamilies } from '../../theme/typography';
@@ -24,6 +25,7 @@ export default function Notifications() {
   const [tab, setTab] = useState('all');
   const [error, setError] = useState(false);
   const [retryTick, setRetryTick] = useState(0);
+  const isDesktop = useIsDesktop();
 
   useEffect(() => {
     let alive = true;
@@ -54,6 +56,7 @@ export default function Notifications() {
     },
     list: {
       gap: spacing.sm,
+      ...(isDesktop && { flexDirection: 'row', flexWrap: 'wrap' }),
     },
     card: {
       flexDirection: 'row',
@@ -65,6 +68,7 @@ export default function Notifications() {
       borderColor: colors.border,
       padding: spacing.md,
       ...shadows.card,
+      ...(isDesktop && { flexGrow: 1, flexBasis: '47%' }),
     },
     cardUnread: {
       backgroundColor: colors.accentSoft,
@@ -114,7 +118,7 @@ export default function Notifications() {
       backgroundColor: colors.lime,
       marginTop: 6,
     },
-  }), [colors]);
+  }), [colors, isDesktop]);
 
   const list = (all ?? []).filter((n) => tab === 'all' || n.kind === tab);
 
@@ -133,15 +137,14 @@ export default function Notifications() {
           color={colors.primary}
           style={{ marginTop: spacing.xxl }}
         />
+      ) : list.length === 0 ? (
+        <EmptyState
+          icon="bell"
+          title="No notifications here"
+          message="Updates about your observations and events will appear here."
+        />
       ) : (
         <View style={styles.list}>
-          {list.length === 0 ? (
-            <EmptyState
-              icon="bell"
-              title="No notifications here"
-              message="Updates about your observations and events will appear here."
-            />
-          ) : null}
           {list.map((n) => (
             <View
               key={n.id}

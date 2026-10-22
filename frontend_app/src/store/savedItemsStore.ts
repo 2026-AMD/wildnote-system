@@ -1,26 +1,10 @@
-// savedItemsStore — mục đã lưu: bài viết community + kết quả scan, persist SecureStore
-import * as SecureStore from 'expo-secure-store';
-import { Platform } from 'react-native';
+// savedItemsStore
 import { create } from 'zustand';
 
+import { getItem, setItem } from '../storage/persist';
 import { SavedScan } from '../types/app';
 
 const STORAGE_KEY = 'wildnote.savedItems';
-
-const memory = new Map<string, string>();
-
-async function getItem(key: string): Promise<string | null> {
-  if (Platform.OS === 'web') return memory.get(key) ?? null;
-  return SecureStore.getItemAsync(key);
-}
-
-async function setItem(key: string, value: string): Promise<void> {
-  if (Platform.OS === 'web') {
-    memory.set(key, value);
-    return;
-  }
-  await SecureStore.setItemAsync(key, value);
-}
 
 interface SavedPayload {
   savedPosts: Record<string, boolean>;

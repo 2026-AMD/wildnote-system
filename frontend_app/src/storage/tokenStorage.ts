@@ -1,5 +1,4 @@
-import * as SecureStore from 'expo-secure-store';
-import { Platform } from 'react-native';
+import { getItem, removeItem, setItem } from './persist';
 
 import { TokenPair, User } from '../types/auth';
 
@@ -8,32 +7,6 @@ const KEYS = {
   refreshToken: 'wildnote.refreshToken',
   user: 'wildnote.user',
 } as const;
-
-// SecureStore không chạy trên web — fallback in-memory khi dev web
-const memory = new Map<string, string>();
-
-async function getItem(key: string): Promise<string | null> {
-  if (Platform.OS === 'web') {
-    return memory.get(key) ?? null;
-  }
-  return SecureStore.getItemAsync(key);
-}
-
-async function setItem(key: string, value: string): Promise<void> {
-  if (Platform.OS === 'web') {
-    memory.set(key, value);
-    return;
-  }
-  await SecureStore.setItemAsync(key, value);
-}
-
-async function removeItem(key: string): Promise<void> {
-  if (Platform.OS === 'web') {
-    memory.delete(key);
-    return;
-  }
-  await SecureStore.deleteItemAsync(key);
-}
 
 export const tokenStorage = {
   async saveTokens(tokens: TokenPair): Promise<void> {

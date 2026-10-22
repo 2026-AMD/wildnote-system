@@ -1,4 +1,4 @@
-// ChangeFocus — chọn Plants / Animals, khớp thiết kế
+// ChangeFocus
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useMemo } from 'react';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
@@ -116,8 +116,10 @@ export default function ChangeFocus({
       </View>
 
       <View style={styles.body}>
-        <Text style={[typography.h1, styles.center]}>Change your focus</Text>
-        <Text style={[typography.subtitle, styles.center, styles.sub]}>
+        <Text style={[typography.h1, styles.center, { color: colors.textPrimary }]}>
+          Change your focus
+        </Text>
+        <Text style={[typography.subtitle, styles.center, styles.sub, { color: colors.textSecondary }]}>
           Discover the life around you.
         </Text>
 

@@ -25,9 +25,6 @@ async function request<T>(fn: () => Promise<{ data: T }>): Promise<T> {
   }
 }
 
-// Contract với service_auth (xem README nhóm / plan API):
-// POST /auth/register, /auth/verify-otp, /auth/resend-otp, /auth/login,
-// POST /auth/refresh, /auth/logout, /auth/reset-password, GET /auth/me
 export const liveDriver: AuthDriver = {
   register(input: RegisterInput) {
     return request(() =>

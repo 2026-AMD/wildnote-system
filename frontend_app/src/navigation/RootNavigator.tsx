@@ -1,6 +1,6 @@
 import { NavigationContainer, DefaultTheme, Theme } from '@react-navigation/native';
 import { useEffect } from 'react';
-import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Platform, StyleSheet, View } from 'react-native';
 
 import { useLoadFonts } from '../theme/fonts';
 import { useTheme } from '../theme/useTheme';
@@ -27,6 +27,7 @@ function buildNavTheme(bg: string, primary: string, surface: string, text: strin
 
 export function RootNavigator() {
   const status = useAuthStore((s) => s.status);
+  const guest = useAuthStore((s) => s.guest);
   const initialize = useAuthStore((s) => s.initialize);
   const permissionsAsked = useCitizenStore((s) => s.permissionsAsked);
   const hydrateTheme = useThemeStore((s) => s.hydrate);
@@ -52,8 +53,10 @@ export function RootNavigator() {
     );
   }
 
+  const inAuthPhase = status !== 'authenticated' && !guest;
+  // Web auth phase
   const navTheme = buildNavTheme(
-    colors.bg,
+    inAuthPhase && Platform.OS === 'web' ? 'transparent' : colors.bg,
     colors.primary,
     colors.surface,
     colors.textPrimary,
@@ -62,8 +65,8 @@ export function RootNavigator() {
 
   return (
     <NavigationContainer theme={navTheme}>
-      {status === 'authenticated' ? (
-        <AppStack initial={permissionsAsked ? 'CitizenShell' : 'Permissions'} />
+      {status === 'authenticated' || guest ? (
+        <AppStack initial={guest ? 'CitizenShell' : permissionsAsked ? 'CitizenShell' : 'Permissions'} />
       ) : (
         <AuthStack />
       )}

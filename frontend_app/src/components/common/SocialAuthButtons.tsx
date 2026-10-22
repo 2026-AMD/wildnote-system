@@ -16,7 +16,6 @@ const SOCIALS = [
   { key: 'facebook', label: 'Facebook', icon: 'facebook-f' as const, color: '#1877F2' },
 ];
 
-// Backend chưa hỗ trợ OAuth — hiển thị disabled theo design, bật lại khi có credentials
 export function SocialAuthButtons({ layout = 'row', disabled = true }: SocialAuthButtonsProps) {
   const colors = useTheme().colors;
   const styles = useMemo(() => StyleSheet.create({

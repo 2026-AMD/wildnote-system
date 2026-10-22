@@ -1,4 +1,4 @@
-// Profile — hồ sơ citizen (stats, badges, activity), khớp thiết kế
+// Profile
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useMemo } from 'react';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
@@ -8,6 +8,7 @@ import { AppScreen } from '../../components/app/AppScreen';
 import { EmptyState } from '../../components/app/EmptyState';
 import { ListRowCard } from '../../components/app/ListRowCard';
 import { SectionTitle } from '../../components/app/SectionTitle';
+import { useIsDesktop } from '../../hooks/useIsDesktop';
 import { ProfileStackScreenProps } from '../../navigation/types';
 import { useCitizenStore } from '../../store/citizenStore';
 import { useTheme } from '../../theme/useTheme';
@@ -20,7 +21,14 @@ export default function Profile({
   const profile = useCitizenStore((s) => s.profile);
   const journal = useCitizenStore((s) => s.journal);
   const recent = journal[0];
-  const recentSpecies = recent ? getSpeciesById(recent.speciesId) : null;
+  const recentSpecies = recent?.speciesId ? getSpeciesById(recent.speciesId) : null;
+  const recentTitle = recent
+    ? recent.speciesName ?? recentSpecies?.common ?? 'Unknown species'
+    : '';
+  const recentImage = recent
+    ? recentSpecies?.image ?? recent.photos[0] ?? speciesImages.unknownplant
+    : null;
+  const isDesktop = useIsDesktop();
 
   const colors = useTheme().colors;
   const styles = useMemo(() => StyleSheet.create({
@@ -72,7 +80,7 @@ export default function Profile({
       backgroundColor: colors.accentSoft,
       borderRadius: radius.xl,
       paddingVertical: spacing.lg,
-      marginTop: spacing.xl,
+      marginTop: isDesktop ? spacing.sm : spacing.xl,
       ...shadows.card,
     },
     stat: {
@@ -82,7 +90,7 @@ export default function Profile({
     },
     statDivider: {
       width: StyleSheet.hairlineWidth,
-      backgroundColor: 'rgba(3,64,1,0.15)',
+      backgroundColor: colors.border,
     },
     statValue: {
       fontFamily: fontFamilies.headingSemi,
@@ -126,54 +134,80 @@ export default function Profile({
       fontSize: 11,
       color: colors.textPrimary,
     },
-  }), [colors]);
+    topCols: {
+      flexDirection: 'row',
+      gap: spacing.lg,
+      alignItems: 'flex-start',
+    },
+    topLeft: {
+      flex: 1.4,
+    },
+    topRight: {
+      width: 340,
+    },
+    bottomCols: {
+      flexDirection: 'row',
+      gap: spacing.xxxl,
+      alignItems: 'flex-start',
+    },
+    bottomLeft: {
+      flex: 1.5,
+    },
+    bottomRight: {
+      flex: 1,
+    },
+  }), [colors, isDesktop]);
 
-  return (
-    <AppScreen title="Profile" showBack={false}>
-      <View style={styles.headRow}>
-        <Image
-          source={profile.avatarUri ? { uri: profile.avatarUri } : profile.avatar}
-          style={styles.avatar}
-          resizeMode="cover"
-        />
-        <View style={styles.headTexts}>
-          <Text style={styles.name}>{profile.name}</Text>
-          <Text style={styles.title}>{profile.title}</Text>
-          <Pressable
-            onPress={() => navigation.navigate('EditProfile')}
-            style={({ pressed }) => [styles.editPill, pressed && styles.pressed]}
-          >
-            <Text style={styles.editPillText}>Edit Profile</Text>
-          </Pressable>
-        </View>
+  const headBlock = (
+    <View style={styles.headRow}>
+      <Image
+        source={profile.avatarUri ? { uri: profile.avatarUri } : profile.avatar}
+        style={styles.avatar}
+        resizeMode="cover"
+      />
+      <View style={styles.headTexts}>
+        <Text style={styles.name}>{profile.name}</Text>
+        <Text style={styles.title}>{profile.title}</Text>
         <Pressable
-          hitSlop={10}
-          onPress={() => navigation.navigate('Settings')}
-          style={({ pressed }) => pressed && styles.pressed}
+          onPress={() => navigation.navigate('EditProfile')}
+          style={({ pressed }) => [styles.editPill, pressed && styles.pressed]}
         >
-          <Feather name="settings" size={20} color={colors.textSecondary} />
+          <Text style={styles.editPillText}>Edit Profile</Text>
         </Pressable>
       </View>
+      <Pressable
+        hitSlop={10}
+        onPress={() => navigation.navigate('Settings')}
+        style={({ pressed }) => pressed && styles.pressed}
+      >
+        <Feather name="settings" size={20} color={colors.textSecondary} />
+      </Pressable>
+    </View>
+  );
 
-      <View style={styles.stats}>
-        <View style={styles.stat}>
-          <Text style={styles.statValue}>{profile.observations}</Text>
-          <Text style={styles.statLabel}>Observations</Text>
-        </View>
-        <View style={styles.statDivider} />
-        <View style={styles.stat}>
-          <Text style={styles.statValue}>{profile.speciesCount}</Text>
-          <Text style={styles.statLabel}>Species</Text>
-        </View>
-        <View style={styles.statDivider} />
-        <View style={styles.stat}>
-          <Text style={styles.statValue}>Level {profile.level}</Text>
-          <Text style={styles.statLabel}>
-            {profile.xp}/{profile.xpMax} XP
-          </Text>
-        </View>
+  const statsBlock = (
+    <View style={styles.stats}>
+      <View style={styles.stat}>
+        <Text style={styles.statValue}>{profile.observations}</Text>
+        <Text style={styles.statLabel}>Observations</Text>
       </View>
+      <View style={styles.statDivider} />
+      <View style={styles.stat}>
+        <Text style={styles.statValue}>{profile.speciesCount}</Text>
+        <Text style={styles.statLabel}>Species</Text>
+      </View>
+      <View style={styles.statDivider} />
+      <View style={styles.stat}>
+        <Text style={styles.statValue}>Level {profile.level}</Text>
+        <Text style={styles.statLabel}>
+          {profile.xp}/{profile.xpMax} XP
+        </Text>
+      </View>
+    </View>
+  );
 
+  const badgesBlock = (
+    <>
       <SectionTitle style={styles.section}>My Badges</SectionTitle>
       <View style={styles.badges}>
         {citizenBadges.map((b) => (
@@ -189,17 +223,21 @@ export default function Profile({
           </View>
         ))}
       </View>
+    </>
+  );
 
+  const recentBlock = (
+    <>
       <View style={styles.sectionRow}>
         <SectionTitle>Recent Activity</SectionTitle>
         <Pressable onPress={() => navigation.navigate('ScanHistory')}>
-          <Text style={typography.link}>View all →</Text>
+          <Text style={[typography.link, { color: colors.primary }]}>View all →</Text>
         </Pressable>
       </View>
-      {recentSpecies ? (
+      {recent && recentImage != null ? (
         <ListRowCard
-          image={recentSpecies.image as number}
-          title={recentSpecies.common}
+          image={recentImage as number}
+          title={recentTitle}
           subtitle={recent.date}
           onPress={() =>
             navigation.navigate('Journal', {
@@ -215,7 +253,11 @@ export default function Profile({
           message="Your saved observations will show up here."
         />
       )}
+    </>
+  );
 
+  const sideBlock = (
+    <>
       <SectionTitle style={styles.section}>Community</SectionTitle>
       <ListRowCard
         title="Rose Person"
@@ -229,6 +271,32 @@ export default function Profile({
         subtitle="Posts & scans you've saved"
         onPress={() => navigation.navigate('SavedItems')}
       />
+    </>
+  );
+
+  if (isDesktop) {
+    return (
+      <AppScreen title="Profile" showBack={false}>
+        <View style={styles.topCols}>
+          <View style={styles.topLeft}>{headBlock}</View>
+          <View style={styles.topRight}>{statsBlock}</View>
+        </View>
+        {badgesBlock}
+        <View style={styles.bottomCols}>
+          <View style={styles.bottomLeft}>{recentBlock}</View>
+          <View style={styles.bottomRight}>{sideBlock}</View>
+        </View>
+      </AppScreen>
+    );
+  }
+
+  return (
+    <AppScreen title="Profile" showBack={false}>
+      {headBlock}
+      {statsBlock}
+      {badgesBlock}
+      {recentBlock}
+      {sideBlock}
     </AppScreen>
   );
 }

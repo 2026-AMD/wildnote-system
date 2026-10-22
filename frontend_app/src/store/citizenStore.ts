@@ -1,6 +1,4 @@
-// citizenStore — state dùng chung cho các màn citizen (mock, không đụng authStore)
-import * as SecureStore from 'expo-secure-store';
-import { Platform } from 'react-native';
+// citizenStore
 import { create } from 'zustand';
 
 import {
@@ -18,24 +16,10 @@ import {
   seedSubmissions,
   speciesImages,
 } from '../api/mock/mockData';
+import { getItem, setItem } from '../storage/persist';
 import { formatObservationDate } from '../utils/dates';
 
 const PROFILE_KEY = 'wildnote.profile';
-
-const memory = new Map<string, string>();
-
-async function getItem(key: string): Promise<string | null> {
-  if (Platform.OS === 'web') return memory.get(key) ?? null;
-  return SecureStore.getItemAsync(key);
-}
-
-async function setItem(key: string, value: string): Promise<void> {
-  if (Platform.OS === 'web') {
-    memory.set(key, value);
-    return;
-  }
-  await SecureStore.setItemAsync(key, value);
-}
 
 type ProfilePatch = Partial<Pick<CitizenProfile, 'name' | 'phone' | 'location' | 'avatarUri'>>;
 
@@ -63,7 +47,6 @@ interface CitizenState {
   chat: ChatMessage[];
   scanPlantType: PlantGroup;
   pendingScan: { image: number; plantType: PlantGroup } | null;
-  /** URI ảnh thật người dùng chọn từ thư viện (upload flow) */
   pickedPhotoUri: string | null;
 
   setPermissionsAsked: (v: boolean) => void;
@@ -71,9 +54,7 @@ interface CitizenState {
   setScanPlantType: (v: PlantGroup) => void;
   setPendingScan: (v: CitizenState['pendingScan']) => void;
   setPickedPhotoUri: (v: string | null) => void;
-  /** Cập nhật hồ sơ (name/phone/location/avatarUri) + persist qua restart */
   updateProfile: (patch: ProfilePatch) => void;
-  /** Nạp hồ sơ đã lưu từ SecureStore (gọi lúc boot) */
   hydrateProfile: () => Promise<void>;
   addXp: (amount: number) => void;
   addObservation: (obs: Observation) => void;
@@ -128,7 +109,6 @@ export const useCitizenStore = create<CitizenState>((set) => ({
       const saved = JSON.parse(raw) as ProfilePatch;
       set((s) => ({ profile: { ...s.profile, ...saved } }));
     } catch {
-      // bỏ qua dữ liệu hỏng
     }
   },
   addXp: (amount) =>

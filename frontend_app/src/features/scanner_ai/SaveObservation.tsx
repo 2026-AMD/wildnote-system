@@ -1,4 +1,4 @@
-// SaveObservation — lưu quan sát (map placeholder tĩnh — API map gắn sau)
+// SaveObservation
 import { Feather } from '@expo/vector-icons';
 import { useMemo } from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
@@ -7,6 +7,7 @@ import { getSpeciesById, speciesImages } from '../../api/mock/mockData';
 import { AppScreen } from '../../components/app/AppScreen';
 import { SectionTitle } from '../../components/app/SectionTitle';
 import { Button } from '../../components/common/Button';
+import { useIsDesktop } from '../../hooks/useIsDesktop';
 import { ScanStackScreenProps } from '../../navigation/types';
 import { useCitizenStore } from '../../store/citizenStore';
 import { useTheme } from '../../theme/useTheme';
@@ -23,6 +24,7 @@ export default function SaveObservation({
   const pickedPhotoUri = useCitizenStore((s) => s.pickedPhotoUri);
 
   const colors = useTheme().colors;
+  const isDesktop = useIsDesktop();
   const styles = useMemo(
     () =>
       StyleSheet.create({
@@ -52,7 +54,7 @@ export default function SaveObservation({
           marginTop: spacing.lg,
           borderRadius: radius.xl,
           overflow: 'hidden',
-          height: 230,
+          height: isDesktop ? 300 : 230,
           backgroundColor: colors.skeleton,
         },
         map: {
@@ -71,6 +73,17 @@ export default function SaveObservation({
           borderColor: colors.border,
           alignItems: 'center',
           justifyContent: 'center',
+        },
+        columns: {
+          flexDirection: 'row',
+          gap: spacing.xxl,
+          alignItems: 'flex-start',
+        },
+        leftCol: {
+          flex: 1,
+        },
+        rightCol: {
+          width: 400,
         },
         fieldLabel: {
           marginTop: spacing.lg,
@@ -106,7 +119,7 @@ export default function SaveObservation({
           marginTop: spacing.sm,
         },
       }),
-    [colors],
+    [colors, isDesktop],
   );
 
   const species = getSpeciesById('lotus');
@@ -140,8 +153,8 @@ export default function SaveObservation({
     navigation.replace('ObservationSaved', { journal: false });
   };
 
-  return (
-    <AppScreen title="Save observation">
+  const leftBlock = (
+    <>
       <View style={styles.speciesRow}>
         <Image source={thumbSource} style={styles.thumb} resizeMode="cover" />
         <View>
@@ -156,7 +169,11 @@ export default function SaveObservation({
           <Feather name="navigation" size={16} color={colors.primary} />
         </View>
       </View>
+    </>
+  );
 
+  const formBlock = (
+    <>
       <SectionTitle small style={styles.fieldLabel}>
         Date &amp; Time
       </SectionTitle>
@@ -189,6 +206,24 @@ export default function SaveObservation({
         onPress={() => navigation.goBack()}
         style={styles.cancel}
       />
+    </>
+  );
+
+  if (isDesktop) {
+    return (
+      <AppScreen title="Save observation">
+        <View style={styles.columns}>
+          <View style={styles.leftCol}>{leftBlock}</View>
+          <View style={styles.rightCol}>{formBlock}</View>
+        </View>
+      </AppScreen>
+    );
+  }
+
+  return (
+    <AppScreen title="Save observation">
+      {leftBlock}
+      {formBlock}
     </AppScreen>
   );
 }

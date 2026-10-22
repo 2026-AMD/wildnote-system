@@ -1,4 +1,4 @@
-// SpeciesDetail — chi tiết loài (Overview/Color/Warning/Location), khớp thiết kế
+// SpeciesDetail
 import { useMemo } from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
 
@@ -6,6 +6,7 @@ import { getSpeciesById } from '../../api/mock/mockData';
 import { AppScreen } from '../../components/app/AppScreen';
 import { SectionTitle } from '../../components/app/SectionTitle';
 import { Button } from '../../components/common/Button';
+import { useIsDesktop } from '../../hooks/useIsDesktop';
 import { ExploreStackScreenProps } from '../../navigation/types';
 import { useCitizenStore } from '../../store/citizenStore';
 import { useTheme } from '../../theme/useTheme';
@@ -21,13 +22,14 @@ export default function SpeciesDetail({
   const addJournalEntry = useCitizenStore((s) => s.addJournalEntry);
 
   const colors = useTheme().colors;
+  const isDesktop = useIsDesktop();
   const styles = useMemo(() => StyleSheet.create({
     heroWrap: {
       marginTop: spacing.sm,
       borderRadius: radius.xl,
       overflow: 'hidden',
       backgroundColor: colors.skeleton,
-      height: 210,
+      height: isDesktop ? 300 : 210,
     },
     hero: {
       width: '100%',
@@ -58,12 +60,29 @@ export default function SpeciesDetail({
       height: 28,
       borderRadius: 14,
       borderWidth: 1,
-      borderColor: 'rgba(0,0,0,0.06)',
+      borderColor: colors.border,
+    },
+    columns: {
+      flexDirection: 'row',
+      gap: spacing.xxl,
+      alignItems: 'flex-start',
+    },
+    leftCol: {
+      flex: 1,
+    },
+    actionsCard: {
+      width: 400,
+      backgroundColor: colors.surface,
+      borderRadius: radius.xl,
+      borderWidth: 1,
+      borderColor: colors.border,
+      padding: spacing.lg,
+      marginTop: spacing.sm,
     },
     addBtn: {
-      marginTop: spacing.xxl,
+      marginTop: isDesktop ? 0 : spacing.xxl,
     },
-  }), [colors]);
+  }), [colors, isDesktop]);
 
   const addToJournal = () => {
     const now = new Date();
@@ -79,14 +98,10 @@ export default function SpeciesDetail({
     navigation.goBack();
   };
 
-  return (
-    <AppScreen title="Detail">
+  const leftBlock = (
+    <>
       <View style={styles.heroWrap}>
-        <Image
-          source={species.image}
-          style={styles.hero}
-          resizeMode="cover"
-        />
+        <Image source={species.image} style={styles.hero} resizeMode="cover" />
       </View>
       <Text style={styles.heroName}>{species.common}</Text>
       <Text style={styles.scientific}>{species.scientific}</Text>
@@ -94,7 +109,7 @@ export default function SpeciesDetail({
       <SectionTitle small style={styles.label}>
         Overview
       </SectionTitle>
-      <Text style={typography.subtitle}>{species.overview}</Text>
+      <Text style={[typography.subtitle, { color: colors.textSecondary }]}>{species.overview}</Text>
 
       <SectionTitle small style={styles.label}>
         Color
@@ -110,21 +125,41 @@ export default function SpeciesDetail({
           <SectionTitle small style={styles.label}>
             ⚠ Warning
           </SectionTitle>
-          <Text style={typography.subtitle}>{species.warning}</Text>
+          <Text style={[typography.subtitle, { color: colors.textSecondary }]}>{species.warning}</Text>
         </>
       ) : null}
 
       <SectionTitle small style={styles.label}>
         Location
       </SectionTitle>
-      <Text style={typography.subtitle}>{species.locationText}</Text>
+      <Text style={[typography.subtitle, { color: colors.textSecondary }]}>{species.locationText}</Text>
+    </>
+  );
 
-      <Button
-        label="Add to Journal"
-        icon="plus"
-        onPress={addToJournal}
-        style={styles.addBtn}
-      />
+  const actionBlock = (
+    <Button
+      label="Add to Journal"
+      icon="plus"
+      onPress={addToJournal}
+      style={styles.addBtn}
+    />
+  );
+
+  if (isDesktop) {
+    return (
+      <AppScreen title="Detail">
+        <View style={styles.columns}>
+          <View style={styles.leftCol}>{leftBlock}</View>
+          <View style={styles.actionsCard}>{actionBlock}</View>
+        </View>
+      </AppScreen>
+    );
+  }
+
+  return (
+    <AppScreen title="Detail">
+      {leftBlock}
+      {actionBlock}
     </AppScreen>
   );
 }

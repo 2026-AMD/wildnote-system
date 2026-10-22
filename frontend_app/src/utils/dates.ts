@@ -1,4 +1,4 @@
-// dates — tiện ích ngày/giờ thật cho journal + calendar
+// dates
 
 const MONTHS_SHORT = [
   'Jan',
@@ -32,7 +32,6 @@ const MONTHS_FULL = [
 
 export const WEEKDAY_LETTERS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 
-/** 'Oct 19, 2026 - 09:41 AM' */
 export function formatObservationDate(d: Date): string {
   const hh24 = d.getHours();
   const ampm = hh24 < 12 ? 'AM' : 'PM';
@@ -41,22 +40,16 @@ export function formatObservationDate(d: Date): string {
   return `${MONTHS_SHORT[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()} - ${String(hh).padStart(2, '0')}:${mm} ${ampm}`;
 }
 
-/** '19 October 2026' */
 export function formatLongDate(d: Date): string {
   return `${d.getDate()} ${MONTHS_FULL[d.getMonth()]} ${d.getFullYear()}`;
 }
 
-/** 'Observations on Oct 12' — dùng cho tiêu đề list theo ngày đã chọn */
 export function formatSelectedDayTitle(d: Date, isToday: boolean): string {
   return isToday
     ? "Today's Observations"
     : `Observations on ${MONTHS_SHORT[d.getMonth()]} ${d.getDate()}`;
 }
 
-/**
- * Parse ngày từ createdAt (ISO) hoặc chuỗi hiển thị cũ
- * ('Oct 10, 2026 - 11:36 PM'). Trả null nếu không parse được.
- */
 export function parseObservationDate(
   dateStr?: string,
   createdAt?: string,
@@ -95,7 +88,6 @@ export function daysInMonth(year: number, month: number): number {
   return new Date(year, month + 1, 0).getDate();
 }
 
-/** Offset ô trống đầu lưới (Mon = 0) */
 export function mondayOffset(year: number, month: number): number {
   return (new Date(year, month, 1).getDay() + 6) % 7;
 }

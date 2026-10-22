@@ -1,4 +1,4 @@
-// UploadPhoto — chọn ảnh THẬT từ thư viện (xin quyền) + loại cây, khớp thiết kế
+// UploadPhoto
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
 import * as ImagePicker from 'expo-image-picker';
 import { useMemo, useState } from 'react';
@@ -15,6 +15,7 @@ import {
 import { AppScreen } from '../../components/app/AppScreen';
 import { SectionTitle } from '../../components/app/SectionTitle';
 import { Button } from '../../components/common/Button';
+import { useIsDesktop } from '../../hooks/useIsDesktop';
 import { ScanStackScreenProps } from '../../navigation/types';
 import { useCitizenStore } from '../../store/citizenStore';
 import { useTheme } from '../../theme/useTheme';
@@ -39,11 +40,12 @@ export default function UploadPhoto({
   const [pickedUri, setPickedUri] = useState<string | null>(null);
 
   const colors = useTheme().colors;
+  const isDesktop = useIsDesktop();
   const styles = useMemo(
     () =>
       StyleSheet.create({
         dropZone: {
-          minHeight: 250,
+          minHeight: isDesktop ? 340 : 250,
           borderRadius: radius.xl,
           borderWidth: 1.5,
           borderStyle: 'dashed',
@@ -77,10 +79,21 @@ export default function UploadPhoto({
         },
         pickedImage: {
           width: '100%',
-          height: 250,
+          height: isDesktop ? 340 : 250,
+        },
+        columns: {
+          flexDirection: 'row',
+          gap: spacing.xxl,
+          alignItems: 'flex-start',
+        },
+        leftCol: {
+          flex: 1,
+        },
+        rightCol: {
+          width: 400,
         },
         label: {
-          marginTop: spacing.xl,
+          marginTop: isDesktop ? 0 : spacing.xl,
           marginBottom: spacing.md,
           fontFamily: fontFamilies.bodySemi,
           fontSize: 14,
@@ -114,10 +127,10 @@ export default function UploadPhoto({
           color: colors.primary,
         },
         next: {
-          marginTop: spacing.xxxl,
+          marginTop: isDesktop ? spacing.xl : spacing.xxxl,
         },
       }),
-    [colors],
+    [colors, isDesktop],
   );
 
   const permissionDeniedForever =
@@ -151,8 +164,8 @@ export default function UploadPhoto({
     }
   };
 
-  return (
-    <AppScreen title="Upload Photo">
+  const dropZoneBlock = (
+    <>
       {permissionDeniedForever ? (
         <Pressable
           onPress={() => Linking.openSettings().catch(() => {})}
@@ -163,7 +176,7 @@ export default function UploadPhoto({
               <Feather name="image" size={26} color={colors.primary} />
             </View>
             <Text style={styles.dropTitle}>Photo access is off</Text>
-            <Text style={typography.caption}>Tap to open Settings</Text>
+            <Text style={[typography.caption, { color: colors.textSecondary }]}>Tap to open Settings</Text>
           </View>
         </Pressable>
       ) : (
@@ -183,12 +196,16 @@ export default function UploadPhoto({
                 <Feather name="camera" size={26} color={colors.primary} />
               </View>
               <Text style={styles.dropTitle}>Tap to upload</Text>
-              <Text style={typography.caption}>or choose from gallery</Text>
+              <Text style={[typography.caption, { color: colors.textSecondary }]}>or choose from gallery</Text>
             </View>
           )}
         </Pressable>
       )}
+    </>
+  );
 
+  const typeBlock = (
+    <>
       <SectionTitle style={styles.label}>Select plant type</SectionTitle>
       <View style={styles.typesRow}>
         {PLANT_TYPES.map((t) => {
@@ -223,6 +240,24 @@ export default function UploadPhoto({
         onPress={() => navigation.navigate('AILoading', { picked: true })}
         style={styles.next}
       />
+    </>
+  );
+
+  if (isDesktop) {
+    return (
+      <AppScreen title="Upload Photo">
+        <View style={styles.columns}>
+          <View style={styles.leftCol}>{dropZoneBlock}</View>
+          <View style={styles.rightCol}>{typeBlock}</View>
+        </View>
+      </AppScreen>
+    );
+  }
+
+  return (
+    <AppScreen title="Upload Photo">
+      {dropZoneBlock}
+      {typeBlock}
     </AppScreen>
   );
 }
