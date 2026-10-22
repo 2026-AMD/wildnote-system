@@ -1,3 +1,5 @@
+import { Platform } from 'react-native';
+
 import {
   ApiError,
   AuthSession,
@@ -13,6 +15,13 @@ const baseURL =
   process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:8000';
 
 const client = createApiClient(baseURL);
+
+// Web build khai báo "web" để backend áp quy tắc sign-out cooldown;
+// mobile (ios/android) luôn unrestricted. Đặt trong transport layer để
+// interface AuthDriver.logout(refreshToken) giữ nguyên.
+function currentPlatform(): 'web' | 'mobile' {
+  return Platform.OS === 'web' ? 'web' : 'mobile';
+}
 
 async function request<T>(fn: () => Promise<{ data: T }>): Promise<T> {
   try {
@@ -79,7 +88,12 @@ export const liveDriver: AuthDriver = {
   },
 
   logout(refreshToken) {
-    return request(() => client.post('/auth/logout', { refreshToken }));
+    return request(() =>
+      client.post('/auth/logout', {
+        refreshToken,
+        platform: currentPlatform(),
+      }),
+    );
   },
 
   resetPassword(resetToken, newPassword) {

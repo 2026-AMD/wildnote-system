@@ -1,7 +1,7 @@
 // DeleteAccount
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useMemo, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { AppScreen } from '../../components/app/AppScreen';
 import { ProfileStackScreenProps } from '../../navigation/types';
@@ -9,6 +9,7 @@ import { useAuthStore } from '../../store/authStore';
 import { useTheme } from '../../theme/useTheme';
 import { radius, spacing } from '../../theme/layout';
 import { fontFamilies, typography } from '../../theme/typography';
+import { messageForError } from '../../types/auth';
 
 export default function DeleteAccount({
   navigation,
@@ -122,7 +123,12 @@ export default function DeleteAccount({
 
   const handleDelete = () => {
     if (!checked) return;
-    signOut();
+    // Ghi chú: service_auth chưa có endpoint xóa tài khoản — flow này
+    // tạm thời chỉ đăng xuất. Nếu server chặn (SIGN_OUT_RESTRICTED trên
+    // web với tài khoản mới) thì giữ phiên và báo lý do.
+    signOut().catch((error) => {
+      Alert.alert('Cannot sign out yet', messageForError(error), [{ text: 'OK' }]);
+    });
   };
 
   return (
