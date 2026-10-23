@@ -1,5 +1,6 @@
-// SubmitSpecies — gửi loài mới, khớp thiết kế
+// SubmitSpecies
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
+import { useNavigation } from '@react-navigation/native';
 import * as ImagePicker from 'expo-image-picker';
 import { useMemo, useState } from 'react';
 import {
@@ -17,8 +18,9 @@ import { AppScreen } from '../../components/app/AppScreen';
 import { PillTabs } from '../../components/app/PillTabs';
 import { Button } from '../../components/common/Button';
 import { InputField } from '../../components/common/InputField';
-import { ProfileStackScreenProps } from '../../navigation/types';
 import { useCitizenStore } from '../../store/citizenStore';
+import { useIsDesktop } from '../../hooks/useIsDesktop';
+import { useRequireAuth } from '../../hooks/useRequireAuth';
 import { useTheme } from '../../theme/useTheme';
 import { radius, spacing } from '../../theme/layout';
 import { fontFamilies } from '../../theme/typography';
@@ -31,10 +33,10 @@ const GROUP_TABS = [
   { key: 'other', label: 'Other' },
 ];
 
-export default function SubmitSpecies({
-  navigation,
-}: ProfileStackScreenProps<'SubmitSpecies'>) {
+export default function SubmitSpecies() {
+  const navigation = useNavigation<any>();
   const addSubmission = useCitizenStore((s) => s.addSubmission);
+  const requireAuth = useRequireAuth();
   const [group, setGroup] = useState('flowers');
   const [commonName, setCommonName] = useState('');
   const [scientificName, setScientificName] = useState('');
@@ -43,6 +45,7 @@ export default function SubmitSpecies({
   const [photoUri, setPhotoUri] = useState<string | null>(null);
 
   const colors = useTheme().colors;
+  const isDesktop = useIsDesktop();
   const styles = useMemo(
     () =>
       StyleSheet.create({
@@ -75,7 +78,7 @@ export default function SubmitSpecies({
           justifyContent: 'center',
         },
         plusText: {
-          color: '#FFFFFF',
+          color: '#034001',
           fontSize: 14,
           fontWeight: '700',
           lineHeight: 17,
@@ -166,8 +169,40 @@ export default function SubmitSpecies({
           fontSize: 12,
           color: colors.textMuted,
         },
+        columns: {
+          flexDirection: 'row',
+          gap: spacing.xxl,
+          alignItems: 'flex-start',
+        },
+        leftCol: {
+          flex: 1.4,
+        },
+        rightCol: {
+          width: 360,
+        },
+        infoCard: {
+          backgroundColor: colors.surface,
+          borderRadius: radius.xl,
+          borderWidth: 1,
+          borderColor: colors.border,
+          padding: spacing.lg,
+          marginTop: spacing.sm,
+          gap: spacing.sm,
+        },
+        infoTitle: {
+          fontFamily: fontFamilies.headingSemi,
+          fontSize: 17,
+          color: colors.textPrimary,
+          marginTop: spacing.xs,
+        },
+        infoText: {
+          fontFamily: fontFamilies.body,
+          fontSize: 13,
+          lineHeight: 19,
+          color: colors.textSecondary,
+        },
       }),
-    [colors],
+    [colors, isDesktop],
   );
 
   const pickImage = async () => {
@@ -197,6 +232,7 @@ export default function SubmitSpecies({
   };
 
   const submit = () => {
+    if (!requireAuth()) return;
     addSubmission({
       id: `sub-${Date.now()}`,
       name: commonName.trim() || scientificName.trim() || 'Unnamed species',
@@ -205,13 +241,20 @@ export default function SubmitSpecies({
       status: 'pending',
     });
     Alert.alert('Submitted!', 'Your species is pending review.', [
-      { text: 'View my submissions', onPress: () => navigation.navigate('MySubmissions') },
+      {
+        text: 'View my submissions',
+        onPress: () =>
+          navigation.navigate('Profile', {
+            screen: 'MySubmissions',
+            initial: false,
+          }),
+      },
       { text: 'Done', style: 'cancel' },
     ]);
   };
 
-  return (
-    <AppScreen title="Submit Species">
+  const formBlock = (
+    <>
       <Pressable
         onPress={pickImage}
         style={({ pressed }) => [styles.photoCard, pressed && styles.pressed]}
@@ -267,10 +310,37 @@ export default function SubmitSpecies({
         onPress={submit}
         style={styles.submit}
       />
-      <View style={styles.tipRow}>
-        <MaterialCommunityIcons name="leaf" size={14} color={colors.textMuted} />
-        <Text style={styles.tip}>+50 XP bonus for each approved species</Text>
-      </View>
+      {!isDesktop ? (
+        <View style={styles.tipRow}>
+          <MaterialCommunityIcons name="leaf" size={14} color={colors.textMuted} />
+          <Text style={styles.tip}>+50 XP bonus for each approved species</Text>
+        </View>
+      ) : null}
+    </>
+  );
+
+  if (isDesktop) {
+    return (
+      <AppScreen title="Submit Species">
+        <View style={styles.columns}>
+          <View style={styles.leftCol}>{formBlock}</View>
+          <View style={styles.rightCol}>
+            <View style={styles.infoCard}>
+              <MaterialCommunityIcons name="sprout-outline" size={22} color={colors.primary} />
+              <Text style={styles.infoTitle}>A little discovery goes a long way</Text>
+              <Text style={styles.infoText}>Photos are required — PNG, JPG up to 10MB.</Text>
+              <Text style={styles.infoText}>Every approved species earns you +50 XP.</Text>
+              <Text style={styles.infoText}>Submissions are reviewed before they go live.</Text>
+            </View>
+          </View>
+        </View>
+      </AppScreen>
+    );
+  }
+
+  return (
+    <AppScreen title="Submit Species">
+      {formBlock}
     </AppScreen>
   );
 }

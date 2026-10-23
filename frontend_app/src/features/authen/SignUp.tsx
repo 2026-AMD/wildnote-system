@@ -35,6 +35,7 @@ export default function SignUp({ navigation }: AuthScreenProps<'SignUp'>) {
   },
   subtitle: {
     ...typography.subtitle,
+    color: 'rgba(255,255,255,0.78)',
     marginBottom: spacing.xxl,
   },
   errorBox: {
@@ -55,6 +56,8 @@ export default function SignUp({ navigation }: AuthScreenProps<'SignUp'>) {
   footerLink: {
     ...typography.link,
     fontFamily: 'Inter_600SemiBold',
+    color: '#FFFFFF',
+    textDecorationLine: 'underline',
   },
 }), [colors]);
 
@@ -92,7 +95,7 @@ export default function SignUp({ navigation }: AuthScreenProps<'SignUp'>) {
     <AuthLayout
       footer={
         <View style={styles.footerRow}>
-          <Text style={typography.subtitle}>Already have an account? </Text>
+          <Text style={[typography.subtitle, { color: 'rgba(255,255,255,0.78)' }]}>Already have an account? </Text>
           <Pressable onPress={() => navigation.navigate('SignIn')} hitSlop={spacing.sm}>
             <Text style={styles.footerLink}>Log in</Text>
           </Pressable>
@@ -161,6 +164,7 @@ export default function SignUp({ navigation }: AuthScreenProps<'SignUp'>) {
 
       <Button
         label="Sign up"
+        variant="light"
         arrow
         loading={loading}
         onPress={() => void submit()}

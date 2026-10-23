@@ -1,4 +1,4 @@
-// JournalDetail — chi tiết 1 entry nhật ký, khớp thiết kế
+// JournalDetail
 import { Feather } from '@expo/vector-icons';
 import { useMemo } from 'react';
 import { Alert, Image, StyleSheet, Text, View } from 'react-native';
@@ -8,6 +8,7 @@ import { AppScreen } from '../../components/app/AppScreen';
 import { EmptyState } from '../../components/app/EmptyState';
 import { SectionTitle } from '../../components/app/SectionTitle';
 import { Button } from '../../components/common/Button';
+import { useIsDesktop } from '../../hooks/useIsDesktop';
 import { JournalStackScreenProps } from '../../navigation/types';
 import { useCitizenStore } from '../../store/citizenStore';
 import { useTheme } from '../../theme/useTheme';
@@ -22,6 +23,7 @@ export default function JournalDetail({
   const removeJournalEntry = useCitizenStore((s) => s.removeJournalEntry);
 
   const colors = useTheme().colors;
+  const isDesktop = useIsDesktop();
   const styles = useMemo(
     () =>
       StyleSheet.create({
@@ -85,8 +87,19 @@ export default function JournalDetail({
         actionBtn: {
           flex: 1,
         },
+        columns: {
+          flexDirection: 'row',
+          gap: spacing.xxl,
+          alignItems: 'flex-start',
+        },
+        leftCol: {
+          flex: 1.5,
+        },
+        rightCol: {
+          width: 400,
+        },
       }),
-    [colors],
+    [colors, isDesktop],
   );
 
   const entry = journal.find((j) => j.id === route.params?.entryId) ?? journal[0];
@@ -103,10 +116,11 @@ export default function JournalDetail({
       </AppScreen>
     );
   }
-  const species = getSpeciesById(entry.speciesId);
+  const species = entry.speciesId ? getSpeciesById(entry.speciesId) : null;
+  const speciesName = entry.speciesName ?? species?.common ?? 'Unknown species';
 
   const confirmDelete = () => {
-    Alert.alert('Delete entry?', `${species.common} will be removed.`, [
+    Alert.alert('Delete entry?', `${speciesName} will be removed.`, [
       { text: 'Cancel', style: 'cancel' },
       {
         text: 'Delete',
@@ -119,12 +133,22 @@ export default function JournalDetail({
     ]);
   };
 
-  return (
-    <AppScreen title="Journal Detail">
+  const leftBlock = (
+    <>
       <Image source={entry.photos[0]} style={styles.hero} resizeMode="cover" />
 
-      <Text style={styles.name}>{species.common}</Text>
-      <Text style={styles.scientific}>{species.scientific}</Text>
+      <View style={styles.photoStrip}>
+        {entry.photos.map((p, i) => (
+          <Image key={i} source={p} style={styles.photo} resizeMode="cover" />
+        ))}
+      </View>
+    </>
+  );
+
+  const rightBlock = (
+    <>
+      <Text style={styles.name}>{speciesName}</Text>
+      {species ? <Text style={styles.scientific}>{species.scientific}</Text> : null}
 
       <View style={styles.metaRow}>
         <Feather name="clock" size={15} color={colors.textSecondary} />
@@ -139,13 +163,7 @@ export default function JournalDetail({
         Field Notes
       </SectionTitle>
       <View style={styles.notesCard}>
-        <Text style={typography.subtitle}>{entry.notes}</Text>
-      </View>
-
-      <View style={styles.photoStrip}>
-        {entry.photos.map((p, i) => (
-          <Image key={i} source={p} style={styles.photo} resizeMode="cover" />
-        ))}
+        <Text style={[typography.subtitle, { color: colors.textSecondary }]}>{entry.notes}</Text>
       </View>
 
       <View style={styles.actions}>
@@ -169,6 +187,24 @@ export default function JournalDetail({
           style={styles.actionBtn}
         />
       </View>
+    </>
+  );
+
+  if (isDesktop) {
+    return (
+      <AppScreen title="Journal Detail">
+        <View style={styles.columns}>
+          <View style={styles.leftCol}>{leftBlock}</View>
+          <View style={styles.rightCol}>{rightBlock}</View>
+        </View>
+      </AppScreen>
+    );
+  }
+
+  return (
+    <AppScreen title="Journal Detail">
+      {leftBlock}
+      {rightBlock}
     </AppScreen>
   );
 }

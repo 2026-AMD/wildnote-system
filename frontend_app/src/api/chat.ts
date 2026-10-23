@@ -1,4 +1,4 @@
-// chat — façade chatbot: MiMo-V2.6 (nếu có key) → fallback mock cũ
+// chat
 import { ChatMessage } from '../types/app';
 import { isMimoAvailable, mimoChat } from './ai/mimoClient';
 import { sendChatMessage as mockSendChatMessage } from './mock/mockApi';

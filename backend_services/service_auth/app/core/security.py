@@ -1,38 +1,18 @@
 # Microservice Module: security.py
-# Kết hợp giữa feature/auth-service và origin/main:
-# - feature/auth-service: PyJWT, secret qua pydantic-settings (.env),
-#   claims iss/aud/type/jti, TokenError tường minh.
-# - origin/main: cấu hình JWT qua environment variable,
-#   verify_password không ném exception khi hash hỏng.
+"""Password hashing, JWT access tokens and opaque token/OTP helpers."""
+from __future__ import annotations
 
-import os
-import uuid
+import hashlib
+import secrets
 from datetime import datetime, timedelta, timezone
 
-import jwt  # PyJWT
+from jose import JWTError, jwt
 from pwdlib import PasswordHash
 
-from app.database import settings
-
+from app import config
 
 # Password hashing using Argon2
 password_hash = PasswordHash.recommended()
-
-# JWT configuration
-# Secret lấy từ settings (env vars > file .env) — validate bắt buộc khi khởi động.
-JWT_ALGORITHM = os.getenv("JWT_ALGORITHM", "HS256")
-ACCESS_TOKEN_EXPIRE_MINUTES = int(
-    os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "30")
-)
-
-# Issuer / Audience phải khớp với payload do create_access_token() tạo
-JWT_ISSUER = "wildnote-auth"
-JWT_AUDIENCE = "wildnote-api"
-TOKEN_TYPE_ACCESS = "access"
-
-
-class TokenError(Exception):
-    """Chữ ký hoặc Claims của JWT không hợp lệ."""
 
 
 def hash_password(password: str) -> str:
@@ -40,14 +20,8 @@ def hash_password(password: str) -> str:
     return password_hash.hash(password)
 
 
-def verify_password(
-    password: str,
-    hashed_password: str | None,
-) -> bool:
-    """Check a password against its stored hash.
-
-    Trả False nếu chưa có hash hoặc hash lưu trữ bị hỏng (không ném lỗi).
-    """
+def verify_password(password: str, hashed_password: str | None) -> bool:
+    """Check a password against its stored hash."""
     if not hashed_password:
         return False
     try:
@@ -56,72 +30,71 @@ def verify_password(
         return False
 
 
+# ---------- JWT access tokens ----------
+
+
 def create_access_token(
-    user_id: uuid.UUID | str,
+    subject: str,
     expires_delta: timedelta | None = None,
 ) -> str:
-    """Tạo JWT Access Token cho người dùng.
-
-    - Chấp nhận UUID hoặc str (origin/main truyền subject dạng str).
-    - expires_delta cho phép override thời hạn (origin/main).
-    """
+    """Create a signed JWT for a user."""
     now = datetime.now(timezone.utc)
     expires_at = now + (
         expires_delta
-        or timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
+        or timedelta(minutes=config.ACCESS_TOKEN_EXPIRE_MINUTES)
     )
 
     payload = {
-        "sub": str(user_id),
-        "type": TOKEN_TYPE_ACCESS,
+        "sub": subject,
         "iat": now,
         "exp": expires_at,
-        "iss": JWT_ISSUER,
-        "aud": JWT_AUDIENCE,
-        "jti": str(uuid.uuid4()),
     }
 
-    token = jwt.encode(
+    return jwt.encode(
         payload,
-        settings.jwt_secret_key,
-        algorithm=JWT_ALGORITHM,
+        config.JWT_SECRET_KEY,
+        algorithm=config.JWT_ALGORITHM,
     )
 
-    return token
 
-
-def decode_access_token(token: str) -> dict:
-    """Giải mã và xác minh JWT Access Token.
-
-    Kiểm tra: chữ ký, hạn dùng (exp), issuer, audience
-    và loại token (type=access).
-
-    Nâng TokenError nếu token không hợp lệ hoặc đã hết hạn
-    (các route của origin/main cần bắt TokenError để trả 401).
-    """
+def decode_access_token(token: str) -> dict | None:
+    """Validate a JWT and return its payload, or None if invalid."""
     try:
-        payload = jwt.decode(
+        return jwt.decode(
             token,
-            settings.jwt_secret_key,
-            algorithms=[JWT_ALGORITHM],
-            issuer=JWT_ISSUER,
-            audience=JWT_AUDIENCE,
-            options={
-                "require": ["exp", "iat", "sub", "iss", "aud", "type"]
-            },
+            config.JWT_SECRET_KEY,
+            algorithms=[config.JWT_ALGORITHM],
         )
-    except jwt.PyJWTError as exc:
-        raise TokenError("Token không hợp lệ hoặc đã hết hạn") from exc
-
-    if payload.get("type") != TOKEN_TYPE_ACCESS:
-        raise TokenError("Loại token không được phép truy cập")
-
-    return payload
+    except JWTError:
+        return None
 
 
-def get_token_subject(payload: dict) -> uuid.UUID:
-    """Lấy user_id (sub) từ payload đã xác minh."""
-    try:
-        return uuid.UUID(payload["sub"])
-    except (KeyError, ValueError) as exc:
-        raise TokenError("Payload thiếu subject hợp lệ") from exc
+def access_token_ttl_seconds() -> int:
+    return config.ACCESS_TOKEN_EXPIRE_MINUTES * 60
+
+
+# ---------- Opaque tokens (refresh / password-reset) ----------
+
+
+def generate_opaque_token() -> str:
+    """Random URL-safe secret handed to the client exactly once."""
+    return secrets.token_urlsafe(42)
+
+
+def hash_opaque_token(token: str) -> str:
+    """SHA-256 digest stored in the database; the raw token is never saved."""
+    return hashlib.sha256(token.encode("utf-8")).hexdigest()
+
+
+# ---------- OTP codes ----------
+
+
+def generate_otp(length: int | None = None) -> str:
+    digits = length or config.OTP_LENGTH
+    return "".join(secrets.choice("0123456789") for _ in range(digits))
+
+
+def hash_otp(email: str, purpose: str, code: str) -> str:
+    """OTP digest bound to (email, purpose) so hashes are not cross-usable."""
+    material = f"{email.lower().strip()}:{purpose}:{code}"
+    return hashlib.sha256(material.encode("utf-8")).hexdigest()

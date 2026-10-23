@@ -1,52 +1,66 @@
 # Microservice Module: main.py
-# Kết hợp giữa feature/auth-service và origin/main (add/add conflict),
-# sau đó rà soát khởi tạo role (không tự tạo role Admin khi khởi động).
-# Engine/SessionLocal lấy từ app.database (PostgreSQL qua .env).
-# (Lưu ý: app/db/database.py — fallback sqlite của origin/main — đã được XÓA
-#  vì không file nào import; xem lịch sử git nếu cần khôi phục.)
-
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
-from app.database import SessionLocal
-from app.db import models_user  # Register SQLAlchemy models  # noqa: F401
+# Import config FIRST so .env is loaded before the engine is created.
+from app import config  # noqa: F401
+from app.core.errors import install_error_handlers
+from app.db.database import Base, SessionLocal, engine
+from app.db import models_user  # Register SQLAlchemy models
+from app.db_setup import configure_schema, ensure_auth_id_types
+from app import models_auth  # Register token/OTP models
 from app.routes.auth import (
     admin_router,
+    bootstrap_admin,
+    ensure_default_roles,
     router as auth_router,
-    verify_required_roles,
 )
+
+configure_schema()  # search_path=auth for PostgreSQL, before any connection
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # CHỈ ĐỌC kiểm tra cấu hình RBAC khi khởi động:
-    # - KHÔNG create_all -> không tự tạo/thay đổi schema PostgreSQL.
-    # - KHÔNG seed role -> dùng infrastructure/postgres/sql/03_seed_rbac_v1_2.sql.
-    # - KHÔNG bootstrap_admin -> không tự động cấp quyền Admin cho tài khoản.
-    # Thiếu role -> RuntimeError với thông điệp cấu hình rõ ràng.
+    # PostgreSQL schema is owned by the SQL baseline in
+    # infrastructure/postgres/sql (scripts 00-05) — never create tables here.
+    # SQLite (legacy local dev only) still bootstraps its tables automatically.
+    if config.DATABASE_URL.startswith("sqlite"):
+        Base.metadata.create_all(bind=engine)
+    else:
+        # Idempotent self-heal: align auth id columns with the legacy
+        # String(36) models (infrastructure SQL is not ours to edit).
+        ensure_auth_id_types()
+
     with SessionLocal() as db:
-        verify_required_roles(db)
+        ensure_default_roles(db)
+        db.commit()
+        bootstrap_admin(db)
 
     yield
 
 
 app = FastAPI(
     title="Wildnote Authentication Service",
-    description="Authentication and RBAC API for Wildnote",
-    version="1.0.0",
+    version="2.0.0",
     lifespan=lifespan,
 )
 
-# Đăng ký các API đăng nhập, user management (origin/main)
+install_error_handlers(app)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=config.CORS_ORIGINS,
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 app.include_router(auth_router)
 app.include_router(admin_router)
 
 
-# API kiểm tra trạng thái service
 @app.get("/health", tags=["Health"])
 def health_check():
-    return {
-        "status": "ok",
-        "service": "wildnote-auth",
-    }
+    return {"status": "ok"}

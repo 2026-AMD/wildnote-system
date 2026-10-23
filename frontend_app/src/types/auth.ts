@@ -13,7 +13,6 @@ export interface User {
 export interface TokenPair {
   accessToken: string;
   refreshToken: string;
-  /** seconds until access token expires */
   expiresIn: number;
 }
 
@@ -43,15 +42,26 @@ export class ApiError extends Error {
   }
 }
 
+// Khớp contract mã lỗi của service_auth (app/core/errors.py).
 export const AUTH_ERROR_MESSAGES: Record<string, string> = {
   INVALID_CREDENTIALS: 'Email or password is incorrect.',
   EMAIL_TAKEN: 'This email is already registered.',
   EMAIL_NOT_VERIFIED: 'Please verify your email first.',
+  ACCOUNT_DISABLED: 'This account has been disabled. Please contact support.',
   OTP_EXPIRED: 'The code has expired. Please request a new one.',
   OTP_INVALID: 'The code is incorrect. Please try again.',
   TOO_MANY_ATTEMPTS: 'Too many attempts. Please request a new code.',
   RESEND_TOO_FAST: 'Please wait before requesting another code.',
   RESET_TOKEN_INVALID: 'This reset session has expired. Please start again.',
+  REFRESH_INVALID: 'Your session has expired. Please sign in again.',
+  UNAUTHORIZED: 'Please sign in to continue.',
+  FORBIDDEN: 'You do not have permission to do that.',
+  // Quy tắc chỉ áp trên web (xem service_auth /auth/logout).
+  SIGN_OUT_RESTRICTED:
+    'Sign-out is not allowed until 7 days after account creation.',
+  VALIDATION_ERROR: 'Please check your input and try again.',
+  PASSWORD_TOO_WEAK:
+    'Password must be at least 8 characters and contain both a letter and a number.',
   NETWORK_ERROR: 'Cannot reach the server. Check your connection.',
   UNKNOWN: 'Something went wrong. Please try again.',
 };

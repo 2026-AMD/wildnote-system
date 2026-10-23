@@ -1,12 +1,13 @@
-// ObservationSaved — +XP + badge sau khi lưu quan sát, khớp thiết kế
+// ObservationSaved
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useEffect, useMemo, useRef } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Image, StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 
 import { AppScreen } from '../../components/app/AppScreen';
 import { ProgressBar } from '../../components/app/ProgressBar';
 import { Button } from '../../components/common/Button';
+import { useIsDesktop } from '../../hooks/useIsDesktop';
 import { ScanStackScreenProps } from '../../navigation/types';
 import { useCitizenStore } from '../../store/citizenStore';
 import { useTheme } from '../../theme/useTheme';
@@ -27,12 +28,20 @@ export default function ObservationSaved({
   }, [addXp]);
 
   const colors = useTheme().colors;
+  const isDesktop = useIsDesktop();
   const styles = useMemo(
     () =>
       StyleSheet.create({
         body: {
-          alignItems: 'center',
           paddingTop: spacing.xxl,
+          ...(isDesktop
+            ? {
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: spacing.xxxl,
+              }
+            : { alignItems: 'center' }),
         },
         iconCircle: {
           width: 92,
@@ -96,7 +105,7 @@ export default function ObservationSaved({
           width: 44,
           height: 44,
           borderRadius: 22,
-          backgroundColor: '#FFFFFF',
+          backgroundColor: colors.surface,
           alignItems: 'center',
           justifyContent: 'center',
         },
@@ -119,69 +128,107 @@ export default function ObservationSaved({
           width: '100%',
           marginTop: spacing.lg,
         },
+        photoCard: {
+          width: 440,
+          height: 400,
+          borderRadius: radius.xl,
+          overflow: 'hidden',
+          backgroundColor: colors.skeleton,
+        },
+        photoImg: {
+          width: '100%',
+          height: '100%',
+        },
+        rightCol: {
+          width: 420,
+        },
       }),
-    [colors],
+    [colors, isDesktop],
   );
+
+  const contentBlock = (
+    <>
+      <View style={styles.iconCircle}>
+        <MaterialCommunityIcons name="sprout" size={34} color={colors.primary} />
+      </View>
+
+      <Text style={[typography.h1, styles.center, { color: colors.textPrimary }]}>Observation Saved!</Text>
+
+      <Animated.View entering={FadeInDown.delay(150).springify()} style={styles.xpPill}>
+        <MaterialCommunityIcons name="leaf" size={14} color={colors.primary} />
+        <Text style={styles.xpText}>You earned 50 XP</Text>
+      </Animated.View>
+
+      <Text style={[typography.subtitle, styles.center, styles.sub, { color: colors.textSecondary }]}>
+        New species discovered!
+      </Text>
+
+      <View style={styles.levelRow}>
+        <Text style={styles.levelLabel}>Level {profile.level}</Text>
+        <Text style={styles.levelXp}>
+          {profile.xp}/{profile.xpMax} XP
+        </Text>
+      </View>
+      <ProgressBar progress={profile.xp / profile.xpMax} />
+
+      <Animated.View entering={FadeInDown.delay(300).springify()} style={styles.badge}>
+        <View style={styles.badgeIcon}>
+          <MaterialCommunityIcons
+            name="certificate-outline"
+            size={22}
+            color={colors.primary}
+          />
+        </View>
+        <View style={styles.badgeTexts}>
+          <Text style={styles.badgeCaps}>NEW BADGE</Text>
+          <Text style={styles.badgeName}>Plant Explorer</Text>
+        </View>
+      </Animated.View>
+
+      <Button
+        label="View Journal"
+        icon="book"
+        onPress={() =>
+          navigation.navigate('Journal', {
+            screen: 'JournalMain',
+          } as never)
+        }
+        style={styles.btn}
+      />
+      <Button
+        label="Back to Home"
+        variant="outline"
+        onPress={() =>
+          navigation.navigate('Home', { screen: 'HomeMain' } as never)
+        }
+        style={styles.btn}
+      />
+    </>
+  );
+
+  const store = useCitizenStore.getState();
+  const photoSource = store.pickedPhotoUri
+    ? { uri: store.pickedPhotoUri }
+    : store.pendingScan?.image ?? null;
+
+  if (isDesktop) {
+    return (
+      <AppScreen title="Observation" showBack={false} centerContent>
+        <View style={styles.body}>
+          {photoSource ? (
+            <View style={styles.photoCard}>
+              <Image source={photoSource} style={styles.photoImg} resizeMode="cover" />
+            </View>
+          ) : null}
+          <View style={styles.rightCol}>{contentBlock}</View>
+        </View>
+      </AppScreen>
+    );
+  }
 
   return (
     <AppScreen title="Observation" showBack={false} centerContent>
-      <View style={styles.body}>
-        <View style={styles.iconCircle}>
-          <MaterialCommunityIcons name="sprout" size={34} color={colors.primary} />
-        </View>
-
-        <Text style={[typography.h1, styles.center]}>Observation Saved!</Text>
-
-        <Animated.View entering={FadeInDown.delay(150).springify()} style={styles.xpPill}>
-          <MaterialCommunityIcons name="leaf" size={14} color={colors.primary} />
-          <Text style={styles.xpText}>You earned 50 XP</Text>
-        </Animated.View>
-
-        <Text style={[typography.subtitle, styles.center, styles.sub]}>
-          New species discovered!
-        </Text>
-
-        <View style={styles.levelRow}>
-          <Text style={styles.levelLabel}>Level {profile.level}</Text>
-          <Text style={styles.levelXp}>
-            {profile.xp}/{profile.xpMax} XP
-          </Text>
-        </View>
-        <ProgressBar progress={profile.xp / profile.xpMax} />
-
-        <Animated.View entering={FadeInDown.delay(300).springify()} style={styles.badge}>
-          <View style={styles.badgeIcon}>
-            <MaterialCommunityIcons
-              name="certificate-outline"
-              size={22}
-              color={colors.primary}
-            />
-          </View>
-          <View style={styles.badgeTexts}>
-            <Text style={styles.badgeCaps}>NEW BADGE</Text>
-            <Text style={styles.badgeName}>Plant Explorer</Text>
-          </View>
-        </Animated.View>
-
-        <Button
-          label="View Journal"
-          icon="book"
-          onPress={() =>
-            navigation.navigate('Journal', {
-              screen: 'JournalMain',
-            } as never)
-          }
-          style={styles.btn}
-        />
-        <Button
-          label="Back to Home"
-          variant="outline"
-          onPress={() =>
-            navigation.navigate('Home', { screen: 'HomeMain' } as never)
-          }
-          style={styles.btn}
-        />
-      </View>
+      <View style={styles.body}>{contentBlock}</View>
     </AppScreen>
   );
 }

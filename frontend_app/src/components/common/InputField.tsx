@@ -9,6 +9,7 @@ import {
   View,
 } from 'react-native';
 
+import { useOnGlass } from '../../theme/onGlass';
 import { useTheme } from '../../theme/useTheme';
 import { radius, sizes, spacing } from '../../theme/layout';
 import { typography } from '../../theme/typography';
@@ -49,6 +50,7 @@ export function InputField({
   const [focused, setFocused] = useState(false);
   const [hidden, setHidden] = useState(secure);
   const colors = useTheme().colors;
+  const onGlass = useOnGlass();
   const styles = useMemo(
     () =>
       StyleSheet.create({
@@ -57,6 +59,7 @@ export function InputField({
         },
         label: {
           ...typography.label,
+          color: onGlass ? 'rgba(255,255,255,0.92)' : colors.textPrimary,
           marginBottom: spacing.sm,
         },
         field: {
@@ -89,12 +92,12 @@ export function InputField({
         },
         error: {
           ...typography.caption,
-          color: colors.error,
+          color: onGlass ? '#E8705E' : colors.error,
           marginTop: spacing.xs,
           marginLeft: spacing.xs,
         },
       }),
-    [colors],
+    [colors, onGlass],
   );
 
   return (

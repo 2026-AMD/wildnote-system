@@ -1,9 +1,10 @@
-// MySubmissions — các bài gửi loài, khớp thiết kế
+// MySubmissions
 import { useMemo, useState } from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
 
 import { AppScreen } from '../../components/app/AppScreen';
 import { PillTabs } from '../../components/app/PillTabs';
+import { useIsDesktop } from '../../hooks/useIsDesktop';
 import { ProfileStackScreenProps } from '../../navigation/types';
 import { useCitizenStore } from '../../store/citizenStore';
 import { useTheme } from '../../theme/useTheme';
@@ -21,12 +22,17 @@ export default function MySubmissions({
 }: ProfileStackScreenProps<'MySubmissions'>) {
   const submissions = useCitizenStore((s) => s.submissions);
   const [tab, setTab] = useState('pending');
+  const isDesktop = useIsDesktop();
 
-  const colors = useTheme().colors;
+  const { colors, mode } = useTheme();
   const STATUS_META: Record<string, { label: string; color: string; bg: string }> = {
-    pending: { label: 'Pending', color: '#8A6A00', bg: '#FFF3CF' },
+    pending: {
+      label: 'Pending',
+      color: mode === 'dark' ? colors.warning : '#8A6A00',
+      bg: mode === 'dark' ? 'rgba(208,138,110,0.16)' : '#FFF3CF',
+    },
     approved: { label: 'Approved', color: colors.primary, bg: colors.primaryLight },
-    rejected: { label: 'Rejected', color: colors.error, bg: '#FDECEC' },
+    rejected: { label: 'Rejected', color: colors.error, bg: colors.errorBg },
   };
   const styles = useMemo(() => StyleSheet.create({
     group: {
@@ -40,6 +46,7 @@ export default function MySubmissions({
     },
     list: {
       gap: spacing.md,
+      ...(isDesktop && { flexDirection: 'row', flexWrap: 'wrap' }),
     },
     card: {
       flexDirection: 'row',
@@ -50,6 +57,7 @@ export default function MySubmissions({
       borderColor: colors.border,
       padding: spacing.md,
       ...shadows.card,
+      ...(isDesktop && { flexGrow: 1, flexBasis: '47%' }),
     },
     thumb: {
       width: 76,
@@ -91,7 +99,7 @@ export default function MySubmissions({
       fontSize: 13,
       color: colors.textMuted,
     },
-  }), [colors]);
+  }), [colors, isDesktop]);
 
   const list = submissions.filter((s) => s.status === tab);
 
@@ -101,30 +109,31 @@ export default function MySubmissions({
 
       <Text style={styles.group}>YOUR CONTRIBUTIONS TO WILDNOTE</Text>
 
-      <View style={styles.list}>
-        {list.map((sub) => {
-          const meta = STATUS_META[sub.status];
-          return (
-            <View key={sub.id} style={styles.card}>
-              <Image source={sub.image} style={styles.thumb} resizeMode="cover" />
-              <View style={styles.cardTexts}>
-                <Text style={styles.name}>{sub.name}</Text>
-                <Text style={styles.date}>{sub.submittedAt}</Text>
-                <View style={[styles.statusChip, { backgroundColor: meta.bg }]}>
-                  <Text style={[styles.statusText, { color: meta.color }]}>
-                    {meta.label}
-                  </Text>
+      {list.length === 0 ? (
+        <View style={styles.empty}>
+          <Text style={styles.emptyText}>Nothing here yet.</Text>
+        </View>
+      ) : (
+        <View style={styles.list}>
+          {list.map((sub) => {
+            const meta = STATUS_META[sub.status];
+            return (
+              <View key={sub.id} style={styles.card}>
+                <Image source={sub.image} style={styles.thumb} resizeMode="cover" />
+                <View style={styles.cardTexts}>
+                  <Text style={styles.name}>{sub.name}</Text>
+                  <Text style={styles.date}>{sub.submittedAt}</Text>
+                  <View style={[styles.statusChip, { backgroundColor: meta.bg }]}>
+                    <Text style={[styles.statusText, { color: meta.color }]}>
+                      {meta.label}
+                    </Text>
+                  </View>
                 </View>
               </View>
-            </View>
-          );
-        })}
-        {list.length === 0 ? (
-          <View style={styles.empty}>
-            <Text style={styles.emptyText}>Nothing here yet.</Text>
-          </View>
-        ) : null}
-      </View>
+            );
+          })}
+        </View>
+      )}
     </AppScreen>
   );
 }

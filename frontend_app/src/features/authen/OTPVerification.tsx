@@ -64,11 +64,12 @@ export default function OTPVerification({
   subtitle: {
     ...typography.subtitle,
     textAlign: 'center',
+    color: 'rgba(255,255,255,0.78)',
     marginBottom: spacing.xxxl,
   },
   email: {
     fontFamily: 'Inter_600SemiBold',
-    color: colors.textPrimary,
+    color: colors.textOnDark,
   },
   otp: {
     marginBottom: spacing.lg,
@@ -102,9 +103,15 @@ export default function OTPVerification({
   resendLink: {
     ...typography.link,
     fontSize: 13,
+    color: '#FFFFFF',
+    textDecorationLine: 'underline',
   },
   resendDisabled: {
-    color: colors.textMuted,
+    color: 'rgba(255,255,255,0.55)',
+  },
+  footerHint: {
+    ...typography.subtitle,
+    color: 'rgba(255,255,255,0.78)',
   },
   button: {
     width: '100%',
@@ -171,7 +178,7 @@ export default function OTPVerification({
       ) : null}
 
       <View style={styles.resendRow}>
-        <Text style={typography.subtitle}>Didn't receive the code? </Text>
+        <Text style={styles.footerHint}>Didn't receive the code? </Text>
         <Pressable onPress={() => void resend()} disabled={secondsLeft > 0} hitSlop={spacing.sm}>
           <Text style={[styles.resendLink, secondsLeft > 0 && styles.resendDisabled]}>
             {secondsLeft > 0 ? `Resend (${countdownLabel})` : 'Resend now'}
@@ -181,6 +188,7 @@ export default function OTPVerification({
 
       <Button
         label="Verify"
+        variant="light"
         loading={loading}
         disabled={otp.length < OTP_LENGTH}
         onPress={() => void verify(otp)}

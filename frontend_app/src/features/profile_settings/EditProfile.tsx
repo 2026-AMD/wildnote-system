@@ -1,4 +1,4 @@
-// EditProfile — sửa hồ sơ, khớp thiết kế
+// EditProfile
 import { Feather } from '@expo/vector-icons';
 import * as ImagePicker from 'expo-image-picker';
 import { useMemo, useState } from 'react';
@@ -15,6 +15,7 @@ import {
 import { AppScreen } from '../../components/app/AppScreen';
 import { Button } from '../../components/common/Button';
 import { InputField } from '../../components/common/InputField';
+import { useIsDesktop } from '../../hooks/useIsDesktop';
 import { ProfileStackScreenProps } from '../../navigation/types';
 import { useCitizenStore } from '../../store/citizenStore';
 import { useTheme } from '../../theme/useTheme';
@@ -36,6 +37,7 @@ export default function EditProfile({
   const [permission, requestPermission] = ImagePicker.useMediaLibraryPermissions();
 
   const colors = useTheme().colors;
+  const isDesktop = useIsDesktop();
   const styles = useMemo(() => StyleSheet.create({
     avatarWrap: {
       alignItems: 'center',
@@ -91,13 +93,24 @@ export default function EditProfile({
       fontSize: 15,
       color: colors.textPrimary,
     },
+    columns: {
+      flexDirection: 'row',
+      gap: spacing.xxxl,
+      alignItems: 'flex-start',
+    },
+    leftCol: {
+      flex: 1.4,
+    },
+    rightCol: {
+      width: 340,
+    },
     save: {
       marginTop: spacing.xl,
     },
     cancel: {
       marginTop: spacing.sm,
     },
-  }), [colors]);
+  }), [colors, isDesktop]);
 
   const pickAvatar = async () => {
     if (!permission?.granted) {
@@ -135,20 +148,22 @@ export default function EditProfile({
     navigation.goBack();
   };
 
-  return (
-    <AppScreen title="Edit Profile">
-      <Pressable style={styles.avatarWrap} onPress={() => void pickAvatar()}>
-        <Image
-          source={avatarUri ? { uri: avatarUri } : profile.avatar}
-          style={styles.avatar}
-          resizeMode="cover"
-        />
-        <View style={styles.cameraBadge}>
-          <Feather name="camera" size={14} color="#FFFFFF" />
-        </View>
-        <Text style={styles.changePhoto}>Change profile photo</Text>
-      </Pressable>
+  const avatarBlock = (
+    <Pressable style={styles.avatarWrap} onPress={() => void pickAvatar()}>
+      <Image
+        source={avatarUri ? { uri: avatarUri } : profile.avatar}
+        style={styles.avatar}
+        resizeMode="cover"
+      />
+      <View style={styles.cameraBadge}>
+        <Feather name="camera" size={14} color={colors.onPrimary} />
+      </View>
+      <Text style={styles.changePhoto}>Change profile photo</Text>
+    </Pressable>
+  );
 
+  const formBlock = (
+    <>
       <InputField label="Name" value={name} onChangeText={setName} icon="user" autoCapitalize="words" />
       <InputField label="Email" value={profile.email} onChangeText={() => {}} icon="mail" keyboardType="email-address" editable={false} />
       <InputField
@@ -180,6 +195,24 @@ export default function EditProfile({
         onPress={() => navigation.goBack()}
         style={styles.cancel}
       />
+    </>
+  );
+
+  if (isDesktop) {
+    return (
+      <AppScreen title="Edit Profile">
+        <View style={styles.columns}>
+          <View style={styles.leftCol}>{formBlock}</View>
+          <View style={styles.rightCol}>{avatarBlock}</View>
+        </View>
+      </AppScreen>
+    );
+  }
+
+  return (
+    <AppScreen title="Edit Profile">
+      {avatarBlock}
+      {formBlock}
     </AppScreen>
   );
 }

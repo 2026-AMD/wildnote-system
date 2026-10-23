@@ -1,4 +1,4 @@
-// Mock data tĩnh — khớp nội dung trong bản thiết kế full_mobile_app_screen.png
+// Mock data tĩnh
 import {
   Badge,
   Challenge,
@@ -6,6 +6,7 @@ import {
   CommunityPost,
   EventItem,
   Highlight,
+  HelpCategory,
   JournalEntry,
   LeaderboardUser,
   NotificationItem,
@@ -437,6 +438,90 @@ export const seedProfile: CitizenProfile = {
   speciesCount: 12,
 };
 
+export const helpCategories: HelpCategory[] = [
+  {
+    key: 'observation',
+    title: 'Observation & Scanning',
+    subtitle: 'Scan, AI recognition, location, photos',
+    icon: 'maximize',
+    subjects: [
+      'Wrong species analyzed',
+      'Scan stuck on loading',
+      'Photo upload failed',
+      'Location is wrong',
+    ],
+  },
+  {
+    key: 'technical',
+    title: 'Technical Issues',
+    subtitle: 'App bugs, performance, errors',
+    icon: 'bar-chart-2',
+    subjects: [
+      'App crashes',
+      'Slow performance',
+      'Error message shown',
+      'Login problem',
+    ],
+  },
+  {
+    key: 'events',
+    title: 'Events & Challenges',
+    subtitle: 'Event info, participation, rewards',
+    icon: 'calendar',
+    subjects: [
+      'Cannot join event',
+      'Missing reward',
+      'Wrong event info',
+      'Other',
+    ],
+  },
+  {
+    key: 'rewards',
+    title: 'Rewards & Badges',
+    subtitle: 'Points, badges, achievements',
+    icon: 'award',
+    subjects: [
+      'Missing points',
+      'Badge not unlocked',
+      'Wrong level shown',
+      'Other',
+    ],
+  },
+  {
+    key: 'community',
+    title: 'Content & Community',
+    subtitle: 'Report content, inappropriate behavior',
+    icon: 'users',
+    subjects: [
+      'Report a post',
+      'Inappropriate behavior',
+      'Spam or fake account',
+      'Other',
+    ],
+  },
+  {
+    key: 'other',
+    title: 'Other',
+    subtitle: 'General inquiries or suggestions',
+    icon: 'message-square',
+    subjects: ['General question', 'Suggestion', 'Partnership', 'Other'],
+  },
+];
+
+export function getHelpCategory(key: string): HelpCategory {
+  return helpCategories.find((c) => c.key === key) ?? helpCategories[0];
+}
+
 export function getSpeciesById(id: string): Species {
   return speciesCatalog.find((s) => s.id === id) ?? speciesCatalog[0];
 }
+
+export const funFacts: string[] = [
+  'A single large tree can produce enough oxygen for two people to breathe for an entire year.',
+  'The lotus flower can regulate its own temperature, much like warm-blooded animals.',
+  'Bamboo is the fastest-growing plant on Earth — up to 91 cm in a single day.',
+  'Mangrove forests store up to four times more carbon than tropical rainforests.',
+  'Many orchids depend on a single species of fungus in the soil to germinate.',
+  'Vietnam is home to over 10,000 plant species, with more discovered every year.',
+  'Ferns predate dinosaurs — they have existed for more than 360 million years.',
+];

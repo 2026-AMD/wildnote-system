@@ -1,4 +1,4 @@
-// Leaderboard — bảng xếp hạng tuần, khớp thiết kế
+// Leaderboard
 import { Feather } from '@expo/vector-icons';
 import { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
@@ -48,7 +48,7 @@ export default function Leaderboard({
       flexDirection: 'row',
       alignItems: 'center',
       gap: spacing.sm,
-      backgroundColor: colors.textPrimary,
+      backgroundColor: colors.primary,
       borderRadius: radius.pill,
       paddingHorizontal: spacing.lg,
       paddingVertical: spacing.sm,
@@ -56,7 +56,7 @@ export default function Leaderboard({
     weekText: {
       fontFamily: fontFamilies.bodySemi,
       fontSize: 14,
-      color: '#FFFFFF',
+      color: colors.onPrimary,
     },
     trophy: {
       width: 40,
@@ -111,7 +111,7 @@ export default function Leaderboard({
       justifyContent: 'center',
     },
     avatarTop: {
-      backgroundColor: '#FFFFFF',
+      backgroundColor: colors.surface,
     },
     initials: {
       fontFamily: fontFamilies.bodySemi,
@@ -133,7 +133,7 @@ export default function Leaderboard({
       color: colors.textSecondary,
     },
     textOnDark: {
-      color: '#FFFFFF',
+      color: colors.onPrimary,
     },
     xpOnDark: {
       color: colors.primaryLight,
@@ -165,7 +165,7 @@ export default function Leaderboard({
       <View style={styles.topRow}>
         <Pressable style={styles.weekPill}>
           <Text style={styles.weekText}>This week</Text>
-          <Feather name="chevron-down" size={15} color="#FFFFFF" />
+          <Feather name="chevron-down" size={15} color={colors.onPrimary} />
         </Pressable>
         <View style={styles.trophy}>
           <Feather name="award" size={20} color={colors.primary} />

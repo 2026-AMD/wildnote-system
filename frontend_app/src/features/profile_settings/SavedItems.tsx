@@ -1,4 +1,4 @@
-// SavedItems — bài viết community + kết quả scan người dùng đã lưu
+// SavedItems
 import { Feather } from '@expo/vector-icons';
 import { useEffect, useMemo, useState } from 'react';
 import {
@@ -17,6 +17,7 @@ import { EmptyState } from '../../components/app/EmptyState';
 import { ErrorState } from '../../components/app/ErrorState';
 import { ListRowCard } from '../../components/app/ListRowCard';
 import { PillTabs } from '../../components/app/PillTabs';
+import { useIsDesktop } from '../../hooks/useIsDesktop';
 import { ProfileStackScreenProps } from '../../navigation/types';
 import { useSavedItemsStore } from '../../store/savedItemsStore';
 import { useTheme } from '../../theme/useTheme';
@@ -58,12 +59,14 @@ export default function SavedItems({
   }, [retryTick]);
 
   const colors = useTheme().colors;
+  const isDesktop = useIsDesktop();
   const styles = useMemo(
     () =>
       StyleSheet.create({
         list: {
           gap: spacing.md,
           marginTop: spacing.md,
+          ...(isDesktop && { flexDirection: 'row', flexWrap: 'wrap' }),
         },
         card: {
           backgroundColor: colors.surface,
@@ -71,7 +74,11 @@ export default function SavedItems({
           borderWidth: 1,
           borderColor: colors.border,
           padding: spacing.md,
+          ...(isDesktop && { flexGrow: 1, flexBasis: '47%' }),
           ...shadows.card,
+        },
+        cell: {
+          ...(isDesktop && { flexGrow: 1, flexBasis: '47%' }),
         },
         head: {
           flexDirection: 'row',
@@ -127,7 +134,7 @@ export default function SavedItems({
           marginTop: spacing.xxl,
         },
       }),
-    [colors],
+    [colors, isDesktop],
   );
 
   const posts = useMemo(() => {
@@ -201,19 +208,20 @@ export default function SavedItems({
               ? { uri: scan.imageUri }
               : species?.image;
             return (
-              <ListRowCard
-                key={scan.speciesId}
-                image={image}
-                title={scan.common}
-                subtitle={scan.scientific}
-                meta={`${scan.confidence}% confidence`}
-                onPress={() =>
-                  navigation.navigate('Explore', {
-                    screen: 'SpeciesDetail',
-                    params: { speciesId: scan.speciesId },
-                  } as never)
-                }
-              />
+              <View key={scan.speciesId} style={styles.cell}>
+                <ListRowCard
+                  image={image}
+                  title={scan.common}
+                  subtitle={scan.scientific}
+                  meta={`${scan.confidence}% confidence`}
+                  onPress={() =>
+                    navigation.navigate('Explore', {
+                      screen: 'SpeciesDetail',
+                      params: { speciesId: scan.speciesId },
+                    } as never)
+                  }
+                />
+              </View>
             );
           })}
         </View>

@@ -5,7 +5,6 @@ import { useTheme } from '../../theme/useTheme';
 import { radius } from '../../theme/layout';
 
 interface ProgressBarProps {
-  /** 0..1 */
   progress: number;
   height?: number;
 }

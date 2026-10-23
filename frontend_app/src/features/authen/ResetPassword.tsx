@@ -44,11 +44,12 @@ export default function ResetPassword({
   subtitle: {
     ...typography.subtitle,
     textAlign: 'center',
+    color: 'rgba(255,255,255,0.78)',
     marginBottom: spacing.xxxl,
   },
   formError: {
     ...typography.caption,
-    color: colors.error,
+    color: '#E8705E',
     marginBottom: spacing.lg,
     textAlign: 'center',
   },
@@ -127,6 +128,7 @@ export default function ResetPassword({
 
       <Button
         label="Reset Password"
+        variant="light"
         loading={loading}
         disabled={!canSubmit}
         onPress={() => void submit()}

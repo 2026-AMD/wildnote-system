@@ -1,15 +1,15 @@
-// FieldJournal — lịch theo thời gian THẬT (tháng/năm hiện tại, chọn ngày,
-// dot từ journal) + danh sách quan sát theo ngày đã chọn
+// FieldJournal
 import { Feather } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { getSpeciesById } from '../../api/mock/mockData';
+import { getSpeciesById, speciesImages } from '../../api/mock/mockData';
 import { AppScreen } from '../../components/app/AppScreen';
 import { EmptyState } from '../../components/app/EmptyState';
 import { ListRowCard } from '../../components/app/ListRowCard';
 import { SectionTitle } from '../../components/app/SectionTitle';
+import { useIsDesktop } from '../../hooks/useIsDesktop';
 import { JournalStackScreenProps } from '../../navigation/types';
 import { useCitizenStore } from '../../store/citizenStore';
 import { useTheme } from '../../theme/useTheme';
@@ -97,7 +97,7 @@ function CalendarGrid({
           color: colors.primary,
         },
         dayTextSelected: {
-          color: '#FFFFFF',
+          color: colors.onPrimary,
         },
         obsDot: {
           width: 4,
@@ -182,6 +182,7 @@ export default function FieldJournal({
 }: JournalStackScreenProps<'JournalMain'>) {
   const journal = useCitizenStore((s) => s.journal);
   const rootNavigation = useNavigation<any>();
+  const isDesktop = useIsDesktop();
 
   const today = useMemo(() => startOfDay(new Date()), []);
   const [viewMonth, setViewMonth] = useState(
@@ -189,7 +190,6 @@ export default function FieldJournal({
   );
   const [selected, setSelected] = useState<Date>(today);
 
-  // Set 'y-m-d' những ngày có journal entry
   const obsDayKeys = useMemo(() => {
     const set = new Set<string>();
     for (const entry of journal) {
@@ -243,15 +243,26 @@ export default function FieldJournal({
         pressed: {
           opacity: 0.7,
         },
+        sideBySide: {
+          flexDirection: 'row',
+          gap: spacing.lg,
+          alignItems: 'flex-start',
+        },
+        calCol: {
+          width: 340,
+        },
+        detailCol: {
+          flex: 1,
+        },
         section: {
-          marginTop: spacing.xl,
+          marginTop: isDesktop ? 0 : spacing.xl,
           marginBottom: spacing.md,
         },
         list: {
           gap: spacing.md,
         },
       }),
-    [colors],
+    [colors, isDesktop],
   );
 
   const selectedIsToday = isSameDay(selected, today);
@@ -270,38 +281,42 @@ export default function FieldJournal({
     setSelected(today);
   };
 
-  return (
-    <AppScreen title="Journal" showBack={false}>
-      <View style={styles.monthRow}>
-        <Text style={styles.month}>{monthLabel(viewMonth)}</Text>
-        <View style={styles.monthArrows}>
-          {viewingOtherMonth ? (
-            <Pressable
-              onPress={goToday}
-              hitSlop={8}
-              style={({ pressed }) => [styles.todayPill, pressed && styles.pressed]}
-            >
-              <Text style={styles.todayPillText}>Today</Text>
-            </Pressable>
-          ) : null}
-          <Pressable onPress={() => shiftMonth(-1)} hitSlop={12} accessibilityLabel="Previous month">
-            <Feather name="chevron-left" size={20} color={colors.textSecondary} />
+  const monthRowBlock = (
+    <View style={styles.monthRow}>
+      <Text style={styles.month}>{monthLabel(viewMonth)}</Text>
+      <View style={styles.monthArrows}>
+        {viewingOtherMonth ? (
+          <Pressable
+            onPress={goToday}
+            hitSlop={8}
+            style={({ pressed }) => [styles.todayPill, pressed && styles.pressed]}
+          >
+            <Text style={styles.todayPillText}>Today</Text>
           </Pressable>
-          <Pressable onPress={() => shiftMonth(1)} hitSlop={12} accessibilityLabel="Next month">
-            <Feather name="chevron-right" size={20} color={colors.textSecondary} />
-          </Pressable>
-        </View>
+        ) : null}
+        <Pressable onPress={() => shiftMonth(-1)} hitSlop={12} accessibilityLabel="Previous month">
+          <Feather name="chevron-left" size={20} color={colors.textSecondary} />
+        </Pressable>
+        <Pressable onPress={() => shiftMonth(1)} hitSlop={12} accessibilityLabel="Next month">
+          <Feather name="chevron-right" size={20} color={colors.textSecondary} />
+        </Pressable>
       </View>
+    </View>
+  );
 
-      <CalendarGrid
-        year={viewMonth.getFullYear()}
-        month={viewMonth.getMonth()}
-        today={today}
-        selected={selected}
-        obsDayKeys={obsDayKeys}
-        onSelectDay={setSelected}
-      />
+  const calendarBlock = (
+    <CalendarGrid
+      year={viewMonth.getFullYear()}
+      month={viewMonth.getMonth()}
+      today={today}
+      selected={selected}
+      obsDayKeys={obsDayKeys}
+      onSelectDay={setSelected}
+    />
+  );
 
+  const detailBlock = (
+    <>
       <SectionTitle style={styles.section}>
         {formatSelectedDayTitle(selected, selectedIsToday)}
       </SectionTitle>
@@ -334,12 +349,16 @@ export default function FieldJournal({
           )
         ) : (
           dayEntries.map((entry) => {
-            const species = getSpeciesById(entry.speciesId);
+            const species = entry.speciesId ? getSpeciesById(entry.speciesId) : null;
+            const title = entry.speciesName ?? species?.common ?? 'Unknown species';
+            const image = species
+              ? (species.image as number)
+              : entry.photos[0] ?? speciesImages.unknownplant;
             return (
               <ListRowCard
                 key={entry.id}
-                image={species.image as number}
-                title={species.common}
+                image={image}
+                title={title}
                 subtitle={entry.date}
                 onPress={() =>
                   navigation.navigate('JournalDetail', { entryId: entry.id })
@@ -349,6 +368,28 @@ export default function FieldJournal({
           })
         )}
       </View>
+    </>
+  );
+
+  if (isDesktop) {
+    return (
+      <AppScreen title="Journal" showBack={false}>
+        <View style={styles.sideBySide}>
+          <View style={styles.calCol}>
+            {monthRowBlock}
+            {calendarBlock}
+          </View>
+          <View style={styles.detailCol}>{detailBlock}</View>
+        </View>
+      </AppScreen>
+    );
+  }
+
+  return (
+    <AppScreen title="Journal" showBack={false}>
+      {monthRowBlock}
+      {calendarBlock}
+      {detailBlock}
     </AppScreen>
   );
 }

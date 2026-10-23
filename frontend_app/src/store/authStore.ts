@@ -1,10 +1,12 @@
 import { create } from 'zustand';
+import { Platform } from 'react-native';
 
 import * as api from '../api/auth';
 import { setAuthTokenProvider, setUnauthorizedHandler } from '../api/client';
 import { getDevOtpHint, isDevDriver } from '../api/drivers';
 import { tokenStorage } from '../storage/tokenStorage';
 import {
+  ApiError,
   AuthSession,
   OtpPurpose,
   TokenPair,
@@ -18,6 +20,10 @@ interface AuthState {
   status: 'loading' | 'unauthenticated' | 'authenticated';
   user: User | null;
   accessToken: string | null;
+  guest: boolean;
+  paywallOpen: boolean;
+  paywallReason: 'scan' | 'community';
+  resumeAfterAuth: 'scan' | null;
 
   initialize: () => Promise<void>;
   signUp: (email: string, password: string, displayName: string) => Promise<void>;
@@ -28,6 +34,9 @@ interface AuthState {
   resetPassword: (resetToken: string, newPassword: string) => Promise<void>;
   refreshTokens: () => Promise<boolean>;
   signOut: () => Promise<void>;
+  setPaywallOpen: (v: boolean, reason?: 'scan' | 'community') => void;
+  startAuthFlow: (resume?: 'scan') => void;
+  clearResumeAfterAuth: () => void;
 }
 
 let refreshTimer: ReturnType<typeof setTimeout> | null = null;
@@ -62,16 +71,19 @@ export const useAuthStore = create<AuthState>((set, get) => {
     status: 'loading',
     user: null,
     accessToken: null,
+    guest: false,
+    paywallOpen: false,
+    paywallReason: 'scan',
+    resumeAfterAuth: null,
 
     async initialize() {
       try {
         const refreshToken = await tokenStorage.getRefreshToken();
         const cachedUser = await tokenStorage.getUser();
         if (!refreshToken || !cachedUser) {
-          set({ status: 'unauthenticated' });
+          set({ status: 'unauthenticated', guest: Platform.OS === 'web' });
           return;
         }
-        // Cho thấy user ngay, token sẽ được refresh ở dưới
         set({ status: 'authenticated', user: cachedUser });
         const ok = await get().refreshTokens();
         if (!ok) {
@@ -92,8 +104,6 @@ export const useAuthStore = create<AuthState>((set, get) => {
     },
 
     async verifyOtp(email, otp, purpose) {
-      // Không tự đăng nhập tại đây — màn VerificationSuccess sẽ gọi startSession
-      // (mục đích reset chỉ trả về resetToken, không có session)
       return api.verifyOtp(email, otp, purpose);
     },
 
@@ -128,19 +138,38 @@ export const useAuthStore = create<AuthState>((set, get) => {
     },
 
     async signOut() {
-      try {
-        const refreshToken = await tokenStorage.getRefreshToken();
-        if (refreshToken) {
+      const refreshToken = await tokenStorage.getRefreshToken();
+      if (refreshToken) {
+        try {
           await api.logout(refreshToken);
+        } catch (error) {
+          // Web chặn sign-out với tài khoản mới (SIGN_OUT_RESTRICTED):
+          // GIỮ phiên và ném lỗi để UI hiển thị lý do. Các lỗi khác
+          // (mạng, 500...) vẫn đăng xuất cục bộ như cũ.
+          if (error instanceof ApiError && error.code === 'SIGN_OUT_RESTRICTED') {
+            throw error;
+          }
         }
-      } catch {
-        // vẫn đăng xuất cục bộ dù server fail
       }
       await clearSession();
+      set({ guest: Platform.OS === 'web', paywallOpen: false, resumeAfterAuth: null });
     },
+
+    setPaywallOpen: (v, reason) =>
+      set({ paywallOpen: v, paywallReason: reason ?? 'scan' }),
+
+    startAuthFlow(resume) {
+      set({
+        guest: false,
+        paywallOpen: false,
+        resumeAfterAuth: resume ?? null,
+        status: 'unauthenticated',
+      });
+    },
+
+    clearResumeAfterAuth: () => set({ resumeAfterAuth: null }),
   };
 });
 
-// Nối axios client với store (Bearer token + refresh khi 401)
 setAuthTokenProvider(() => useAuthStore.getState().accessToken);
 setUnauthorizedHandler(() => useAuthStore.getState().refreshTokens());

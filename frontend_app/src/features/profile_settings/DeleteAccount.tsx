@@ -1,7 +1,7 @@
-// DeleteAccount — xác nhận xóa tài khoản, khớp thiết kế
+// DeleteAccount
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useMemo, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { AppScreen } from '../../components/app/AppScreen';
 import { ProfileStackScreenProps } from '../../navigation/types';
@@ -9,6 +9,7 @@ import { useAuthStore } from '../../store/authStore';
 import { useTheme } from '../../theme/useTheme';
 import { radius, spacing } from '../../theme/layout';
 import { fontFamilies, typography } from '../../theme/typography';
+import { messageForError } from '../../types/auth';
 
 export default function DeleteAccount({
   navigation,
@@ -113,62 +114,74 @@ export default function DeleteAccount({
       fontSize: 15,
       color: colors.textPrimary,
     },
+    centerWrap: {
+      width: '100%',
+      maxWidth: 640,
+      alignSelf: 'center',
+    },
   }), [colors]);
 
   const handleDelete = () => {
     if (!checked) return;
-    signOut();
+    // Ghi chú: service_auth chưa có endpoint xóa tài khoản — flow này
+    // tạm thời chỉ đăng xuất. Nếu server chặn (SIGN_OUT_RESTRICTED trên
+    // web với tài khoản mới) thì giữ phiên và báo lý do.
+    signOut().catch((error) => {
+      Alert.alert('Cannot sign out yet', messageForError(error), [{ text: 'OK' }]);
+    });
   };
 
   return (
     <AppScreen title="Delete Account">
-      <View style={styles.iconWrap}>
-        <View style={styles.iconCircle}>
-          <MaterialCommunityIcons name="sprout" size={44} color={colors.primary} />
+      <View style={styles.centerWrap}>
+        <View style={styles.iconWrap}>
+          <View style={styles.iconCircle}>
+            <MaterialCommunityIcons name="sprout" size={44} color={colors.primary} />
+          </View>
         </View>
-      </View>
 
-      <Text style={styles.title}>Delete Your Account</Text>
+        <Text style={styles.title}>Delete Your Account</Text>
 
-      <Text style={styles.body}>
-        Deleting your account will permanently remove all of your data,
-        including your observations, journal entries, and challenges. This
-        action cannot be undone.
-      </Text>
-
-      <Pressable
-        onPress={() => setChecked((v) => !v)}
-        style={styles.checkRow}
-        hitSlop={8}
-      >
-        <View style={[styles.checkbox, checked && styles.checkboxChecked]}>
-          {checked ? <Text style={styles.checkMark}>✓</Text> : null}
-        </View>
-        <Text style={styles.checkLabel}>
-          I understand that this action is permanent.
+        <Text style={styles.body}>
+          Deleting your account will permanently remove all of your data,
+          including your observations, journal entries, and challenges. This
+          action cannot be undone.
         </Text>
-      </Pressable>
 
-      <View style={styles.spacer} />
+        <Pressable
+          onPress={() => setChecked((v) => !v)}
+          style={styles.checkRow}
+          hitSlop={8}
+        >
+          <View style={[styles.checkbox, checked && styles.checkboxChecked]}>
+            {checked ? <Text style={styles.checkMark}>✓</Text> : null}
+          </View>
+          <Text style={styles.checkLabel}>
+            I understand that this action is permanent.
+          </Text>
+        </Pressable>
 
-      <Pressable
-        onPress={handleDelete}
-        disabled={!checked}
-        style={({ pressed }) => [
-          styles.deleteBtn,
-          !checked && styles.deleteDisabled,
-          pressed && checked && styles.deletePressed,
-        ]}
-      >
-        <Text style={styles.deleteText}>Delete account</Text>
-      </Pressable>
+        <View style={styles.spacer} />
 
-      <Pressable
-        onPress={() => navigation.goBack()}
-        style={({ pressed }) => [styles.cancel, pressed && styles.cancelPressed]}
-      >
-        <Text style={styles.cancelText}>Cancel</Text>
-      </Pressable>
+        <Pressable
+          onPress={handleDelete}
+          disabled={!checked}
+          style={({ pressed }) => [
+            styles.deleteBtn,
+            !checked && styles.deleteDisabled,
+            pressed && checked && styles.deletePressed,
+          ]}
+        >
+          <Text style={styles.deleteText}>Delete account</Text>
+        </Pressable>
+
+        <Pressable
+          onPress={() => navigation.goBack()}
+          style={({ pressed }) => [styles.cancel, pressed && styles.cancelPressed]}
+        >
+          <Text style={styles.cancelText}>Cancel</Text>
+        </Pressable>
+      </View>
     </AppScreen>
   );
 }

@@ -40,6 +40,7 @@ export default function ForgotPassword({
   subtitle: {
     ...typography.subtitle,
     textAlign: 'center',
+    color: 'rgba(255,255,255,0.78)',
     marginBottom: spacing.xxxl,
   },
   form: {
@@ -62,6 +63,8 @@ export default function ForgotPassword({
   backText: {
     ...typography.link,
     fontFamily: 'Inter_600SemiBold',
+    color: '#FFFFFF',
+    textDecorationLine: 'underline',
   },
 }), [colors]);
 
@@ -116,6 +119,7 @@ export default function ForgotPassword({
 
         <Button
           label="Send Reset Code"
+          variant="light"
           arrow
           loading={loading}
           onPress={() => void submit()}

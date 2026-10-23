@@ -1,4 +1,4 @@
-// useTheme — hook trả colors theo theme hiện tại (light/dark/system)
+// useTheme
 import { useColorScheme } from 'react-native';
 
 import { useThemeStore } from '../store/themeStore';

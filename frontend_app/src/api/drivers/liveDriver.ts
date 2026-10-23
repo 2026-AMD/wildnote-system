@@ -1,3 +1,5 @@
+import { Platform } from 'react-native';
+
 import {
   ApiError,
   AuthSession,
@@ -14,6 +16,13 @@ const baseURL =
 
 const client = createApiClient(baseURL);
 
+// Web build khai báo "web" để backend áp quy tắc sign-out cooldown;
+// mobile (ios/android) luôn unrestricted. Đặt trong transport layer để
+// interface AuthDriver.logout(refreshToken) giữ nguyên.
+function currentPlatform(): 'web' | 'mobile' {
+  return Platform.OS === 'web' ? 'web' : 'mobile';
+}
+
 async function request<T>(fn: () => Promise<{ data: T }>): Promise<T> {
   try {
     const { data } = await fn();
@@ -25,9 +34,6 @@ async function request<T>(fn: () => Promise<{ data: T }>): Promise<T> {
   }
 }
 
-// Contract với service_auth (xem README nhóm / plan API):
-// POST /auth/register, /auth/verify-otp, /auth/resend-otp, /auth/login,
-// POST /auth/refresh, /auth/logout, /auth/reset-password, GET /auth/me
 export const liveDriver: AuthDriver = {
   register(input: RegisterInput) {
     return request(() =>
@@ -82,7 +88,12 @@ export const liveDriver: AuthDriver = {
   },
 
   logout(refreshToken) {
-    return request(() => client.post('/auth/logout', { refreshToken }));
+    return request(() =>
+      client.post('/auth/logout', {
+        refreshToken,
+        platform: currentPlatform(),
+      }),
+    );
   },
 
   resetPassword(resetToken, newPassword) {

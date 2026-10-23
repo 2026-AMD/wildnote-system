@@ -1,1 +1,1 @@
-// React Native Component: Navbar.tsx
+// Navbar

@@ -1,10 +1,11 @@
-// Settings — màn hình cài đặt, khớp thiết kế
+// Settings
 import { Feather } from '@expo/vector-icons';
 import { useMemo } from 'react';
 import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { AppScreen } from '../../components/app/AppScreen';
 import { PillTabs } from '../../components/app/PillTabs';
+import { useIsDesktop } from '../../hooks/useIsDesktop';
 import { ProfileStackScreenProps } from '../../navigation/types';
 import { useAuthStore } from '../../store/authStore';
 import { useThemeStore } from '../../store/themeStore';
@@ -12,6 +13,7 @@ import { useTheme } from '../../theme/useTheme';
 import { ThemeMode } from '../../theme/palettes';
 import { radius, shadows, spacing } from '../../theme/layout';
 import { fontFamilies } from '../../theme/typography';
+import { messageForError } from '../../types/auth';
 
 type RowDef = {
   key: string;
@@ -34,6 +36,21 @@ export default function Settings({
   const mode = useThemeStore((s) => s.mode);
   const setMode = useThemeStore((s) => s.setMode);
   const colors = useTheme().colors;
+  const isDesktop = useIsDesktop();
+
+  // Web chặn sign-out với tài khoản mới (cooldown 7 ngày) — giữ phiên
+  // và báo lý do thay vì out "im lặng" rồi token vẫn sống trên server.
+  const handleSignOut = async () => {
+    try {
+      await signOut();
+    } catch (error) {
+      Alert.alert(
+        'Cannot sign out yet',
+        messageForError(error),
+        [{ text: 'OK' }],
+      );
+    }
+  };
 
   const styles = useMemo(
     () =>
@@ -99,6 +116,17 @@ export default function Settings({
         rowLabelDanger: {
           color: colors.error,
         },
+        columns: {
+          flexDirection: 'row',
+          gap: spacing.lg,
+          alignItems: 'flex-start',
+        },
+        colLeft: {
+          width: 340,
+        },
+        colRight: {
+          flex: 1,
+        },
         signOut: {
           flexDirection: 'row',
           alignItems: 'center',
@@ -117,7 +145,7 @@ export default function Settings({
           color: colors.error,
         },
       }),
-    [colors],
+    [colors, isDesktop],
   );
 
   const notImplemented = (label: string) =>
@@ -131,12 +159,12 @@ export default function Settings({
     { key: 'subs', icon: 'inbox', label: 'My Submissions', onPress: () => navigation.navigate('MySubmissions') },
     { key: 'lead', icon: 'award', label: 'Leaderboard', onPress: () => navigation.navigate('Leaderboard') },
     { key: 'privacy', icon: 'lock', label: 'Privacy', onPress: () => notImplemented('Privacy') },
-    { key: 'help', icon: 'help-circle', label: 'Help & Support', onPress: () => notImplemented('Help & Support') },
+    { key: 'help', icon: 'help-circle', label: 'Help & Support', onPress: () => navigation.navigate('HelpSupport') },
     { key: 'delete', icon: 'trash-2', label: 'Delete Account', onPress: () => navigation.navigate('DeleteAccount'), danger: true },
   ];
 
-  return (
-    <AppScreen title="Setting">
+  const appearanceBlock = (
+    <>
       <Text style={styles.group}>APP APPEARANCE</Text>
 
       <View style={styles.card}>
@@ -149,7 +177,11 @@ export default function Settings({
           />
         </View>
       </View>
+    </>
+  );
 
+  const rowsBlock = (
+    <>
       <Text style={styles.group}>YOUR WILDNOTE</Text>
 
       <View style={styles.card}>
@@ -177,14 +209,38 @@ export default function Settings({
           </Pressable>
         ))}
       </View>
+    </>
+  );
 
-      <Pressable
-        onPress={() => signOut()}
-        style={({ pressed }) => [styles.signOut, pressed && styles.rowPressed]}
-      >
-        <Feather name="log-out" size={17} color={colors.error} />
-        <Text style={styles.signOutText}>Sign out (dev)</Text>
-      </Pressable>
+  const signOutBlock = (
+    <Pressable
+      onPress={() => void handleSignOut()}
+      style={({ pressed }) => [styles.signOut, pressed && styles.rowPressed]}
+    >
+      <Feather name="log-out" size={17} color={colors.error} />
+      <Text style={styles.signOutText}>Sign out (dev)</Text>
+    </Pressable>
+  );
+
+  if (isDesktop) {
+    return (
+      <AppScreen title="Setting">
+        <View style={styles.columns}>
+          <View style={styles.colLeft}>
+            {appearanceBlock}
+            {signOutBlock}
+          </View>
+          <View style={styles.colRight}>{rowsBlock}</View>
+        </View>
+      </AppScreen>
+    );
+  }
+
+  return (
+    <AppScreen title="Setting">
+      {appearanceBlock}
+      {rowsBlock}
+      {signOutBlock}
     </AppScreen>
   );
 }

@@ -1,9 +1,10 @@
 import { ReactNode, useMemo } from 'react';
-import { ScrollView, StyleSheet, View, ViewStyle } from 'react-native';
+import { Platform, ScrollView, StyleSheet, View, ViewStyle } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useTabBarSpace } from '../../hooks/useTabBarSpace';
+import { useIsDesktop } from '../../hooks/useIsDesktop';
 import { useTheme } from '../../theme/useTheme';
 import { sizes, spacing } from '../../theme/layout';
 import { AppHeader } from './AppHeader';
@@ -13,7 +14,6 @@ type NavState = {
   routes?: Array<{ name: string; state?: NavState }>;
 };
 
-/** Tìm route theo tên trong cây navigator hiện tại (kể cả nested) */
 function hasRoute(state: NavState | undefined, name: string): boolean {
   if (!state?.routes) return false;
   if (state.routes.some((r) => r.name === name)) return true;
@@ -28,18 +28,13 @@ interface AppScreenProps {
   showBell?: boolean;
   onBell?: () => void;
   headerRight?: ReactNode;
-  /** false = không cuộn (màn hình form gọn) */
   scroll?: boolean;
-  /** hiện FAB chatbot (mặc định true) */
   fab?: boolean;
-  /** pad thêm dưới cùng (vd: footer pinned) */
   contentBottomSpace?: number;
-  /** canh dọc giữa khi nội dung ngắn (màn cảm ơn, thành công…) */
   centerContent?: boolean;
   style?: ViewStyle;
 }
 
-/** Scaffold chung cho màn citizen: SafeArea + header + cột giữa 480dp + FAB */
 export function AppScreen({
   children,
   title,
@@ -56,6 +51,7 @@ export function AppScreen({
 }: AppScreenProps) {
   const colors = useTheme().colors;
   const navigation = useNavigation<any>();
+  const isDesktop = useIsDesktop();
   const styles = useMemo(
     () =>
       StyleSheet.create({
@@ -69,9 +65,9 @@ export function AppScreen({
         column: {
           flex: 1,
           width: '100%',
-          maxWidth: sizes.maxContentWidth,
+          maxWidth: isDesktop ? sizes.maxContentWidthDesktop : sizes.maxContentWidth,
           alignSelf: 'center',
-          paddingHorizontal: spacing.xl,
+          paddingHorizontal: isDesktop ? spacing.xxxl : spacing.xl,
         },
         scroll: {
           flex: 1,
@@ -87,18 +83,16 @@ export function AppScreen({
           flex: 1,
         },
       }),
-    [colors],
+    [colors, isDesktop],
   );
 
   const tabBarSpace = useTabBarSpace();
   const bottomPad = tabBarSpace + spacing.xl + contentBottomSpace;
 
-  /** Back mặc định: về màn trước (màn không có gì để về thì im lặng) */
   const handleBack = () => {
     if (navigation.canGoBack()) navigation.goBack();
   };
 
-  /** Chuông mặc định: mở Notifications (stack hiện tại có màn đó, không thì nhảy Home stack) */
   const handleBell = () => {
     const state = navigation.getState?.() as NavState | undefined;
     if (hasRoute(state, 'Notifications')) {
@@ -144,7 +138,8 @@ export function AppScreen({
         </View>
       </SafeAreaView>
 
-      {fab ? <ChatFAB /> : null}
+      {/* Web: ẩn chatbot */}
+      {fab && Platform.OS !== 'web' ? <ChatFAB /> : null}
     </View>
   );
 }

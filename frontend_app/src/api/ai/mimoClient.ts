@@ -1,4 +1,4 @@
-// mimoClient — gọi MiMo-V2.6 qua OpenRouter (OpenAI-compatible chat completions)
+// mimoClient
 const DEFAULT_MODEL = 'xiaomi/mimo-v2.6-flash';
 const ENDPOINT = 'https://openrouter.ai/api/v1/chat/completions';
 const DEFAULT_TIMEOUT_MS = 25_000;
@@ -15,7 +15,6 @@ export function mimoConfig() {
   return { key, model };
 }
 
-/** Key rỗng → app dùng mock (không gọi mạng) */
 export function isMimoAvailable(): boolean {
   return mimoConfig().key.length > 0;
 }

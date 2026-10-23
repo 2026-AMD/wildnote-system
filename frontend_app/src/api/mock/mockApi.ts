@@ -1,4 +1,4 @@
-// Mock API — Promise + delay để màn hình có trạng thái loading thật
+// Mock API
 import {
   ChatMessage,
   CommunityPost,
@@ -18,8 +18,6 @@ import {
   speciesCatalog,
 } from './mockData';
 
-// Đặt EXPO_PUBLIC_FAIL_MOCK=1 trong .env → mọi mock API reject,
-// dùng để test error UI (ErrorState/Retry) trên máy. Mặc định: không đổi hành vi.
 const FORCE_FAIL = process.env.EXPO_PUBLIC_FAIL_MOCK === '1';
 
 const delay = async (ms: number) => {

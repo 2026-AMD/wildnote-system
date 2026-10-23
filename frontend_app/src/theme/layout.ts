@@ -25,16 +25,11 @@ export const sizes = {
   otpBox: 56,
   iconCircle: 72,
   touchMin: 44,
-  /** Cột nội dung tối đa — màn rộng (tablet) tự thu về cột giữa, phone giữ nguyên */
   maxContentWidth: 480,
-  /** Hàng OTP tối đa — thu trên máy hẹp để không tràn */
+  maxContentWidthDesktop: 1120,
   maxOtpRowWidth: 400,
 } as const;
 
-/**
- * Tính size 1 ô OTP theo width màn hình.
- * Giữ touch target >= 44dp, không vượt design 56dp trên máy to.
- */
 export function calcOtpBoxSize(
   screenWidth: number,
   length: number,

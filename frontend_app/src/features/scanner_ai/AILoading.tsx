@@ -1,7 +1,7 @@
-// AILoading — màn "Analyzing your image..." (mock AI, tự chuyển màn sau ~2.4s)
+// AILoading
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useEffect, useMemo, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Image, StyleSheet, Text, View } from 'react-native';
 import Animated, {
   Easing,
   useAnimatedStyle,
@@ -13,6 +13,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { identifySpecies } from '../../api/mock/mockApi';
 import { Button } from '../../components/common/Button';
+import { useIsDesktop } from '../../hooks/useIsDesktop';
 import { ScanStackScreenProps } from '../../navigation/types';
 import { useCitizenStore } from '../../store/citizenStore';
 import { useTheme } from '../../theme/useTheme';
@@ -67,6 +68,7 @@ export default function AILoading({
   }));
 
   const colors = useTheme().colors;
+  const isDesktop = useIsDesktop();
   const styles = useMemo(
     () =>
       StyleSheet.create({
@@ -156,64 +158,100 @@ export default function AILoading({
           letterSpacing: 1.2,
           color: colors.textMuted,
         },
+        bodyDesktop: {
+          flexDirection: 'row',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: spacing.xxxl,
+        },
+        photoCard: {
+          width: 440,
+          height: 400,
+          borderRadius: radius.xl,
+          overflow: 'hidden',
+          backgroundColor: colors.skeleton,
+        },
+        photoImg: {
+          width: '100%',
+          height: '100%',
+        },
+        rightCol: {
+          width: 420,
+          alignItems: 'center',
+        },
         footer: {
           paddingBottom: spacing.xxl,
         },
       }),
-    [colors],
+    [colors, isDesktop],
   );
+
+  const failedBlock = (
+    <View style={styles.errorBlock}>
+      <View style={styles.errorCircle}>
+        <Feather name="alert-circle" size={34} color={colors.error} />
+      </View>
+      <Text style={[typography.h2, styles.center, { color: colors.textPrimary }]}>
+        Couldn't analyze your image
+      </Text>
+      <Text style={[typography.subtitle, styles.center, { color: colors.textSecondary }]}>
+        Something went wrong while identifying your photo. Please try
+        again.
+      </Text>
+      <Button
+        label="Try again"
+        icon="refresh-cw"
+        onPress={() => setAttempt((a) => a + 1)}
+        style={styles.retryBtn}
+      />
+    </View>
+  );
+
+  const analyzingBlock = (
+    <>
+      <View style={styles.spinnerWrap}>
+        <Animated.View style={[styles.ring, ringStyle]}>
+          <View style={styles.dot} />
+        </Animated.View>
+        <View style={styles.centerCircle}>
+          <MaterialCommunityIcons
+            name="sprout"
+            size={30}
+            color={colors.primary}
+          />
+        </View>
+      </View>
+
+      <Text style={[typography.h2, styles.center, { color: colors.textPrimary }]}>
+        Analyzing your image...
+      </Text>
+      <Text style={[typography.subtitle, styles.center, { color: colors.textSecondary }]}>
+        This may take a few seconds.
+      </Text>
+
+      <View style={styles.progressWrap}>
+        <Animated.View style={[styles.progressFill, progressStyle]} />
+      </View>
+      <Text style={styles.caps}>LOOKING CLOSER AT NATURE</Text>
+    </>
+  );
+
+  const photoUri = useCitizenStore.getState().pickedPhotoUri;
 
   return (
     <SafeAreaView style={styles.root}>
-      <View style={styles.body}>
-        {failed ? (
-          <View style={styles.errorBlock}>
-            <View style={styles.errorCircle}>
-              <Feather name="alert-circle" size={34} color={colors.error} />
-            </View>
-            <Text style={[typography.h2, styles.center]}>
-              Couldn't analyze your image
-            </Text>
-            <Text style={[typography.subtitle, styles.center]}>
-              Something went wrong while identifying your photo. Please try
-              again.
-            </Text>
-            <Button
-              label="Try again"
-              icon="refresh-cw"
-              onPress={() => setAttempt((a) => a + 1)}
-              style={styles.retryBtn}
-            />
+      {isDesktop && !failed && photoUri ? (
+        <View style={[styles.body, styles.bodyDesktop]}>
+          <View style={styles.photoCard}>
+            <Image source={{ uri: photoUri }} style={styles.photoImg} resizeMode="cover" />
           </View>
-        ) : (
-          <>
-            <View style={styles.spinnerWrap}>
-              <Animated.View style={[styles.ring, ringStyle]}>
-                <View style={styles.dot} />
-              </Animated.View>
-              <View style={styles.centerCircle}>
-                <MaterialCommunityIcons
-                  name="sprout"
-                  size={30}
-                  color={colors.primary}
-                />
-              </View>
-            </View>
-
-            <Text style={[typography.h2, styles.center]}>
-              Analyzing your image...
-            </Text>
-            <Text style={[typography.subtitle, styles.center]}>
-              This may take a few seconds.
-            </Text>
-
-            <View style={styles.progressWrap}>
-              <Animated.View style={[styles.progressFill, progressStyle]} />
-            </View>
-            <Text style={styles.caps}>LOOKING CLOSER AT NATURE</Text>
-          </>
-        )}
-      </View>
+          <View style={styles.rightCol}>{analyzingBlock}</View>
+        </View>
+      ) : (
+        <View style={styles.body}>
+          {failed ? failedBlock : analyzingBlock}
+        </View>
+      )}
 
       <View style={styles.footer}>
         <Button

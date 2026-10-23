@@ -14,7 +14,7 @@ export const typography = {
     fontFamily: fontFamilies.heading,
     fontSize: 30,
     lineHeight: 38,
-    color: '#16361E',
+    color: '#ffffffff',
   },
   h2: {
     fontFamily: fontFamilies.heading,

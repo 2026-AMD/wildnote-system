@@ -2,7 +2,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 import FieldJournal from '../../features/journal_map/FieldJournal';
 import JournalDetail from '../../features/journal_map/JournalDetail';
-import Map from '../../features/journal_map/Map';
+import Map from '../../features/map/MapScreen';
 import { JournalStackParamList } from '../types';
 
 const Stack = createNativeStackNavigator<JournalStackParamList>();

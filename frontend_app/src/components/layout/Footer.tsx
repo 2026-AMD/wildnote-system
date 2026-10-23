@@ -1,1 +1,1 @@
-// React Native Component: Footer.tsx
+// Footer

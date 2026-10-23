@@ -1,4 +1,5 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { Platform } from 'react-native';
 
 import AILoading from '../../features/scanner_ai/AILoading';
 import Camera from '../../features/scanner_ai/Camera';
@@ -13,7 +14,10 @@ const Stack = createNativeStackNavigator<ScanStackParamList>();
 
 export function ScanStack() {
   return (
-    <Stack.Navigator screenOptions={{ headerShown: false }}>
+    <Stack.Navigator
+      screenOptions={{ headerShown: false }}
+      initialRouteName={Platform.OS === 'web' ? 'UploadPhoto' : 'Camera'}
+    >
       <Stack.Screen name="Camera" component={Camera} />
       <Stack.Screen name="UploadPhoto" component={UploadPhoto} />
       <Stack.Screen name="AILoading" component={AILoading} />

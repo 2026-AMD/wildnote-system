@@ -1,4 +1,4 @@
-// ScanHistory — danh sách quan sát gần đây (All/Success/Fail), khớp thiết kế
+// ScanHistory
 import { useNavigation } from '@react-navigation/native';
 import { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -9,6 +9,7 @@ import { EmptyState } from '../../components/app/EmptyState';
 import { ListRowCard } from '../../components/app/ListRowCard';
 import { PillTabs } from '../../components/app/PillTabs';
 import { SectionTitle } from '../../components/app/SectionTitle';
+import { useIsDesktop } from '../../hooks/useIsDesktop';
 import { useCitizenStore } from '../../store/citizenStore';
 import { useTheme } from '../../theme/useTheme';
 import { spacing } from '../../theme/layout';
@@ -31,6 +32,7 @@ export function ScanHistoryBody({ showBack = true }: ScanHistoryProps) {
   const navigation = useNavigation<any>();
 
   const colors = useTheme().colors;
+  const isDesktop = useIsDesktop();
   const styles = useMemo(
     () =>
       StyleSheet.create({
@@ -40,9 +42,13 @@ export function ScanHistoryBody({ showBack = true }: ScanHistoryProps) {
         list: {
           gap: spacing.md,
           marginTop: spacing.sm,
+          ...(isDesktop && { flexDirection: 'row', flexWrap: 'wrap' }),
+        },
+        cell: {
+          ...(isDesktop && { flexGrow: 1, flexBasis: '47%' }),
         },
       }),
-    [colors],
+    [colors, isDesktop],
   );
 
   const visible = observations.filter((o) =>
@@ -50,7 +56,6 @@ export function ScanHistoryBody({ showBack = true }: ScanHistoryProps) {
   );
 
   const startScanning = () => {
-    // ScanHistory nằm trong 3 stack khác nhau → chuyển về tab Scan (Camera)
     navigation.getParent()?.navigate('Scan', { screen: 'Camera' });
   };
 
@@ -64,42 +69,43 @@ export function ScanHistoryBody({ showBack = true }: ScanHistoryProps) {
         <SectionTitle small>YOUR RECENT DISCOVERIES</SectionTitle>
       ) : null}
 
-      <View style={styles.list}>
-        {visible.length === 0 ? (
-          observations.length === 0 ? (
-            <EmptyState
-              icon="camera"
-              title="No scans yet"
-              message="Your identified species will show up here."
-              actionLabel="Start scanning"
-              onAction={startScanning}
-            />
-          ) : (
-            <EmptyState
-              icon="filter"
-              title="No scans in this filter"
-              message="Try another tab to see more observations."
-            />
-          )
+      {visible.length === 0 ? (
+        observations.length === 0 ? (
+          <EmptyState
+            icon="camera"
+            title="No scans yet"
+            message="Your identified species will show up here."
+            actionLabel="Start scanning"
+            onAction={startScanning}
+          />
         ) : (
-          visible.map((obs) => {
+          <EmptyState
+            icon="filter"
+            title="No scans in this filter"
+            message="Try another tab to see more observations."
+          />
+        )
+      ) : (
+        <View style={styles.list}>
+          {visible.map((obs) => {
             const species = getSpeciesById(obs.speciesId);
             return (
-              <ListRowCard
-                key={obs.id}
-                image={species.image as number}
-                title={species.common}
-                subtitle={obs.date}
-                statusText={obs.status === 'success' ? 'Success' : 'Fail'}
-                statusColor={
-                  obs.status === 'success' ? colors.success : colors.error
-                }
-                showChevron={false}
-              />
+              <View key={obs.id} style={styles.cell}>
+                <ListRowCard
+                  image={species.image as number}
+                  title={species.common}
+                  subtitle={obs.date}
+                  statusText={obs.status === 'success' ? 'Success' : 'Fail'}
+                  statusColor={
+                    obs.status === 'success' ? colors.success : colors.error
+                  }
+                  showChevron={false}
+                />
+              </View>
             );
-          })
-        )}
-      </View>
+          })}
+        </View>
+      )}
     </>
   );
 }

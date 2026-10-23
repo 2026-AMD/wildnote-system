@@ -16,7 +16,6 @@ interface PillTabsProps {
   onChange: (key: string) => void;
 }
 
-/** Tab dạng viên thuốc: active = dược primary, inactive = nền nhạt (đúng thiết kế) */
 export function PillTabs({ items, value, onChange }: PillTabsProps) {
   const { colors, mode } = useTheme();
   const styles = useMemo(

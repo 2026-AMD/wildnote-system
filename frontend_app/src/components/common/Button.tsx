@@ -108,6 +108,9 @@ export function Button({
     };
   }, [colors, variant]);
 
+  const contentColor =
+    isDisabled && variant !== 'text' ? colors.disabledText : palette.text;
+
   return (
     <Pressable
       testID={testID}
@@ -124,25 +127,25 @@ export function Button({
       ]}
     >
       {loading ? (
-        <ActivityIndicator color={palette.text} />
+        <ActivityIndicator color={contentColor} />
       ) : (
         <View style={styles.content}>
           {icon ? (
             <Feather
               name={icon}
               size={18}
-              color={iconColor ?? palette.text}
+              color={iconColor ?? contentColor}
               style={styles.iconLeft}
             />
           ) : null}
-          <Text style={[styles.label, { color: palette.text }]} numberOfLines={1}>
+          <Text style={[styles.label, { color: contentColor }]} numberOfLines={1}>
             {label}
           </Text>
           {arrow ? (
             <Feather
               name="arrow-right"
               size={18}
-              color={palette.text}
+              color={contentColor}
               style={styles.iconRight}
             />
           ) : null}

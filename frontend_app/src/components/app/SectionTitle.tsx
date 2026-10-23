@@ -7,7 +7,6 @@ import { fontFamilies } from '../../theme/typography';
 
 interface SectionTitleProps {
   children: ReactNode;
-  /** small=true: nhãn in hoa kiểu "YOUR RECENT DISCOVERIES" */
   small?: boolean;
   style?: object;
 }

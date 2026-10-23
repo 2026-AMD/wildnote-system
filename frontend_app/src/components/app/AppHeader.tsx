@@ -13,7 +13,6 @@ interface AppHeaderProps {
   showBell?: boolean;
   onBell?: () => void;
   right?: ReactNode;
-  /** Title đậm kiểu trang chủ Wildnote */
   serifLogo?: boolean;
 }
 
