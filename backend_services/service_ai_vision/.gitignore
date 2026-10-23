@@ -1,0 +1,5 @@
+# Anh scan duoc luu tam o day (khong commit len git)
+uploads/*
+!uploads/.gitkeep
+__pycache__/
+*.pyc
