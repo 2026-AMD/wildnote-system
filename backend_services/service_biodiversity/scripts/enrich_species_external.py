@@ -21,6 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # coi app/ la pack
 
 from app.core.gbif import fetch_occurrences, match_species           # noqa: E402
 from app.core.wikipedia import get_summary                            # noqa: E402
+from app.core.wikidata import lookup_scientific_name                  # noqa: E402
 from scripts.seed_species import load_db_env                          # noqa: E402
 
 SLEEP_SECONDS = 0.4  # nhe GBIF/ Wikipedia rate-limit
@@ -49,12 +50,14 @@ ON CONFLICT (species_key, source, latitude, longitude) DO NOTHING
 
 
 def extract_scientific_hint(common_name: str, description: str | None) -> str:
-    """Ten loai thuong nam trong dau ngoac don trong ten chung, vi du:
-    'Crepe myrtle - Tuong vi (Lagerstroemia)' -> 'Lagerstroemia'.
+    """Ten loai thuong nam trong ngoac don trong ten chung, vi du:
+    'Crepe myrtle — Tuong vi (Lagerstroemia)' -> 'Lagerstroemia'
+    'Aloe vera (Aloe vera L.)' -> 'Aloe vera'
+    Ho tro ca 1 chu (chi genus) va 2 chu (genus + species).
     """
-    m = re.search(r"\(([A-Z][a-z]+ [a-z]+)\)", common_name or "")
+    m = re.search(r"\(([A-Z][a-z]+(?:\s+[a-z]+)?)", common_name or "")
     if m:
-        return m.group(1)
+        return m.group(1).strip()
     return ""
 
 
@@ -71,18 +74,38 @@ def enrich(cur, conn, limit: int, force: bool, dry_run: bool) -> dict:
         (force, limit),
     )
     rows = cur.fetchall()
-    stats = {"checked": len(rows), "matched": 0, "occurrences": 0, "wiki": 0, "failed": 0}
+    stats = {
+        "checked": len(rows),
+        "matched": 0,
+        "rescued_by_wikidata": 0,
+        "occurrences": 0,
+        "wiki": 0,
+        "failed": 0,
+    }
 
     for species_key, scientific_name, common_name, description, existing_key in rows:
         # 1. GBIF match
         hint = scientific_name or extract_scientific_hint(common_name, description)
-        candidates = [c for c in (hint, common_name.split(" - ")[0]) if c]
+        # candidate 2: phan truoc dau gach noi " - " hoac em-dash " — "
+        head = re.split(r"\s+[—-]\s+", common_name)[0]
+        candidates = list(dict.fromkeys(c for c in (hint, head, common_name) if c))
         match = None
         for cand in candidates:
             match = match_species(cand)
             time.sleep(SLEEP_SECONDS)
             if match:
                 break
+
+        # Fallback: ten thuong dan -> Wikidata (P225) -> ten khoa hoc -> GBIF lai
+        if not match and head:
+            sci = lookup_scientific_name(head)
+            time.sleep(SLEEP_SECONDS)
+            if sci and sci.lower() != head.lower():
+                match = match_species(sci)
+                time.sleep(SLEEP_SECONDS)
+                if match:
+                    stats["rescued_by_wikidata"] += 1
+                    print(f"[wikidata] {species_key}: {head} -> {sci}")
 
         if not match:
             stats["failed"] += 1
@@ -113,8 +136,10 @@ def enrich(cur, conn, limit: int, force: bool, dry_run: bool) -> dict:
                 occ_count += cur.rowcount
             stats["occurrences"] += occ_count
 
-        # 3. Wikipedia summary (vi -> en)
-        wiki = get_summary(match["scientific_name"] or hint or common_name)
+        # 3. Wikipedia summary (vi -> en) — dung canonicalName (khong dau thuyet minh)
+        wiki = get_summary(
+            match.get("canonical_name") or match["scientific_name"] or hint or head
+        )
         time.sleep(SLEEP_SECONDS)
 
         if dry_run:

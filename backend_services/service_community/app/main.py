@@ -4,16 +4,17 @@
 
 from fastapi import FastAPI
 
-from app.routes import feed_events, leaderboard
+from app.routes import feed_events, leaderboard, xp
 
 app = FastAPI(
     title="Wildnote Community Service",
-    description="Leaderboard, su kien, thu thach, huy hieu cho App",
+    description="Leaderboard, su kien, thu thach, huy hieu, XP/Level cho App",
     version="1.0.0",
 )
 
 app.include_router(leaderboard.router)
 app.include_router(feed_events.router)
+app.include_router(xp.router)
 
 
 @app.get("/health", tags=["Health"])

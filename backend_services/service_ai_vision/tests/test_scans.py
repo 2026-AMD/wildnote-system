@@ -99,3 +99,56 @@ def test_list_scans_db_error(monkeypatch):
     resp = client.get("/scans")
     assert resp.status_code == 500
     assert "DB_LOI" in resp.json()["detail"]
+
+
+# ---------- POST /scans/{id}/confirm ----------
+
+def test_scan_confirm_success(monkeypatch):
+    monkeypatch.setattr(m, "species_exists", lambda key: True)
+    monkeypatch.setattr(
+        m,
+        "confirm_scan",
+        lambda sid, uid, key: {
+            "id": sid,
+            "user_id": uid,
+            "selected_species_key": key,
+            "status": "completed",
+            "completed_at": NOW.replace(hour=9),
+        },
+    )
+
+    sid = uuid.uuid4()
+    uid = uuid.uuid4()
+    resp = client.post(
+        f"/scans/{sid}/confirm",
+        json={"user_id": str(uid), "species_key": "crepe_myrtle"},
+    )
+
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["status"] == "completed"
+    assert body["selected_species_key"] == "crepe_myrtle"
+    assert isinstance(body["id"], str)
+
+
+def test_scan_confirm_species_not_found(monkeypatch):
+    monkeypatch.setattr(m, "species_exists", lambda key: False)
+
+    resp = client.post(
+        f"/scans/{uuid.uuid4()}/confirm",
+        json={"user_id": str(uuid.uuid4()), "species_key": "khong_co"},
+    )
+    assert resp.status_code == 404
+    assert resp.json()["detail"] == "LOAI_KHONG_TON_TAI"
+
+
+def test_scan_confirm_not_owner_404(monkeypatch):
+    monkeypatch.setattr(m, "species_exists", lambda key: True)
+    monkeypatch.setattr(m, "confirm_scan", lambda sid, uid, key: None)
+
+    resp = client.post(
+        f"/scans/{uuid.uuid4()}/confirm",
+        json={"user_id": str(uuid.uuid4()), "species_key": "crepe_myrtle"},
+    )
+    assert resp.status_code == 404
+    assert "SCAN_KHONG_TON_TAI_HOAC_KHONG_PHAI_CUA_BAN" in resp.json()["detail"]

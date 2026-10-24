@@ -155,6 +155,7 @@ def test_gbif_match_species(monkeypatch):
             {
                 "usageKey": 123456,
                 "scientificName": "Lagerstroemia indica L.",
+                "canonicalName": "Lagerstroemia indica",
                 "confidence": 96,
                 "matchType": "EXACT",
             },
@@ -164,6 +165,7 @@ def test_gbif_match_species(monkeypatch):
     assert result == {
         "usage_key": 123456,
         "scientific_name": "Lagerstroemia indica L.",
+        "canonical_name": "Lagerstroemia indica",
         "confidence": 96,
         "match_type": "EXACT",
     }

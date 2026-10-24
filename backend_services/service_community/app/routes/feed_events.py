@@ -16,41 +16,61 @@ router = APIRouter()
 # ---------- Data access (de test mock duoc) ----------
 
 def fetch_events(status: str | None, limit: int, offset: int) -> list[dict[str, Any]]:
-    with psycopg.connect(get_dsn(), connect_timeout=10) as conn:
-        with conn.cursor() as cur:
-            cur.execute(
-                """
+    # NOTE: khong dung "%s IS NULL OR ..." — psycopg3 khong suy duoc kieu tham so
+    # (loi "could not determine data type of parameter") -> tach 2 nhánh query.
+    base_select = """
                 SELECT e.id, e.title, e.description, e.starts_at, e.ends_at,
                        e.location_label, e.status,
                        (SELECT count(*) FROM community.event_participants ep
                         WHERE ep.event_id = e.id) AS participant_count
                 FROM community.events e
-                WHERE (%s IS NULL OR e.status = %s)
-                ORDER BY e.starts_at ASC
-                LIMIT %s OFFSET %s
-                """,
-                (status, status, limit, offset),
-            )
+    """
+    with psycopg.connect(get_dsn(), connect_timeout=10) as conn:
+        with conn.cursor() as cur:
+            if status is None:
+                cur.execute(
+                    base_select
+                    + " ORDER BY e.starts_at ASC LIMIT %s OFFSET %s",
+                    (limit, offset),
+                )
+            else:
+                cur.execute(
+                    base_select
+                    + """
+                    WHERE e.status = %s
+                    ORDER BY e.starts_at ASC LIMIT %s OFFSET %s
+                    """,
+                    (status, limit, offset),
+                )
             cols = [d[0] for d in cur.description]
             return [dict(zip(cols, r)) for r in cur.fetchall()]
 
 
 def fetch_challenges(status: str | None, limit: int, offset: int) -> list[dict[str, Any]]:
-    with psycopg.connect(get_dsn(), connect_timeout=10) as conn:
-        with conn.cursor() as cur:
-            cur.execute(
-                """
+    base_select = """
                 SELECT c.id, c.title, c.description, c.starts_at, c.ends_at,
                        c.reward_xp, c.status,
                        (SELECT count(*) FROM community.challenge_participants cp
                         WHERE cp.challenge_id = c.id) AS participant_count
                 FROM community.conservation_challenges c
-                WHERE (%s IS NULL OR c.status = %s)
-                ORDER BY c.starts_at DESC
-                LIMIT %s OFFSET %s
-                """,
-                (status, status, limit, offset),
-            )
+    """
+    with psycopg.connect(get_dsn(), connect_timeout=10) as conn:
+        with conn.cursor() as cur:
+            if status is None:
+                cur.execute(
+                    base_select
+                    + " ORDER BY c.starts_at DESC LIMIT %s OFFSET %s",
+                    (limit, offset),
+                )
+            else:
+                cur.execute(
+                    base_select
+                    + """
+                    WHERE c.status = %s
+                    ORDER BY c.starts_at DESC LIMIT %s OFFSET %s
+                    """,
+                    (status, limit, offset),
+                )
             cols = [d[0] for d in cur.description]
             return [dict(zip(cols, r)) for r in cur.fetchall()]
 

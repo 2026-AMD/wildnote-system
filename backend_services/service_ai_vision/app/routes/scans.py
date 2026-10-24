@@ -6,6 +6,7 @@ from typing import Any
 
 import psycopg
 from fastapi import APIRouter, HTTPException, Query
+from pydantic import BaseModel
 
 from app.core.config import get_dsn
 
@@ -58,6 +59,71 @@ def fetch_scan_count(user_id: uuid.UUID | None) -> int:
 
 
 # ---------- Endpoint ----------
+
+class ConfirmScanRequest(BaseModel):
+    user_id: uuid.UUID
+    species_key: str
+
+
+def confirm_scan(
+    scan_id: uuid.UUID, user_id: uuid.UUID, species_key: str
+) -> dict[str, Any] | None:
+    """Cap nhat loai da confirm + dong scan. Tra ve None neu scan khong thuoc user."""
+    with psycopg.connect(get_dsn(), connect_timeout=10) as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                UPDATE ai_vision.scans
+                SET selected_species_key = %s,
+                    status = 'completed',
+                    completed_at = now()
+                WHERE id = %s AND (user_id = %s OR user_id IS NULL)
+                RETURNING id, user_id, selected_species_key, status, completed_at
+                """,
+                (species_key, scan_id, user_id),
+            )
+            row = cur.fetchone()
+            if row is None:
+                return None
+            cols = [d[0] for d in cur.description]
+            return dict(zip(cols, row))
+
+
+def species_exists(species_key: str) -> bool:
+    with psycopg.connect(get_dsn(), connect_timeout=10) as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                "SELECT 1 FROM biodiversity.species WHERE species_key = %s",
+                (species_key,),
+            )
+            return cur.fetchone() is not None
+
+
+@router.post("/scans/{scan_id}/confirm")
+def scan_confirm(scan_id: uuid.UUID, payload: ConfirmScanRequest):
+    """User xac nhan loai ket qua scan (tu man IdentificationResult).
+
+    Sau do App goi POST /xp/award (reason='scan_confirm', source_id=scan_id)
+    de nhan +50 XP.
+    """
+    if not species_exists(payload.species_key):
+        raise HTTPException(status_code=404, detail="LOAI_KHONG_TON_TAI")
+    try:
+        row = confirm_scan(scan_id, payload.user_id, payload.species_key)
+    except psycopg.Error as exc:
+        raise HTTPException(
+            status_code=500, detail=f"DB_LOI: khong confirm duoc scan ({exc})"
+        ) from exc
+    if row is None:
+        raise HTTPException(status_code=404, detail="SCAN_KHONG_TON_TAI_HOAC_KHONG_PHAI_CUA_BAN")
+
+    row["id"] = str(row["id"])
+    if row.get("user_id") is not None:
+        row["user_id"] = str(row["user_id"])
+    if row.get("completed_at") is not None:
+        row["completed_at"] = row["completed_at"].isoformat()
+    return row
+
 
 @router.get("/scans")
 def list_scans(

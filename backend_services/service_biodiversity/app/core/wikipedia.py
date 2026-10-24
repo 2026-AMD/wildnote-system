@@ -13,11 +13,19 @@ import httpx
 _TIMEOUT = 10.0
 _SUMMARY_URL = "https://{lang}.wikipedia.org/api/rest_v1/page/summary/{title}"
 
+# Wikimedia bat buoc User-Agent mo ta (neu khong -> 403 theo robot policy).
+_HEADERS = {
+    "User-Agent": (
+        "WildnoteEnrichment/1.0 (student biodiversity project; "
+        "https://github.com/2026-AMD/wildnote-system)"
+    )
+}
+
 
 def _get(url: str, params: dict | None = None) -> httpx.Response | None:
     """Ham GET rieng de test mock duoc."""
     try:
-        return httpx.get(url, params=params, timeout=_TIMEOUT)
+        return httpx.get(url, params=params, timeout=_TIMEOUT, headers=_HEADERS)
     except httpx.HTTPError:
         return None
 

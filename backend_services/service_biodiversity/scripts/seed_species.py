@@ -87,7 +87,7 @@ def main() -> int:
     )
     with psycopg.connect(dsn, connect_timeout=10) as conn:
         with conn.cursor() as cur:
-            cur.execute(UPSERT_SQL, records)
+            cur.executemany(UPSERT_SQL, records)
             print(f"Da upsert {cur.rowcount} dong vao biodiversity.species")
         # conn context = commit tu dong
 
