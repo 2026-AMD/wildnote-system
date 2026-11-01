@@ -1,0 +1,83 @@
+import type {
+  AdminAuditEntry,
+  AdminUser,
+  ApiHealth,
+  AuthSession,
+  Challenge,
+  DashboardData,
+  GameEvent,
+  LeaderboardEntry,
+  ListSpeciesParams,
+  ListSpeciesResult,
+  ListUsersParams,
+  ListUsersResult,
+  ModerationItem,
+  ModerationStatus,
+  RoleCode,
+  RoleSummary,
+  ScanFeedback,
+  Species,
+  SpeciesInput,
+  SpeciesMedia,
+} from '../../types';
+
+export interface UserUpdatePatch {
+  displayName?: string;
+  avatarUrl?: string;
+  isActive?: boolean;
+  isVerified?: boolean;
+}
+
+export interface AdminDriver {
+  login(email: string, password: string): Promise<AuthSession>;
+  refreshSession(refreshToken: string): Promise<AuthSession['tokens']>;
+  getDashboard(): Promise<DashboardData>;
+  getAdminAudit(): Promise<AdminAuditEntry[]>;
+  getApiHealth(): Promise<ApiHealth>;
+
+  listUsers(params: ListUsersParams): Promise<ListUsersResult>;
+  getUser(id: string): Promise<AdminUser>;
+  createUser(input: {
+    displayName: string;
+    email: string;
+    password: string;
+    role: 'SCIENCE_MOD' | 'COMMUNITY_MGR';
+  }): Promise<AdminUser>;
+  updateUser(id: string, patch: UserUpdatePatch): Promise<AdminUser>;
+  setUserRole(id: string, role: Exclude<RoleCode, 'SUPER_ADMIN'>): Promise<AdminUser>;
+  deactivateUser(id: string): Promise<void>;
+  activateUser(id: string): Promise<void>;
+  deleteUser(id: string): Promise<void>;
+  getMyPermissionCodes(): Promise<string[]>;
+
+  listRoles(): Promise<RoleSummary[]>;
+  listPermissionCatalog(): Promise<string[]>;
+  updateRolePermissions(id: string, permissions: string[]): Promise<RoleSummary>;
+
+  listChallenges(): Promise<Challenge[]>;
+  createChallenge(input: Omit<Challenge, 'id' | 'participants'>): Promise<Challenge>;
+  listEvents(): Promise<GameEvent[]>;
+  createEvent(input: Omit<GameEvent, 'id' | 'participants'>): Promise<GameEvent>;
+  listLeaderboard(): Promise<LeaderboardEntry[]>;
+
+  listModeration(): Promise<ModerationItem[]>;
+  setModerationStatus(
+    id: string,
+    status: ModerationStatus,
+    contentType: ModerationItem['contentType'],
+  ): Promise<ModerationItem>;
+
+  listSpecies(params: ListSpeciesParams): Promise<ListSpeciesResult>;
+  getSpecies(id: string): Promise<Species>;
+  createSpecies(input: SpeciesInput): Promise<Species>;
+  updateSpecies(id: string, input: Omit<SpeciesInput, 'speciesKey'>): Promise<Species>;
+  deleteSpecies(id: string): Promise<void>;
+  uploadSpeciesImage(
+    id: string,
+    file: File,
+    metadata: Pick<SpeciesMedia, 'altText' | 'photographer' | 'licenseName'>,
+  ): Promise<SpeciesMedia>;
+  deleteSpeciesImage(id: string, mediaId: string): Promise<void>;
+  listScanReports(): Promise<{ items: ScanFeedback[]; total: number }>;
+
+}

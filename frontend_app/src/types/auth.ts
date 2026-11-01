@@ -1,0 +1,78 @@
+export type Role = 'CITIZEN' | 'SCIENCE_MOD' | 'COMMUNITY_MGR' | 'SUPER_ADMIN';
+
+export type OtpPurpose = 'signup' | 'reset';
+
+export interface User {
+  id: string;
+  email: string;
+  displayName: string;
+  role: Role;
+  emailVerified: boolean;
+  avatarUrl?: string | null;
+}
+
+export interface TokenPair {
+  accessToken: string;
+  refreshToken: string;
+  expiresIn: number;
+}
+
+export interface AuthSession {
+  user: User;
+  tokens: TokenPair;
+}
+
+export type VerifyOtpResult =
+  | { kind: 'session'; session: AuthSession }
+  | { kind: 'reset'; resetToken: string };
+
+export interface ApiErrorBody {
+  code: string;
+  message: string;
+}
+
+export class ApiError extends Error {
+  code: string;
+  status?: number;
+
+  constructor(code: string, message: string, status?: number) {
+    super(message);
+    this.name = 'ApiError';
+    this.code = code;
+    this.status = status;
+  }
+}
+
+// Khớp contract mã lỗi của service_auth (app/core/errors.py).
+export const AUTH_ERROR_MESSAGES: Record<string, string> = {
+  INVALID_CREDENTIALS: 'Email or password is incorrect.',
+  EMAIL_TAKEN: 'This email is already registered.',
+  EMAIL_NOT_VERIFIED: 'Please verify your email first.',
+  ACCOUNT_DISABLED: 'This account has been disabled. Please contact support.',
+  OTP_EXPIRED: 'The code has expired. Please request a new one.',
+  OTP_INVALID: 'The code is incorrect. Please try again.',
+  TOO_MANY_ATTEMPTS: 'Too many attempts. Please request a new code.',
+  RESEND_TOO_FAST: 'Please wait before requesting another code.',
+  RESET_TOKEN_INVALID: 'This reset session has expired. Please start again.',
+  REFRESH_INVALID: 'Your session has expired. Please sign in again.',
+  UNAUTHORIZED: 'Please sign in to continue.',
+  FORBIDDEN: 'You do not have permission to do that.',
+  // Quy tắc chỉ áp trên web (xem service_auth /auth/logout).
+  SIGN_OUT_RESTRICTED:
+    'Sign-out is not allowed until 7 days after account creation.',
+  VALIDATION_ERROR: 'Please check your input and try again.',
+  PASSWORD_TOO_WEAK:
+    'Password must be at least 8 characters and contain both a letter and a number.',
+  NETWORK_ERROR: 'Cannot reach the server. Check your connection.',
+  UNKNOWN: 'Something went wrong. Please try again.',
+};
+
+export function messageForError(error: unknown): string {
+  if (error instanceof ApiError) {
+    return AUTH_ERROR_MESSAGES[error.code] ?? error.message;
+  }
+  if (error instanceof Error) {
+    return error.message;
+  }
+  return AUTH_ERROR_MESSAGES.UNKNOWN;
+}

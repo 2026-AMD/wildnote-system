@@ -1,0 +1,67 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------ */
+/* Wildnote Admin design tokens — bám palette mobile (src/theme)       */
+/* ------------------------------------------------------------------ */
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: 'Playfair Display', Georgia, serif;
+
+  /* Brand */
+  --color-forest-950: #022f00;
+  --color-forest-900: #034001;
+  --color-forest-800: #0a5207;
+  --color-forest-700: #14630f;
+  --color-forest-600: #1d7a17;
+
+  /* Lime accent */
+  --color-lime-500: #97bf04;
+  --color-lime-400: #b4d966;
+  --color-lime-300: #cbe88a;
+  --color-lime-100: #ddf2ae;
+
+  /* Surfaces */
+  --color-canvas: #eef6dd;
+  --color-cream: #f7faf1;
+  --color-panel: #ffffff;
+  --color-line: #dde7cc;
+  --color-line-strong: #c8d8b0;
+
+  /* Text */
+  --color-ink: #16361e;
+  --color-ink-soft: #4c6350;
+  --color-ink-muted: #7d8f7a;
+
+  /* Semantic */
+  --color-ok: #5b7306;
+  --color-ok-bg: #e9f2c9;
+  --color-danger: #c24e3e;
+  --color-danger-bg: #f9e7e3;
+  --color-warn: #a66249;
+  --color-warn-bg: #f6e8df;
+
+  --shadow-card: 0 1px 2px rgba(22, 54, 30, 0.05), 0 4px 16px rgba(22, 54, 30, 0.06);
+  --shadow-pop: 0 8px 30px rgba(22, 54, 30, 0.14);
+
+  --radius-card: 1rem;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Thin scrollbars to match the clean dashboard look */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-strong) transparent;
+}

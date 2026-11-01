@@ -1,0 +1,14 @@
+Set-Content -Path .gitignore -Value @"
+node_modules/
+dist/
+.expo/
+web-build/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.run/logs/
+.env
+.env.local
+*.log
+"@

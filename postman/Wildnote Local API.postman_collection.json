@@ -1,0 +1,1259 @@
+{
+  "info": {
+    "_postman_id": "f37d8a2b-5f31-49c9-8b2d-3e9f15d47744",
+    "name": "Wildnote Local API",
+    "description": "Local collection for all Wildnote FastAPI services. Import this collection and its environment; set accessToken after login. Protected endpoints use Bearer auth.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{accessToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "authUrl",
+      "value": "http://localhost:8000",
+      "type": "string"
+    },
+    {
+      "key": "aiVisionUrl",
+      "value": "http://localhost:8002",
+      "type": "string"
+    },
+    {
+      "key": "biodiversityUrl",
+      "value": "http://localhost:8003",
+      "type": "string"
+    },
+    {
+      "key": "communityUrl",
+      "value": "http://localhost:8004",
+      "type": "string"
+    },
+    {
+      "key": "chatbotUrl",
+      "value": "http://localhost:8005",
+      "type": "string"
+    },
+    {
+      "key": "accessToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "refreshToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "email",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "password",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "displayName",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "otp",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "resetToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "newPassword",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "inviteEmail",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "invitePassword",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "userId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "adminUserId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "speciesKey",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "proposalId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "observationId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "postId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "commentId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "reportId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "eventId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "challengeId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "journalId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "scanId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "messageId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "conversationId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "imageBase64",
+      "value": "REPLACE_WITH_BASE64_IMAGE",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Authentication and administration",
+      "item": [
+        {
+          "name": "Register customer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{authUrl}}/auth/register",
+            "description": "With AUTH_DEV_MODE=0, sends a real signup OTP through Gmail SMTP.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\",\n  \"displayName\": \"{{displayName}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Verify signup OTP",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{authUrl}}/auth/verify-otp",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"otp\": \"{{otp}}\",\n  \"purpose\": \"signup\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Resend signup OTP",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{authUrl}}/auth/resend-otp",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"purpose\": \"signup\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{authUrl}}/auth/login",
+            "description": "Copy tokens.accessToken and tokens.refreshToken from the response into the environment.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Admin login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{authUrl}}/admin/auth/login",
+            "description": "Use the separate admin sign-in endpoint. The bootstrap username is admin; copy tokens.accessToken to the accessToken environment variable.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Current profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{authUrl}}/auth/me"
+          }
+        },
+        {
+          "name": "Forgot password OTP",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{authUrl}}/auth/forgot-password",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Verify password reset OTP",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{authUrl}}/auth/verify-otp",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"otp\": \"{{otp}}\",\n  \"purpose\": \"reset\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Reset password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{authUrl}}/auth/reset-password",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"resetToken\": \"{{resetToken}}\",\n  \"newPassword\": \"{{newPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Refresh session",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{authUrl}}/auth/refresh",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{authUrl}}/auth/logout",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\",\n  \"platform\": \"web\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Super-admin dashboard",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{authUrl}}/admin/dashboard"
+          }
+        },
+        {
+          "name": "List users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{authUrl}}/admin/users?limit=50&offset=0"
+          }
+        },
+        {
+          "name": "Create Science Moderator",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{authUrl}}/admin/users",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{inviteEmail}}\",\n  \"displayName\": \"Science Moderator\",\n  \"password\": \"{{invitePassword}}\",\n  \"roleCode\": \"science_moderator\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Create Community Manager",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{authUrl}}/admin/users",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{inviteEmail}}\",\n  \"displayName\": \"Community Manager\",\n  \"password\": \"{{invitePassword}}\",\n  \"roleCode\": \"community_manager\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Assign verified user role",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{authUrl}}/admin/users/{{adminUserId}}/role",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"roleCode\": \"science_moderator\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Deactivate user",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{authUrl}}/admin/users/{{adminUserId}}/deactivate"
+          }
+        },
+        {
+          "name": "Reactivate user",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{authUrl}}/admin/users/{{adminUserId}}/activate"
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 Biodiversity",
+      "item": [
+        {
+          "name": "Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{biodiversityUrl}}/health",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Search species",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{biodiversityUrl}}/species?limit=50&offset=0&q=orchid",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Species details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{biodiversityUrl}}/species/{{speciesKey}}/details",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Map occurrences",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{biodiversityUrl}}/species/map/points?lat=21.0&lng=105.8&radius_km=10",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Create observation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{biodiversityUrl}}/observations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"species_key\": \"{{speciesKey}}\",\n  \"latitude\": 21.0285,\n  \"longitude\": 105.8542,\n  \"observed_at\": \"2026-10-27T09:00:00+07:00\",\n  \"notes\": \"Observed in the field\",\n  \"visibility\": \"public\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "My observations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{biodiversityUrl}}/observations/mine?limit=50&offset=0"
+          }
+        },
+        {
+          "name": "Submit species proposal",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{biodiversityUrl}}/species-proposals",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"speciesKey\": \"\",\n  \"commonName\": \"Proposed local name\",\n  \"scientificName\": \"\",\n  \"description\": \"Evidence for review\",\n  \"habitatDescription\": \"\",\n  \"distributionDescription\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Science dashboard",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{biodiversityUrl}}/admin/dashboard"
+          }
+        },
+        {
+          "name": "Pending observations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{biodiversityUrl}}/admin/observations?status=pending&limit=50"
+          }
+        },
+        {
+          "name": "Approve observation",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{biodiversityUrl}}/admin/observations/{{observationId}}/review",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"approved\",\n  \"reason\": \"Evidence reviewed\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Pending species proposals",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{biodiversityUrl}}/admin/species-proposals?status=pending"
+          }
+        },
+        {
+          "name": "Approve species proposal",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{biodiversityUrl}}/admin/species-proposals/{{proposalId}}/review",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"approved\",\n  \"speciesKey\": \"{{speciesKey}}\",\n  \"reviewNotes\": \"Scientific record reviewed\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Update species catalog record",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{biodiversityUrl}}/admin/species/{{speciesKey}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"commonName\": \"Updated common name\",\n  \"scientificName\": \"\",\n  \"description\": \"Reviewed species description\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 AI vision",
+      "item": [
+        {
+          "name": "Health and model readiness",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{aiVisionUrl}}/health",
+            "description": "Shows catalog size and whether online vectors are loaded.",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Species catalog",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{aiVisionUrl}}/catalog?limit=50&offset=0",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Catalog detail",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{aiVisionUrl}}/catalog/{{speciesKey}}",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Identify image (base64)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{aiVisionUrl}}/identify/base64",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"image_base64\": \"{{imageBase64}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Identify image (multipart)",
+          "request": {
+            "method": "POST",
+            "url": "{{aiVisionUrl}}/identify",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            },
+            "description": "In Postman select Body → form-data; set key=file as File and choose an image."
+          }
+        },
+        {
+          "name": "My scans",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{aiVisionUrl}}/scans?limit=20&offset=0"
+          }
+        },
+        {
+          "name": "Confirm scan species",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{aiVisionUrl}}/scans/{{scanId}}/confirm",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"species_key\": \"{{speciesKey}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 Community",
+      "item": [
+        {
+          "name": "Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{communityUrl}}/health",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Public posts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{communityUrl}}/posts",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Create post",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{communityUrl}}/posts",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"body\": \"A field note from today\",\n  \"visibility\": \"public\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Post comments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{communityUrl}}/posts/{{postId}}/comments",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Add comment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{communityUrl}}/posts/{{postId}}/comments",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"body\": \"Thanks for sharing\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Report content",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{communityUrl}}/reports",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"subjectType\": \"post\",\n  \"subjectId\": \"{{postId}}\",\n  \"reasonCode\": \"spam\",\n  \"details\": \"Describe the concern\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Events",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{communityUrl}}/events",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Challenges",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{communityUrl}}/challenges",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Badges",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{communityUrl}}/badges",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Leaderboard",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{communityUrl}}/leaderboard?limit=20",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "XP progress",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{communityUrl}}/xp/{{userId}}"
+          }
+        },
+        {
+          "name": "Create field journal",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{communityUrl}}/journals",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Forest walk\",\n  \"description\": \"Notes from the trail\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "List field journals",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{communityUrl}}/journals"
+          }
+        },
+        {
+          "name": "Add journal entry",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{communityUrl}}/journals/{{journalId}}/entries",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"speciesKey\": \"{{speciesKey}}\",\n  \"entryText\": \"Found near a shaded stream\",\n  \"observedAt\": \"2026-10-27T09:30:00+07:00\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Manager dashboard",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{communityUrl}}/admin/dashboard"
+          }
+        },
+        {
+          "name": "Posts moderation queue",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{communityUrl}}/admin/posts?status=active"
+          }
+        },
+        {
+          "name": "Hide post",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{communityUrl}}/admin/posts/{{postId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"hidden\",\n  \"reason\": \"Community guidelines\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Comments moderation queue",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{communityUrl}}/admin/comments?status=active"
+          }
+        },
+        {
+          "name": "Hide comment",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{communityUrl}}/admin/comments/{{commentId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"hidden\",\n  \"reason\": \"Community guidelines\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Open reports",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{communityUrl}}/admin/reports?status=open"
+          }
+        },
+        {
+          "name": "Resolve report",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{communityUrl}}/admin/reports/{{reportId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"resolved\",\n  \"resolution\": \"Reviewed by manager\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Admin events",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{communityUrl}}/admin/events"
+          }
+        },
+        {
+          "name": "Create event",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{communityUrl}}/admin/events",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Community nature walk\",\n  \"description\": \"Local event\",\n  \"startsAt\": \"2026-11-10T09:00:00+07:00\",\n  \"endsAt\": \"2026-11-10T11:00:00+07:00\",\n  \"locationLabel\": \"Hanoi\",\n  \"status\": \"active\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Create challenge",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{communityUrl}}/admin/challenges",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Record three local species\",\n  \"description\": \"Use observation tools\",\n  \"startsAt\": \"2026-11-10T00:00:00+07:00\",\n  \"endsAt\": \"2026-11-17T23:59:00+07:00\",\n  \"rewardXp\": 50,\n  \"status\": \"active\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 Chatbot",
+      "item": [
+        {
+          "name": "Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{chatbotUrl}}/health",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Send chat message",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{chatbotUrl}}/chat",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"How do I safely observe a wild orchid?\",\n  \"conversationId\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Read conversation",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{chatbotUrl}}/conversations/{{conversationId}}"
+          }
+        },
+        {
+          "name": "Submit chatbot feedback",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{chatbotUrl}}/messages/{{messageId}}/feedback",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rating\": 1,\n  \"comment\": \"Helpful answer\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

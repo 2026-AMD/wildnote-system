@@ -1,0 +1,2242 @@
+{
+    "grape": {
+        "species_id": "grape",
+        "ten_loai": "Grape — Cây nho (Vitis vinifera)",
+        "color": "Lá xanh có thùy răng cưa; quả mọng mọc thành chùm màu tím, đỏ rượu hoặc xanh lục.",
+        "location": "Được trồng phổ biến ở vùng ôn đới, cận nhiệt đới và các vùng khô nắng tại Việt Nam (Ninh Thuận, Bình Thuận).",
+        "warning": "Rửa sạch quả trước khi ăn để loại bỏ dư lượng thuốc bảo vệ thực vật; quả nho có thể gây độc thận đối với chó mèo.",
+        "description": "Cây nho (Vitis vinifera) là loài cây leo thân gỗ thuộc họ Nho (Vitaceae). Quả nho mọc thành chùm lớn với hai nhóm màu phổ biến là nho tím/đỏ và nho xanh, giàu chất chống oxy hóa polyphenol, resveratrol và vitamin C."
+    },
+    "crepe_myrtle": {
+        "species_id": "crepe_myrtle",
+        "ten_loai": "Crepe myrtle — Tường vi (Lagerstroemia)",
+        "color": "Lá xanh; cụm hoa hồng, tím, đỏ hoặc trắng tùy loài và giống.",
+        "location": "Có nguồn gốc chủ yếu ở Nam Á, Đông Nam Á và khu vực lân cận; được trồng làm cảnh ở vùng ấm.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Tường vi (Lagerstroemia) là chi cây gỗ hoặc cây bụi thuộc họ Bằng lăng, thường được trồng làm cảnh nhờ các chùm hoa nổi bật. Nhiều loài có nguồn gốc ở châu Á và khu vực lân cận; đặc điểm cụ thể tùy loài."
+    },
+    "king_cobra": {
+        "species_id": "king_cobra",
+        "ten_loai": "King cobra — Rắn hổ mang chúa",
+        "color": "Thân vàng ô-liu, nâu hoặc đen; một số cá thể có dải màu nhạt.",
+        "location": "Nam Á và Đông Nam Á; thường gắn với rừng, vùng cây bụi và khu vực gần nước.",
+        "warning": "Có thể gây thương tích hoặc ngộ độc; không chạm hay tự bắt, giữ khoảng cách và liên hệ người có chuyên môn khi cần.",
+        "description": "Rắn hổ mang chúa (Ophiophagus hannah) là loài rắn độc lớn phân bố tại Nam Á và Đông Nam Á. Thức ăn chủ yếu của chúng là các loài rắn khác; đây là động vật hoang dã nguy hiểm cần được quan sát từ xa."
+    },
+    "longan_tree": {
+        "species_id": "longan_tree",
+        "ten_loai": "Longan tree — Cây nhãn",
+        "color": "Lá kép xanh đậm; quả chín vỏ nâu, cùi trắng trong và hạt đen.",
+        "location": "Được trồng rộng ở Đông Nam Á và các vùng nhiệt đới, cận nhiệt đới.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Nhãn (Dimocarpus longan) là cây ăn quả nhiệt đới thuộc họ Bồ hòn. Quả chín có vỏ nâu, cùi trong ngọt bao quanh hạt lớn; cây được trồng phổ biến ở Đông Nam Á."
+    },
+    "white_eye": {
+        "species_id": "white_eye",
+        "ten_loai": "White eye — Chim vành khuyên",
+        "color": "Lông thường xanh ô-liu, bụng nhạt và vòng lông trắng quanh mắt.",
+        "location": "Nhiều loài sống ở Nam Á, Đông Nam Á và đảo lân cận; thường ở rừng, vườn và bụi cây.",
+        "warning": "Không bắt chim hoang dã hoặc phá tổ; hạn chế làm xáo trộn nơi kiếm ăn, làm tổ và sinh sản.",
+        "description": "White-eye là tên chung của các loài chim nhỏ thuộc họ Zosteropidae; nhiều loài có vòng lông trắng quanh mắt. Chúng thường kiếm ăn trên tán cây, ăn côn trùng nhỏ, mật hoa và quả tùy loài."
+    },
+    "aedes_mosquito": {
+        "species_id": "aedes_mosquito",
+        "ten_loai": "Aedes mosquito — Muỗi Aedes (muỗi vằn)",
+        "color": "Muỗi nhỏ màu đen hoặc nâu đen; một số loài có vằn trắng bạc trên chân và thân.",
+        "location": "Vùng nhiệt đới, cận nhiệt đới và một số vùng ôn đới; ấu trùng phát triển trong nước đọng.",
+        "warning": "Tránh tiếp xúc hoặc phá tổ khi không cần thiết; hạn chế thuốc trừ sâu không đúng hướng dẫn để bảo vệ sinh vật có ích.",
+        "description": "Muỗi Aedes là nhóm muỗi thường có các vằn sáng trên thân hoặc chân. Muỗi cái hút máu để phát triển trứng; một số loài, gồm Aedes aegypti và Aedes albopictus, có thể truyền virus gây sốt xuất huyết."
+    },
+    "tea_plant": {
+        "species_id": "tea_plant",
+        "ten_loai": "Tea plant — Cây chè",
+        "color": "Lá xanh bóng, mép có răng cưa; hoa trắng kem với nhị vàng.",
+        "location": "Có nguồn gốc Đông Á; được trồng ở vùng đồi ẩm nhiệt đới và cận nhiệt đới.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Chè (Camellia sinensis) là cây bụi thường xanh được trồng để thu hoạch búp và lá làm trà. Các phương pháp chế biến khác nhau tạo ra trà xanh, trà đen và những loại trà khác."
+    },
+    "giant_freshwater_prawn": {
+        "species_id": "giant_freshwater_prawn",
+        "ten_loai": "Giant freshwater prawn — Tôm càng xanh",
+        "color": "Thân xanh xám đến nâu xanh; con đực thường có càng dài màu xanh.",
+        "location": "Sông và cửa sông ở Nam Á, Đông Nam Á và một phần khu vực Ấn Độ Dương–Thái Bình Dương.",
+        "warning": "Không thu hái hoặc sử dụng làm thực phẩm từ vùng nước ô nhiễm; tránh thả cá thể nuôi ra môi trường tự nhiên.",
+        "description": "Tôm càng xanh (Macrobrachium rosenbergii) là loài giáp xác có giá trị nuôi trồng thủy sản ở vùng nhiệt đới. Con trưởng thành, đặc biệt là con đực, thường có đôi càng dài; ấu trùng cần môi trường nước lợ."
+    },
+    "mugwort": {
+        "species_id": "mugwort",
+        "ten_loai": "Mugwort — Ngải cứu",
+        "color": "Lá xanh xẻ thùy, mặt dưới thường có lông trắng bạc; thân xanh hoặc ánh tím.",
+        "location": "Nhiều vùng ôn đới và cận nhiệt đới Bắc bán cầu; thường mọc ở nơi có nắng và đất bị xáo trộn.",
+        "warning": "Tránh tiếp xúc hoặc phá tổ khi không cần thiết; hạn chế thuốc trừ sâu không đúng hướng dẫn để bảo vệ sinh vật có ích.",
+        "description": "Mugwort là tên gọi thường dùng cho một số loài thuộc chi Artemisia, có lá thường xẻ thùy và mùi thơm đặc trưng. Một số loài được dùng trong ẩm thực hoặc y học dân gian; công dụng phụ thuộc vào loài và cách dùng."
+    },
+    "orchid": {
+        "species_id": "orchid",
+        "ten_loai": "Orchid — Hoa lan",
+        "color": "Hoa đa dạng về màu, gồm trắng, vàng, hồng, tím và các kiểu phối màu.",
+        "location": "Họ Lan phân bố gần toàn cầu, đặc biệt phong phú ở vùng nhiệt đới; sống trên cây, đất hoặc đá.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Lan là tên chung của họ Orchidaceae, một họ thực vật có hoa rất đa dạng. Lan có thể mọc bám trên cây, trên đất hoặc đá; hình dạng hoa và yêu cầu sinh trưởng khác nhau đáng kể giữa các loài."
+    },
+    "water_mimosa": {
+        "species_id": "water_mimosa",
+        "ten_loai": "Water mimosa — Rau nhút",
+        "color": "Lá kép nhỏ xanh lục, khép lại khi bị chạm; thân nổi có mô xốp.",
+        "location": "Nam Á và Đông Nam Á; ao, mương, ruộng ngập và vùng nước chậm.",
+        "warning": "Không thả cây hoặc sinh khối nuôi ra tự nhiên khi chưa rõ nguy cơ xâm lấn; chỉ thu hái ở vùng nước sạch.",
+        "description": "Rau nhút (Neptunia oleracea) là cây thủy sinh hoặc bán thủy sinh có thân nổi, lá kép nhỏ và mô xốp giúp nổi trên mặt nước. Cây được trồng làm rau ở một số vùng nhiệt đới."
+    },
+    "dugong": {
+        "species_id": "dugong",
+        "ten_loai": "Dugong — Bò biển",
+        "color": "Da xám nâu, thân hình thoi và đuôi chẻ ngang.",
+        "location": "Vùng biển ven bờ nông từ Ấn Độ Dương đến Tây Thái Bình Dương, nơi có thảm cỏ biển.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Bò biển (Dugong dugon) là thú biển ăn cỏ biển, sống ở vùng biển nhiệt đới ven bờ có thảm cỏ biển. Loài này bị đe dọa bởi mất sinh cảnh, mắc lưới và tác động từ hoạt động của con người."
+    },
+    "jellyfish": {
+        "species_id": "jellyfish",
+        "ten_loai": "Jellyfish — Sứa",
+        "color": "Cơ thể thường trong mờ hoặc trắng xanh; một số loài hồng, vàng, tím hay ánh xanh.",
+        "location": "Các đại dương trên toàn thế giới, từ vùng ven bờ đến biển khơi; độ sâu tùy loài.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Sứa là tên chung cho nhiều động vật biển có cơ thể dạng chuông hoặc dù và thường có xúc tu. Chúng ăn sinh vật phù du hoặc con mồi nhỏ; một số loài có tế bào chích gây đau nên không nên chạm vào."
+    },
+    "striped_dolphin": {
+        "species_id": "striped_dolphin",
+        "ten_loai": "Striped dolphin — Cá heo sọc",
+        "color": "Lưng xanh xám, bụng nhạt và các sọc tối chạy dọc hai bên thân.",
+        "location": "Biển nhiệt đới và ôn đới ấm trên toàn cầu, chủ yếu ngoài khơi.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Cá heo sọc (Stenella coeruleoalba) là thú biển có các sọc sẫm dọc hai bên thân. Loài thường sống theo nhóm ở vùng biển nhiệt đới và ôn đới ấm, ăn cá và mực."
+    },
+    "cryptocoryne": {
+        "species_id": "cryptocoryne",
+        "ten_loai": "Cryptocoryne — Tiêu thảo thủy sinh (Cryptocoryne)",
+        "color": "Lá xanh đến nâu đỏ; phiến lá có thể thuôn dài, gợn sóng hoặc có hoa văn.",
+        "location": "Nam Á và Đông Nam Á; thường mọc ở suối, sông nhỏ và vùng đất ngập theo mùa.",
+        "warning": "Không thả cây hoặc sinh khối nuôi ra tự nhiên khi chưa rõ nguy cơ xâm lấn; chỉ thu hái ở vùng nước sạch.",
+        "description": "Cryptocoryne là chi thực vật thủy sinh chủ yếu có nguồn gốc ở Nam Á và Đông Nam Á. Lá mọc thành cụm từ gốc, thường sống ở suối, sông nhỏ hoặc đầm lầy; hình dạng lá thay đổi theo loài và môi trường."
+    },
+    "dalbergia": {
+        "species_id": "dalbergia",
+        "ten_loai": "Dalbergia — Chi cẩm lai (Dalbergia)",
+        "color": "Lá xanh, thân gỗ nâu; gỗ lõi có màu nâu đỏ đến tím nâu tùy loài.",
+        "location": "Các vùng nhiệt đới và cận nhiệt đới châu Á, châu Phi và châu Mỹ; sinh cảnh tùy loài.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Dalbergia là chi cây gỗ thuộc họ Đậu, gồm nhiều loài có gỗ cứng và vân đẹp. Một số loài bị đe dọa bởi khai thác và buôn bán; tình trạng bảo tồn cần được xác định theo từng loài."
+    },
+    "water_fern_plant": {
+        "species_id": "water_fern_plant",
+        "ten_loai": "Water fern plant — Dương xỉ nước",
+        "color": "Tán lá xanh; hình thái lá thay đổi theo loài dương xỉ thủy sinh cụ thể.",
+        "location": "Vùng nhiệt đới hoặc ôn đới ẩm; thường ở ao, suối, bờ nước và vùng ngập.",
+        "warning": "Không thả cây hoặc sinh khối nuôi ra tự nhiên khi chưa rõ nguy cơ xâm lấn; chỉ thu hái ở vùng nước sạch.",
+        "description": "Water fern là tên gọi có thể chỉ các nhóm dương xỉ thủy sinh như Azolla hoặc những chi sống trong môi trường nước. Kích thước, hình thái và cách sinh trưởng khác nhau giữa các nhóm nên cần tên khoa học để định danh chính xác."
+    },
+    "corbicula": {
+        "species_id": "corbicula",
+        "ten_loai": "Corbicula — Hến nước ngọt (Corbicula)",
+        "color": "Vỏ thường tam giác tròn, màu vàng nâu đến nâu sẫm với vòng sinh trưởng.",
+        "location": "Sông, hồ và cửa sông ở nhiều châu lục; một số loài đã du nhập ngoài vùng bản địa.",
+        "warning": "Không thu hái hoặc sử dụng làm thực phẩm từ vùng nước ô nhiễm; tránh thả cá thể nuôi ra môi trường tự nhiên.",
+        "description": "Corbicula là chi trai hai mảnh vỏ sống ở nước ngọt hoặc nước lợ, thường vùi một phần trong cát hay bùn. Chúng lọc các hạt hữu cơ trong nước; một số loài có thể xâm lấn khi du nhập ra ngoài vùng bản địa."
+    },
+    "banded_krait": {
+        "species_id": "banded_krait",
+        "ten_loai": "Banded krait — Rắn cạp nia",
+        "color": "Thân có khoang đen trắng hoặc đen vàng tương phản rõ rệt.",
+        "location": "Nam Á và Đông Nam Á; rừng, vùng nông nghiệp và nơi có con mồi, thường hoạt động ban đêm.",
+        "warning": "Có thể gây thương tích hoặc ngộ độc; không chạm hay tự bắt, giữ khoảng cách và liên hệ người có chuyên môn khi cần.",
+        "description": "Rắn cạp nia (Bungarus fasciatus) có các khoang đen và vàng xen kẽ, phân bố ở nhiều khu vực Nam Á và Đông Nam Á. Loài thường hoạt động ban đêm và có nọc độc nguy hiểm; không nên tiếp cận hoặc bắt giữ."
+    },
+    "indochinese_tiger": {
+        "species_id": "indochinese_tiger",
+        "ten_loai": "Indochinese tiger — Hổ Đông Dương",
+        "color": "Lông vàng cam với sọc đen; bụng và mặt trong chân thường nhạt màu.",
+        "location": "Từng phân bố ở bán đảo Đông Dương; quần thể hoang dã hiện cực kỳ hiếm và phụ thuộc rừng được bảo vệ.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Hổ Đông Dương (Panthera tigris corbetti) là phân loài hổ từng phân bố ở Đông Nam Á lục địa. Loài cần vùng sinh cảnh rộng và nguồn con mồi dồi dào; mất sinh cảnh và săn bắt là các mối đe dọa lớn."
+    },
+    "red_algae": {
+        "species_id": "red_algae",
+        "ten_loai": "Red algae — Tảo đỏ",
+        "color": "Màu từ đỏ hồng đến đỏ tím hoặc nâu đỏ tùy loài và độ sâu.",
+        "location": "Phần lớn sống ở biển trên toàn thế giới, bám đá hoặc nền cứng; một số nhóm sống ở nước ngọt.",
+        "warning": "Không thả cây hoặc sinh khối nuôi ra tự nhiên khi chưa rõ nguy cơ xâm lấn; chỉ thu hái ở vùng nước sạch.",
+        "description": "Tảo đỏ thuộc ngành Rhodophyta, phần lớn sống ở biển nhưng một số loài sống trong nước ngọt. Chúng có sắc tố quang hợp đặc trưng; một số loài được dùng làm thực phẩm hoặc nguyên liệu tạo gel."
+    },
+    "forest_scorpion": {
+        "species_id": "forest_scorpion",
+        "ten_loai": "Forest scorpion — Bọ cạp rừng",
+        "color": "Màu nâu, nâu đỏ hoặc đen; kích thước và sắc độ thay đổi theo loài.",
+        "location": "Sinh cảnh rừng và vùng ẩm, nhất là khu vực nhiệt đới; thường ẩn dưới lá mục, đá hoặc gỗ mục.",
+        "warning": "Có thể gây thương tích hoặc ngộ độc; không chạm hay tự bắt, giữ khoảng cách và liên hệ người có chuyên môn khi cần.",
+        "description": "Forest scorpion là tên gọi chung cho các loài bọ cạp sống trong rừng hoặc nơi ẩm. Chúng là động vật chân khớp săn mồi, thường ăn côn trùng và động vật không xương sống nhỏ; mức độ nguy hiểm tùy loài."
+    },
+    "lychee_tree": {
+        "species_id": "lychee_tree",
+        "ten_loai": "Lychee tree — Cây vải",
+        "color": "Lá xanh bóng; quả chín thường có vỏ đỏ hồng và cùi trắng mọng nước.",
+        "location": "Có nguồn gốc Nam Trung Quốc và vùng lân cận; trồng ở vùng nhiệt đới và cận nhiệt đới.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Vải (Litchi chinensis) là cây ăn quả nhiệt đới và cận nhiệt đới thuộc họ Bồ hòn. Quả có vỏ sần thường đỏ hoặc hồng khi chín, cùi trắng trong bao quanh hạt."
+    },
+    "pearl_weed": {
+        "species_id": "pearl_weed",
+        "ten_loai": "Pearl weed — Pearl weed (cây thủy sinh nhỏ)",
+        "color": "Thân và lá nhỏ màu xanh tươi; cây thường tạo bụi hoặc thảm thấp.",
+        "location": "Tên phổ thông dùng cho một số cây thủy sinh nhỏ; cần tên khoa học để xác định vùng bản địa.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Pearl weed là tên thương mại được dùng cho một số cây thủy sinh nhỏ, thường được trồng trong bể để tạo thảm hoặc cụm lá thấp. Vì tên này không xác định một loài duy nhất, cần đối chiếu mẫu cây để khẳng định tên khoa học."
+    },
+    "red_squirrel": {
+        "species_id": "red_squirrel",
+        "ten_loai": "Red squirrel — Sóc đỏ",
+        "color": "Lông thường đỏ cam đến nâu đỏ ở lưng, bụng nhạt và đuôi xù.",
+        "location": "Tên này có thể chỉ nhiều loài; sóc đỏ Á-Âu sống trong rừng từ châu Âu đến một phần Bắc Á.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Red squirrel là tên gọi phổ thông có thể chỉ nhiều loài sóc có bộ lông đỏ hoặc nâu đỏ. Sóc thường ăn hạt, quả, chồi cây và nấm; phân bố và đặc điểm nhận dạng cần xác định theo loài cụ thể."
+    },
+    "freshwater_mussel": {
+        "species_id": "freshwater_mussel",
+        "ten_loai": "Freshwater mussel — Trai nước ngọt",
+        "color": "Vỏ nâu, xanh ô-liu hoặc đen, thường có vòng tăng trưởng; mặt trong có thể ánh ngọc trai.",
+        "location": "Đáy sông, suối và hồ nước ngọt; phân bố cùng khả năng chịu ô nhiễm tùy loài.",
+        "warning": "Không thu hái hoặc sử dụng làm thực phẩm từ vùng nước ô nhiễm; tránh thả cá thể nuôi ra môi trường tự nhiên.",
+        "description": "Trai nước ngọt là nhóm thân mềm hai mảnh vỏ sống ở sông, suối và hồ. Chúng lọc các hạt lơ lửng trong nước; nhiều loài nhạy cảm với ô nhiễm và biến đổi dòng chảy."
+    },
+    "ri_chicken": {
+        "species_id": "ri_chicken",
+        "ten_loai": "Ri chicken — Gà ri",
+        "color": "Bộ lông thường vàng nâu hoặc nhiều màu; màu sắc thay đổi theo dòng gà và giới tính.",
+        "location": "Giống gà nội được nuôi tại Việt Nam, phổ biến trong hệ thống chăn nuôi hộ gia đình.",
+        "warning": "Nếu nuôi, cần bảo đảm chăm sóc, vệ sinh và kiểm tra thú y phù hợp; không thả vật nuôi vào khu bảo tồn.",
+        "description": "Gà Ri là giống gà bản địa Việt Nam, thường có vóc dáng nhỏ, khả năng kiếm ăn tốt và thích nghi với điều kiện chăn nuôi nông hộ. Màu lông và đặc điểm ngoại hình có thể thay đổi giữa các dòng."
+    },
+    "yellow_apricot_blossom": {
+        "species_id": "yellow_apricot_blossom",
+        "ten_loai": "Yellow apricot blossom — Hoa mai vàng",
+        "color": "Hoa vàng tươi; lá xanh và thân gỗ màu nâu xám.",
+        "location": "Được trồng rộng ở miền Nam Việt Nam và các vùng khí hậu nhiệt đới ấm làm cây cảnh.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Hoa mai vàng thường gắn với cây mai (Ochna integerrima), loài cây bụi hoặc cây gỗ nhỏ được trồng làm cảnh ở Việt Nam. Hoa vàng nở rộ theo mùa, đặc biệt có ý nghĩa trong dịp Tết ở miền Nam."
+    },
+    "kingfisher": {
+        "species_id": "kingfisher",
+        "ten_loai": "Kingfisher — Chim bói cá",
+        "color": "Nhiều loài có lưng xanh lam hoặc xanh lục ánh kim, bụng cam hoặc trắng và mỏ dài.",
+        "location": "Nhiều châu lục; thường sống ven sông, hồ, đầm lầy, cửa sông hoặc bờ biển.",
+        "warning": "Không bắt chim hoang dã hoặc phá tổ; hạn chế làm xáo trộn nơi kiếm ăn, làm tổ và sinh sản.",
+        "description": "Bói cá là nhóm chim săn mồi thường sống gần sông, hồ, đầm lầy hoặc bờ biển. Nhiều loài có mỏ dài và bắt cá bằng cách lao xuống nước; thức ăn và môi trường sống thay đổi theo loài."
+    },
+    "golden_apple_snail": {
+        "species_id": "golden_apple_snail",
+        "ten_loai": "Golden apple snail — Ốc bươu vàng",
+        "color": "Vỏ thường vàng nâu hoặc nâu ô-liu; thân mềm màu xám, vàng hoặc nâu.",
+        "location": "Có nguồn gốc Nam Mỹ, đã du nhập vào nhiều vùng nhiệt đới, gồm ruộng lúa Đông Nam Á.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Ốc bươu vàng thường chỉ các loài Pomacea, là ốc nước ngọt có vỏ lớn màu vàng nâu hoặc xanh ô-liu. Một số loài du nhập gây hại ruộng lúa và thực vật thủy sinh; cần phân biệt với các loài ốc bản địa."
+    },
+    "water_hyacinth": {
+        "species_id": "water_hyacinth",
+        "ten_loai": "Water hyacinth — Bèo lục bình",
+        "color": "Lá xanh bóng, cuống phình xốp; hoa tím nhạt đến tím xanh với phần giữa vàng nhạt.",
+        "location": "Có nguồn gốc Nam Mỹ; hiện lan rộng ở sông chậm, ao hồ và kênh rạch vùng nhiệt đới.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Bèo tây (Eichhornia crassipes, còn gọi Pontederia crassipes) là cây thủy sinh nổi có cuống lá phình và hoa tím nhạt. Cây sinh trưởng nhanh, có thể phủ kín mặt nước và làm suy giảm oxy trong thủy vực."
+    },
+    "crepe_myrtle": {
+        "species_id": "crepe_myrtle",
+        "ten_loai": "Crepe myrtle — Tường vi (Lagerstroemia)",
+        "color": "Lá xanh; cụm hoa hồng, tím, đỏ hoặc trắng tùy loài và giống.",
+        "location": "Có nguồn gốc chủ yếu ở Nam Á, Đông Nam Á và khu vực lân cận; được trồng làm cảnh ở vùng ấm.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Tường vi (Lagerstroemia) là chi cây gỗ hoặc cây bụi thuộc họ Bằng lăng, thường được trồng làm cảnh nhờ các chùm hoa nổi bật. Nhiều loài có nguồn gốc ở châu Á và khu vực lân cận; đặc điểm cụ thể tùy loài."
+    },
+    "king_cobra": {
+        "species_id": "king_cobra",
+        "ten_loai": "King cobra — Rắn hổ mang chúa",
+        "color": "Thân vàng ô-liu, nâu hoặc đen; một số cá thể có dải màu nhạt.",
+        "location": "Nam Á và Đông Nam Á; thường gắn với rừng, vùng cây bụi và khu vực gần nước.",
+        "warning": "Có thể gây thương tích hoặc ngộ độc; không chạm hay tự bắt, giữ khoảng cách và liên hệ người có chuyên môn khi cần.",
+        "description": "Rắn hổ mang chúa (Ophiophagus hannah) là loài rắn độc lớn phân bố tại Nam Á và Đông Nam Á. Thức ăn chủ yếu của chúng là các loài rắn khác; đây là động vật hoang dã nguy hiểm cần được quan sát từ xa."
+    },
+    "longan_tree": {
+        "species_id": "longan_tree",
+        "ten_loai": "Longan tree — Cây nhãn",
+        "color": "Lá kép xanh đậm; quả chín vỏ nâu, cùi trắng trong và hạt đen.",
+        "location": "Được trồng rộng ở Đông Nam Á và các vùng nhiệt đới, cận nhiệt đới.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Nhãn (Dimocarpus longan) là cây ăn quả nhiệt đới thuộc họ Bồ hòn. Quả chín có vỏ nâu, cùi trong ngọt bao quanh hạt lớn; cây được trồng phổ biến ở Đông Nam Á."
+    },
+    "white_eye": {
+        "species_id": "white_eye",
+        "ten_loai": "White eye — Chim vành khuyên",
+        "color": "Lông thường xanh ô-liu, bụng nhạt và vòng lông trắng quanh mắt.",
+        "location": "Nhiều loài sống ở Nam Á, Đông Nam Á và đảo lân cận; thường ở rừng, vườn và bụi cây.",
+        "warning": "Không bắt chim hoang dã hoặc phá tổ; hạn chế làm xáo trộn nơi kiếm ăn, làm tổ và sinh sản.",
+        "description": "White-eye là tên chung của các loài chim nhỏ thuộc họ Zosteropidae; nhiều loài có vòng lông trắng quanh mắt. Chúng thường kiếm ăn trên tán cây, ăn côn trùng nhỏ, mật hoa và quả tùy loài."
+    },
+    "aedes_mosquito": {
+        "species_id": "aedes_mosquito",
+        "ten_loai": "Aedes mosquito — Muỗi Aedes (muỗi vằn)",
+        "color": "Muỗi nhỏ màu đen hoặc nâu đen; một số loài có vằn trắng bạc trên chân và thân.",
+        "location": "Vùng nhiệt đới, cận nhiệt đới và một số vùng ôn đới; ấu trùng phát triển trong nước đọng.",
+        "warning": "Tránh tiếp xúc hoặc phá tổ khi không cần thiết; hạn chế thuốc trừ sâu không đúng hướng dẫn để bảo vệ sinh vật có ích.",
+        "description": "Muỗi Aedes là nhóm muỗi thường có các vằn sáng trên thân hoặc chân. Muỗi cái hút máu để phát triển trứng; một số loài, gồm Aedes aegypti và Aedes albopictus, có thể truyền virus gây sốt xuất huyết."
+    },
+    "tea_plant": {
+        "species_id": "tea_plant",
+        "ten_loai": "Tea plant — Cây chè",
+        "color": "Lá xanh bóng, mép có răng cưa; hoa trắng kem với nhị vàng.",
+        "location": "Có nguồn gốc Đông Á; được trồng ở vùng đồi ẩm nhiệt đới và cận nhiệt đới.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Chè (Camellia sinensis) là cây bụi thường xanh được trồng để thu hoạch búp và lá làm trà. Các phương pháp chế biến khác nhau tạo ra trà xanh, trà đen và những loại trà khác."
+    },
+    "giant_freshwater_prawn": {
+        "species_id": "giant_freshwater_prawn",
+        "ten_loai": "Giant freshwater prawn — Tôm càng xanh",
+        "color": "Thân xanh xám đến nâu xanh; con đực thường có càng dài màu xanh.",
+        "location": "Sông và cửa sông ở Nam Á, Đông Nam Á và một phần khu vực Ấn Độ Dương–Thái Bình Dương.",
+        "warning": "Không thu hái hoặc sử dụng làm thực phẩm từ vùng nước ô nhiễm; tránh thả cá thể nuôi ra môi trường tự nhiên.",
+        "description": "Tôm càng xanh (Macrobrachium rosenbergii) là loài giáp xác có giá trị nuôi trồng thủy sản ở vùng nhiệt đới. Con trưởng thành, đặc biệt là con đực, thường có đôi càng dài; ấu trùng cần môi trường nước lợ."
+    },
+    "mugwort": {
+        "species_id": "mugwort",
+        "ten_loai": "Mugwort — Ngải cứu",
+        "color": "Lá xanh xẻ thùy, mặt dưới thường có lông trắng bạc; thân xanh hoặc ánh tím.",
+        "location": "Nhiều vùng ôn đới và cận nhiệt đới Bắc bán cầu; thường mọc ở nơi có nắng và đất bị xáo trộn.",
+        "warning": "Tránh tiếp xúc hoặc phá tổ khi không cần thiết; hạn chế thuốc trừ sâu không đúng hướng dẫn để bảo vệ sinh vật có ích.",
+        "description": "Mugwort là tên gọi thường dùng cho một số loài thuộc chi Artemisia, có lá thường xẻ thùy và mùi thơm đặc trưng. Một số loài được dùng trong ẩm thực hoặc y học dân gian; công dụng phụ thuộc vào loài và cách dùng."
+    },
+    "orchid": {
+        "species_id": "orchid",
+        "ten_loai": "Orchid — Hoa lan",
+        "color": "Hoa đa dạng về màu, gồm trắng, vàng, hồng, tím và các kiểu phối màu.",
+        "location": "Họ Lan phân bố gần toàn cầu, đặc biệt phong phú ở vùng nhiệt đới; sống trên cây, đất hoặc đá.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Lan là tên chung của họ Orchidaceae, một họ thực vật có hoa rất đa dạng. Lan có thể mọc bám trên cây, trên đất hoặc đá; hình dạng hoa và yêu cầu sinh trưởng khác nhau đáng kể giữa các loài."
+    },
+    "water_mimosa": {
+        "species_id": "water_mimosa",
+        "ten_loai": "Water mimosa — Rau nhút",
+        "color": "Lá kép nhỏ xanh lục, khép lại khi bị chạm; thân nổi có mô xốp.",
+        "location": "Nam Á và Đông Nam Á; ao, mương, ruộng ngập và vùng nước chậm.",
+        "warning": "Không thả cây hoặc sinh khối nuôi ra tự nhiên khi chưa rõ nguy cơ xâm lấn; chỉ thu hái ở vùng nước sạch.",
+        "description": "Rau nhút (Neptunia oleracea) là cây thủy sinh hoặc bán thủy sinh có thân nổi, lá kép nhỏ và mô xốp giúp nổi trên mặt nước. Cây được trồng làm rau ở một số vùng nhiệt đới."
+    },
+    "dugong": {
+        "species_id": "dugong",
+        "ten_loai": "Dugong — Bò biển",
+        "color": "Da xám nâu, thân hình thoi và đuôi chẻ ngang.",
+        "location": "Vùng biển ven bờ nông từ Ấn Độ Dương đến Tây Thái Bình Dương, nơi có thảm cỏ biển.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Bò biển (Dugong dugon) là thú biển ăn cỏ biển, sống ở vùng biển nhiệt đới ven bờ có thảm cỏ biển. Loài này bị đe dọa bởi mất sinh cảnh, mắc lưới và tác động từ hoạt động của con người."
+    },
+    "jellyfish": {
+        "species_id": "jellyfish",
+        "ten_loai": "Jellyfish — Sứa",
+        "color": "Cơ thể thường trong mờ hoặc trắng xanh; một số loài hồng, vàng, tím hay ánh xanh.",
+        "location": "Các đại dương trên toàn thế giới, từ vùng ven bờ đến biển khơi; độ sâu tùy loài.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Sứa là tên chung cho nhiều động vật biển có cơ thể dạng chuông hoặc dù và thường có xúc tu. Chúng ăn sinh vật phù du hoặc con mồi nhỏ; một số loài có tế bào chích gây đau nên không nên chạm vào."
+    },
+    "striped_dolphin": {
+        "species_id": "striped_dolphin",
+        "ten_loai": "Striped dolphin — Cá heo sọc",
+        "color": "Lưng xanh xám, bụng nhạt và các sọc tối chạy dọc hai bên thân.",
+        "location": "Biển nhiệt đới và ôn đới ấm trên toàn cầu, chủ yếu ngoài khơi.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Cá heo sọc (Stenella coeruleoalba) là thú biển có các sọc sẫm dọc hai bên thân. Loài thường sống theo nhóm ở vùng biển nhiệt đới và ôn đới ấm, ăn cá và mực."
+    },
+    "cryptocoryne": {
+        "species_id": "cryptocoryne",
+        "ten_loai": "Cryptocoryne — Tiêu thảo thủy sinh (Cryptocoryne)",
+        "color": "Lá xanh đến nâu đỏ; phiến lá có thể thuôn dài, gợn sóng hoặc có hoa văn.",
+        "location": "Nam Á và Đông Nam Á; thường mọc ở suối, sông nhỏ và vùng đất ngập theo mùa.",
+        "warning": "Không thả cây hoặc sinh khối nuôi ra tự nhiên khi chưa rõ nguy cơ xâm lấn; chỉ thu hái ở vùng nước sạch.",
+        "description": "Cryptocoryne là chi thực vật thủy sinh chủ yếu có nguồn gốc ở Nam Á và Đông Nam Á. Lá mọc thành cụm từ gốc, thường sống ở suối, sông nhỏ hoặc đầm lầy; hình dạng lá thay đổi theo loài và môi trường."
+    },
+    "dalbergia": {
+        "species_id": "dalbergia",
+        "ten_loai": "Dalbergia — Chi cẩm lai (Dalbergia)",
+        "color": "Lá xanh, thân gỗ nâu; gỗ lõi có màu nâu đỏ đến tím nâu tùy loài.",
+        "location": "Các vùng nhiệt đới và cận nhiệt đới châu Á, châu Phi và châu Mỹ; sinh cảnh tùy loài.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Dalbergia là chi cây gỗ thuộc họ Đậu, gồm nhiều loài có gỗ cứng và vân đẹp. Một số loài bị đe dọa bởi khai thác và buôn bán; tình trạng bảo tồn cần được xác định theo từng loài."
+    },
+    "water_fern_plant": {
+        "species_id": "water_fern_plant",
+        "ten_loai": "Water fern plant — Dương xỉ nước",
+        "color": "Tán lá xanh; hình thái lá thay đổi theo loài dương xỉ thủy sinh cụ thể.",
+        "location": "Vùng nhiệt đới hoặc ôn đới ẩm; thường ở ao, suối, bờ nước và vùng ngập.",
+        "warning": "Không thả cây hoặc sinh khối nuôi ra tự nhiên khi chưa rõ nguy cơ xâm lấn; chỉ thu hái ở vùng nước sạch.",
+        "description": "Water fern là tên gọi có thể chỉ các nhóm dương xỉ thủy sinh như Azolla hoặc những chi sống trong môi trường nước. Kích thước, hình thái và cách sinh trưởng khác nhau giữa các nhóm nên cần tên khoa học để định danh chính xác."
+    },
+    "corbicula": {
+        "species_id": "corbicula",
+        "ten_loai": "Corbicula — Hến nước ngọt (Corbicula)",
+        "color": "Vỏ thường tam giác tròn, màu vàng nâu đến nâu sẫm với vòng sinh trưởng.",
+        "location": "Sông, hồ và cửa sông ở nhiều châu lục; một số loài đã du nhập ngoài vùng bản địa.",
+        "warning": "Không thu hái hoặc sử dụng làm thực phẩm từ vùng nước ô nhiễm; tránh thả cá thể nuôi ra môi trường tự nhiên.",
+        "description": "Corbicula là chi trai hai mảnh vỏ sống ở nước ngọt hoặc nước lợ, thường vùi một phần trong cát hay bùn. Chúng lọc các hạt hữu cơ trong nước; một số loài có thể xâm lấn khi du nhập ra ngoài vùng bản địa."
+    },
+    "banded_krait": {
+        "species_id": "banded_krait",
+        "ten_loai": "Banded krait — Rắn cạp nia",
+        "color": "Thân có khoang đen trắng hoặc đen vàng tương phản rõ rệt.",
+        "location": "Nam Á và Đông Nam Á; rừng, vùng nông nghiệp và nơi có con mồi, thường hoạt động ban đêm.",
+        "warning": "Có thể gây thương tích hoặc ngộ độc; không chạm hay tự bắt, giữ khoảng cách và liên hệ người có chuyên môn khi cần.",
+        "description": "Rắn cạp nia (Bungarus fasciatus) có các khoang đen và vàng xen kẽ, phân bố ở nhiều khu vực Nam Á và Đông Nam Á. Loài thường hoạt động ban đêm và có nọc độc nguy hiểm; không nên tiếp cận hoặc bắt giữ."
+    },
+    "indochinese_tiger": {
+        "species_id": "indochinese_tiger",
+        "ten_loai": "Indochinese tiger — Hổ Đông Dương",
+        "color": "Lông vàng cam với sọc đen; bụng và mặt trong chân thường nhạt màu.",
+        "location": "Từng phân bố ở bán đảo Đông Dương; quần thể hoang dã hiện cực kỳ hiếm và phụ thuộc rừng được bảo vệ.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Hổ Đông Dương (Panthera tigris corbetti) là phân loài hổ từng phân bố ở Đông Nam Á lục địa. Loài cần vùng sinh cảnh rộng và nguồn con mồi dồi dào; mất sinh cảnh và săn bắt là các mối đe dọa lớn."
+    },
+    "red_algae": {
+        "species_id": "red_algae",
+        "ten_loai": "Red algae — Tảo đỏ",
+        "color": "Màu từ đỏ hồng đến đỏ tím hoặc nâu đỏ tùy loài và độ sâu.",
+        "location": "Phần lớn sống ở biển trên toàn thế giới, bám đá hoặc nền cứng; một số nhóm sống ở nước ngọt.",
+        "warning": "Không thả cây hoặc sinh khối nuôi ra tự nhiên khi chưa rõ nguy cơ xâm lấn; chỉ thu hái ở vùng nước sạch.",
+        "description": "Tảo đỏ thuộc ngành Rhodophyta, phần lớn sống ở biển nhưng một số loài sống trong nước ngọt. Chúng có sắc tố quang hợp đặc trưng; một số loài được dùng làm thực phẩm hoặc nguyên liệu tạo gel."
+    },
+    "forest_scorpion": {
+        "species_id": "forest_scorpion",
+        "ten_loai": "Forest scorpion — Bọ cạp rừng",
+        "color": "Màu nâu, nâu đỏ hoặc đen; kích thước và sắc độ thay đổi theo loài.",
+        "location": "Sinh cảnh rừng và vùng ẩm, nhất là khu vực nhiệt đới; thường ẩn dưới lá mục, đá hoặc gỗ mục.",
+        "warning": "Có thể gây thương tích hoặc ngộ độc; không chạm hay tự bắt, giữ khoảng cách và liên hệ người có chuyên môn khi cần.",
+        "description": "Forest scorpion là tên gọi chung cho các loài bọ cạp sống trong rừng hoặc nơi ẩm. Chúng là động vật chân khớp săn mồi, thường ăn côn trùng và động vật không xương sống nhỏ; mức độ nguy hiểm tùy loài."
+    },
+    "lychee_tree": {
+        "species_id": "lychee_tree",
+        "ten_loai": "Lychee tree — Cây vải",
+        "color": "Lá xanh bóng; quả chín thường có vỏ đỏ hồng và cùi trắng mọng nước.",
+        "location": "Có nguồn gốc Nam Trung Quốc và vùng lân cận; trồng ở vùng nhiệt đới và cận nhiệt đới.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Vải (Litchi chinensis) là cây ăn quả nhiệt đới và cận nhiệt đới thuộc họ Bồ hòn. Quả có vỏ sần thường đỏ hoặc hồng khi chín, cùi trắng trong bao quanh hạt."
+    },
+    "pearl_weed": {
+        "species_id": "pearl_weed",
+        "ten_loai": "Pearl weed — Pearl weed (cây thủy sinh nhỏ)",
+        "color": "Thân và lá nhỏ màu xanh tươi; cây thường tạo bụi hoặc thảm thấp.",
+        "location": "Tên phổ thông dùng cho một số cây thủy sinh nhỏ; cần tên khoa học để xác định vùng bản địa.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Pearl weed là tên thương mại được dùng cho một số cây thủy sinh nhỏ, thường được trồng trong bể để tạo thảm hoặc cụm lá thấp. Vì tên này không xác định một loài duy nhất, cần đối chiếu mẫu cây để khẳng định tên khoa học."
+    },
+    "red_squirrel": {
+        "species_id": "red_squirrel",
+        "ten_loai": "Red squirrel — Sóc đỏ",
+        "color": "Lông thường đỏ cam đến nâu đỏ ở lưng, bụng nhạt và đuôi xù.",
+        "location": "Tên này có thể chỉ nhiều loài; sóc đỏ Á-Âu sống trong rừng từ châu Âu đến một phần Bắc Á.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Red squirrel là tên gọi phổ thông có thể chỉ nhiều loài sóc có bộ lông đỏ hoặc nâu đỏ. Sóc thường ăn hạt, quả, chồi cây và nấm; phân bố và đặc điểm nhận dạng cần xác định theo loài cụ thể."
+    },
+    "freshwater_mussel": {
+        "species_id": "freshwater_mussel",
+        "ten_loai": "Freshwater mussel — Trai nước ngọt",
+        "color": "Vỏ nâu, xanh ô-liu hoặc đen, thường có vòng tăng trưởng; mặt trong có thể ánh ngọc trai.",
+        "location": "Đáy sông, suối và hồ nước ngọt; phân bố cùng khả năng chịu ô nhiễm tùy loài.",
+        "warning": "Không thu hái hoặc sử dụng làm thực phẩm từ vùng nước ô nhiễm; tránh thả cá thể nuôi ra môi trường tự nhiên.",
+        "description": "Trai nước ngọt là nhóm thân mềm hai mảnh vỏ sống ở sông, suối và hồ. Chúng lọc các hạt lơ lửng trong nước; nhiều loài nhạy cảm với ô nhiễm và biến đổi dòng chảy."
+    },
+    "ri_chicken": {
+        "species_id": "ri_chicken",
+        "ten_loai": "Ri chicken — Gà ri",
+        "color": "Bộ lông thường vàng nâu hoặc nhiều màu; màu sắc thay đổi theo dòng gà và giới tính.",
+        "location": "Giống gà nội được nuôi tại Việt Nam, phổ biến trong hệ thống chăn nuôi hộ gia đình.",
+        "warning": "Nếu nuôi, cần bảo đảm chăm sóc, vệ sinh và kiểm tra thú y phù hợp; không thả vật nuôi vào khu bảo tồn.",
+        "description": "Gà Ri là giống gà bản địa Việt Nam, thường có vóc dáng nhỏ, khả năng kiếm ăn tốt và thích nghi với điều kiện chăn nuôi nông hộ. Màu lông và đặc điểm ngoại hình có thể thay đổi giữa các dòng."
+    },
+    "yellow_apricot_blossom": {
+        "species_id": "yellow_apricot_blossom",
+        "ten_loai": "Yellow apricot blossom — Hoa mai vàng",
+        "color": "Hoa vàng tươi; lá xanh và thân gỗ màu nâu xám.",
+        "location": "Được trồng rộng ở miền Nam Việt Nam và các vùng khí hậu nhiệt đới ấm làm cây cảnh.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Hoa mai vàng thường gắn với cây mai (Ochna integerrima), loài cây bụi hoặc cây gỗ nhỏ được trồng làm cảnh ở Việt Nam. Hoa vàng nở rộ theo mùa, đặc biệt có ý nghĩa trong dịp Tết ở miền Nam."
+    },
+    "kingfisher": {
+        "species_id": "kingfisher",
+        "ten_loai": "Kingfisher — Chim bói cá",
+        "color": "Nhiều loài có lưng xanh lam hoặc xanh lục ánh kim, bụng cam hoặc trắng và mỏ dài.",
+        "location": "Nhiều châu lục; thường sống ven sông, hồ, đầm lầy, cửa sông hoặc bờ biển.",
+        "warning": "Không bắt chim hoang dã hoặc phá tổ; hạn chế làm xáo trộn nơi kiếm ăn, làm tổ và sinh sản.",
+        "description": "Bói cá là nhóm chim săn mồi thường sống gần sông, hồ, đầm lầy hoặc bờ biển. Nhiều loài có mỏ dài và bắt cá bằng cách lao xuống nước; thức ăn và môi trường sống thay đổi theo loài."
+    },
+    "golden_apple_snail": {
+        "species_id": "golden_apple_snail",
+        "ten_loai": "Golden apple snail — Ốc bươu vàng",
+        "color": "Vỏ thường vàng nâu hoặc nâu ô-liu; thân mềm màu xám, vàng hoặc nâu.",
+        "location": "Có nguồn gốc Nam Mỹ, đã du nhập vào nhiều vùng nhiệt đới, gồm ruộng lúa Đông Nam Á.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Ốc bươu vàng thường chỉ các loài Pomacea, là ốc nước ngọt có vỏ lớn màu vàng nâu hoặc xanh ô-liu. Một số loài du nhập gây hại ruộng lúa và thực vật thủy sinh; cần phân biệt với các loài ốc bản địa."
+    },
+    "water_hyacinth": {
+        "species_id": "water_hyacinth",
+        "ten_loai": "Water hyacinth — Bèo lục bình",
+        "color": "Lá xanh bóng, cuống phình xốp; hoa tím nhạt đến tím xanh với phần giữa vàng nhạt.",
+        "location": "Có nguồn gốc Nam Mỹ; hiện lan rộng ở sông chậm, ao hồ và kênh rạch vùng nhiệt đới.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Bèo tây (Eichhornia crassipes, còn gọi Pontederia crassipes) là cây thủy sinh nổi có cuống lá phình và hoa tím nhạt. Cây sinh trưởng nhanh, có thể phủ kín mặt nước và làm suy giảm oxy trong thủy vực."
+    },
+    "eucheuma": {
+        "species_id": "eucheuma",
+        "ten_loai": "Eucheuma — Rong Eucheuma",
+        "color": "Thân rong phân nhánh màu đỏ, nâu đỏ hoặc xanh lục tùy loài và môi trường.",
+        "location": "Vùng biển nhiệt đới Ấn Độ Dương–Thái Bình Dương; thường bám trên đá hoặc rạn san hô nông.",
+        "warning": "Không thả cây hoặc sinh khối nuôi ra tự nhiên khi chưa rõ nguy cơ xâm lấn; chỉ thu hái ở vùng nước sạch.",
+        "description": "Eucheuma là chi rong biển đỏ sống ở vùng biển nhiệt đới. Một số loài được nuôi trồng thương mại để thu carrageenan, chất tạo gel dùng trong thực phẩm và công nghiệp."
+    },
+    "perilla": {
+        "species_id": "perilla",
+        "ten_loai": "Perilla — Tía tô",
+        "color": "Lá xanh hoặc tím, mép có răng cưa; thân có thể xanh hoặc tím đỏ.",
+        "location": "Đông Á; được trồng trong vườn rau và đôi khi mọc tự nhiên ở đất canh tác.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Tía tô (Perilla frutescens) là cây thân thảo có lá thơm, thường màu xanh hoặc tím. Lá được dùng làm rau gia vị và trong một số món ăn truyền thống."
+    },
+    "indigenuous_pig": {
+        "species_id": "indigenuous_pig",
+        "ten_loai": "Indigenuous pig — Lợn bản địa",
+        "color": "Lông đen, đen trắng, nâu hoặc loang màu tùy giống.",
+        "location": "Các giống lợn bản địa được nuôi theo từng vùng; cần tên giống để xác định vùng cụ thể.",
+        "warning": "Nếu nuôi, cần bảo đảm chăm sóc, vệ sinh và kiểm tra thú y phù hợp; không thả vật nuôi vào khu bảo tồn.",
+        "description": "Lợn bản địa là cách gọi chung cho các giống lợn được nuôi lâu đời tại từng vùng. Kích thước, màu lông và khả năng thích nghi tùy giống địa phương."
+    },
+    "chinese_ferret_badger": {
+        "species_id": "chinese_ferret_badger",
+        "ten_loai": "Chinese ferret badger — Chồn bạc má Trung Hoa",
+        "color": "Lông nâu xám với mảng sáng tối trên mặt; mõm thường nhạt màu.",
+        "location": "Một số vùng Đông Á và Đông Nam Á; rừng, vùng cây bụi và cảnh quan nông nghiệp lân cận.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Chồn bạc má Trung Hoa là thú ăn thịt nhỏ phân bố ở một số khu vực châu Á. Chúng thường hoạt động trên mặt đất và ăn côn trùng, giun, động vật nhỏ cùng các loại thức ăn khác."
+    },
+    "termite": {
+        "species_id": "termite",
+        "ten_loai": "Termite — Mối",
+        "color": "Mối thợ thường trắng kem; cá thể sinh sản có thể nâu sẫm, mối lính có đầu phát triển rõ.",
+        "location": "Phân bố toàn cầu, đặc biệt phong phú ở vùng nhiệt đới; tổ ở đất, gỗ hoặc cấu trúc thực vật.",
+        "warning": "Tránh tiếp xúc hoặc phá tổ khi không cần thiết; hạn chế thuốc trừ sâu không đúng hướng dẫn để bảo vệ sinh vật có ích.",
+        "description": "Mối là côn trùng sống theo đàn có tổ chức xã hội. Nhiều loài phân giải gỗ và vật liệu chứa cellulose, góp phần tuần hoàn chất hữu cơ nhưng cũng có thể gây hại cho công trình."
+    },
+    "bougainvillea": {
+        "species_id": "bougainvillea",
+        "ten_loai": "Bougainvillea — Hoa giấy",
+        "color": "Lá xanh; lá bắc quanh hoa thật thường hồng, tím, đỏ, cam hoặc trắng.",
+        "location": "Có nguồn gốc Nam Mỹ; được trồng làm cảnh ở vùng nhiệt đới và cận nhiệt đới nhiều nắng.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Hoa giấy là cây bụi hoặc dây leo thân gỗ, nổi bật bởi các lá bắc nhiều màu bao quanh hoa thật nhỏ. Cây ưa nắng và thường được trồng làm cảnh ở vùng khí hậu ấm."
+    },
+    "sedge": {
+        "species_id": "sedge",
+        "ten_loai": "Sedge — Cói (họ Cói)",
+        "color": "Thân và lá xanh; cụm hoa thường xanh nâu, vàng nâu hoặc nâu tùy loài.",
+        "location": "Họ Cói phân bố rộng; thường mọc ở bãi ẩm, đầm lầy, bờ hồ và nhiều sinh cảnh trên cạn.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Cói là tên gọi chung cho nhiều cây thuộc họ Cói, thường mọc ở đất ẩm, đầm lầy và ven nước. Chúng có vai trò trong sinh cảnh đất ngập nước và một số loài được dùng làm vật liệu đan lát."
+    },
+    "reticulated_python": {
+        "species_id": "reticulated_python",
+        "ten_loai": "Reticulated python — Trăn gấm",
+        "color": "Thân có hoa văn hình lưới nâu, vàng và đen; bụng thường nhạt màu.",
+        "location": "Nam Á và Đông Nam Á; rừng nhiệt đới, rừng thứ sinh, đầm lầy và vùng gần nước.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Trăn gấm là loài trăn lớn phân bố ở Nam Á và Đông Nam Á, có hoa văn dạng lưới trên thân. Chúng săn thú và chim, thường sống trong rừng, vùng đất thấp hoặc gần nguồn nước."
+    },
+    "thalassia": {
+        "species_id": "thalassia",
+        "ten_loai": "Thalassia — Cỏ biển Thalassia",
+        "color": "Lá dài dạng dải màu xanh lục, thường mọc thành thảm dưới nước.",
+        "location": "Cỏ biển ở vùng biển nông nhiệt đới; chi tiết phân bố tùy loài Thalassia.",
+        "warning": "Không thả cây hoặc sinh khối nuôi ra tự nhiên khi chưa rõ nguy cơ xâm lấn; chỉ thu hái ở vùng nước sạch.",
+        "description": "Thalassia là chi cỏ biển sống chìm ở vùng biển nông nhiệt đới. Các thảm cỏ biển cung cấp thức ăn, nơi trú ẩn và vùng sinh sản cho nhiều loài sinh vật biển."
+    },
+    "turmeric": {
+        "species_id": "turmeric",
+        "ten_loai": "Turmeric — Nghệ",
+        "color": "Lá xanh lớn; thân rễ bên trong màu vàng cam đến cam đậm.",
+        "location": "Có nguồn gốc Nam Á; được trồng rộng ở vùng nhiệt đới ẩm, gồm Việt Nam.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Nghệ là cây thân thảo có thân rễ màu vàng cam, dùng làm gia vị, tạo màu và nguyên liệu trong một số sản phẩm truyền thống."
+    },
+    "pigeon": {
+        "species_id": "pigeon",
+        "ten_loai": "Pigeon — Chim bồ câu",
+        "color": "Lông thường xám, trắng, nâu hoặc pha nhiều màu; cổ có thể ánh xanh tím.",
+        "location": "Các loài bồ câu phân bố rộng; bồ câu nhà thường sống cùng con người ở đô thị và nông thôn.",
+        "warning": "Không bắt chim hoang dã hoặc phá tổ; hạn chế làm xáo trộn nơi kiếm ăn, làm tổ và sinh sản.",
+        "description": "Bồ câu là nhóm chim có thân chắc, cổ ngắn và khả năng định hướng tốt; chúng ăn chủ yếu hạt và các nguồn thức ăn khác."
+    },
+    "clouded_leopard": {
+        "species_id": "clouded_leopard",
+        "ten_loai": "Clouded leopard — Báo gấm",
+        "color": "Lông vàng xám hoặc nâu xám với các đốm lớn viền đen dạng đám mây.",
+        "location": "Một phần Nam Á và Đông Nam Á; gắn với các khu rừng nhiệt đới và cận nhiệt đới.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Báo gấm là loài mèo rừng có các đốm lớn dạng mây trên lông, thích nghi với môi trường rừng và có khả năng leo trèo tốt."
+    },
+    "duckweed": {
+        "species_id": "duckweed",
+        "ten_loai": "Duckweed — Bèo tấm",
+        "color": "Phiến nổi nhỏ màu xanh lục; mặt dưới có thể xanh nhạt hoặc hơi tím.",
+        "location": "Nước ngọt trên nhiều châu lục; ao hồ, mương và vùng nước ít dòng chảy.",
+        "warning": "Không thả cây hoặc sinh khối nuôi ra tự nhiên khi chưa rõ nguy cơ xâm lấn; chỉ thu hái ở vùng nước sạch.",
+        "description": "Bèo tấm là nhóm thực vật thủy sinh rất nhỏ, nổi trên mặt nước và sinh trưởng nhanh; chúng hấp thụ chất dinh dưỡng hòa tan trong nước."
+    },
+    "halophila": {
+        "species_id": "halophila",
+        "ten_loai": "Halophila — Cỏ biển Halophila",
+        "color": "Lá nhỏ màu xanh lục, mọc trên thân rễ bò dưới lớp cát hoặc bùn biển.",
+        "location": "Vùng biển nhiệt đới và cận nhiệt đới nông, trên nền cát hoặc bùn.",
+        "warning": "Không thả cây hoặc sinh khối nuôi ra tự nhiên khi chưa rõ nguy cơ xâm lấn; chỉ thu hái ở vùng nước sạch.",
+        "description": "Halophila là chi cỏ biển có lá nhỏ, sống ở đáy biển nông và góp phần tạo nơi cư trú cho động vật thủy sinh."
+    },
+    "hog_badger": {
+        "species_id": "hog_badger",
+        "ten_loai": "Hog badger — Lợn lửng",
+        "color": "Lông xám nâu, mặt thường có vệt đen trắng; mõm dài và khỏe.",
+        "location": "Một số khu vực Nam Á và Đông Nam Á; rừng, vùng cây bụi và nơi có lớp lá mục.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Lợn lửng là thú có vú sống chủ yếu trên mặt đất, có mõm khỏe thích hợp đào bới và kiếm ăn trong lớp đất hoặc lá mục."
+    },
+    "shrew": {
+        "species_id": "shrew",
+        "ten_loai": "Shrew — Chuột chù",
+        "color": "Lông nâu xám hoặc nâu sẫm, bụng nhạt; mõm nhọn và mắt nhỏ.",
+        "location": "Nhiều vùng trên thế giới; thường sống ở lá mục, đất ẩm, đồng cỏ hoặc rìa rừng.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Chuột chù là nhóm thú có vú nhỏ, mõm nhọn và trao đổi chất cao; chúng thường ăn côn trùng cùng các động vật không xương sống nhỏ."
+    },
+    "beach_morning_glory": {
+        "species_id": "beach_morning_glory",
+        "ten_loai": "Beach morning glory — Muống biển",
+        "color": "Lá xanh dày, thường hình thận; hoa hình phễu màu hồng tím hoặc hồng nhạt.",
+        "location": "Bãi cát và vùng ven biển nhiệt đới; thân bò lan giúp cố định cát.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Muống biển là cây bò lan chịu mặn, thường phát triển trên bãi cát ven biển và giúp giữ cát, ổn định nền đất."
+    },
+    "sea_grapes": {
+        "species_id": "sea_grapes",
+        "ten_loai": "Sea grapes — Rong nho",
+        "color": "Rong xanh với các nhánh nhỏ tròn như chùm nho.",
+        "location": "Vùng biển nhiệt đới Ấn Độ Dương–Thái Bình Dương; nước nông và nền đá hoặc san hô.",
+        "warning": "Không thả cây hoặc sinh khối nuôi ra tự nhiên khi chưa rõ nguy cơ xâm lấn; chỉ thu hái ở vùng nước sạch.",
+        "description": "Rong nho là loại rong biển xanh có các nhánh nhỏ giống chùm nho; nó sống ở vùng biển ấm và được dùng làm thực phẩm."
+    },
+    "asian_small_clawed_otter": {
+        "species_id": "asian_small_clawed_otter",
+        "ten_loai": "Asian small clawed otter — Rái cá vuốt bé châu Á",
+        "color": "Lông nâu xám ở lưng; cằm và cổ thường nhạt màu, bàn chân có móng ngắn.",
+        "location": "Nam Á và Đông Nam Á; ven sông, hồ, đầm lầy và rừng ngập mặn.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Rái cá vuốt bé châu Á sống ở vùng đất ngập nước, sông và rừng ngập mặn; chúng dùng bàn chân linh hoạt để tìm động vật nhỏ làm thức ăn."
+    },
+    "black_tiger_shrimp": {
+        "species_id": "black_tiger_shrimp",
+        "ten_loai": "Black tiger shrimp — Tôm sú",
+        "color": "Vỏ xám xanh đến nâu với các vằn ngang sẫm trên thân và đuôi.",
+        "location": "Ấn Độ Dương và Tây Thái Bình Dương; vùng biển ven bờ, cửa sông và nền đáy bùn cát.",
+        "warning": "Không thu hái hoặc sử dụng làm thực phẩm từ vùng nước ô nhiễm; tránh thả cá thể nuôi ra môi trường tự nhiên.",
+        "description": "Tôm sú là loài tôm biển có các vằn sẫm trên vỏ, được nuôi phổ biến trong ngành thủy sản ở nhiều nước nhiệt đới."
+    },
+    "tokay_gecko": {
+        "species_id": "tokay_gecko",
+        "ten_loai": "Tokay gecko — Tắc kè",
+        "color": "Da xám xanh hoặc xanh ô-liu với các đốm cam đỏ và trắng.",
+        "location": "Nam Á và Đông Nam Á; cây, đá, vách nhà và khu vực có nhiều côn trùng.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Tắc kè là loài thằn lằn hoạt động về đêm, có tiếng kêu lớn và thường bám trên thân cây, vách đá hoặc tường để săn côn trùng."
+    },
+    "muntjac": {
+        "species_id": "muntjac",
+        "ten_loai": "Muntjac — Hoẵng (mang)",
+        "color": "Lông nâu đỏ hoặc nâu xám; con đực có gạc ngắn và răng nanh lộ rõ.",
+        "location": "Nam Á và Đông Nam Á; rừng, bụi rậm và vùng ven rừng.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Muntjac là nhóm hươu nhỏ sống trong rừng và bụi rậm; chúng ăn lá, chồi non và quả, đồng thời phát ra tiếng kêu cảnh báo ở một số loài."
+    },
+    "aegiceras": {
+        "species_id": "aegiceras",
+        "ten_loai": "Aegiceras — Aegiceras (cây ngập mặn)",
+        "color": "Lá xanh bóng; hoa nhỏ màu trắng kem.",
+        "location": "Vùng ven biển nhiệt đới Ấn Độ Dương–Thái Bình Dương; bãi bùn và cửa sông.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Aegiceras là chi cây bụi hoặc cây gỗ nhỏ sống ở vùng ven biển nhiệt đới, thường xuất hiện trong sinh cảnh rừng ngập mặn."
+    },
+    "anubias": {
+        "species_id": "anubias",
+        "ten_loai": "Anubias — Cây ráy thủy sinh (Anubias)",
+        "color": "Lá dày, xanh đậm và bóng; thân rễ thường xanh nâu.",
+        "location": "Châu Phi nhiệt đới; bờ suối, nơi ẩm và có thể bám đá hoặc gỗ.",
+        "warning": "Không thả cây hoặc sinh khối nuôi ra tự nhiên khi chưa rõ nguy cơ xâm lấn; chỉ thu hái ở vùng nước sạch.",
+        "description": "Anubias là chi cây thủy sinh có lá dày, thường mọc ở nơi ẩm hoặc ven suối; nhiều loài được trồng trong bể cá nước ngọt."
+    },
+    "brown_algae": {
+        "species_id": "brown_algae",
+        "ten_loai": "Brown algae — Tảo nâu",
+        "color": "Màu vàng nâu, nâu ô-liu đến nâu sẫm do sắc tố đặc trưng.",
+        "location": "Chủ yếu ở biển; thường bám đá hoặc các bề mặt cứng từ vùng triều đến vùng sâu.",
+        "warning": "Không thả cây hoặc sinh khối nuôi ra tự nhiên khi chưa rõ nguy cơ xâm lấn; chỉ thu hái ở vùng nước sạch.",
+        "description": "Tảo nâu là nhóm tảo chủ yếu sống ở biển, gồm nhiều dạng từ loài nhỏ đến rong lớn; chúng tạo thức ăn và nơi trú ẩn cho các sinh vật khác."
+    },
+    "enhalus": {
+        "species_id": "enhalus",
+        "ten_loai": "Enhalus — Cỏ biển Enhalus",
+        "color": "Lá dài màu xanh lục, mọc thành cụm dưới nước biển.",
+        "location": "Vùng biển nông nhiệt đới Ấn Độ Dương–Tây Thái Bình Dương; nền cát bùn.",
+        "warning": "Không thả cây hoặc sinh khối nuôi ra tự nhiên khi chưa rõ nguy cơ xâm lấn; chỉ thu hái ở vùng nước sạch.",
+        "description": "Enhalus là chi cỏ biển có lá dài, phát triển ở vùng biển nông và tạo thành thảm cỏ cho cá cùng các động vật đáy."
+    },
+    "grass_carp": {
+        "species_id": "grass_carp",
+        "ten_loai": "Grass carp — Cá trắm cỏ",
+        "color": "Vảy bạc xanh hoặc ô-liu, bụng sáng; thân dài với vảy tương đối lớn.",
+        "location": "Có nguồn gốc Đông Á; sống trong thủy vực nước ngọt và được nuôi ở nhiều nước.",
+        "warning": "Không thu hái hoặc sử dụng làm thực phẩm từ vùng nước ô nhiễm; tránh thả cá thể nuôi ra môi trường tự nhiên.",
+        "description": "Cá trắm cỏ là cá nước ngọt ăn thực vật, thường sống ở sông và hồ; chúng được nuôi lấy thịt và đôi khi dùng để kiểm soát thực vật thủy sinh."
+    },
+    "moss_rose": {
+        "species_id": "moss_rose",
+        "ten_loai": "Moss rose — Hoa mười giờ",
+        "color": "Lá mọng nhỏ màu xanh; hoa có thể hồng, đỏ, vàng, cam hoặc trắng.",
+        "location": "Có nguồn gốc Nam Mỹ; được trồng làm cảnh ở vùng nắng ấm.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Moss rose là cây thân mọng thấp, ưa nắng và có hoa nhiều màu; ở Việt Nam tên gọi thường gặp là hoa mười giờ hoặc sam cảnh tùy giống."
+    },
+    "dragonfly": {
+        "species_id": "dragonfly",
+        "ten_loai": "Dragonfly — Chuồn chuồn",
+        "color": "Thân có thể xanh, xanh lam, vàng, đỏ hoặc nâu; cánh trong suốt có gân rõ.",
+        "location": "Toàn cầu, thường gần ao, hồ, sông và đất ngập nước vì ấu trùng sống dưới nước.",
+        "warning": "Tránh tiếp xúc hoặc phá tổ khi không cần thiết; hạn chế thuốc trừ sâu không đúng hướng dẫn để bảo vệ sinh vật có ích.",
+        "description": "Chuồn chuồn là côn trùng có mắt lớn và hai đôi cánh; ấu trùng sống dưới nước còn con trưởng thành bắt các côn trùng bay nhỏ."
+    },
+    "lotus": {
+        "species_id": "lotus",
+        "ten_loai": "Lotus — Hoa sen",
+        "color": "Lá xanh tròn; hoa thường hồng hoặc trắng với nhiều cánh xếp lớp.",
+        "location": "Sen bản địa châu Á, mọc ở ao hồ và vùng nước nông có bùn.",
+        "warning": "Không thả cây hoặc sinh khối nuôi ra tự nhiên khi chưa rõ nguy cơ xâm lấn; chỉ thu hái ở vùng nước sạch.",
+        "description": "Sen là cây thủy sinh có lá tròn và hoa nổi bật; hạt, củ và các bộ phận khác được dùng làm thực phẩm ở nhiều nơi."
+    },
+    "cymodocea": {
+        "species_id": "cymodocea",
+        "ten_loai": "Cymodocea — Cỏ biển Cymodocea",
+        "color": "Lá mảnh dạng dải màu xanh lục, mọc thành thảm dưới nước biển.",
+        "location": "Vùng biển nông nhiệt đới Ấn Độ Dương và Tây Thái Bình Dương.",
+        "warning": "Không thả cây hoặc sinh khối nuôi ra tự nhiên khi chưa rõ nguy cơ xâm lấn; chỉ thu hái ở vùng nước sạch.",
+        "description": "Cymodocea là chi cỏ biển mọc thành thảm ở vùng biển nông; thảm cỏ ổn định nền đáy và tạo sinh cảnh cho nhiều động vật biển."
+    },
+    "myna": {
+        "species_id": "myna",
+        "ten_loai": "Myna — Chim sáo",
+        "color": "Lông thường nâu sẫm hoặc đen; đầu có thể đen bóng, mỏ và chân thường vàng.",
+        "location": "Nam Á và Đông Nam Á; rừng thưa, vườn, đồng ruộng và khu dân cư.",
+        "warning": "Không bắt chim hoang dã hoặc phá tổ; hạn chế làm xáo trộn nơi kiếm ăn, làm tổ và sinh sản.",
+        "description": "Chim sáo là tên gọi cho một số loài thuộc nhóm sáo, thường kiếm ăn trên mặt đất và trên cây bằng côn trùng, quả và thức ăn đa dạng."
+    },
+    "sunbird": {
+        "species_id": "sunbird",
+        "ten_loai": "Sunbird — Chim hút mật",
+        "color": "Con đực nhiều loài có lông óng ánh tím, xanh hoặc đỏ; con cái thường xanh ô-liu hoặc nâu.",
+        "location": "Châu Phi, Nam Á và Đông Nam Á; cây có hoa trong rừng, vườn và vùng cây bụi.",
+        "warning": "Không bắt chim hoang dã hoặc phá tổ; hạn chế làm xáo trộn nơi kiếm ăn, làm tổ và sinh sản.",
+        "description": "Chim hút mật là nhóm chim nhỏ có mỏ thích nghi để lấy mật hoa; chúng cũng ăn côn trùng và có thể góp phần thụ phấn cho thực vật."
+    },
+    "blue_swimmer_crab": {
+        "species_id": "blue_swimmer_crab",
+        "ten_loai": "Blue swimmer crab — Ghẹ xanh",
+        "color": "Mai xanh lục hoặc xanh lam ở con đực; con cái thường ngả xanh nâu.",
+        "location": "Ấn Độ Dương và Tây Thái Bình Dương; vùng nước ven biển, cửa sông và nền đáy cát bùn.",
+        "warning": "Không thu hái hoặc sử dụng làm thực phẩm từ vùng nước ô nhiễm; tránh thả cá thể nuôi ra môi trường tự nhiên.",
+        "description": "Ghẹ xanh là loài cua biển có chân sau dẹt như mái chèo giúp bơi; chúng thường sống ở vùng ven biển và cửa sông."
+    },
+    "yellowfin_tuna": {
+        "species_id": "yellowfin_tuna",
+        "ten_loai": "Yellowfin tuna — Cá ngừ vây vàng",
+        "color": "Lưng xanh ánh kim, hông bạc; vây lưng và vây hậu môn màu vàng.",
+        "location": "Vùng biển nhiệt đới và cận nhiệt đới toàn cầu, thường ở tầng nước mặt ngoài khơi.",
+        "warning": "Không thu hái hoặc sử dụng làm thực phẩm từ vùng nước ô nhiễm; tránh thả cá thể nuôi ra môi trường tự nhiên.",
+        "description": "Cá ngừ vây vàng là cá biển bơi nhanh, có vây lưng và vây hậu môn màu vàng nổi bật; loài này có giá trị lớn trong nghề cá."
+    },
+    "aloe_vera": {
+        "species_id": "aloe_vera",
+        "ten_loai": "Aloe vera — Nha đam (lô hội)",
+        "color": "Lá mọng xanh lục hoặc xanh xám, mép có gai nhỏ; gel bên trong trong suốt.",
+        "location": "Có nguồn gốc bán đảo Ả Rập; trồng ở vùng khô, nóng và đất thoát nước.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Nha đam là cây mọng nước có lá dày chứa gel trong; cây chịu hạn tốt và được dùng trong một số sản phẩm chăm sóc da, thực phẩm."
+    },
+    "rice_field_crab": {
+        "species_id": "rice_field_crab",
+        "ten_loai": "Rice field crab — Cua đồng",
+        "color": "Mai nâu xanh đến nâu tím; càng có thể sẫm màu hơn thân.",
+        "location": "Ruộng lúa, kênh mương, ao và các thủy vực nước ngọt; phạm vi tùy loài địa phương.",
+        "warning": "Không thu hái hoặc sử dụng làm thực phẩm từ vùng nước ô nhiễm; tránh thả cá thể nuôi ra môi trường tự nhiên.",
+        "description": "Cua đồng sống ở ruộng lúa, mương và các thủy vực nước ngọt; chúng ăn tạp, đào hang ở bờ ruộng và là nguồn thực phẩm quen thuộc."
+    },
+    "water_caltrop": {
+        "species_id": "water_caltrop",
+        "ten_loai": "Water caltrop — Củ ấu",
+        "color": "Lá nổi xanh bóng; quả cứng nâu sẫm với các gai nhọn đặc trưng.",
+        "location": "Thực vật nước ngọt ở một số vùng châu Á và châu Âu; ao hồ, vùng nước chậm.",
+        "warning": "Không thả cây hoặc sinh khối nuôi ra tự nhiên khi chưa rõ nguy cơ xâm lấn; chỉ thu hái ở vùng nước sạch.",
+        "description": "Cây ấu là thực vật thủy sinh có lá nổi và quả cứng có sừng; phần hạt bên trong được chế biến làm thực phẩm."
+    },
+    "orange_tree": {
+        "species_id": "orange_tree",
+        "ten_loai": "Orange tree — Cây cam",
+        "color": "Lá xanh bóng, hoa trắng thơm; quả chín thường màu cam hoặc vàng cam.",
+        "location": "Được trồng ở vùng nhiệt đới và cận nhiệt đới; nguồn gốc cam trồng phức tạp.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Cam là cây ăn quả có múi, cho quả mọng nước vị ngọt hoặc chua tùy giống; cây trồng phổ biến ở vùng nhiệt đới và cận nhiệt đới."
+    },
+    "rubber_tree": {
+        "species_id": "rubber_tree",
+        "ten_loai": "Rubber tree — Cây cao su",
+        "color": "Lá xanh dạng kép ba lá chét; mủ cây màu trắng sữa.",
+        "location": "Có nguồn gốc lưu vực Amazon; trồng thương mại rộng ở vùng nhiệt đới ẩm.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Cao su là cây gỗ nhiệt đới được trồng để khai thác mủ, nguyên liệu sản xuất cao su tự nhiên."
+    },
+    "weeping_fig": {
+        "species_id": "weeping_fig",
+        "ten_loai": "Weeping fig — Cây si rủ",
+        "color": "Lá xanh bóng, vỏ cây xám nhạt; quả nhỏ có thể đỏ tím khi chín.",
+        "location": "Nam Á, Đông Nam Á và Australia; được trồng làm cảnh ở vùng khí hậu ấm.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Weeping fig là cây thân gỗ thường xanh có cành buông rủ và lá bóng; cây được trồng làm cảnh trong nhà hoặc ngoài trời ở vùng khí hậu ấm."
+    },
+    "corn": {
+        "species_id": "corn",
+        "ten_loai": "Corn — Ngô (bắp)",
+        "color": "Lá xanh dài; bắp mang hạt vàng, trắng hoặc nhiều màu tùy giống.",
+        "location": "Có nguồn gốc Trung Mỹ; được trồng toàn cầu ở vùng có mùa sinh trưởng phù hợp.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Ngô là cây lương thực thuộc họ Hòa thảo, tạo bắp chứa nhiều hạt; cây được dùng làm thực phẩm, thức ăn chăn nuôi và nguyên liệu công nghiệp."
+    },
+    "fruit_bat": {
+        "species_id": "fruit_bat",
+        "ten_loai": "Fruit bat — Dơi ăn quả",
+        "color": "Lông nâu, xám hoặc đen; nhiều loài có mắt lớn và mõm dài.",
+        "location": "Vùng nhiệt đới và cận nhiệt đới châu Phi, châu Á và châu Đại Dương.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Dơi ăn quả là nhóm dơi dùng quả chín, mật hoa hoặc phấn hoa làm thức ăn; nhiều loài giúp phát tán hạt và thụ phấn cho cây rừng."
+    },
+    "acacia": {
+        "species_id": "acacia",
+        "ten_loai": "Acacia — Cây keo (Acacia)",
+        "color": "Lá hoặc phiến giả lá xanh xám; hoa nhiều loài màu vàng hoặc kem.",
+        "location": "Các loài keo có vùng bản địa khác nhau; nhiều loài được trồng ở vùng nhiệt đới và cận nhiệt đới.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Acacia là chi cây thuộc họ Đậu, gồm nhiều loài cây bụi và cây gỗ; một số loài được trồng lấy gỗ, nguyên liệu giấy hoặc phục hồi đất."
+    },
+    "wild_boar": {
+        "species_id": "wild_boar",
+        "ten_loai": "Wild boar — Lợn rừng",
+        "color": "Lông nâu sẫm hoặc đen; con non thường có sọc sáng dọc thân.",
+        "location": "Bản địa ở Âu-Á và Bắc Phi; rừng, đồng cỏ và vùng cây bụi.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Lợn rừng là thú có vú ăn tạp sống trong rừng và vùng cây bụi; chúng dùng mõm đào đất tìm rễ, củ, quả và động vật nhỏ."
+    },
+    "tabby_cat": {
+        "species_id": "tabby_cat",
+        "ten_loai": "Tabby cat — Mèo mướp",
+        "color": "Lông có vân sọc, xoáy hoặc đốm; nền lông có thể xám, nâu, cam hoặc pha trắng.",
+        "location": "Mèo nhà được nuôi cùng con người trên toàn thế giới; mướp là kiểu hoa văn lông.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Tabby là kiểu hoa văn lông phổ biến ở mèo nhà, gồm các vằn, đốm hoặc đường xoáy; đây không phải một giống mèo riêng. Mèo nhà (Felis catus) là động vật ăn thịt nhỏ thường được nuôi làm bạn đồng hành."
+    },
+    "peach_blossom": {
+        "species_id": "peach_blossom",
+        "ten_loai": "Peach blossom — Hoa đào",
+        "color": "Hoa thường hồng hoặc trắng; lá xanh và cành non có thể ánh đỏ nâu.",
+        "location": "Đào có nguồn gốc Trung Quốc và được trồng ở vùng ôn đới, cận nhiệt đới; tại Việt Nam phổ biến ở miền Bắc.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Đào (Prunus persica) là cây ăn quả rụng lá, có hoa hồng nhạt đến hồng đậm thường nở trước khi lá phát triển đầy đủ. Quả đào có thịt mềm và hạt cứng ở giữa."
+    },
+    "cactus": {
+        "species_id": "cactus",
+        "ten_loai": "Cactus — Xương rồng",
+        "color": "Thân xanh mọng nước, thường có gai; hoa và hình dạng thay đổi theo loài.",
+        "location": "Phần lớn có nguồn gốc châu Mỹ; thường sống ở vùng khô hạn hoặc bán khô hạn.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Xương rồng là nhóm thực vật thuộc họ Cactaceae, phần lớn có nguồn gốc châu Mỹ và thích nghi với môi trường khô. Thân thường mọng nước, lá biến đổi thành gai ở nhiều loài để giảm mất nước."
+    },
+    "grass_duck": {
+        "species_id": "grass_duck",
+        "ten_loai": "Grass duck — Vịt cỏ",
+        "color": "Lông thường nâu hoặc nâu loang; màu sắc thay đổi theo giống và giới tính.",
+        "location": "Giống vịt nội được nuôi tại Việt Nam, thường gắn với ruộng lúa, ao hồ và chăn nuôi nông hộ.",
+        "warning": "Nếu nuôi, cần bảo đảm chăm sóc, vệ sinh và kiểm tra thú y phù hợp; không thả vật nuôi vào khu bảo tồn.",
+        "description": "Grass duck không phải tên phổ thông chuẩn xác cho một loài duy nhất. Nếu dữ liệu muốn chỉ vịt nhà hoặc vịt sống ở đồng cỏ, cần xác nhận ảnh hoặc tên khoa học; không nên gán đặc điểm loài khi chưa định danh."
+    },
+    "eleocharis": {
+        "species_id": "eleocharis",
+        "ten_loai": "Eleocharis — Cỏ năng (Eleocharis)",
+        "color": "Thân mảnh màu xanh, thường dạng trụ; cụm hoa nhỏ màu nâu ở đầu thân.",
+        "location": "Vùng ẩm và đất ngập nước trên nhiều châu lục; đầm lầy, ruộng và bờ ao.",
+        "warning": "Không thả cây hoặc sinh khối nuôi ra tự nhiên khi chưa rõ nguy cơ xâm lấn; chỉ thu hái ở vùng nước sạch.",
+        "description": "Eleocharis là chi thực vật họ Cói, thường mọc ở đất ẩm, bờ ao và vùng đầm lầy. Nhiều loài có thân mảnh gần như không lá và đóng vai trò trong thảm thực vật vùng đất ngập nước."
+    },
+    "anchovy": {
+        "species_id": "anchovy",
+        "ten_loai": "Anchovy — Cá cơm",
+        "color": "Thân nhỏ màu bạc, lưng xanh xám và bụng trắng bạc.",
+        "location": "Nhiều vùng biển và cửa sông; thường tụ đàn ở tầng nước mặt ven bờ hoặc ngoài khơi.",
+        "warning": "Không thu hái hoặc sử dụng làm thực phẩm từ vùng nước ô nhiễm; tránh thả cá thể nuôi ra môi trường tự nhiên.",
+        "description": "Cá cơm là tên chung cho nhiều loài cá nhỏ thuộc họ Engraulidae, thường sống thành đàn ở vùng biển ven bờ. Chúng ăn sinh vật phù du và là nguồn thức ăn quan trọng cho cá lớn, chim biển và động vật biển khác."
+    },
+    "snail": {
+        "species_id": "snail",
+        "ten_loai": "Snail — Ốc",
+        "color": "Vỏ xoắn có thể nâu, vàng, trắng hoặc có vân; màu thân mềm tùy loài.",
+        "location": "Trên cạn, nước ngọt hoặc biển tùy nhóm; thường sống ở nơi ẩm hoặc bám trên bề mặt cứng.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Ốc là tên gọi chung cho nhiều loài thân mềm chân bụng, thường có vỏ xoắn nhưng cũng có nhóm không có vỏ ngoài rõ rệt. Chúng có thể sống trên cạn, nước ngọt hoặc biển và ăn thực vật, tảo hay thức ăn khác tùy loài."
+    },
+    "cockroach": {
+        "species_id": "cockroach",
+        "ten_loai": "Cockroach — Gián",
+        "color": "Thân dẹt màu nâu đỏ, nâu đen hoặc đen; nhiều loài có cánh phát triển.",
+        "location": "Phân bố gần như toàn cầu; ở lá mục, hốc cây, hang và nơi có thức ăn trong công trình.",
+        "warning": "Tránh tiếp xúc hoặc phá tổ khi không cần thiết; hạn chế thuốc trừ sâu không đúng hướng dẫn để bảo vệ sinh vật có ích.",
+        "description": "Gián là nhóm côn trùng có thân dẹt, râu dài và thường hoạt động về đêm. Nhiều loài ăn tạp và phân giải chất hữu cơ; một số loài sống gần con người có thể gây ô nhiễm thực phẩm."
+    },
+    "star_gooseberry": {
+        "species_id": "star_gooseberry",
+        "ten_loai": "Star gooseberry — Cây chùm ruột",
+        "color": "Lá xanh nhỏ; quả có rãnh dọc, chuyển xanh nhạt hoặc vàng lục khi chín.",
+        "location": "Có nguồn gốc Nam Á, được trồng ở vùng nhiệt đới trong vườn nhà và vườn cây ăn quả.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Chùm ruột (Phyllanthus acidus), còn gọi star gooseberry, là cây nhỏ cho quả tròn có múi dọc và vị chua. Quả được dùng làm thực phẩm, ngâm hoặc chế biến thành gia vị ở một số vùng nhiệt đới."
+    },
+    "white_lipped_pit_viper": {
+        "species_id": "white_lipped_pit_viper",
+        "ten_loai": "White lipped pit viper — Rắn lục mép trắng",
+        "color": "Thường xanh lục với dải trắng hoặc vàng nhạt dọc mép môi; màu thay đổi theo cá thể.",
+        "location": "Nam Á và Đông Nam Á; rừng ẩm, bụi cây và rìa rừng, nhiều cá thể sống trên cây.",
+        "warning": "Có thể gây thương tích hoặc ngộ độc; không chạm hay tự bắt, giữ khoảng cách và liên hệ người có chuyên môn khi cần.",
+        "description": "Rắn lục mép trắng (Trimeresurus albolabris, theo cách gọi phổ biến) là rắn lục có màu xanh và dải sáng dọc mép ở nhiều cá thể. Loài sống trên cây bụi và rừng ở Nam Á–Đông Nam Á; vết cắn cần được xử trí y tế khẩn cấp."
+    },
+    "cobia": {
+        "species_id": "cobia",
+        "ten_loai": "Cobia — Cá bớp",
+        "color": "Lưng nâu sẫm, bụng bạc nhạt; thân thuôn dài và cá non có thể có sọc tối.",
+        "location": "Biển nhiệt đới và cận nhiệt đới; quanh rạn, phao nổi, xác tàu và cửa sông.",
+        "warning": "Không thu hái hoặc sử dụng làm thực phẩm từ vùng nước ô nhiễm; tránh thả cá thể nuôi ra môi trường tự nhiên.",
+        "description": "Cá giò/cobia (Rachycentron canadum) là cá biển thân dài, thường sống đơn lẻ hoặc theo nhóm nhỏ ở vùng nhiệt đới và cận nhiệt đới. Loài ăn cá và động vật không xương sống, đồng thời được nuôi thương phẩm."
+    },
+    "syringodium": {
+        "species_id": "syringodium",
+        "ten_loai": "Syringodium — Cỏ biển Syringodium",
+        "color": "Lá dạng sợi tròn, màu xanh lục, mọc thành thảm dưới nước biển.",
+        "location": "Cỏ biển vùng nước ven bờ nhiệt đới, thường trên nền cát hoặc bùn nông.",
+        "warning": "Không thả cây hoặc sinh khối nuôi ra tự nhiên khi chưa rõ nguy cơ xâm lấn; chỉ thu hái ở vùng nước sạch.",
+        "description": "Syringodium là chi cỏ biển có lá hình trụ, mảnh như sợi, sống ở vùng biển nông ấm. Thảm cỏ biển tạo nơi cư trú cho sinh vật nhỏ và góp phần ổn định nền đáy."
+    },
+    "white_horse": {
+        "species_id": "white_horse",
+        "ten_loai": "White horse — Ngựa trắng",
+        "color": "Lông trắng hoặc xám rất nhạt; da có thể hồng hoặc xám dưới lớp lông.",
+        "location": "Ngựa nhà được nuôi trên toàn thế giới ở đồng cỏ, trang trại và chuồng.",
+        "warning": "Nếu nuôi, cần bảo đảm chăm sóc, vệ sinh và kiểm tra thú y phù hợp; không thả vật nuôi vào khu bảo tồn.",
+        "description": "Ngựa trắng là ngựa có bộ lông trắng hoặc rất nhạt, không phải tên của một loài riêng. Ngựa nhà (Equus caballus) là thú móng guốc được con người thuần hóa để cưỡi, vận chuyển và làm việc."
+    },
+    "hmong_bobtail_dog": {
+        "species_id": "hmong_bobtail_dog",
+        "ten_loai": "Hmong bobtail dog — Chó H’Mông cộc đuôi",
+        "color": "Lông có thể đen, vàng, vện hoặc nhiều màu; đuôi ngắn tự nhiên tùy cá thể.",
+        "location": "Giống chó bản địa gắn với các cộng đồng vùng núi phía Bắc Việt Nam.",
+        "warning": "Nếu nuôi, cần bảo đảm chăm sóc, vệ sinh và kiểm tra thú y phù hợp; không thả vật nuôi vào khu bảo tồn.",
+        "description": "Chó H'Mông cộc đuôi là giống chó bản địa Việt Nam, thường có đuôi ngắn tự nhiên và thân hình chắc khỏe. Giống được biết đến với khả năng thích nghi và vai trò chó giữ nhà, hỗ trợ săn bắt truyền thống."
+    },
+    "cassava": {
+        "species_id": "cassava",
+        "ten_loai": "Cassava — Cây sắn (khoai mì)",
+        "color": "Lá xanh chia thùy chân vịt; vỏ củ nâu, thịt củ trắng hoặc vàng tùy giống.",
+        "location": "Có nguồn gốc Nam Mỹ, hiện được trồng rộng rãi ở vùng nhiệt đới.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Sắn/khoai mì (Manihot esculenta) là cây trồng nhiệt đới cho củ giàu tinh bột. Củ và lá cần được chế biến đúng cách vì mô cây tươi có thể chứa hợp chất sinh cyanide."
+    },
+    "ironwood": {
+        "species_id": "ironwood",
+        "ten_loai": "Ironwood — Cây gỗ cứng (ironwood)",
+        "color": "Tán lá xanh; gỗ lõi thường rất cứng và màu nâu sẫm, thay đổi theo loài.",
+        "location": "Ironwood là tên thông dụng cho nhiều loài ở các lục địa khác nhau; cần tên khoa học để xác định vùng phân bố.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Ironwood là tên gọi phổ thông dùng cho nhiều loài cây gỗ rất cứng ở các họ thực vật khác nhau. Vì tên này không xác định một loài duy nhất, cần tên khoa học hoặc mẫu cây để xác định đặc điểm và phân bố."
+    },
+    "mrigal_carp": {
+        "species_id": "mrigal_carp",
+        "ten_loai": "Mrigal carp — Cá mrigal",
+        "color": "Vảy bạc xám, lưng sẫm và bụng sáng; thân thuôn.",
+        "location": "Có nguồn gốc Nam Á; sống ở sông, hồ chứa và được nuôi trong ao.",
+        "warning": "Không thu hái hoặc sử dụng làm thực phẩm từ vùng nước ô nhiễm; tránh thả cá thể nuôi ra môi trường tự nhiên.",
+        "description": "Cá mrigal (Cirrhinus cirrhosus) là loài cá chép nước ngọt có nguồn gốc Nam Á, thường sống ở sông lớn và được nuôi làm thực phẩm trong các hệ thống nuôi ghép."
+    },
+    "centipede": {
+        "species_id": "centipede",
+        "ten_loai": "Centipede — Rết",
+        "color": "Thân phân đốt màu vàng nâu, nâu đỏ hoặc đen; mỗi đốt có một đôi chân.",
+        "location": "Nhiều vùng trên thế giới; thường ẩn trong lá mục, đất, khe đá và nơi ẩm.",
+        "warning": "Có thể gây thương tích hoặc ngộ độc; không chạm hay tự bắt, giữ khoảng cách và liên hệ người có chuyên môn khi cần.",
+        "description": "Rết là động vật chân khớp thân dài, mỗi đốt thân có một đôi chân. Chúng săn côn trùng và động vật không xương sống nhỏ; một số loài có nọc độc để hạ con mồi."
+    },
+    "pomelo_tree": {
+        "species_id": "pomelo_tree",
+        "ten_loai": "Pomelo tree — Cây bưởi",
+        "color": "Lá xanh đậm, hoa trắng thơm; quả lớn có vỏ dày xanh hoặc vàng.",
+        "location": "Bưởi có nguồn gốc Đông Nam Á và vùng lân cận; trồng ở vùng nhiệt đới và cận nhiệt đới.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Bưởi (Citrus maxima) là cây ăn quả có múi, cho quả lớn với vỏ dày và múi mọng nước. Cây được trồng rộng rãi ở vùng nhiệt đới và cận nhiệt đới."
+    },
+    "ninh_thuan_sheep": {
+        "species_id": "ninh_thuan_sheep",
+        "ten_loai": "Ninh thuan sheep — Cừu Ninh Thuận",
+        "color": "Lông thường trắng, kem hoặc nâu nhạt; một số cá thể có vùng đầu sẫm.",
+        "location": "Giống cừu được nuôi chủ yếu tại Ninh Thuận và vùng khô nóng lân cận ở Nam Trung Bộ.",
+        "warning": "Nếu nuôi, cần bảo đảm chăm sóc, vệ sinh và kiểm tra thú y phù hợp; không thả vật nuôi vào khu bảo tồn.",
+        "description": "Cừu Ninh Thuận là đàn cừu được chăn nuôi phổ biến tại vùng khô nóng ở Nam Trung Bộ Việt Nam. Chúng thích nghi với điều kiện chăn thả khô và được nuôi lấy thịt."
+    },
+    "elongated_tortoise": {
+        "species_id": "elongated_tortoise",
+        "ten_loai": "Elongated tortoise — Rùa núi vàng",
+        "color": "Mai vàng nâu đến nâu sẫm, thuôn dài; đầu có thể vàng nhạt hoặc nâu.",
+        "location": "Nam Á và Đông Nam Á; rừng thường xanh, rừng thứ sinh và vùng cây bụi ẩm.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Rùa núi vàng (Indotestudo elongata) là loài rùa cạn có mai thuôn dài, sống trong rừng và vùng cây bụi tại Nam Á, Đông Nam Á. Loài này chịu sức ép từ mất sinh cảnh và buôn bán động vật hoang dã."
+    },
+    "lemongrass": {
+        "species_id": "lemongrass",
+        "ten_loai": "Lemongrass — Cây sả",
+        "color": "Lá dài hẹp màu xanh, mép sắc; bẹ lá xanh nhạt và có mùi chanh.",
+        "location": "Được trồng phổ biến ở vùng nhiệt đới và cận nhiệt đới, thường trong vườn gia vị.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Sả là cây cỏ lâu năm có lá dài và mùi thơm của tinh dầu. Cây được dùng làm gia vị, nguyên liệu tạo hương và trồng phổ biến ở vùng nhiệt đới."
+    },
+    "pomfret": {
+        "species_id": "pomfret",
+        "ten_loai": "Pomfret — Cá chim",
+        "color": "Thân dẹt màu bạc hoặc xám ánh kim; một số loài có vây tối màu.",
+        "location": "Biển nhiệt đới và cận nhiệt đới; vùng ven bờ đến ngoài khơi tùy loài.",
+        "warning": "Không thu hái hoặc sử dụng làm thực phẩm từ vùng nước ô nhiễm; tránh thả cá thể nuôi ra môi trường tự nhiên.",
+        "description": "Cá chim là tên gọi thông dụng cho nhiều loài cá biển có thân dẹt; chúng được khai thác và sử dụng làm thực phẩm."
+    },
+    "rock_oyster": {
+        "species_id": "rock_oyster",
+        "ten_loai": "Rock oyster — Hàu đá",
+        "color": "Vỏ xám, nâu hoặc trắng bẩn, thường gồ ghề; mặt trong sáng màu.",
+        "location": "Bám vào đá hoặc bề mặt cứng ở vùng triều và vùng biển ven bờ.",
+        "warning": "Không thu hái hoặc sử dụng làm thực phẩm từ vùng nước ô nhiễm; tránh thả cá thể nuôi ra môi trường tự nhiên.",
+        "description": "Hàu đá là nhóm nhuyễn thể hai mảnh vỏ bám vào đá hoặc nền cứng ở vùng ven biển. Chúng lọc các hạt thức ăn trong nước và thường sống thành cụm."
+    },
+    "swiftlet": {
+        "species_id": "swiftlet",
+        "ten_loai": "Swiftlet — Chim yến",
+        "color": "Lông thường nâu sẫm hoặc đen xám, bụng nhạt hơn; cánh dài và hẹp.",
+        "location": "Nhiều loài phân bố ở Nam Á, Đông Nam Á và vùng nhiệt đới; làm tổ trong hang, vách đá hoặc công trình.",
+        "warning": "Không bắt chim hoang dã hoặc phá tổ; hạn chế làm xáo trộn nơi kiếm ăn, làm tổ và sinh sản.",
+        "description": "Chim yến là nhóm chim nhỏ bay nhanh, thường làm tổ ở hang, vách đá hoặc công trình phù hợp. Một số loài xây tổ chủ yếu bằng nước bọt và có tổ được thu hoạch làm thực phẩm."
+    },
+    "oriole": {
+        "species_id": "oriole",
+        "ten_loai": "Oriole — Chim vàng anh",
+        "color": "Nhiều loài có lông vàng tươi kết hợp đen; con cái thường xanh ô-liu hoặc vàng nhạt.",
+        "location": "Các loài phân bố ở châu Âu, châu Á, châu Phi hoặc Australia tùy nhóm; thường sống ở tán rừng.",
+        "warning": "Không bắt chim hoang dã hoặc phá tổ; hạn chế làm xáo trộn nơi kiếm ăn, làm tổ và sinh sản.",
+        "description": "Vàng anh là nhóm chim thường có bộ lông vàng nổi bật, sống trên cây và ăn quả, côn trùng hoặc động vật nhỏ."
+    },
+    "vietnamese_native_dog": {
+        "species_id": "vietnamese_native_dog",
+        "ten_loai": "Vietnamese native dog — Chó ta (chó bản địa Việt Nam)",
+        "color": "Màu lông đa dạng: vàng, đen, trắng, nâu hoặc loang; hình thái tùy quần thể.",
+        "location": "Chó nhà bản địa được nuôi rộng ở Việt Nam trong nông thôn, thị trấn và đô thị.",
+        "warning": "Nếu nuôi, cần bảo đảm chăm sóc, vệ sinh và kiểm tra thú y phù hợp; không thả vật nuôi vào khu bảo tồn.",
+        "description": "Chó ta là cách gọi chung cho chó nhà được nuôi lâu đời tại Việt Nam. Ngoại hình, kích thước và tính khí khác nhau giữa các quần thể, không đại diện cho một giống thuần duy nhất."
+    },
+    "swamp_eel": {
+        "species_id": "swamp_eel",
+        "ten_loai": "Swamp eel — Lươn đồng",
+        "color": "Da trơn màu nâu ô-liu hoặc nâu sẫm, bụng thường nhạt; vây khó thấy rõ.",
+        "location": "Nam Á và Đông Nam Á; ruộng, ao, đầm, mương và nền bùn nước ngọt.",
+        "warning": "Không thu hái hoặc sử dụng làm thực phẩm từ vùng nước ô nhiễm; tránh thả cá thể nuôi ra môi trường tự nhiên.",
+        "description": "Lươn đồng có thân dài, thường ẩn trong bùn ở ruộng, ao và mương nước ngọt. Chúng hoạt động chủ yếu vào ban đêm và ăn giun, côn trùng, cá nhỏ cùng các động vật khác."
+    },
+    "spirulina": {
+        "species_id": "spirulina",
+        "ten_loai": "Spirulina — Tảo xoắn (Spirulina)",
+        "color": "Sinh khối màu xanh lam-lục do sắc tố quang hợp.",
+        "location": "Thường gắn với hồ kiềm và nước ấm; hiện được nuôi trong hệ thống nhân tạo ở nhiều vùng.",
+        "warning": "Không thả cây hoặc sinh khối nuôi ra tự nhiên khi chưa rõ nguy cơ xâm lấn; chỉ thu hái ở vùng nước sạch.",
+        "description": "Spirulina là tên thường dùng cho vi khuẩn lam dạng sợi có màu xanh lam-lục, thường được nuôi trong nước kiềm. Chúng quang hợp và được sử dụng làm nguyên liệu thực phẩm."
+    },
+    "banyan_tree": {
+        "species_id": "banyan_tree",
+        "ten_loai": "Banyan tree — Cây đa",
+        "color": "Lá xanh bóng, vỏ xám nâu; quả sung nhỏ có thể chuyển đỏ tím khi chín.",
+        "location": "Nam Á và Đông Nam Á; rừng, làng quê, đền chùa và nơi được trồng làm bóng mát.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Cây đa là cây gỗ lớn có tán rộng; một số cành tạo rễ phụ buông xuống rồi phát triển thành thân chống. Cây tạo bóng mát và cung cấp nơi cư trú cho nhiều sinh vật."
+    },
+    "african_mahogany": {
+        "species_id": "african_mahogany",
+        "ten_loai": "African mahogany — Gụ châu Phi",
+        "color": "Lá xanh đậm; gỗ lõi thường nâu đỏ đến nâu hồng tùy loài Khaya.",
+        "location": "Các loài Khaya bản địa vùng nhiệt đới châu Phi, gồm rừng ẩm và rừng bán rụng lá.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "African mahogany là tên thương mại của một số loài cây gỗ thuộc chi Khaya ở châu Phi. Gỗ được sử dụng trong đồ mộc và nội thất; cần tên khoa học để xác định loài cụ thể."
+    },
+    "atlas_moth": {
+        "species_id": "atlas_moth",
+        "ten_loai": "Atlas moth — Bướm Atlas",
+        "color": "Cánh nâu đỏ đến nâu cam với mảng sáng, đường viền và hoa văn nổi bật.",
+        "location": "Nam Á và Đông Nam Á; sâu non sống trên cây chủ trong rừng nhiệt đới và vườn cây.",
+        "warning": "Tránh tiếp xúc hoặc phá tổ khi không cần thiết; hạn chế thuốc trừ sâu không đúng hướng dẫn để bảo vệ sinh vật có ích.",
+        "description": "Bướm Atlas là loài bướm đêm lớn sống ở Nam và Đông Nam Á. Cánh có hoa văn nổi bật giống đầu rắn ở phần chóp; sâu non ăn lá của một số cây chủ."
+    },
+    "seahorse": {
+        "species_id": "seahorse",
+        "ten_loai": "Seahorse — Cá ngựa",
+        "color": "Màu vàng, nâu, cam, đỏ hoặc xanh; nhiều cá thể thay đổi màu để ngụy trang.",
+        "location": "Vùng biển nhiệt đới và ôn đới; thường sống trong cỏ biển, rừng ngập mặn và rạn san hô nông.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Cá ngựa là cá biển có đầu giống đầu ngựa, thân dựng đứng và đuôi có thể cuốn để bám vào thực vật. Ở nhóm này, cá đực mang trứng trong túi ấp."
+    },
+    "gaur": {
+        "species_id": "gaur",
+        "ten_loai": "Gaur — Bò tót",
+        "color": "Lông nâu sẫm đến đen; chân thường sáng màu hơn và con đực có bướu vai rõ.",
+        "location": "Nam Á và Đông Nam Á; rừng nhiệt đới, rừng hỗn giao và đồng cỏ ven rừng.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Bò tót là loài bò hoang lớn sống ở các khu rừng Nam Á và Đông Nam Á. Chúng ăn cỏ, lá và chồi non, thường di chuyển theo nhóm nhỏ."
+    },
+    "pangolin": {
+        "species_id": "pangolin",
+        "ten_loai": "Pangolin — Tê tê",
+        "color": "Vảy nâu vàng, nâu ô-liu hoặc nâu sẫm; bụng ít vảy và nhạt màu hơn.",
+        "location": "Các loài tê tê phân bố ở châu Phi và châu Á; rừng, đồng cỏ và cảnh quan nông nghiệp.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Tê tê là thú có vú phủ vảy keratin, dùng móng khỏe để phá tổ kiến và mối rồi bắt mồi bằng lưỡi dài. Nhiều loài đang bị đe dọa nghiêm trọng do săn bắt và buôn bán trái phép."
+    },
+    "mackerel": {
+        "species_id": "mackerel",
+        "ten_loai": "Mackerel — Cá thu",
+        "color": "Lưng xanh xám với vằn hoặc hoa văn sẫm; hông bạc và bụng sáng.",
+        "location": "Vùng biển ôn đới và nhiệt đới; nhiều loài di chuyển theo đàn ở tầng nước giữa và tầng mặt.",
+        "warning": "Không thu hái hoặc sử dụng làm thực phẩm từ vùng nước ô nhiễm; tránh thả cá thể nuôi ra môi trường tự nhiên.",
+        "description": "Cá thu là tên chung cho một số loài cá biển bơi nhanh, thường ăn cá nhỏ và sinh vật phù du. Chúng có giá trị lớn trong khai thác và chế biến thực phẩm."
+    },
+    "vallisneria": {
+        "species_id": "vallisneria",
+        "ten_loai": "Vallisneria — Cỏ lươn thủy sinh (Vallisneria)",
+        "color": "Lá xanh dài dạng dải, mọc từ gốc và có thể vươn đến mặt nước.",
+        "location": "Cây thủy sinh nước ngọt phân bố ở nhiều vùng ôn đới và nhiệt đới; hồ, sông chậm và đầm.",
+        "warning": "Không thả cây hoặc sinh khối nuôi ra tự nhiên khi chưa rõ nguy cơ xâm lấn; chỉ thu hái ở vùng nước sạch.",
+        "description": "Vallisneria là chi cây thủy sinh nước ngọt có lá dài dạng dải, mọc thành bụi từ thân rễ. Nhiều loài được trồng trong bể cá và hồ cảnh."
+    },
+    "barringtonia": {
+        "species_id": "barringtonia",
+        "ten_loai": "Barringtonia — Chi chiếc (Barringtonia)",
+        "color": "Lá xanh lớn; hoa ở một số loài có nhiều nhị dài trắng, hồng hoặc đỏ.",
+        "location": "Các loài phân bố ở châu Á nhiệt đới, Australia và đảo Thái Bình Dương; một số ở bờ sông hoặc biển.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Barringtonia là chi cây nhiệt đới gồm cây gỗ hoặc cây bụi; một số loài mọc ven sông và vùng ngập nước."
+    },
+    "skink": {
+        "species_id": "skink",
+        "ten_loai": "Skink — Thằn lằn bóng",
+        "color": "Vảy bóng màu nâu, đồng, đen hoặc có sọc; màu phụ thuộc loài và tuổi.",
+        "location": "Nhiều châu lục; rừng, đồng cỏ, đất đá, vườn và lớp lá mục.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Thằn lằn bóng là nhóm bò sát có thân thuôn, vảy trơn và chân thường ngắn. Chúng sống trong lá mục, bụi cây hoặc khe đá và ăn côn trùng cùng động vật nhỏ."
+    },
+    "whiteleg_shrimp": {
+        "species_id": "whiteleg_shrimp",
+        "ten_loai": "Whiteleg shrimp — Tôm thẻ chân trắng",
+        "color": "Thân bán trong suốt xanh xám hoặc trắng xanh; chân thường trắng nhạt.",
+        "location": "Có nguồn gốc bờ Thái Bình Dương châu Mỹ; hiện được nuôi rộng rãi ở vùng nhiệt đới.",
+        "warning": "Không thu hái hoặc sử dụng làm thực phẩm từ vùng nước ô nhiễm; tránh thả cá thể nuôi ra môi trường tự nhiên.",
+        "description": "Tôm thẻ chân trắng (Litopenaeus vannamei) là loài tôm biển có nguồn gốc Đông Thái Bình Dương, được nuôi rộng rãi vì sinh trưởng nhanh. Nuôi hiệu quả cần quản lý tốt chất lượng nước và dịch bệnh."
+    },
+    "tree_frog": {
+        "species_id": "tree_frog",
+        "ten_loai": "Tree frog — Ếch cây",
+        "color": "Màu xanh, nâu hoặc xám giúp ngụy trang trên lá và vỏ cây; một số loài có vệt tương phản.",
+        "location": "Nhiều vùng nhiệt đới và ôn đới ấm; cây bụi, rừng và thảm thực vật gần nguồn nước.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Ếch cây là nhóm lưỡng cư thường leo trèo trên cành và lá; nhiều loài có đĩa bám ở đầu ngón chân. Chúng ăn côn trùng và thường sinh sản gần nước."
+    },
+    "water_dropwort": {
+        "species_id": "water_dropwort",
+        "ten_loai": "Water dropwort — Rau cần nước",
+        "color": "Lá xanh xẻ thùy; thân mềm thường xanh nhạt khi mọc trong nước.",
+        "location": "Ruộng ngập, mương, bờ ao và vùng đất ngập nước ở nhiều khu vực châu Á.",
+        "warning": "Không thả cây hoặc sinh khối nuôi ra tự nhiên khi chưa rõ nguy cơ xâm lấn; chỉ thu hái ở vùng nước sạch.",
+        "description": "Rau cần nước là cây thân thảo ưa ẩm, mọc ở ruộng nước, bờ mương hoặc vùng đất ngập. Thân và lá non được dùng làm rau trong nhiều món ăn."
+    },
+    "indian_almond": {
+        "species_id": "indian_almond",
+        "ten_loai": "Indian almond — Cây bàng",
+        "color": "Lá xanh lớn chuyển vàng, cam hoặc đỏ trước khi rụng; quả xanh chuyển đỏ nâu khi già.",
+        "location": "Vùng nhiệt đới châu Á và Australia; được trồng làm bóng mát ở ven biển và đô thị.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Bàng nhiệt đới (Terminalia catappa) là cây gỗ có tán rộng, lá lớn và quả chứa hạt. Cây thường được trồng làm bóng mát tại các vùng nhiệt đới ven biển."
+    },
+    "softshell_turtle": {
+        "species_id": "softshell_turtle",
+        "ten_loai": "Softshell turtle — Ba ba (rùa mai mềm)",
+        "color": "Mai mềm màu nâu ô-liu hoặc xám, có thể có đốm; da thân xám nâu.",
+        "location": "Các loài rùa mai mềm sống ở sông, hồ và vùng nước ngọt hoặc lợ tại châu Phi, châu Á và Bắc Mỹ.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Ba ba là nhóm rùa nước ngọt có mai mềm và dẹt, cổ dài cùng mõm nhọn. Chúng sống ở sông, hồ hoặc ao và thường săn cá, giáp xác cùng động vật thủy sinh nhỏ."
+    },
+    "mudskipper": {
+        "species_id": "mudskipper",
+        "ten_loai": "Mudskipper — Cá thòi lòi",
+        "color": "Da xám nâu hoặc ô-liu, thường có đốm; vây ngực phát triển để chống đỡ khi bò trên bùn.",
+        "location": "Bãi bùn liên triều và rừng ngập mặn vùng Ấn Độ Dương–Tây Thái Bình Dương.",
+        "warning": "Không thu hái hoặc sử dụng làm thực phẩm từ vùng nước ô nhiễm; tránh thả cá thể nuôi ra môi trường tự nhiên.",
+        "description": "Cá thòi lòi sống ở bãi bùn ven biển và rừng ngập mặn. Chúng có thể di chuyển trên nền bùn khi thủy triều rút và giữ ẩm để trao đổi khí."
+    },
+    "dung_beetle": {
+        "species_id": "dung_beetle",
+        "ten_loai": "Dung beetle — Bọ hung",
+        "color": "Màu đen, nâu hoặc ánh kim xanh lục; nhiều loài có bề mặt cứng bóng.",
+        "location": "Đồng cỏ, rừng và nơi có phân động vật; phân bố rộng tùy loài.",
+        "warning": "Tránh tiếp xúc hoặc phá tổ khi không cần thiết; hạn chế thuốc trừ sâu không đúng hướng dẫn để bảo vệ sinh vật có ích.",
+        "description": "Bọ hung là nhóm bọ cánh cứng có nhiều loài sử dụng phân động vật làm thức ăn hoặc nơi sinh sản, góp phần phân giải chất hữu cơ và cải thiện đất."
+    },
+    "sonneratia": {
+        "species_id": "sonneratia",
+        "ten_loai": "Sonneratia — Cây bần (Sonneratia)",
+        "color": "Lá xanh dày; hoa thường có nhiều nhị trắng, hồng hoặc đỏ tùy loài.",
+        "location": "Cây ngập mặn ở Nam Á, Đông Nam Á và khu vực Ấn Độ Dương–Thái Bình Dương; bãi bùn và cửa sông.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Sonneratia là chi cây ngập mặn thường mọc ở cửa sông và bờ biển nhiệt đới. Một số loài có rễ thở nhô khỏi bùn, giúp trao đổi khí trong nền đất thiếu oxy."
+    },
+    "apple_snail": {
+        "species_id": "apple_snail",
+        "ten_loai": "Apple snail — Ốc bươu",
+        "color": "Vỏ thường vàng nâu, nâu ô-liu hoặc có sọc; thân mềm màu xám đến vàng.",
+        "location": "Ốc bươu nước ngọt thường sống ở ao, hồ, mương và ruộng; nhóm này gồm loài bản địa lẫn loài du nhập.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Ốc táo là tên chung cho các loài ốc nước ngọt thuộc họ Ampullariidae. Chúng có mang và cơ quan hô hấp phụ ở nhiều loài; thức ăn gồm thực vật và vật chất hữu cơ, tùy loài."
+    },
+    "rotala": {
+        "species_id": "rotala",
+        "ten_loai": "Rotala — Cây luân thảo (Rotala)",
+        "color": "Lá xanh lục, đôi khi hồng hoặc đỏ dưới ánh sáng mạnh; thân mảnh và phân nhánh.",
+        "location": "Chủ yếu châu Á nhiệt đới; bờ nước, ruộng ẩm hoặc thủy vực.",
+        "warning": "Không thả cây hoặc sinh khối nuôi ra tự nhiên khi chưa rõ nguy cơ xâm lấn; chỉ thu hái ở vùng nước sạch.",
+        "description": "Rotala là chi thực vật thủy sinh hoặc bán thủy sinh thuộc họ Lythraceae, nhiều loài phổ biến trong bể thủy sinh. Lá và màu sắc thay đổi theo loài, ánh sáng và điều kiện dinh dưỡng."
+    },
+    "ferret": {
+        "species_id": "ferret",
+        "ten_loai": "Ferret — Chồn sương",
+        "color": "Lông thường kem hoặc vàng nhạt; chân, đuôi và mặt có thể sẫm hơn.",
+        "location": "Dạng chồn châu Âu đã thuần hóa; chủ yếu sống trong điều kiện nuôi của con người.",
+        "warning": "Nếu nuôi, cần bảo đảm chăm sóc, vệ sinh và kiểm tra thú y phù hợp; không thả vật nuôi vào khu bảo tồn.",
+        "description": "Chồn sương (Mustela putorius furo) là dạng thuần hóa của chồn châu Âu, có thân dài và chân ngắn. Loài là động vật ăn thịt, thường được nuôi làm thú cưng ở một số quốc gia."
+    },
+    "freshwater_clam": {
+        "species_id": "freshwater_clam",
+        "ten_loai": "Freshwater clam — Ngao/hến nước ngọt",
+        "color": "Vỏ tròn hoặc bầu dục màu vàng nâu đến nâu đen; mặt trong có thể ánh trắng.",
+        "location": "Đáy sông, hồ và suối nước ngọt; cần họ hoặc loài cụ thể để xác định phân bố.",
+        "warning": "Không thu hái hoặc sử dụng làm thực phẩm từ vùng nước ô nhiễm; tránh thả cá thể nuôi ra môi trường tự nhiên.",
+        "description": "Nghêu hoặc clam nước ngọt là nhóm thân mềm hai mảnh vỏ sống ở đáy sông, hồ và suối. Chúng lọc các hạt trong nước; đặc điểm và vai trò sinh thái phụ thuộc vào loài."
+    },
+    "egret": {
+        "species_id": "egret",
+        "ten_loai": "Egret — Cò trắng",
+        "color": "Lông chủ yếu trắng; mỏ và chân có thể vàng, đen hoặc xám tùy loài.",
+        "location": "Nhiều châu lục; vùng đất ngập nước, đồng ruộng, cửa sông và bờ hồ.",
+        "warning": "Không bắt chim hoang dã hoặc phá tổ; hạn chế làm xáo trộn nơi kiếm ăn, làm tổ và sinh sản.",
+        "description": "Cò trắng là tên chung cho nhiều loài chim lội nước có bộ lông trắng, chân dài và mỏ nhọn. Chúng kiếm cá, ếch và động vật thủy sinh nhỏ ở ruộng, đầm lầy và vùng nước nông."
+    },
+    "amaranth": {
+        "species_id": "amaranth",
+        "ten_loai": "Amaranth — Rau dền",
+        "color": "Lá xanh hoặc đỏ tím; cụm hoa nhỏ thường xanh, đỏ hoặc tím.",
+        "location": "Vùng nhiệt đới và ôn đới ấm; đất canh tác, bãi trống và vườn rau.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Rau dền (Amaranthus) là chi cây thân thảo được trồng lấy lá hoặc hạt. Nhiều loài chịu nóng tốt; lá và hạt được sử dụng làm thực phẩm ở nhiều khu vực."
+    },
+    "black_eagle": {
+        "species_id": "black_eagle",
+        "ten_loai": "Black eagle — Đại bàng đen",
+        "color": "Lông toàn thân chủ yếu đen hoặc nâu rất sẫm; mỏ và chân thường vàng nhạt.",
+        "location": "Nếu chỉ Ictinaetus malaiensis, phân bố ở Nam Á và Đông Nam Á; thường gắn với rừng.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Đại bàng đen (Ictinaetus malaiensis) là chim săn mồi sống trong rừng Nam và Đông Nam Á. Loài có cánh dài, bay lượn trên tán rừng và săn chim non, thú nhỏ hoặc trứng."
+    },
+    "tilapia": {
+        "species_id": "tilapia",
+        "ten_loai": "Tilapia — Cá rô phi",
+        "color": "Vảy xám bạc, ô-liu hoặc đen; sọc dọc có thể rõ ở cá non.",
+        "location": "Nhóm cá có nguồn gốc chủ yếu châu Phi và Trung Đông; hiện được nuôi ở nước ngọt và nước lợ nhiều nơi.",
+        "warning": "Không thu hái hoặc sử dụng làm thực phẩm từ vùng nước ô nhiễm; tránh thả cá thể nuôi ra môi trường tự nhiên.",
+        "description": "Cá rô phi là tên chung cho nhiều loài cá thuộc nhóm tilapia, có nguồn gốc chủ yếu từ châu Phi. Chúng thích nghi tốt với nuôi trồng thủy sản và ăn tạp; một số loài có thể trở thành loài xâm lấn khi thoát ra tự nhiên."
+    },
+    "silver_carp": {
+        "species_id": "silver_carp",
+        "ten_loai": "Silver carp — Cá mè trắng",
+        "color": "Vảy bạc sáng, lưng xám xanh và bụng trắng; mắt nằm thấp trên đầu.",
+        "location": "Có nguồn gốc Đông Á, đặc biệt hệ thống sông Trung Quốc; được nuôi ở ao, hồ chứa và sông.",
+        "warning": "Không thu hái hoặc sử dụng làm thực phẩm từ vùng nước ô nhiễm; tránh thả cá thể nuôi ra môi trường tự nhiên.",
+        "description": "Cá mè trắng (Hypophthalmichthys molitrix) là cá nước ngọt ăn chủ yếu sinh vật phù du. Loài có nguồn gốc Đông Á và được nuôi tại nhiều nước để làm thực phẩm."
+    },
+    "bamboo": {
+        "species_id": "bamboo",
+        "ten_loai": "Bamboo — Tre",
+        "color": "Thân xanh khi non, ngả vàng hoặc nâu khi già; lá hẹp màu xanh.",
+        "location": "Châu Á, châu Phi và châu Mỹ; nhiều loài được trồng ở vùng nhiệt đới và cận nhiệt đới.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Tre là nhóm thực vật thân cỏ hóa gỗ thuộc họ Hòa thảo, thường mọc thành bụi với thân có đốt. Tre được dùng làm vật liệu xây dựng, đồ gia dụng và thực phẩm."
+    },
+    "blood_cockle": {
+        "species_id": "blood_cockle",
+        "ten_loai": "Blood cockle — Sò huyết",
+        "color": "Vỏ gân nổi, màu trắng ngà đến nâu đỏ; mô mềm có sắc đỏ ở một số loài.",
+        "location": "Bãi bùn cát ven biển và cửa sông thuộc vùng Ấn Độ Dương–Tây Thái Bình Dương.",
+        "warning": "Không thu hái hoặc sử dụng làm thực phẩm từ vùng nước ô nhiễm; tránh thả cá thể nuôi ra môi trường tự nhiên.",
+        "description": "Sò huyết là nhuyễn thể hai mảnh vỏ sống vùi trong bùn cát vùng ven biển và cửa sông. Chúng lọc thức ăn từ nước và được khai thác làm thực phẩm."
+    },
+    "hydrangea": {
+        "species_id": "hydrangea",
+        "ten_loai": "Hydrangea — Cẩm tú cầu",
+        "color": "Cụm hoa có thể xanh lam, hồng, tím hoặc trắng tùy giống và điều kiện đất.",
+        "location": "Nhiều loài có nguồn gốc châu Á và châu Mỹ; thường trồng ở nơi mát và ẩm.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Cẩm tú cầu (Hydrangea) là chi cây bụi có cụm hoa lớn. Màu hoa ở một số loài thay đổi theo độ pH và thành phần nhôm trong đất; cây thường được trồng làm cảnh ở vùng khí hậu mát."
+    },
+    "lily": {
+        "species_id": "lily",
+        "ten_loai": "Lily — Hoa lily (hoa loa kèn)",
+        "color": "Hoa lớn màu trắng, vàng, cam, hồng hoặc đỏ; lá xanh mọc dọc thân.",
+        "location": "Các loài Lilium bản địa chủ yếu ở vùng ôn đới Bắc bán cầu; được trồng làm cảnh nhiều nơi.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Lily là tên gọi phổ thông có thể chỉ các loài thuộc chi Lilium hoặc những cây hoa khác được gọi là lily. Nếu chỉ Lilium, cây mọc từ thân hành và có hoa lớn; cần xác nhận loài để tránh nhầm với hoa súng."
+    },
+    "rice_field_frog": {
+        "species_id": "rice_field_frog",
+        "ten_loai": "Rice field frog — Ếch đồng",
+        "color": "Da thường nâu, xanh ô-liu hoặc xám, có thể có sọc hay đốm ngụy trang.",
+        "location": "Ruộng lúa, ao nông, đầm và vùng đất ẩm ở Nam Á, Đông Nam Á tùy loài.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Ếch đồng là tên gọi chung cho các loài ếch sống ở ruộng lúa, ao và vùng đất ngập nước. Chúng ăn côn trùng cùng động vật không xương sống nhỏ và góp phần kiểm soát một số loài gây hại."
+    },
+    "water_buffalo": {
+        "species_id": "water_buffalo",
+        "ten_loai": "Water buffalo — Trâu nước",
+        "color": "Da xám đen đến đen, lông thưa; sừng thường cong ra hai bên rồi hướng về sau.",
+        "location": "Động vật thuần hóa ở Nam Á và Đông Nam Á; được nuôi ở nhiều vùng nhiệt đới gần đồng cỏ và nguồn nước.",
+        "warning": "Nếu nuôi, cần bảo đảm chăm sóc, vệ sinh và kiểm tra thú y phù hợp; không thả vật nuôi vào khu bảo tồn.",
+        "description": "Trâu nước (Bubalus bubalis) là động vật móng guốc được thuần hóa ở châu Á, thích nghi với vùng nóng ẩm và thường ngâm mình trong nước hoặc bùn. Trâu được nuôi để lấy sức kéo, sữa và thịt."
+    },
+    "sargassum": {
+        "species_id": "sargassum",
+        "ten_loai": "Sargassum — Rong mơ",
+        "color": "Rong màu vàng nâu đến nâu ô-liu, thường có nhánh và túi khí nhỏ.",
+        "location": "Vùng biển nhiệt đới và ôn đới ấm; nhiều loài bám đá ven bờ hoặc trôi nổi.",
+        "warning": "Không thả cây hoặc sinh khối nuôi ra tự nhiên khi chưa rõ nguy cơ xâm lấn; chỉ thu hái ở vùng nước sạch.",
+        "description": "Sargassum là chi tảo nâu biển, nhiều loài có cấu trúc giống lá và túi khí giúp nổi. Chúng tạo sinh cảnh cho sinh vật biển; một số vùng có thể xuất hiện lượng tảo trôi dạt lớn theo mùa."
+    },
+    "green_spiny_lobster": {
+        "species_id": "green_spiny_lobster",
+        "ten_loai": "Green spiny lobster — Tôm hùm gai xanh",
+        "color": "Vỏ xanh lục, xanh nâu hoặc xanh lam; râu dài và có gai.",
+        "location": "Tôm hùm gai sống ở rạn đá và rạn san hô vùng biển nhiệt đới; phân bố chính xác tùy loài.",
+        "warning": "Không thu hái hoặc sử dụng làm thực phẩm từ vùng nước ô nhiễm; tránh thả cá thể nuôi ra môi trường tự nhiên.",
+        "description": "Tôm hùm xanh gai là cách gọi phổ thông có thể chỉ một số loài tôm hùm gai thuộc chi Panulirus. Chúng sống ở rạn đá hoặc rạn san hô và hoạt động nhiều về đêm; cần tên khoa học để xác định loài chính xác."
+    },
+    "papaya_tree": {
+        "species_id": "papaya_tree",
+        "ten_loai": "Papaya tree — Cây đu đủ",
+        "color": "Lá xanh lớn xẻ sâu; quả xanh khi non và vàng cam hoặc vàng đỏ khi chín.",
+        "location": "Có nguồn gốc Trung Mỹ; được trồng rộng ở vùng nhiệt đới trong vườn và trang trại.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Đu đủ (Carica papaya) là cây thân mềm nhiệt đới, thường có thân đơn và lá lớn chia thùy ở ngọn. Quả chín có thịt màu vàng cam hoặc đỏ, được ăn tươi và chế biến."
+    },
+    "bulbul": {
+        "species_id": "bulbul",
+        "ten_loai": "Bulbul — Chim chào mào (nhóm bulbul)",
+        "color": "Lông thường nâu, xám hoặc đen; một số loài có mào hoặc vùng dưới đuôi tương phản.",
+        "location": "Chủ yếu châu Phi và châu Á; rừng thưa, vườn, bụi cây và cảnh quan nông nghiệp.",
+        "warning": "Không bắt chim hoang dã hoặc phá tổ; hạn chế làm xáo trộn nơi kiếm ăn, làm tổ và sinh sản.",
+        "description": "Chào mào và các loài bulbul thuộc họ Pycnonotidae là chim đậu cỡ nhỏ đến trung bình, thường ăn quả và côn trùng. Tên bulbul bao gồm nhiều loài nên đặc điểm mào, màu sắc và phân bố tùy loài."
+    },
+    "water_lily": {
+        "species_id": "water_lily",
+        "ten_loai": "Water lily — Hoa súng",
+        "color": "Lá tròn xanh nổi trên nước; hoa thường trắng, hồng, tím hoặc vàng tùy loài.",
+        "location": "Nhiều vùng nhiệt đới và ôn đới; ao hồ, đầm và vùng nước ngọt chậm.",
+        "warning": "Không thả cây hoặc sinh khối nuôi ra tự nhiên khi chưa rõ nguy cơ xâm lấn; chỉ thu hái ở vùng nước sạch.",
+        "description": "Súng là nhóm thực vật thủy sinh thuộc họ Nymphaeaceae, có lá nổi và hoa thường nổi trên mặt nước. Rễ và thân rễ bám trong bùn đáy ao hồ; khác với sen thuộc chi Nelumbo."
+    },
+    "octopus": {
+        "species_id": "octopus",
+        "ten_loai": "Octopus — Bạch tuộc",
+        "color": "Da có thể đổi từ nâu, đỏ, xám đến gần trắng; màu và hoa văn đổi nhanh để ngụy trang.",
+        "location": "Các đại dương trên thế giới; thường trú trong khe đá, hang đáy biển hoặc rạn san hô.",
+        "warning": "Không thu hái hoặc sử dụng làm thực phẩm từ vùng nước ô nhiễm; tránh thả cá thể nuôi ra môi trường tự nhiên.",
+        "description": "Bạch tuộc là động vật thân mềm thuộc lớp Cephalopoda, có tám tay với giác hút và khả năng ngụy trang. Chúng sống ở biển, săn cua, động vật thân mềm và cá nhỏ."
+    },
+    "red_grouper": {
+        "species_id": "red_grouper",
+        "ten_loai": "Red grouper — Cá mú đỏ",
+        "color": "Thân đỏ cam hoặc nâu đỏ, có thể có đốm sẫm; bụng thường nhạt hơn.",
+        "location": "Cá mú biển thường sống gần đáy và gắn với rạn đá hoặc rạn san hô; phân bố tùy loài.",
+        "warning": "Không thu hái hoặc sử dụng làm thực phẩm từ vùng nước ô nhiễm; tránh thả cá thể nuôi ra môi trường tự nhiên.",
+        "description": "Cá mú đỏ là tên gọi cho một số loài cá mú có màu đỏ hoặc đỏ nâu, sống quanh rạn đá và rạn san hô. Chúng là cá săn mồi và có giá trị thương mại; cần tên khoa học để xác định chính xác."
+    },
+    "white_cheeked_gibbon": {
+        "species_id": "white_cheeked_gibbon",
+        "ten_loai": "White cheeked gibbon — Vượn má trắng",
+        "color": "Lông đen hoặc kem tùy giới tính và loài; hai bên má có vùng lông trắng nổi bật.",
+        "location": "Các khu rừng Đông Nam Á; phụ thuộc rừng tán kín và hành lang rừng liên tục.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Vượn má trắng (Nomascus leucogenys hoặc loài gần gũi tùy định danh) là linh trưởng sống trên cây ở rừng Đông Nam Á. Chúng di chuyển bằng cách đu tay giữa các cành và thường sống theo nhóm gia đình; nhiều quần thể bị đe dọa."
+    },
+    "wild_rabbit": {
+        "species_id": "wild_rabbit",
+        "ten_loai": "Wild rabbit — Thỏ hoang",
+        "color": "Lông thường nâu xám, nâu vàng hoặc xám; bụng và đuôi thường sáng hơn.",
+        "location": "Thỏ hoang có vùng bản địa và vùng du nhập khác nhau; đồng cỏ, bụi cây và nơi có hang trú.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Thỏ hoang là tên chung cho các loài thỏ sống tự nhiên, có tai dài, chân sau khỏe và ăn thực vật. Chúng thường sinh sản nhanh và đóng vai trò con mồi quan trọng trong hệ sinh thái."
+    },
+    "zostera": {
+        "species_id": "zostera",
+        "ten_loai": "Zostera — Cỏ biển Zostera",
+        "color": "Lá dải xanh lục mọc từ thân rễ bò dưới nền cát hoặc bùn biển.",
+        "location": "Vùng biển ôn đới và cận nhiệt đới; nền cát bùn vùng ven bờ.",
+        "warning": "Không thả cây hoặc sinh khối nuôi ra tự nhiên khi chưa rõ nguy cơ xâm lấn; chỉ thu hái ở vùng nước sạch.",
+        "description": "Zostera là chi cỏ biển có lá dài dạng dải, mọc chìm ở vùng biển ôn đới và một số vùng ấm. Thảm cỏ biển cung cấp nơi sinh sản, kiếm ăn cho nhiều loài và lưu giữ carbon trong trầm tích."
+    },
+    "phu_quoc_ridgeback": {
+        "species_id": "phu_quoc_ridgeback",
+        "ten_loai": "Phu quoc ridgeback — Chó Phú Quốc",
+        "color": "Lông thường vàng, đỏ, đen hoặc vện; nổi bật với dải lông mọc ngược dọc sống lưng.",
+        "location": "Giống chó bản địa gắn với đảo Phú Quốc, hiện được nuôi ở nhiều địa phương Việt Nam.",
+        "warning": "Nếu nuôi, cần bảo đảm chăm sóc, vệ sinh và kiểm tra thú y phù hợp; không thả vật nuôi vào khu bảo tồn.",
+        "description": "Chó Phú Quốc là giống chó bản địa Việt Nam, thường được nhận diện bởi dải lông mọc ngược trên lưng ở nhiều cá thể. Chúng có vóc dáng săn chắc và được nuôi làm chó đồng hành, giữ nhà."
+    },
+    "night_heron": {
+        "species_id": "night_heron",
+        "ten_loai": "Night heron — Cò đêm",
+        "color": "Lưng thường xám hoặc đen, bụng nhạt; đầu có thể đen với vùng trắng và mắt đỏ khi trưởng thành.",
+        "location": "Nhiều vùng trên thế giới; làm tổ ở cây gần nước, kiếm ăn ở đầm lầy, hồ và cửa sông.",
+        "warning": "Không bắt chim hoang dã hoặc phá tổ; hạn chế làm xáo trộn nơi kiếm ăn, làm tổ và sinh sản.",
+        "description": "Cò đêm là nhóm chim lội nước thuộc chi Nycticorax và các chi gần gũi, thường kiếm ăn lúc chạng vạng hoặc ban đêm. Chúng săn cá, ếch và động vật thủy sinh nhỏ ở vùng nước nông."
+    },
+    "pig_tailed_macaque": {
+        "species_id": "pig_tailed_macaque",
+        "ten_loai": "Pig tailed macaque — Khỉ đuôi lợn",
+        "color": "Lông nâu xám hoặc nâu vàng; mặt trần hồng nâu và đuôi tương đối ngắn.",
+        "location": "Nam Á và Đông Nam Á; rừng nhiệt đới, rừng thứ sinh và một số khu vực nông nghiệp lân cận.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Khỉ đuôi lợn (Macaca nemestrina và loài gần gũi) là linh trưởng sống ở rừng Đông Nam Á, có đuôi ngắn và mõm đặc trưng. Chúng ăn quả, hạt, lá và động vật nhỏ, đồng thời thường kiếm ăn trên mặt đất."
+    },
+    "rove_beetle": {
+        "species_id": "rove_beetle",
+        "ten_loai": "Rove beetle — Bọ cánh ngắn",
+        "color": "Thân thường đen hoặc nâu, đôi khi ánh kim; cánh cứng ngắn để lộ phần bụng.",
+        "location": "Đất ẩm, lá mục, bờ nước, phân động vật và các nơi có chất hữu cơ.",
+        "warning": "Tránh tiếp xúc hoặc phá tổ khi không cần thiết; hạn chế thuốc trừ sâu không đúng hướng dẫn để bảo vệ sinh vật có ích.",
+        "description": "Bọ cánh ngắn là nhóm bọ cánh cứng có cánh cứng ngắn để lộ phần lớn bụng. Nhiều loài săn côn trùng nhỏ hoặc ăn chất hữu cơ trong đất và lá mục."
+    },
+    "tailorbird": {
+        "species_id": "tailorbird",
+        "ten_loai": "Tailorbird — Chim chích bông",
+        "color": "Lưng xanh ô-liu, bụng nhạt; đầu hoặc trán có thể xanh lục hay nâu tùy loài.",
+        "location": "Nam Á và Đông Nam Á; vườn, bụi cây, hàng rào và rìa rừng.",
+        "warning": "Không bắt chim hoang dã hoặc phá tổ; hạn chế làm xáo trộn nơi kiếm ăn, làm tổ và sinh sản.",
+        "description": "Chích bông là nhóm chim nhỏ thường sống trong vườn và bụi cây. Một số loài kết hoặc khâu lá bằng sợi thực vật để tạo chiếc tổ nhỏ."
+    },
+    "white_rose": {
+        "species_id": "white_rose",
+        "ten_loai": "White rose — Hoa hồng trắng",
+        "color": "Cánh hoa trắng hoặc trắng kem; lá xanh và thân thường có gai tùy giống.",
+        "location": "Hoa hồng được trồng làm cảnh trên toàn thế giới trong vườn, nhà kính và trang trại hoa.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Hoa hồng trắng là dạng hoa hồng có cánh màu trắng, được trồng làm cảnh và dùng trong trang trí. Hình dáng, hương thơm và sức sinh trưởng tùy giống."
+    },
+    "man_pig_vietnam": {
+        "species_id": "man_pig_vietnam",
+        "ten_loai": "Man pig vietnam — Lợn Mán",
+        "color": "Lông thường đen, nâu hoặc có sọc sáng; hình thái thay đổi theo giống bản địa.",
+        "location": "Được nuôi tại một số vùng miền núi Việt Nam; phạm vi tùy giống địa phương.",
+        "warning": "Nếu nuôi, cần bảo đảm chăm sóc, vệ sinh và kiểm tra thú y phù hợp; không thả vật nuôi vào khu bảo tồn.",
+        "description": "Lợn Mán là cách gọi một số giống lợn bản địa miền núi Việt Nam. Chúng thường có vóc dáng nhỏ hơn lợn công nghiệp và thích nghi với hình thức chăn nuôi địa phương."
+    },
+    "halodule": {
+        "species_id": "halodule",
+        "ten_loai": "Halodule — Cỏ biển Halodule",
+        "color": "Lá mảnh màu xanh lục, mọc từ thân rễ bò ở nền cát hoặc bùn biển.",
+        "location": "Vùng ven bờ nhiệt đới và cận nhiệt đới, thường trên nền cát hoặc bùn nông.",
+        "warning": "Không thả cây hoặc sinh khối nuôi ra tự nhiên khi chưa rõ nguy cơ xâm lấn; chỉ thu hái ở vùng nước sạch.",
+        "description": "Halodule là chi cỏ biển có lá hẹp, mọc ở vùng biển nông nhiệt đới và cận nhiệt đới. Chúng tạo sinh cảnh cho động vật đáy và góp phần ổn định trầm tích."
+    },
+    "huntsman_spider": {
+        "species_id": "huntsman_spider",
+        "ten_loai": "Huntsman spider — Nhện thợ săn",
+        "color": "Màu nâu, xám hoặc nâu vàng, thường có hoa văn ngụy trang trên vỏ cây.",
+        "location": "Chủ yếu vùng nhiệt đới và cận nhiệt đới; dưới vỏ cây, khe đá và đôi khi trong nhà.",
+        "warning": "Có thể gây thương tích hoặc ngộ độc; không chạm hay tự bắt, giữ khoảng cách và liên hệ người có chuyên môn khi cần.",
+        "description": "Nhện thợ săn thường có chân dài, thân dẹt và di chuyển nhanh. Chúng không dựa vào mạng bắt mồi để săn mà đuổi bắt côn trùng và động vật chân khớp nhỏ."
+    },
+    "spotted_dove": {
+        "species_id": "spotted_dove",
+        "ten_loai": "Spotted dove — Cu gáy",
+        "color": "Lông nâu xám, cổ có mảng đen chấm trắng; ngực thường hồng xám nhạt.",
+        "location": "Nam Á và Đông Nam Á; vườn, đồng ruộng, bìa rừng và khu dân cư.",
+        "warning": "Không bắt chim hoang dã hoặc phá tổ; hạn chế làm xáo trộn nơi kiếm ăn, làm tổ và sinh sản.",
+        "description": "Cu gáy là loài chim thuộc họ Bồ câu, thường có các đốm đen viền trắng ở hai bên cổ và tiếng gù đặc trưng. Chúng ăn hạt và thường kiếm ăn trên mặt đất."
+    },
+    "owl": {
+        "species_id": "owl",
+        "ten_loai": "Owl — Cú",
+        "color": "Lông thường nâu, xám, đen hoặc trắng đốm; giúp ngụy trang trên thân cây và vỏ cây.",
+        "location": "Gần toàn cầu; rừng, đồng cỏ, sa mạc và đô thị tùy loài, nhiều loài hoạt động ban đêm.",
+        "warning": "Không bắt chim hoang dã hoặc phá tổ; hạn chế làm xáo trộn nơi kiếm ăn, làm tổ và sinh sản.",
+        "description": "Cú là nhóm chim săn mồi có mắt hướng về phía trước và thính giác tốt; nhiều loài hoạt động ban đêm. Chúng săn chuột, côn trùng, chim nhỏ hoặc con mồi phù hợp với từng loài."
+    },
+    "red_crowned_crane": {
+        "species_id": "red_crowned_crane",
+        "ten_loai": "Red crowned crane — Sếu đầu đỏ",
+        "color": "Lông phần lớn trắng, cổ và cánh có mảng đen; đỉnh đầu có vùng da đỏ.",
+        "location": "Sinh sản ở Đông Bắc Á và di cư đến một số vùng đất ngập nước.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Sếu đầu đỏ là loài chim lớn gắn với các vùng đất ngập nước ở Đông Á. Chúng có mảng da đỏ trên đỉnh đầu và phụ thuộc vào nơi kiếm ăn, sinh sản được bảo vệ."
+    },
+    "hairgrass": {
+        "species_id": "hairgrass",
+        "ten_loai": "Hairgrass — Cỏ tóc thủy sinh",
+        "color": "Lá mảnh dạng sợi màu xanh sáng đến xanh đậm, mọc thành cụm thấp.",
+        "location": "Tên gọi cho một số cây thủy sinh; vùng đất ẩm hoặc nước nông, còn tùy loài.",
+        "warning": "Không thả cây hoặc sinh khối nuôi ra tự nhiên khi chưa rõ nguy cơ xâm lấn; chỉ thu hái ở vùng nước sạch.",
+        "description": "Hairgrass là tên thông dụng cho một số cây thủy sinh có lá mảnh như sợi tóc. Chúng thường tạo thảm thấp ở nền bể cá hoặc vùng nước nông khi có ánh sáng phù hợp."
+    },
+    "vietnamese_balm": {
+        "species_id": "vietnamese_balm",
+        "ten_loai": "Vietnamese balm — Kinh giới (Vietnamese balm)",
+        "color": "Lá xanh có răng cưa, thân xanh hoặc hơi tím; cây có mùi thơm đặc trưng.",
+        "location": "Được trồng trong vườn rau Việt Nam; tên phổ thông cần đối chiếu với loài thực vật cụ thể.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Vietnamese balm là tên tiếng Anh có thể chỉ một số cây thơm được dùng làm rau gia vị. Cần xác nhận tên khoa học để tránh nhầm kinh giới với các loài cây gia vị gần gũi."
+    },
+    "ground_squirrel": {
+        "species_id": "ground_squirrel",
+        "ten_loai": "Ground squirrel — Sóc đất",
+        "color": "Lông nâu xám hoặc nâu vàng, bụng nhạt; một số loài có sọc dọc thân.",
+        "location": "Các loài phân bố tùy nhóm ở châu Á, châu Âu, châu Phi hoặc châu Mỹ; đồng cỏ và vùng khô.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Sóc đất là nhóm gặm nhấm thường kiếm ăn trên mặt đất và đào hang để trú ẩn. Thức ăn có thể gồm hạt, quả, rễ cây và động vật nhỏ."
+    },
+    "cattail": {
+        "species_id": "cattail",
+        "ten_loai": "Cattail — Cây hương bồ (cỏ nến)",
+        "color": "Lá dài màu xanh; cụm hoa cái hình trụ thường nâu sẫm khi trưởng thành.",
+        "location": "Vùng đất ngập nước ôn đới và nhiệt đới; bờ hồ, đầm lầy và mương.",
+        "warning": "Không thả cây hoặc sinh khối nuôi ra tự nhiên khi chưa rõ nguy cơ xâm lấn; chỉ thu hái ở vùng nước sạch.",
+        "description": "Cattail là nhóm thực vật đất ngập nước có lá dài và cụm hoa hình trụ đặc trưng. Chúng thường mọc ở bờ ao, hồ và đầm lầy, tạo nơi trú ẩn cho động vật."
+    },
+    "yellow_burr_head": {
+        "species_id": "yellow_burr_head",
+        "ten_loai": "Yellow burr head — Yellow burr-head (cây thủy sinh)",
+        "color": "Lá xanh dạng mũi tên hoặc thuôn; hoa nhỏ thường trắng và quả kết thành cụm.",
+        "location": "Tên phổ thông cho một số cây thủy sinh; thường ở nước nông hoặc bùn ẩm, cần tên khoa học để xác định.",
+        "warning": "Không thả cây hoặc sinh khối nuôi ra tự nhiên khi chưa rõ nguy cơ xâm lấn; chỉ thu hái ở vùng nước sạch.",
+        "description": "Yellow burr-head là tên thông dụng cho một số cây thủy sinh thuộc nhóm họ Trạch tả; cần tên khoa học để xác nhận loài chính xác và tránh nhầm lẫn."
+    },
+    "woodpecker": {
+        "species_id": "woodpecker",
+        "ten_loai": "Woodpecker — Chim gõ kiến",
+        "color": "Lông thường đen trắng hoặc xanh lục tùy loài; nhiều loài có mảng đỏ trên đầu.",
+        "location": "Nhiều vùng rừng trên thế giới; thường tìm thức ăn trên thân và cành cây.",
+        "warning": "Không bắt chim hoang dã hoặc phá tổ; hạn chế làm xáo trộn nơi kiếm ăn, làm tổ và sinh sản.",
+        "description": "Chim gõ kiến thường bám thân cây và dùng mỏ gõ hoặc khoan vào gỗ để tìm côn trùng, đồng thời tạo hốc làm tổ. Nhiều loài có lưỡi dài và chân thích nghi để bám thân cây."
+    },
+    "hawk": {
+        "species_id": "hawk",
+        "ten_loai": "Hawk — Diều hâu (nhóm chim săn mồi)",
+        "color": "Lông nâu, xám hoặc màu quế, thường có vằn ở bụng; mỏ cong và móng vuốt khỏe.",
+        "location": "Nhiều vùng trên thế giới; rừng, đồng cỏ, vùng núi và cảnh quan nông nghiệp.",
+        "warning": "Không bắt chim hoang dã hoặc phá tổ; hạn chế làm xáo trộn nơi kiếm ăn, làm tổ và sinh sản.",
+        "description": "Hawk là tên gọi chung cho một số nhóm chim săn mồi hoạt động ban ngày. Chúng có thị lực tốt, móng vuốt khỏe và săn chim nhỏ, thú nhỏ hoặc con mồi khác."
+    },
+    "red_shanked_douc": {
+        "species_id": "red_shanked_douc",
+        "ten_loai": "Red shanked douc — Voọc chà vá chân đỏ",
+        "color": "Lông nhiều màu: mặt vàng cam, chân đỏ, cánh xám và vùng bụng nhạt.",
+        "location": "Một số khu rừng Trường Sơn thuộc Việt Nam, Lào và khu vực lân cận.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Voọc chà vá chân đỏ là linh trưởng sống trên cây trong các khu rừng Đông Dương, có bộ lông nhiều màu và chân đỏ nổi bật. Chúng chủ yếu ăn lá, quả và chồi non."
+    },
+    "asian_palm_civet": {
+        "species_id": "asian_palm_civet",
+        "ten_loai": "Asian palm civet — Cầy vòi hương",
+        "color": "Lông xám nâu với đốm hoặc sọc sẫm trên thân; mõm dài và mặt có vệt tương phản.",
+        "location": "Nam Á và Đông Nam Á; rừng, vườn cây và cảnh quan có cây che phủ.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Cầy vòi hương là thú có vú hoạt động chủ yếu về đêm, có mõm dài và đuôi dài. Chúng ăn quả, côn trùng và động vật nhỏ, góp phần phát tán hạt trong rừng."
+    },
+    "asian_painted_frog": {
+        "species_id": "asian_painted_frog",
+        "ten_loai": "Asian painted frog — Ếch vẽ châu Á",
+        "color": "Da thường nâu hoặc nâu đỏ với mảng màu sáng và tối tương phản.",
+        "location": "Một số vùng Nam Á và Đông Nam Á; đất ẩm, lá mục và khu vực gần ao hoặc ruộng.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Ếch vẽ châu Á là loài lưỡng cư thân tròn, thường có màu sắc và hoa văn rõ. Chúng sống ở môi trường ẩm, ẩn dưới lá mục hoặc đất mềm và ăn động vật không xương sống nhỏ."
+    },
+    "mouse_deer": {
+        "species_id": "mouse_deer",
+        "ten_loai": "Mouse deer — Cheo cheo",
+        "color": "Lông nâu đỏ hoặc nâu vàng, bụng nhạt; thân nhỏ và chân mảnh.",
+        "location": "Rừng nhiệt đới Nam Á và Đông Nam Á, thường ẩn náu trong bụi cây rậm gần nước.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Cheo cheo là nhóm thú móng guốc nhỏ, sống kín đáo ở rừng nhiệt đới. Chúng thường kiếm ăn đơn độc, sử dụng lá, quả rụng và các phần thực vật mềm."
+    },
+    "scallop": {
+        "species_id": "scallop",
+        "ten_loai": "Scallop — Sò điệp",
+        "color": "Vỏ hình quạt với gờ tỏa tia; màu kem, nâu, hồng hoặc tím tùy loài.",
+        "location": "Đáy biển từ vùng ven bờ đến sâu hơn tùy loài; nền cát, bùn hoặc đá.",
+        "warning": "Không thu hái hoặc sử dụng làm thực phẩm từ vùng nước ô nhiễm; tránh thả cá thể nuôi ra môi trường tự nhiên.",
+        "description": "Sò điệp là nhuyễn thể hai mảnh vỏ sống trên hoặc vùi một phần trong nền đáy biển. Một số loài có thể bơi bằng cách đóng mở vỏ và được khai thác làm thực phẩm."
+    },
+    "nipa_palm": {
+        "species_id": "nipa_palm",
+        "ten_loai": "Nipa palm — Dừa nước",
+        "color": "Lá dài xanh đậm; quả mọc thành cụm lớn và chuyển nâu khi già.",
+        "location": "Vùng cửa sông và rừng ngập mặn Nam Á, Đông Nam Á và một phần Tây Thái Bình Dương.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Dừa nước là cây họ Cau sống ở bùn nước lợ và rừng ngập mặn, có thân rễ bò dưới đất và lá dài. Quả và lá được sử dụng trong đời sống địa phương."
+    },
+    "cricket": {
+        "species_id": "cricket",
+        "ten_loai": "Cricket — Dế",
+        "color": "Thân nâu, đen hoặc xanh; chân sau khỏe để nhảy và râu dài.",
+        "location": "Trên cạn ở đồng cỏ, vườn, ruộng và lớp lá mục; sinh cảnh tùy loài.",
+        "warning": "Tránh tiếp xúc hoặc phá tổ khi không cần thiết; hạn chế thuốc trừ sâu không đúng hướng dẫn để bảo vệ sinh vật có ích.",
+        "description": "Dế là côn trùng có chân sau khỏe để nhảy; nhiều con đực phát ra tiếng bằng cách cọ xát cánh. Chúng ăn thực vật và chất hữu cơ, một số loài cũng ăn động vật nhỏ."
+    },
+    "rice_plant": {
+        "species_id": "rice_plant",
+        "ten_loai": "Rice plant — Cây lúa",
+        "color": "Lá xanh dài; bông lúa chuyển vàng khi hạt chín, hạt khác màu tùy giống.",
+        "location": "Được trồng toàn cầu ở vùng nhiệt đới và ôn đới ấm; ruộng ngập nước hoặc đất khô tùy giống.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Lúa là cây lương thực thuộc họ Hòa thảo, tạo hạt gạo là nguồn thực phẩm chính ở nhiều quốc gia. Cây thường được trồng ở ruộng ngập nước hoặc trên đất khô tùy giống."
+    },
+    "hornet": {
+        "species_id": "hornet",
+        "ten_loai": "Hornet — Ong vò vẽ",
+        "color": "Thân thường vàng cam kết hợp đen hoặc nâu sẫm; eo hẹp và cánh trong mờ.",
+        "location": "Nhiều vùng ôn đới và nhiệt đới; tổ ở cây, bụi rậm, mái nhà hoặc hốc đất.",
+        "warning": "Có thể gây thương tích hoặc ngộ độc; không chạm hay tự bắt, giữ khoảng cách và liên hệ người có chuyên môn khi cần.",
+        "description": "Ong vò vẽ là nhóm ong lớn thường làm tổ bằng vật liệu giống giấy. Chúng săn các côn trùng khác và có thể đốt khi tổ bị đe dọa, vì vậy nên giữ khoảng cách với tổ."
+    },
+    "porcupine": {
+        "species_id": "porcupine",
+        "ten_loai": "Porcupine — Nhím",
+        "color": "Lông nâu hoặc đen xen gai trắng đen; gai nổi bật dọc lưng và đuôi.",
+        "location": "Châu Á, châu Phi, châu Âu hoặc châu Mỹ tùy nhóm; rừng, hang và vùng đá.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Nhím là động vật gặm nhấm có lông biến đổi thành gai để tự vệ. Nhiều loài hoạt động về đêm, ăn vỏ cây, rễ, quả và các phần thực vật khác."
+    },
+    "black_pepper_plant": {
+        "species_id": "black_pepper_plant",
+        "ten_loai": "Black pepper plant — Cây hồ tiêu",
+        "color": "Lá xanh bóng dạng tim; chùm quả xanh khi non, chuyển đỏ khi chín.",
+        "location": "Có nguồn gốc Nam Á; được trồng ở các vùng nhiệt đới ẩm.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Hồ tiêu (Piper nigrum) là dây leo nhiệt đới cho các chùm quả nhỏ. Quả được thu hoạch và chế biến thành tiêu đen hoặc tiêu trắng, một gia vị phổ biến trong ẩm thực."
+    },
+    "yellow_chrysanthemum": {
+        "species_id": "yellow_chrysanthemum",
+        "ten_loai": "Yellow chrysanthemum — Hoa cúc vàng",
+        "color": "Cụm hoa vàng với nhiều cánh; lá xanh xẻ thùy và thân có thể hơi có lông.",
+        "location": "Được trồng làm cảnh ở nhiều vùng; vườn, chậu và nhà lưới.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Cúc vàng là nhóm hoa cúc có cụm hoa màu vàng, thường được trồng làm cảnh và dùng trong trang trí, lễ Tết. Hình dạng hoa và khả năng chịu thời tiết tùy giống."
+    },
+    "water_wisteria": {
+        "species_id": "water_wisteria",
+        "ten_loai": "Water wisteria — Thủy cúc (Water wisteria)",
+        "color": "Lá xanh tươi, xẻ thùy sâu khi ngập nước; thân mềm và mọc nhanh.",
+        "location": "Có nguồn gốc Nam Á; vùng đầm lầy và thủy vực nước ngọt, cũng được trồng trong bể cá.",
+        "warning": "Không thả cây hoặc sinh khối nuôi ra tự nhiên khi chưa rõ nguy cơ xâm lấn; chỉ thu hái ở vùng nước sạch.",
+        "description": "Water wisteria (Hygrophila difformis) là cây thủy sinh thuộc họ Ô rô, có nguồn gốc ở tiểu lục địa Ấn Độ. Lá thay đổi hình dạng tùy điều kiện mọc trên cạn hoặc ngập nước."
+    },
+    "honey_bee": {
+        "species_id": "honey_bee",
+        "ten_loai": "Honey bee — Ong mật",
+        "color": "Thân vàng nâu hoặc nâu đen với các khoang bụng; lông nhỏ mang phấn hoa.",
+        "location": "Phân bố rộng; làm tổ ở hốc cây, khe đá hoặc thùng nuôi, kiếm ăn trên cây hoa.",
+        "warning": "Tránh tiếp xúc hoặc phá tổ khi không cần thiết; hạn chế thuốc trừ sâu không đúng hướng dẫn để bảo vệ sinh vật có ích.",
+        "description": "Ong mật sống thành đàn có tổ chức xã hội, thu mật hoa và phấn hoa để nuôi đàn. Chúng là loài thụ phấn quan trọng đối với nhiều cây trồng và thực vật hoang dã."
+    },
+    "gracilaria": {
+        "species_id": "gracilaria",
+        "ten_loai": "Gracilaria — Rong câu (Gracilaria)",
+        "color": "Thân rong đỏ, đỏ nâu hoặc đỏ lục, phân nhánh nhiều.",
+        "location": "Bờ biển nhiệt đới và ôn đới ấm; mọc tự nhiên hoặc được nuôi trồng.",
+        "warning": "Không thả cây hoặc sinh khối nuôi ra tự nhiên khi chưa rõ nguy cơ xâm lấn; chỉ thu hái ở vùng nước sạch.",
+        "description": "Gracilaria là chi rong biển đỏ thường sống ở vùng ven biển. Một số loài được nuôi trồng làm nguyên liệu sản xuất agar, chất tạo gel dùng trong thực phẩm và phòng thí nghiệm."
+    },
+    "scad": {
+        "species_id": "scad",
+        "ten_loai": "Scad — Cá nục",
+        "color": "Thân bạc ánh kim, lưng xanh xám và đuôi chẻ sâu.",
+        "location": "Vùng biển nhiệt đới và cận nhiệt đới; nhiều loài sống thành đàn ven bờ và ngoài khơi.",
+        "warning": "Không thu hái hoặc sử dụng làm thực phẩm từ vùng nước ô nhiễm; tránh thả cá thể nuôi ra môi trường tự nhiên.",
+        "description": "Scad là tên tiếng Anh cho nhiều loài cá biển thuộc nhóm cá khế, thường sống thành đàn. Chúng là nguồn thực phẩm và mắt xích thức ăn cho các loài cá săn mồi lớn hơn."
+    },
+    "bruguiera": {
+        "species_id": "bruguiera",
+        "ten_loai": "Bruguiera — Cây vẹt (Bruguiera)",
+        "color": "Lá xanh dày; hoa có thể xanh vàng hoặc đỏ nhạt; quả mầm dài ở một số loài.",
+        "location": "Rừng ngập mặn vùng Ấn Độ Dương–Tây Thái Bình Dương, thường trên bùn ổn định phía trong rừng.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Bruguiera là chi cây ngập mặn mọc ở bờ bùn và cửa sông nhiệt đới. Cây có rễ thích nghi với nền đất thiếu oxy và góp phần ổn định bờ biển."
+    },
+    "swallow": {
+        "species_id": "swallow",
+        "ten_loai": "Swallow — Chim én",
+        "color": "Lưng xanh đen hoặc nâu sẫm, bụng trắng kem hoặc đỏ nhạt; cánh dài nhọn.",
+        "location": "Phân bố ở phần lớn châu lục; bay bắt côn trùng trên khoảng không mở và làm tổ nơi được che chắn.",
+        "warning": "Không bắt chim hoang dã hoặc phá tổ; hạn chế làm xáo trộn nơi kiếm ăn, làm tổ và sinh sản.",
+        "description": "Chim én là nhóm chim bay nhanh, có cánh dài và nhọn, thường bắt côn trùng ngay trên không. Chúng làm tổ ở các vị trí được che chắn."
+    },
+    "starfish": {
+        "species_id": "starfish",
+        "ten_loai": "Starfish — Sao biển",
+        "color": "Màu vàng, cam, đỏ, tím hoặc nâu tùy loài; bề mặt có thể có gai nhỏ hoặc u nổi.",
+        "location": "Đáy các đại dương, từ vùng triều đến biển sâu; rạn đá, cát hoặc rạn san hô.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Sao biển là động vật da gai sống ở đáy biển, thường có năm cánh nhưng số cánh thay đổi theo nhóm. Chúng ăn nhuyễn thể, sinh vật đáy hoặc chất hữu cơ tùy loài."
+    },
+    "great_white_shark": {
+        "species_id": "great_white_shark",
+        "ten_loai": "Great white shark — Cá mập trắng lớn",
+        "color": "Lưng xám xanh, bụng trắng với ranh giới màu rõ; thân hình thoi và vây lưng lớn.",
+        "location": "Nhiều vùng biển ôn đới và cận nhiệt đới trên thế giới, từ ven bờ đến ngoài khơi.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Cá mập trắng lớn là loài cá sụn săn mồi có kích thước lớn, phân bố ở nhiều vùng biển ôn đới và cận nhiệt đới. Chúng ăn cá, cá mập khác và động vật biển có vú."
+    },
+    "eucalyptus": {
+        "species_id": "eucalyptus",
+        "ten_loai": "Eucalyptus — Bạch đàn",
+        "color": "Lá xanh xám hoặc xanh đậm, thường hẹp; vỏ cây trơn, xơ hoặc bong mảng tùy loài.",
+        "location": "Phần lớn có nguồn gốc Australia; nhiều loài được trồng ở vùng nhiệt đới và cận nhiệt đới.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Bạch đàn là nhóm cây gỗ thường xanh, phần lớn có nguồn gốc Australia. Nhiều loài có tinh dầu trong lá và được trồng lấy gỗ, bột giấy hoặc làm cảnh."
+    },
+    "asian_black_bear": {
+        "species_id": "asian_black_bear",
+        "ten_loai": "Asian black bear — Gấu ngựa",
+        "color": "Lông đen, ngực thường có mảng trắng hình chữ V hoặc lưỡi liềm.",
+        "location": "Nam Á và Đông Á; rừng ôn đới và cận nhiệt đới, từ vùng núi đến rừng thấp.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Gấu ngựa (Ursus thibetanus) là loài gấu châu Á có mảng lông sáng hình chữ V hoặc lưỡi liềm trên ngực. Chúng ăn tạp, leo trèo tốt và sống chủ yếu trong rừng."
+    },
+    "red_dragonfly": {
+        "species_id": "red_dragonfly",
+        "ten_loai": "Red dragonfly — Chuồn chuồn đỏ",
+        "color": "Thân đỏ hoặc đỏ cam ở nhiều loài; cánh trong suốt với gân rõ.",
+        "location": "Khu vực có ao, hồ, sông và đất ngập nước; phân bố chính xác tùy loài.",
+        "warning": "Tránh tiếp xúc hoặc phá tổ khi không cần thiết; hạn chế thuốc trừ sâu không đúng hướng dẫn để bảo vệ sinh vật có ích.",
+        "description": "Chuồn chuồn đỏ là tên gọi thông dụng cho các loài chuồn chuồn có màu đỏ hoặc đỏ cam. Con trưởng thành thường săn muỗi và các côn trùng bay nhỏ gần vùng nước."
+    },
+    "squid": {
+        "species_id": "squid",
+        "ten_loai": "Squid — Mực ống",
+        "color": "Thân thường trắng hồng, nâu đỏ hoặc xám; sắc tố da đổi nhanh để ngụy trang.",
+        "location": "Biển toàn cầu, từ vùng ven bờ đến biển khơi; độ sâu tùy loài.",
+        "warning": "Không thu hái hoặc sử dụng làm thực phẩm từ vùng nước ô nhiễm; tránh thả cá thể nuôi ra môi trường tự nhiên.",
+        "description": "Mực ống là động vật thân mềm biển có thân dài, nhiều xúc tu và di chuyển bằng cách phụt nước. Chúng săn cá nhỏ, giáp xác và các sinh vật biển khác."
+    },
+    "flamboyant_tree": {
+        "species_id": "flamboyant_tree",
+        "ten_loai": "Flamboyant tree — Cây phượng vĩ",
+        "color": "Hoa đỏ cam rực rỡ, lá kép nhỏ màu xanh và quả dài màu nâu khi già.",
+        "location": "Có nguồn gốc Madagascar; được trồng làm cây cảnh tại vùng nhiệt đới.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Phượng vĩ (Delonix regia) là cây thân gỗ có tán rộng và hoa đỏ cam rực rỡ thường nở vào mùa nóng. Cây được trồng làm bóng mát và cảnh quan ở nhiều vùng nhiệt đới."
+    },
+    "giant_salvinia": {
+        "species_id": "giant_salvinia",
+        "ten_loai": "Giant salvinia — Bèo tai chuột khổng lồ",
+        "color": "Lá nổi xanh lục phủ lông chống thấm nước; cây tạo thảm dày trên mặt nước.",
+        "location": "Có nguồn gốc Nam Mỹ; loài thủy sinh xâm lấn ở nhiều vùng nhiệt đới.",
+        "warning": "Không thả cây hoặc sinh khối nuôi ra tự nhiên khi chưa rõ nguy cơ xâm lấn; chỉ thu hái ở vùng nước sạch.",
+        "description": "Giant salvinia (Salvinia molesta) là dương xỉ thủy sinh nổi có khả năng sinh trưởng rất nhanh. Khi phát triển dày đặc, cây che mặt nước, làm giảm ánh sáng và oxy trong thủy vực."
+    },
+    "sun_bear": {
+        "species_id": "sun_bear",
+        "ten_loai": "Sun bear — Gấu chó",
+        "color": "Lông đen ngắn và mảng sáng hình móng ngựa ở ngực; mõm thường màu nhạt.",
+        "location": "Rừng nhiệt đới Đông Nam Á; cần rừng có nguồn thức ăn và nơi trú ẩn.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Gấu chó (Helarctos malayanus) là loài gấu nhỏ sống ở các khu rừng nhiệt đới Đông Nam Á, có mảng lông sáng trên ngực và lưỡi dài. Chúng ăn quả, côn trùng, mật ong và các nguồn thức ăn khác."
+    },
+    "pandanus": {
+        "species_id": "pandanus",
+        "ten_loai": "Pandanus — Dứa dại (Pandanus)",
+        "color": "Lá dài xanh, mép có gai ở nhiều loài; một số có quả lớn màu cam hoặc đỏ.",
+        "location": "Các vùng nhiệt đới châu Á, châu Phi và Thái Bình Dương; ven biển, đầm lầy hoặc vườn.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Pandanus là chi cây nhiệt đới có lá dài, thường có mép gai và rễ chống ở một số loài. Chúng mọc ven biển, đầm lầy hoặc được trồng làm cảnh và lấy lá."
+    },
+    "loach": {
+        "species_id": "loach",
+        "ten_loai": "Loach — Cá chạch",
+        "color": "Thân dài màu nâu, vàng hoặc xám, thường có đốm; nhiều loài có râu quanh miệng.",
+        "location": "Sông, suối, hồ và vùng bùn nước ngọt ở châu Á và châu Âu tùy nhóm.",
+        "warning": "Không thu hái hoặc sử dụng làm thực phẩm từ vùng nước ô nhiễm; tránh thả cá thể nuôi ra môi trường tự nhiên.",
+        "description": "Cá chạch là tên gọi cho nhiều loài cá đáy có thân thuôn, thường sống trong bùn, khe đá hoặc dòng nước chậm. Chúng ăn động vật không xương sống nhỏ và chất hữu cơ."
+    },
+    "moon_snail": {
+        "species_id": "moon_snail",
+        "ten_loai": "Moon snail — Ốc mặt trăng",
+        "color": "Vỏ tròn nhẵn màu kem, nâu hoặc xám, đôi khi có dải màu; chân mềm lớn.",
+        "location": "Nhiều vùng biển; thường vùi trong cát hoặc bùn vùng ven bờ.",
+        "warning": "Không thu hái hoặc sử dụng làm thực phẩm từ vùng nước ô nhiễm; tránh thả cá thể nuôi ra môi trường tự nhiên.",
+        "description": "Ốc mặt trăng là nhóm ốc biển có vỏ tròn, thường vùi mình trong cát. Nhiều loài là động vật săn mồi, có thể khoan vỏ và ăn các loài nhuyễn thể hai mảnh vỏ."
+    },
+    "mango_tree": {
+        "species_id": "mango_tree",
+        "ten_loai": "Mango tree — Cây xoài",
+        "color": "Lá xanh đậm, lá non có thể đỏ đồng; quả chín xanh, vàng, cam hoặc đỏ tùy giống.",
+        "location": "Có nguồn gốc Nam Á; được trồng rộng ở vùng nhiệt đới.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Xoài (Mangifera indica) là cây ăn quả nhiệt đới thường xanh, cho quả thịt có vị từ chua đến ngọt tùy giống. Cây được trồng rộng rãi và quả được dùng tươi hoặc chế biến."
+    },
+    "sea_cucumber": {
+        "species_id": "sea_cucumber",
+        "ten_loai": "Sea cucumber — Hải sâm",
+        "color": "Thân mềm hình trụ, màu nâu, đen, đỏ hoặc vàng; bề mặt có thể có gai nhỏ.",
+        "location": "Đáy biển từ vùng nông đến sâu; sống trên cát, bùn hoặc rạn.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Hải sâm là động vật da gai sống ở đáy biển, thường ăn trầm tích và các hạt hữu cơ. Chúng góp phần xử lý vật chất hữu cơ và tuần hoàn dinh dưỡng ở đáy biển."
+    },
+    "avicennia": {
+        "species_id": "avicennia",
+        "ten_loai": "Avicennia — Cây mắm (Avicennia)",
+        "color": "Lá xanh bóng; rễ thở mọc thẳng khỏi nền bùn.",
+        "location": "Bờ biển nhiệt đới và cận nhiệt đới; bãi bùn và cửa sông chịu mặn.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Avicennia là chi cây ngập mặn có rễ thở mọc nhô khỏi bùn. Chúng phát triển ở cửa sông và bờ biển nhiệt đới, chịu được môi trường nước lợ và đất thiếu oxy."
+    },
+    "mud_crab": {
+        "species_id": "mud_crab",
+        "ten_loai": "Mud crab — Cua bùn",
+        "color": "Mai xanh ô-liu đến nâu sẫm; càng khỏe, màu xanh hoặc nâu đỏ.",
+        "location": "Vùng cửa sông, bãi bùn và rừng ngập mặn Ấn Độ Dương–Tây Thái Bình Dương.",
+        "warning": "Không thu hái hoặc sử dụng làm thực phẩm từ vùng nước ô nhiễm; tránh thả cá thể nuôi ra môi trường tự nhiên.",
+        "description": "Cua bùn là nhóm cua lớn sống ở vùng bùn ven biển, cửa sông và rừng ngập mặn. Chúng ăn tạp, trú trong hang và được khai thác hoặc nuôi làm thực phẩm."
+    },
+    "common_carp": {
+        "species_id": "common_carp",
+        "ten_loai": "Common carp — Cá chép",
+        "color": "Vảy vàng đồng, nâu ô-liu hoặc bạc; thân dày với râu ở khóe miệng.",
+        "location": "Có nguồn gốc Âu-Á, hiện được nuôi và du nhập rộng; ao, hồ và sông nước ngọt.",
+        "warning": "Không thu hái hoặc sử dụng làm thực phẩm từ vùng nước ô nhiễm; tránh thả cá thể nuôi ra môi trường tự nhiên.",
+        "description": "Cá chép (Cyprinus carpio) là cá nước ngọt ăn tạp, sống ở ao hồ, sông và các thủy vực khác. Loài được nuôi phổ biến làm thực phẩm và đã được du nhập ra nhiều khu vực."
+    },
+    "firefly": {
+        "species_id": "firefly",
+        "ten_loai": "Firefly — Đom đóm",
+        "color": "Thân thường nâu đen; cơ quan phát sáng ở phần bụng có thể ánh vàng xanh.",
+        "location": "Nhiều vùng trên thế giới; thường ở nơi ẩm có thảm thực vật và môi trường thích hợp cho ấu trùng.",
+        "warning": "Tránh tiếp xúc hoặc phá tổ khi không cần thiết; hạn chế thuốc trừ sâu không đúng hướng dẫn để bảo vệ sinh vật có ích.",
+        "description": "Đom đóm là nhóm bọ cánh cứng, nhiều loài phát sáng nhờ phản ứng sinh hóa; ánh sáng giúp chúng giao tiếp và tìm bạn giao phối."
+    },
+    "ginger": {
+        "species_id": "ginger",
+        "ten_loai": "Ginger — Gừng",
+        "color": "Lá xanh dài; thân rễ vàng nhạt đến vàng nâu với mùi thơm.",
+        "location": "Vùng nhiệt đới châu Á; được trồng ở vườn gia vị và trang trại tại nơi ấm ẩm.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Gừng là cây thân thảo có thân rễ thơm, được dùng làm gia vị và nguyên liệu chế biến thực phẩm; cây phát triển tốt trong khí hậu ấm, ẩm."
+    },
+    "babylonia_areolata": {
+        "species_id": "babylonia_areolata",
+        "ten_loai": "Babylonia areolata — Ốc hương (Babylonia areolata)",
+        "color": "Vỏ hình xoắn, nền kem hoặc vàng nhạt với các đốm nâu dạng lưới.",
+        "location": "Biển nhiệt đới Tây Thái Bình Dương; nền cát bùn ở vùng ven bờ.",
+        "warning": "Không thu hái hoặc sử dụng làm thực phẩm từ vùng nước ô nhiễm; tránh thả cá thể nuôi ra môi trường tự nhiên.",
+        "description": "Babylonia areolata là loài ốc biển có vỏ với các đốm và vệt nâu, sống trên nền cát bùn ở biển nông; loài được khai thác và nuôi làm thực phẩm."
+    },
+    "earthworm": {
+        "species_id": "earthworm",
+        "ten_loai": "Earthworm — Giun đất",
+        "color": "Thân phân đốt màu hồng nâu, đỏ nâu hoặc nâu tím, bề mặt ẩm.",
+        "location": "Đất ẩm giàu chất hữu cơ trên hầu hết châu lục; loài cụ thể có giới hạn riêng.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Giun đất sống trong đất ẩm, ăn chất hữu cơ đang phân hủy và đào đường hầm trong đất; hoạt động của chúng giúp làm tơi đất và tuần hoàn dinh dưỡng."
+    },
+    "saola": {
+        "species_id": "saola",
+        "ten_loai": "Saola — Sao la",
+        "color": "Lông nâu sẫm, mặt có vệt sáng; sừng dài, thẳng và gần song song.",
+        "location": "Dãy Trường Sơn thuộc Việt Nam và Lào; rừng ẩm thường xanh ở địa hình núi.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Sao la là thú móng guốc cực kỳ hiếm được phát hiện ở dãy Trường Sơn của Việt Nam và Lào; chúng có cặp sừng thẳng gần song song và đang bị đe dọa nghiêm trọng."
+    },
+    "sambar_deer": {
+        "species_id": "sambar_deer",
+        "ten_loai": "Sambar deer — Nai",
+        "color": "Lông nâu sẫm hoặc nâu xám; con đực có gạc phân nhánh.",
+        "location": "Nam Á và Đông Nam Á; rừng, vùng bụi rậm và khu vực gần nguồn nước.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Nai là loài hươu lớn sống trong rừng và khu vực gần nguồn nước ở Nam Á, Đông Nam Á; chúng ăn lá, chồi cây và thực vật khác."
+    },
+    "dong_tao_chicken": {
+        "species_id": "dong_tao_chicken",
+        "ten_loai": "Dong tao chicken — Gà Đông Tảo",
+        "color": "Lông nhiều màu; chân rất to, thường đỏ hồng hoặc đỏ sẫm.",
+        "location": "Giống gà bản địa gắn với Đông Tảo, Hưng Yên, Việt Nam; hiện được nuôi ở nhiều nơi.",
+        "warning": "Nếu nuôi, cần bảo đảm chăm sóc, vệ sinh và kiểm tra thú y phù hợp; không thả vật nuôi vào khu bảo tồn.",
+        "description": "Gà Đông Tảo là giống gà bản địa Việt Nam nổi bật với đôi chân to và vảy chân dày; giống này được nuôi lấy thịt và có giá trị bảo tồn."
+    },
+    "coffee_tree": {
+        "species_id": "coffee_tree",
+        "ten_loai": "Coffee tree — Cây cà phê",
+        "color": "Lá xanh bóng, hoa trắng thơm; quả chín đỏ hoặc vàng tùy giống.",
+        "location": "Các loài cà phê có nguồn gốc châu Phi; được trồng ở vùng nhiệt đới, từ vùng cao đến vùng thấp phù hợp.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Cà phê là cây bụi hoặc cây gỗ nhỏ thường xanh, cho quả mọng chứa hạt được rang để chế biến đồ uống; các giống có nhu cầu khí hậu khác nhau."
+    },
+    "kelp": {
+        "species_id": "kelp",
+        "ten_loai": "Kelp — Tảo bẹ",
+        "color": "Tản rong nâu ô-liu đến nâu vàng, thường có phiến dài và thân bám chắc.",
+        "location": "Rong nâu lớn thường sống ở biển mát và lạnh, bám đá ở vùng ven bờ.",
+        "warning": "Không thả cây hoặc sinh khối nuôi ra tự nhiên khi chưa rõ nguy cơ xâm lấn; chỉ thu hái ở vùng nước sạch.",
+        "description": "Tảo bẹ là tên gọi cho các loại rong nâu lớn sống ở biển; một số loài tạo thành rừng tảo dưới nước, cung cấp nơi trú ẩn và thức ăn cho sinh vật."
+    },
+    "hornwort": {
+        "species_id": "hornwort",
+        "ten_loai": "Hornwort — Rong đuôi chó (hornwort)",
+        "color": "Thân và lá thường xanh lục; hình dạng thay đổi theo loài và điều kiện nước.",
+        "location": "Nếu chỉ Ceratophyllum, cây thủy sinh nước ngọt phân bố rộng; tên phổ thông có thể chỉ nhóm khác.",
+        "warning": "Không thả cây hoặc sinh khối nuôi ra tự nhiên khi chưa rõ nguy cơ xâm lấn; chỉ thu hái ở vùng nước sạch.",
+        "description": "Hornwort là tên tiếng Anh có thể chỉ nhóm thực vật có hoa Ceratophyllum hoặc nhóm rêu sừng anthocerotophytes. Cần xác nhận mẫu và tên khoa học để viết mô tả chính xác."
+    },
+    "weaver_ant": {
+        "species_id": "weaver_ant",
+        "ten_loai": "Weaver ant — Kiến dệt (kiến vàng)",
+        "color": "Thân cam đỏ hoặc nâu đỏ, bụng có thể xanh nâu; chân dài và hàm khỏe.",
+        "location": "Vùng nhiệt đới châu Phi, châu Á và Australia; làm tổ trên cây bằng cách nối lá.",
+        "warning": "Tránh tiếp xúc hoặc phá tổ khi không cần thiết; hạn chế thuốc trừ sâu không đúng hướng dẫn để bảo vệ sinh vật có ích.",
+        "description": "Kiến dệt tạo tổ bằng cách kéo lá lại gần nhau rồi nối chúng bằng tơ do ấu trùng tiết ra; chúng sống trên cây và săn côn trùng."
+    },
+    "malabar_spinach": {
+        "species_id": "malabar_spinach",
+        "ten_loai": "Malabar spinach — Rau mồng tơi",
+        "color": "Lá xanh đậm, dày và mọng; thân có thể xanh hoặc tím đỏ.",
+        "location": "Có nguồn gốc vùng nhiệt đới châu Á; được trồng làm rau ở nơi ấm ẩm.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Mồng tơi là cây dây leo nhiệt đới có lá dày, mọng nước và được trồng làm rau ăn lá; cây phát triển nhanh khi nóng ẩm."
+    },
+    "pine_tree": {
+        "species_id": "pine_tree",
+        "ten_loai": "Pine tree — Cây thông",
+        "color": "Lá hình kim xanh lục đến xanh xám; vỏ thân thường nâu xám và quả dạng nón.",
+        "location": "Chủ yếu ở Bắc bán cầu; rừng ôn đới, vùng núi và khu vực mát.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Thông là nhóm cây gỗ thường xanh có lá dạng kim và quả nón; nhiều loài sinh trưởng ở vùng khí hậu mát hoặc trên núi, được trồng lấy gỗ hoặc làm cảnh."
+    },
+    "asian_elephant": {
+        "species_id": "asian_elephant",
+        "ten_loai": "Asian elephant — Voi châu Á",
+        "color": "Da xám nâu, tai lớn; một số cá thể có đốm hồng nhạt ở mặt, tai và vòi.",
+        "location": "Quần thể còn lại rải rác ở Nam Á và Đông Nam Á, tại rừng và đồng cỏ có nước.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Voi châu Á là động vật có vú ăn cỏ lớn, có vòi dài và sống theo nhóm xã hội; chúng cần vùng sinh cảnh rộng và chịu sức ép từ mất môi trường sống."
+    },
+    "millipede": {
+        "species_id": "millipede",
+        "ten_loai": "Millipede — Cuốn chiếu",
+        "color": "Thân nhiều đốt màu nâu, đen hoặc đỏ nâu; phần lớn đốt có hai đôi chân.",
+        "location": "Đất, lá mục và gỗ phân hủy ở nhiều vùng trên thế giới, đặc biệt nơi ẩm.",
+        "warning": "Tránh tiếp xúc hoặc phá tổ khi không cần thiết; hạn chế thuốc trừ sâu không đúng hướng dẫn để bảo vệ sinh vật có ích.",
+        "description": "Cuốn chiếu là động vật chân khớp thân dài có nhiều đốt, thường ăn lá mục và chất hữu cơ trong đất, góp phần phân hủy vật chất thực vật."
+    },
+    "swallowtail_butterfly": {
+        "species_id": "swallowtail_butterfly",
+        "ten_loai": "Swallowtail butterfly — Bướm phượng",
+        "color": "Cánh vàng, đen, xanh hoặc cam với hoa văn nổi bật; một số loài có đuôi cánh dài.",
+        "location": "Nhiều vùng trên thế giới; sâu non phụ thuộc vào cây chủ ở rừng, vườn và đồng cỏ.",
+        "warning": "Tránh tiếp xúc hoặc phá tổ khi không cần thiết; hạn chế thuốc trừ sâu không đúng hướng dẫn để bảo vệ sinh vật có ích.",
+        "description": "Bướm phượng là nhóm bướm thường có cánh lớn, màu sắc nổi bật và phần đuôi kéo dài ở một số loài; sâu non ăn lá cây chủ."
+    },
+    "goby": {
+        "species_id": "goby",
+        "ten_loai": "Goby — Cá bống",
+        "color": "Màu xám, nâu, vàng hoặc có đốm sọc để ngụy trang gần đáy; màu phụ thuộc loài.",
+        "location": "Biển, nước lợ hoặc nước ngọt tùy loài; đáy cát, bùn, rạn hoặc thảm thực vật thủy sinh.",
+        "warning": "Không thu hái hoặc sử dụng làm thực phẩm từ vùng nước ô nhiễm; tránh thả cá thể nuôi ra môi trường tự nhiên.",
+        "description": "Cá bống là nhóm cá đa dạng, nhiều loài sống gần đáy biển hoặc ở nước ngọt, nước lợ; chúng thường ẩn trong cát, bùn hoặc khe đá và ăn sinh vật nhỏ."
+    },
+    "diatom": {
+        "species_id": "diatom",
+        "ten_loai": "Diatom — Tảo khuê",
+        "color": "Tế bào thường vàng nâu dưới kính hiển vi do sắc tố phụ, dù có diệp lục.",
+        "location": "Nước ngọt, biển và môi trường ẩm trên toàn cầu; sống nổi hoặc bám trên bề mặt.",
+        "warning": "Không thả cây hoặc sinh khối nuôi ra tự nhiên khi chưa rõ nguy cơ xâm lấn; chỉ thu hái ở vùng nước sạch.",
+        "description": "Tảo khuê là vi tảo có thành tế bào chứa silica, phổ biến trong nước ngọt và biển; chúng quang hợp và là nền tảng của nhiều chuỗi thức ăn thủy sinh."
+    },
+    "whale": {
+        "species_id": "whale",
+        "ten_loai": "Whale — Cá voi",
+        "color": "Da xám, đen, trắng hoặc có mảng tương phản tùy loài; sắc độ có thể đổi theo tuổi.",
+        "location": "Đại dương toàn cầu; nhiều loài di cư giữa vùng kiếm ăn và vùng sinh sản.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Cá voi là nhóm thú biển thở bằng phổi và phải nổi lên lấy không khí; tùy loài, chúng ăn sinh vật phù du, cá hoặc mực và giữ vai trò quan trọng trong hệ sinh thái biển."
+    },
+    "mangrove": {
+        "species_id": "mangrove",
+        "ten_loai": "Mangrove — Cây ngập mặn (nhóm thực vật)",
+        "color": "Lá thường xanh bóng; vỏ và rễ nâu xám, hoa và quả tùy loài.",
+        "location": "Dọc bờ biển nhiệt đới và cận nhiệt đới ở vùng chịu ảnh hưởng thủy triều.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Mangrove chỉ các loài cây và bụi chịu mặn sống ở bờ biển nhiệt đới, đặc biệt tại cửa sông và bãi bùn; chúng giữ trầm tích và tạo nơi sống cho nhiều loài."
+    },
+    "banana_tree": {
+        "species_id": "banana_tree",
+        "ten_loai": "Banana tree — Cây chuối",
+        "color": "Lá xanh lớn; bẹ lá xếp thành thân giả, quả thường vàng khi chín ở nhiều giống.",
+        "location": "Được trồng ở vùng nhiệt đới và cận nhiệt đới; vườn nhà, trang trại và nông trường.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Chuối là cây thân thảo lớn có lá rộng và buồng quả; nhiều giống được trồng ở vùng nhiệt đới để lấy quả ăn tươi, chế biến hoặc dùng lá trong nấu ăn."
+    },
+    "bengal_monitor": {
+        "species_id": "bengal_monitor",
+        "ten_loai": "Bengal monitor — Kỳ đà Bengal",
+        "color": "Vảy nâu xám hoặc vàng nâu với đốm sẫm; bụng thường sáng hơn lưng.",
+        "location": "Chủ yếu Nam Á; rừng thưa, đồng cỏ, đất nông nghiệp và khu vực gần người.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Kỳ đà Bengal là loài thằn lằn lớn sống ở Nam Á và khu vực lân cận; chúng săn côn trùng, động vật nhỏ và trứng ở nhiều kiểu sinh cảnh."
+    },
+    "mountain_goat": {
+        "species_id": "mountain_goat",
+        "ten_loai": "Mountain goat — Dê núi",
+        "color": "Nếu chỉ mountain goat Bắc Mỹ, lông trắng kem dày; sừng đen, ngắn và cong nhẹ.",
+        "location": "Nếu chỉ loài Bắc Mỹ, sống trên núi đá ở miền tây Bắc Mỹ; cần tên khoa học để xác nhận.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Mountain goat thường chỉ loài dê núi Bắc Mỹ, một thú móng guốc thích nghi với sườn núi đá và vách cao; cần tên khoa học nếu dữ liệu muốn chỉ loài khác."
+    },
+    "field_mouse": {
+        "species_id": "field_mouse",
+        "ten_loai": "Field mouse — Chuột đồng",
+        "color": "Lông nâu xám hoặc nâu vàng, bụng nhạt; màu thay đổi theo loài và sinh cảnh.",
+        "location": "Tên này chỉ nhiều loài gặm nhấm ở đồng cỏ, ruộng và rìa rừng; cần tên khoa học để xác định chính xác.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Chuột đồng là tên gọi chung cho một số loài gặm nhấm sống ở đồng cỏ, ruộng và cảnh quan nông nghiệp. Chúng ăn hạt, cây non và đôi khi động vật không xương sống nhỏ."
+    },
+    "sweet_potato": {
+        "species_id": "sweet_potato",
+        "ten_loai": "Sweet potato — Khoai lang",
+        "color": "Lá xanh có thể nguyên hoặc xẻ thùy; vỏ củ và ruột có nhiều màu tùy giống.",
+        "location": "Có nguồn gốc Trung và Nam Mỹ; hiện trồng toàn cầu ở vùng nhiệt đới và cận nhiệt đới.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Khoai lang là cây trồng thân bò tạo củ dự trữ giàu tinh bột; cây được trồng rộng rãi ở vùng nhiệt đới và cận nhiệt đới làm thực phẩm."
+    },
+    "water_spinach": {
+        "species_id": "water_spinach",
+        "ten_loai": "Water spinach — Rau muống",
+        "color": "Lá xanh hình mũi tên, thân xanh rỗng; một số giống có thân tím nhạt.",
+        "location": "Được trồng và phổ biến ở Nam Á, Đông Nam Á; ao, mương, ruộng ngập và vườn rau.",
+        "warning": "Không thả cây hoặc sinh khối nuôi ra tự nhiên khi chưa rõ nguy cơ xâm lấn; chỉ thu hái ở vùng nước sạch.",
+        "description": "Rau muống là cây thân mềm mọc ở môi trường ẩm hoặc thủy sinh, có thân rỗng và lá hình mũi tên; đây là loại rau phổ biến ở Việt Nam."
+    },
+    "sparrow": {
+        "species_id": "sparrow",
+        "ten_loai": "Sparrow — Chim sẻ",
+        "color": "Lông nâu xám, lưng có vệt sẫm, bụng nhạt; con đực một số loài có mảng đen ở họng.",
+        "location": "Phân bố rộng; nhiều loài sống gần con người, đồng ruộng, bụi cây và đô thị.",
+        "warning": "Không bắt chim hoang dã hoặc phá tổ; hạn chế làm xáo trộn nơi kiếm ăn, làm tổ và sinh sản.",
+        "description": "Chim sẻ là nhóm chim nhỏ thường sống gần khu dân cư, đồng ruộng và bụi cây; chúng ăn hạt và côn trùng tùy mùa."
+    },
+    "bulrush": {
+        "species_id": "bulrush",
+        "ten_loai": "Bulrush — Cỏ lác/cỏ nến (tên nhóm)",
+        "color": "Thân và lá xanh, cụm hoa thường nâu sẫm; hình dạng tùy nhóm thực vật.",
+        "location": "Các nhóm gọi là bulrush thường mọc ở đầm lầy, bờ ao hồ và vùng nước nông.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Bulrush là tên tiếng Anh được dùng cho một số cây thân cỏ mọc ở đất ngập nước; các nhóm thực vật có thể khác nhau theo vùng. Cần tên khoa học để xác định chính xác."
+    },
+    "large_antlered_muntjac": {
+        "species_id": "large_antlered_muntjac",
+        "ten_loai": "Large antlered muntjac — Mang lớn",
+        "color": "Lông nâu đỏ đến nâu sẫm; con đực có gạc tương đối lớn.",
+        "location": "Được ghi nhận ở một số khu rừng Trường Sơn; sinh cảnh là rừng núi và vùng tán rừng kín.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Mang lớn là loài thú móng guốc hiếm được ghi nhận ở dãy Trường Sơn, có gạc lớn so với kích thước cơ thể; loài sống trong rừng và bị đe dọa bởi săn bắt, mất sinh cảnh."
+    },
+    "yellow_cattle": {
+        "species_id": "yellow_cattle",
+        "ten_loai": "Yellow cattle — Bò vàng Việt Nam",
+        "color": "Lông vàng đến vàng nâu; mõm và móng thường sẫm hơn, sừng thay đổi theo cá thể.",
+        "location": "Bò nội được nuôi ở nhiều vùng nông thôn Việt Nam, tại đồng cỏ và hệ thống chăn nuôi hộ gia đình.",
+        "warning": "Nếu nuôi, cần bảo đảm chăm sóc, vệ sinh và kiểm tra thú y phù hợp; không thả vật nuôi vào khu bảo tồn.",
+        "description": "Bò vàng là nhóm bò nội được nuôi phổ biến tại Việt Nam, có khả năng thích nghi với điều kiện chăn nuôi địa phương và khí hậu nhiệt đới."
+    },
+    "jackfruit_tree": {
+        "species_id": "jackfruit_tree",
+        "ten_loai": "Jackfruit tree — Cây mít",
+        "color": "Lá xanh bóng; quả vỏ xanh khi non và vàng lục hoặc nâu vàng khi chín.",
+        "location": "Có nguồn gốc Nam Á; trồng rộng khắp vùng nhiệt đới ẩm.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Mít là cây gỗ nhiệt đới cho quả lớn với nhiều múi bao quanh hạt; quả chín có mùi thơm, còn quả non cũng được dùng trong món ăn."
+    },
+    "ladybug": {
+        "species_id": "ladybug",
+        "ten_loai": "Ladybug — Bọ rùa",
+        "color": "Cánh cứng đỏ, cam, vàng hoặc đen, thường có đốm tương phản.",
+        "location": "Phân bố rộng; sống trên cây, cỏ, vườn và ruộng, thường nơi có rệp làm thức ăn.",
+        "warning": "Tránh tiếp xúc hoặc phá tổ khi không cần thiết; hạn chế thuốc trừ sâu không đúng hướng dẫn để bảo vệ sinh vật có ích.",
+        "description": "Bọ rùa là nhóm bọ cánh cứng thường có màu sắc nổi bật và các đốm trên cánh cứng. Nhiều loài ăn rệp và góp phần kiểm soát sinh vật gây hại cây trồng."
+    },
+    "cuttlefish": {
+        "species_id": "cuttlefish",
+        "ten_loai": "Cuttlefish — Mực nang",
+        "color": "Da có thể trắng, nâu, đỏ hoặc đổi hoa văn nhanh nhờ tế bào sắc tố.",
+        "location": "Biển; thường gần đáy cát, bùn hoặc rạn, một số loài di chuyển theo mùa.",
+        "warning": "Không thu hái hoặc sử dụng làm thực phẩm từ vùng nước ô nhiễm; tránh thả cá thể nuôi ra môi trường tự nhiên.",
+        "description": "Mực nang là động vật thân mềm biển có thân bè, tám tay ngắn và hai xúc tu bắt mồi; chúng đổi màu để ngụy trang và săn cá, giáp xác nhỏ."
+    },
+    "snakehead_fish": {
+        "species_id": "snakehead_fish",
+        "ten_loai": "Snakehead fish — Cá lóc",
+        "color": "Lưng nâu ô-liu hoặc đen xanh, có thể có vằn và đốm; bụng sáng hơn.",
+        "location": "Nước ngọt châu Á và một số vùng châu Phi tùy nhóm; ao, hồ, đầm lầy và sông chậm.",
+        "warning": "Không thu hái hoặc sử dụng làm thực phẩm từ vùng nước ô nhiễm; tránh thả cá thể nuôi ra môi trường tự nhiên.",
+        "description": "Cá lóc là cá nước ngọt có thân dài và miệng rộng, sống ở ao, kênh rạch và ruộng; chúng săn cá và các động vật thủy sinh nhỏ."
+    },
+    "sea_urchin": {
+        "species_id": "sea_urchin",
+        "ten_loai": "Sea urchin — Nhím biển",
+        "color": "Gai đen, tím, đỏ, xanh hoặc nâu; màu biến đổi đáng kể giữa các loài.",
+        "location": "Đáy đại dương; thường trên đá, rạn san hô, cỏ biển và nền cát.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Nhím biển là động vật da gai có cơ thể gần hình cầu phủ gai; chúng sống ở đáy biển và nhiều loài ăn tảo, ảnh hưởng đến thảm rong."
+    },
+    "green_algae": {
+        "species_id": "green_algae",
+        "ten_loai": "Green algae — Tảo lục",
+        "color": "Màu xanh lục do diệp lục; hình thái từ tế bào đơn đến dạng sợi hoặc tản lớn.",
+        "location": "Biển, nước ngọt và môi trường ẩm trên toàn cầu; nhiều dạng bám đá hoặc nổi trong nước.",
+        "warning": "Không thả cây hoặc sinh khối nuôi ra tự nhiên khi chưa rõ nguy cơ xâm lấn; chỉ thu hái ở vùng nước sạch.",
+        "description": "Tảo lục là nhóm sinh vật quang hợp có diệp lục, sống ở biển, nước ngọt hoặc nơi ẩm; chúng góp phần tạo oxy và là nguồn thức ăn trong hệ sinh thái thủy sinh."
+    },
+    "rhesus_macaque": {
+        "species_id": "rhesus_macaque",
+        "ten_loai": "Rhesus macaque — Khỉ rhesus (khỉ vàng Ấn Độ)",
+        "color": "Lông nâu xám, mặt và mông có da hồng đỏ; màu lông thay đổi theo quần thể.",
+        "location": "Có nguồn gốc Nam Á; hiện diện từ vùng núi đến đồng bằng và cảnh quan đô thị.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Khỉ rhesus là linh trưởng có nguồn gốc Nam Á, sống ở nhiều kiểu sinh cảnh và đôi khi gần khu dân cư. Chúng ăn tạp, sống theo đàn và có cấu trúc xã hội phức tạp."
+    },
+    "magpie_robin": {
+        "species_id": "magpie_robin",
+        "ten_loai": "Magpie robin — Chích chòe than",
+        "color": "Lông đen trắng ở nhiều cá thể; con cái thường nâu xám và nhạt màu hơn.",
+        "location": "Nam Á và Đông Nam Á; vườn, khu dân cư, bụi cây và rìa rừng.",
+        "warning": "Không bắt chim hoang dã hoặc phá tổ; hạn chế làm xáo trộn nơi kiếm ăn, làm tổ và sinh sản.",
+        "description": "Chích chòe than là chim nhỏ có lông đen trắng và đuôi dài, thường sống ở vườn và khu dân cư; chúng ăn côn trùng và có tiếng hót đa dạng."
+    },
+    "bamboo_rat": {
+        "species_id": "bamboo_rat",
+        "ten_loai": "Bamboo rat — Dúi",
+        "color": "Lông nâu xám hoặc nâu sẫm, bụng nhạt; thân chắc, đầu to và răng cửa khỏe.",
+        "location": "Các loài dúi sống ở Nam Á và Đông Nam Á; đào hang trong đất ở rừng và bụi rậm.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Dúi là nhóm gặm nhấm sống trong hang, thường ăn rễ, thân, măng tre và các phần thực vật; một số loài được nuôi tại Việt Nam."
+    },
+    "sea_turtle": {
+        "species_id": "sea_turtle",
+        "ten_loai": "Sea turtle — Rùa biển",
+        "color": "Mai xanh ô-liu, nâu hoặc nâu đỏ tùy loài; da và vây thường xám lục.",
+        "location": "Đại dương nhiệt đới và ôn đới; nhiều loài di cư xa giữa vùng kiếm ăn và bãi đẻ.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Rùa biển là nhóm bò sát thích nghi với đại dương, có chi dạng mái chèo; con cái lên bãi cát đẻ trứng và nhiều loài bị đe dọa bởi đánh bắt, rác nhựa, mất bãi đẻ."
+    },
+    "walking_catfish": {
+        "species_id": "walking_catfish",
+        "ten_loai": "Walking catfish — Cá trê leo",
+        "color": "Da nâu xám hoặc đen, không có vảy rõ; có nhiều râu quanh miệng.",
+        "location": "Nam Á và Đông Nam Á tùy loài; đầm lầy, ao, mương và vùng nước ít oxy.",
+        "warning": "Không thu hái hoặc sử dụng làm thực phẩm từ vùng nước ô nhiễm; tránh thả cá thể nuôi ra môi trường tự nhiên.",
+        "description": "Cá trê leo (Clarias batrachus và loài gần gũi) là cá nước ngọt có cơ quan hô hấp phụ, có thể di chuyển quãng ngắn trên nền ẩm. Chúng ăn tạp và thích nghi tốt với môi trường nước ít oxy."
+    },
+    "british_shorthair": {
+        "species_id": "british_shorthair",
+        "ten_loai": "British shorthair — Mèo Anh lông ngắn",
+        "color": "Lông ngắn, dày; màu phổ biến xanh xám nhưng có nhiều màu và hoa văn khác.",
+        "location": "Giống mèo nhà được phát triển ở Vương quốc Anh, hiện được nuôi trên toàn thế giới.",
+        "warning": "Nếu nuôi, cần bảo đảm chăm sóc, vệ sinh và kiểm tra thú y phù hợp; không thả vật nuôi vào khu bảo tồn.",
+        "description": "British Shorthair là giống mèo nhà có thân chắc, mặt tròn và bộ lông ngắn, dày. Màu lông có nhiều biến thể; giống này được nuôi làm thú đồng hành."
+    },
+    "wild_rice": {
+        "species_id": "wild_rice",
+        "ten_loai": "Wild rice — Lúa hoang",
+        "color": "Lá và thân xanh; bông, hạt thường xanh khi non rồi chuyển vàng nâu khi chín.",
+        "location": "Các loài Oryza mọc tự nhiên thường sống ở vùng đất ngập nước; phân bố khác nhau theo loài.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Lúa hoang là tên chung cho các loài Oryza mọc tự nhiên, gồm tổ tiên hoang dại của lúa trồng. Chúng thường sống ở vùng đất ngập nước và có vai trò trong nguồn gen phục vụ cải tiến giống lúa."
+    },
+    "microbat": {
+        "species_id": "microbat",
+        "ten_loai": "Microbat — Dơi nhỏ (nhóm microbat)",
+        "color": "Lông nâu, xám hoặc đen; màng cánh mỏng màu nâu sẫm hoặc đen.",
+        "location": "Các nhóm dơi nhỏ phân bố rộng toàn cầu; thường trú ở hang, hốc cây, mái nhà và săn mồi ban đêm.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Dơi nhỏ là cách gọi không chính thức cho các loài dơi kích thước nhỏ, phần lớn định vị bằng tiếng vang để tìm côn trùng. Phân loại dơi hiện đại không đơn giản chia thành microbat và megabat, nên cần loài cụ thể để định danh."
+    },
+    "hibiscus": {
+        "species_id": "hibiscus",
+        "ten_loai": "Hibiscus — Dâm bụt",
+        "color": "Hoa lớn màu đỏ, hồng, vàng, cam hoặc trắng; nhị thường kéo dài ở giữa hoa.",
+        "location": "Chi Hibiscus chủ yếu phân bố ở vùng nhiệt đới và cận nhiệt đới; nhiều loài được trồng làm cảnh.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Dâm bụt (Hibiscus rosa-sinensis và các loài Hibiscus khác) là cây bụi nhiệt đới có hoa lớn, thường được trồng làm cảnh. Màu sắc và hình dạng hoa đa dạng theo loài và giống."
+    },
+    "stingray": {
+        "species_id": "stingray",
+        "ten_loai": "Stingray — Cá đuối",
+        "color": "Mặt lưng xám, nâu, đen hoặc đốm; mặt bụng thường trắng hoặc nhạt màu.",
+        "location": "Biển và một số hệ thống nước ngọt; thường nằm gần đáy trên cát hoặc bùn.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Cá đuối là nhóm cá sụn có thân dẹt, vây ngực mở rộng như cánh và thường sống gần đáy. Một số loài có gai ở đuôi có thể gây thương tích; đặc điểm và nguy cơ tùy loài."
+    },
+    "fire_bellied_toad": {
+        "species_id": "fire_bellied_toad",
+        "ten_loai": "Fire bellied toad — Cóc bụng lửa",
+        "color": "Mặt lưng xanh đen hoặc nâu; bụng có mảng đỏ, cam hoặc vàng tương phản.",
+        "location": "Các loài cóc bụng lửa bản địa Đông Á và một phần châu Âu; thường sống ở vùng nước nông và nơi ẩm.",
+        "warning": "Xác định đúng loài trước khi sử dụng; tuân thủ hướng dẫn an toàn khi trồng, thu hái và dùng hóa chất làm vườn.",
+        "description": "Cóc bụng lửa là tên gọi cho một số loài cóc thuộc chi Bombina, có mặt bụng màu đỏ hoặc cam tương phản. Chúng sống gần nước và dùng màu sắc cảnh báo để báo hiệu chất tiết da không dễ chịu."
+    },
+    "sika_deer": {
+        "species_id": "sika_deer",
+        "ten_loai": "Sika deer — Hươu sao (sika)",
+        "color": "Lông nâu đỏ với đốm trắng rõ ở nhiều cá thể mùa hè; bụng và mông nhạt hơn.",
+        "location": "Có nguồn gốc Đông Á; rừng, đồng cỏ ven rừng và một số khu vực đã được du nhập.",
+        "warning": "Không săn bắt, cho ăn hoặc tiếp cận cá thể hoang dã; giữ khoảng cách và bảo vệ sinh cảnh tự nhiên.",
+        "description": "Nai sika (Cervus nippon) là loài hươu có nguồn gốc Đông Á, thường có đốm trắng trên lưng vào mùa hè. Chúng ăn cỏ, lá và chồi cây; đã được du nhập đến một số khu vực ngoài vùng bản địa."
+    }
+}
