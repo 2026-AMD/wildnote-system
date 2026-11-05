@@ -16,7 +16,7 @@ from __future__ import annotations
 import uuid
 from datetime import datetime
 
-from sqlalchemy import DateTime, ForeignKey, Integer, String, Text, Uuid
+from sqlalchemy import DateTime, ForeignKey, Integer, String, Text, UniqueConstraint, Uuid
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app import config
@@ -112,4 +112,42 @@ class OtpCode(Base):
     )
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=utc_now, nullable=False
+    )
+
+
+class OAuthAccount(Base):
+    """Map the existing auth.oauth_accounts table; identity is provider + subject."""
+
+    __tablename__ = "oauth_accounts"
+    __table_args__ = (UniqueConstraint("provider", "provider_subject"), dict(_AUTH_ARGS))
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[str] = mapped_column(
+        String(36), ForeignKey(_user_fk(), ondelete="CASCADE"), nullable=False, index=True
+    )
+    provider: Mapped[str] = mapped_column(String(30), nullable=False)
+    provider_subject: Mapped[str] = mapped_column(String(255), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now)
+
+
+class OAuthLogin(Base):
+    """Short-lived browser state and one-use PKCE-bound login codes, never tokens."""
+
+    __tablename__ = "oauth_login_attempts"
+    __table_args__ = dict(_AUTH_ARGS)
+
+    state_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
+    provider: Mapped[str] = mapped_column(String(30), nullable=False)
+    redirect_uri: Mapped[str] = mapped_column(Text, nullable=False)
+    client_state: Mapped[str] = mapped_column(String(256), nullable=False)
+    code_challenge: Mapped[str] = mapped_column(String(43), nullable=False)
+    browser_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    nonce: Mapped[str] = mapped_column(String(64), nullable=False)
+    provider_verifier: Mapped[str] = mapped_column(String(128), nullable=False)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, index=True)
+    callback_used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    code_hash: Mapped[str | None] = mapped_column(String(64), unique=True)
+    exchanged_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    user_id: Mapped[str | None] = mapped_column(
+        String(36), ForeignKey(_user_fk(), ondelete="CASCADE")
     )

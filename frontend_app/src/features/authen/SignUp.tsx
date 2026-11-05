@@ -173,7 +173,7 @@ export default function SignUp({ navigation }: AuthScreenProps<'SignUp'>) {
       />
 
       <DividerText text="or" />
-      <SocialAuthButtons layout="column" />
+      <SocialAuthButtons layout="column" disabled={loading} />
     </AuthLayout>
   );
 }

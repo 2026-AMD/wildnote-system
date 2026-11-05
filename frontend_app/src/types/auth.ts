@@ -45,6 +45,14 @@ export class ApiError extends Error {
 
 // Khớp contract mã lỗi của service_auth (app/core/errors.py).
 export const AUTH_ERROR_MESSAGES: Record<string, string> = {
+  SSO_NOT_CONFIGURED: 'This sign-in provider is not available yet. Please use email.',
+  SSO_ACCOUNT_EXISTS: 'This email already has a Wildnote account. Use your original sign-in method.',
+  SSO_EMAIL_REQUIRED: 'Allow email access in Google/Facebook or sign up with your email address.',
+  SSO_INVALID_IDENTITY: 'Google/Facebook could not verify your sign-in. Please try again.',
+  SSO_PROVIDER_UNAVAILABLE: 'Google/Facebook is temporarily unavailable. Please try again.',
+  SSO_INVALID_STATE: 'Your sign-in session expired. Please try again.',
+  SSO_INVALID_CODE: 'Your sign-in code expired or was already used. Please try again.',
+  SSO_INVALID_REDIRECT: 'Social sign-in is not configured for this app address yet.',
   INVALID_CREDENTIALS: 'Email or password is incorrect.',
   EMAIL_TAKEN: 'This email is already registered.',
   EMAIL_NOT_VERIFIED: 'Please verify your email first.',

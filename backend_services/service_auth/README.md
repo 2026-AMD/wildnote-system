@@ -5,6 +5,23 @@ FastAPI microservice implementing the auth contract used by
 Runs against the shared PostgreSQL database (`auth` schema) defined in
 `infrastructure/postgres`.
 
+## Google / Facebook social sign-in
+
+Customer web/mobile SSO is implemented in `app/routes/oauth.py` and
+`app/core/oauth.py`. Run `../../wildnote_database/migrations/000_auth_id_compatibility.sql`
+followed by `../../wildnote_database/migrations/001_oauth_login.sql`
+as the database owner, then configure the provider credentials in `.env`.
+The existing `auth.oauth_accounts` table stores provider identities; the added
+`auth.oauth_login_attempts` table stores short-lived state and hashed login codes.
+See [the project setup guide](../../README.md#11-đăng-nhập-google-và-facebook)
+for Google/Meta setup, exact callback URLs, frontend configuration and tests.
+
+Endpoints: `GET /auth/oauth/providers`,
+`GET /auth/oauth/{google|facebook}/authorize`,
+`GET /auth/oauth/{google|facebook}/callback`, `POST /auth/oauth/exchange`.
+The final exchange requires PKCE and returns the existing `{user, tokens}` contract.
+Existing email accounts are not automatically linked. Admin sign-in is unchanged.
+
 ## Architecture
 
 File layout follows the team's three flow diagrams (Register & Verify OTP,

@@ -2,6 +2,7 @@
   "expo": {
     "name": "Wildnote",
     "slug": "wildnote",
+    "scheme": "wildnote",
     "owner": "qhatsdaooos-team",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -31,7 +32,8 @@
         {
           "photosPermission": "Wildnote needs access to your photos so you can upload plant images for identification."
         }
-      ]
+      ],
+      "expo-web-browser"
     ]
   }
 }

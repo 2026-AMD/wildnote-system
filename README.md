@@ -17,7 +17,7 @@
 8. [Kiến trúc Bảo mật & Phân quyền RBAC (Security & Access Control)](#8-kiến-trúc-bảo-mật--phân-quyền-rbac-security--access-control)
 9. [Độ Chịu Tải, Năng Lực Xử Lý & Đo Đạc Hiệu Năng (Load Capacity & Benchmarks)](#9-độ-chịu-tải-năng-lực-xử-lý--đo-đạc-hiệu-năng-load-capacity--benchmarks)
 10. [Hướng dẫn Triển khai Production (Production Deployment Guide)](#10-hướng-dẫn-triển-khai-production-production-deployment-guide)
-11. [Hướng dẫn Tích hợp Single Sign-On (SSO - Google & Apple) cho Client](#11-hướng-dẫn-tích-hợp-single-sign-on-sso---google--apple-cho-client)
+11. [Đăng nhập Google và Facebook](#11-đăng-nhập-google-và-facebook)
 12. [Hướng dẫn Chạy Cloudflare Tunnel (4G/Internet) & Các File Cần Thay Đổi](#12-hướng-dẫn-chạy-cloudflare-tunnel-4ginternet--các-file-cần-thay-đổi)
 13. [Lệnh Terminal Khởi Chạy Nhanh Cho Developer (Quickstart Commands)](#13-lệnh-terminal-khởi-chạy-nhanh-cho-developer-quickstart-commands)
 
@@ -671,120 +671,155 @@ sudo certbot --nginx -d api.wildnote.yourdomain.com
 
 ---
 
-## 11. Hướng dẫn Tích hợp Single Sign-On (SSO - Google & Apple) cho Client
+## 11. Đăng nhập Google và Facebook
 
-Nhằm tối ưu hóa trải nghiệm người dùng, hệ thống được thiết kế sẵn sàng để tích hợp **Single Sign-On (SSO)** qua giao thức chuẩn **OAuth 2.0 / OpenID Connect (OIDC)**.
+SSO được triển khai cho **ứng dụng người dùng `frontend_app` trên web và mobile**.
+Trang Admin vẫn dùng luồng đăng nhập riêng. Cần cấu hình ứng dụng trên Google/Meta
+và chạy migration database trước khi dùng với tài khoản thật.
 
-```mermaid
-sequenceDiagram
-    autonumber
-    actor User as Người dùng
-    participant App as Mobile/Web Client (Expo)
-    participant Google as Google Identity Server
-    participant GW as API Gateway (:8000)
-    participant Auth as service_auth (:8010)
-    participant DB as PostgreSQL (auth.users)
+### 11.1. Luồng và các file liên quan
 
-    User->>App: Bấm nút "Đăng nhập bằng Google"
-    App->>Google: Yêu cầu xác thực OAuth2 (expo-auth-session)
-    Google-->>User: Hiển thị màn hình chọn tài khoản Google
-    User->>Google: Cấp quyền truy cập Email & Profile
-    Google-->>App: Trả về Google ID Token (JWT)
-    App->>GW: POST /auth/sso/google { id_token: "..." }
-    GW->>Auth: Forward sang Auth Service
-    Auth->>Google: Xác thực tính hợp lệ của id_token (Google JWKS certs)
-    Google-->>Auth: Token hợp lệ { email: "user@gmail.com", name: "Nguyễn Văn A" }
-    Auth->>DB: Tìm kiếm user theo email
-    alt User chưa tồn tại trong hệ thống
-        Auth->>DB: INSERT INTO auth.users (email, full_name, is_verified, role='customer')
-    end
-    Auth->>Auth: Sinh cặp Access Token (JWT) & Refresh Token nội bộ của WildNote
-    Auth-->>GW: Trả về WildNote Session Tokens
-    GW-->>App: 200 OK { access_token, refresh_token, user }
-    App-->>User: Đăng nhập thành công, điều hướng vào Home Screen!
+1. Nút Google/Facebook mở trình duyệt hệ thống qua `expo-auth-session`.
+2. Gateway chuyển `/auth/oauth/{provider}/authorize` tới Auth Service.
+3. Auth Service tạo phiên xác thực 10 phút, cookie `HttpOnly` / `SameSite=Lax`,
+   `state` ngẫu nhiên; Google còn có `nonce` và PKCE.
+4. Google/Meta gửi authorization code về callback của **Gateway**. Backend đổi code
+   bằng Client Secret và xác minh danh tính. Google kiểm tra chữ ký JWT, issuer,
+   audience, expiry, nonce và email; Facebook kiểm tra app ID, subject và hạn token.
+5. Backend tìm liên kết theo `(provider, provider_subject)` trong `auth.oauth_accounts`.
+   Người dùng mới được tạo trong `auth.users` với role `customer`. Nếu email đã thuộc
+   tài khoản khác, trả `SSO_ACCOUNT_EXISTS`; người dùng cần dùng cách đăng nhập ban đầu.
+   **Chưa có giao diện liên kết thêm nhà cung cấp vào tài khoản đã tồn tại.**
+6. Callback về ứng dụng chỉ chứa mã Wildnote dùng một lần, hạn 60 giây. Ứng dụng
+   gửi mã + PKCE verifier đến `/auth/oauth/exchange` để nhận `{user, tokens}` và
+   dùng lại store, SecureStore/local storage và refresh-token rotation hiện có.
+
+| File | Nhiệm vụ |
+|---|---|
+| `backend_services/service_auth/app/core/oauth.py` | Gọi Google/Meta, xác minh danh tính |
+| `backend_services/service_auth/app/routes/oauth.py` | Authorize, callback, đổi mã đăng nhập |
+| `backend_services/service_auth/app/models_auth.py` | Model liên kết tài khoản và phiên SSO tạm |
+| `frontend_app/src/hooks/useSocialSignIn.ts` | Mở trình duyệt, PKCE, nhận phiên Wildnote |
+| `frontend_app/src/components/common/SocialAuthButtons.tsx` | Nút Google/Facebook, loading và lỗi |
+| `wildnote_database/migrations/001_oauth_login.sql` | Bổ sung bảng phiên SSO, giữ nguyên dữ liệu cũ |
+
+Không lưu access token Google/Facebook vào database hoặc đưa Client Secret xuống frontend.
+Khi nhà cung cấp không trả email, ứng dụng yêu cầu cho phép truy cập email hoặc đăng ký bằng email.
+
+### 11.2. Database và backend
+
+Trong pgAdmin, mở Query Tool của database `wildnote`, chạy
+`wildnote_database/migrations/000_auth_id_compatibility.sql`, sau đó
+`wildnote_database/migrations/001_oauth_login.sql` bằng tài khoản chủ database.
+Migration 000 hỗ trợ database cũ có ID kiểu UUID: chuyển các ID Auth sang
+`varchar(36)` để khớp code hiện tại, giữ giá trị ID và các khóa ngoại; bổ sung
+`users.user_uuid` cho bảng xếp hạng. Database đã dùng ID dạng chuỗi không cần
+chuyển đổi lại. Sao lưu database trước khi nâng cấp.
+File có thể chạy lại, không xóa tài khoản cũ. Nếu service dùng role khác
+`wildnote_dev`, điều chỉnh dòng `GRANT` cuối file cho đúng role đó.
+Database mới cần import `wildnote_database/wildnote_database.sql` trước migration.
+SQLite local/test tự tạo bảng; PostgreSQL không tự đổi schema khi service khởi động.
+
+Máy phát triển hiện dùng container `wildnote-postgres`, database `wildnote`,
+địa chỉ `127.0.0.1:5433` trên Windows (cổng trong container là `5432`).
+Cần mở Docker Desktop trước khi chạy backend. Thông tin đăng nhập nằm trong
+`.env` backend và không đưa lên Git.
+
+Tạo `backend_services/service_auth/.env` từ `.env.example`, điền kết nối database,
+JWT và các giá trị SSO. Các giá trị sau minh họa cho web chạy trên cùng máy:
+
+```dotenv
+OAUTH_PUBLIC_URL=http://localhost:8000
+OAUTH_REDIRECT_URIS=http://localhost:8081/oauth/callback,wildnote://oauth/callback
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+FACEBOOK_APP_ID=
+FACEBOOK_APP_SECRET=
+FACEBOOK_GRAPH_VERSION=
 ```
 
-### 11.1. Cấu hình Phía Client (`frontend_app`)
+Điền `FACEBOOK_GRAPH_VERSION` bằng phiên bản Graph API đang được ứng dụng Meta hỗ trợ
+(ví dụ định dạng `vXX.0`, không dùng nguyên chuỗi ví dụ). Để trống credentials của
+nhà cung cấp nào thì nút tương ứng tắt. Khởi động lại Auth Service sau khi sửa `.env`.
+Các secrets chỉ nằm trong `.env` backend đã được Git bỏ qua.
 
-1. Cài đặt thư viện xác thực Expo:
-   ```bash
-   cd frontend_app
-   npx expo install expo-auth-session expo-crypto
-   ```
-2. Thêm logic gọi Google Sign-In trong màn hình đăng nhập (`SignIn.tsx`):
+### 11.3. Tạo ứng dụng trên Google và Meta
 
-   ```typescript
-   import * as Google from 'expo-auth-session/providers/google';
-   import { useEffect } from 'react';
-   import { api } from '@/api/client';
+**Google:** mở [Google Cloud Console](https://console.cloud.google.com/), chọn/tạo
+project, cấu hình Google Auth Platform (branding, audience và test users khi ở chế
+độ thử nghiệm). Tạo OAuth client loại **Web application** vì backend nhận callback.
+Thêm Authorized redirect URI đúng tuyệt đối:
 
-   export function GoogleLoginButton() {
-     const [request, response, promptAsync] = Google.useIdTokenAuthRequest({
-       clientId: 'YOUR_GOOGLE_WEB_CLIENT_ID.apps.googleusercontent.com',
-       iosClientId: 'YOUR_GOOGLE_IOS_CLIENT_ID.apps.googleusercontent.com',
-       androidClientId: 'YOUR_GOOGLE_ANDROID_CLIENT_ID.apps.googleusercontent.com',
-     });
-
-     useEffect(() => {
-       if (response?.type === 'success') {
-         const { id_token } = response.params;
-         // Gửi ID token về backend WildNote
-         api.post('/auth/sso/google', { id_token })
-           .then((res) => {
-             // Lưu JWT token của WildNote vào SecureStore
-             console.log('WildNote Logged In:', res.data);
-           });
-       }
-     }, [response]);
-
-     return (
-       <Button disabled={!request} title="Sign in with Google" onPress={() => promptAsync()} />
-     );
-   }
-   ```
-
-### 11.2. Thêm Endpoint Xử lý Phía Backend (`service_auth`)
-
-Trong file `backend_services/service_auth/app/routes/auth.py`, chỉ cần thêm router xử lý thẩm định token ngoại vi:
-
-```python
-from google.oauth2 import id_token as google_id_token
-from google.auth.transport import requests as google_requests
-
-@router.post("/auth/sso/google")
-async def sso_google(payload: dict, db: Session = Depends(get_db)):
-    token = payload.get("id_token")
-    if not token:
-        raise HTTPException(status_code=400, detail="Missing id_token")
-
-    try:
-        # Thẩm định token trực tiếp qua chứng chỉ khóa công khai của Google
-        id_info = google_id_token.verify_oauth2_token(
-            token, google_requests.Request(), GOOGLE_CLIENT_ID
-        )
-        email = id_info.get("email")
-        name = id_info.get("name", "Citizen Scientist")
-    except Exception as exc:
-        raise HTTPException(status_code=401, detail="Invalid Google token") from exc
-
-    # Tìm hoặc tự động tạo tài khoản trong CSDL WildNote
-    user = db.query(User).filter(User.email == email).first()
-    if not user:
-        user = User(
-            email=email,
-            full_name=name,
-            is_verified=True,  # Đã xác thực qua Google, không cần gửi OTP
-            role="customer"
-        )
-        db.add(user)
-        db.commit()
-        db.refresh(user)
-
-    # Cấp token phiên làm việc nội bộ
-    access_token = create_access_token(data={"sub": str(user.id), "role": user.role})
-    refresh_token = create_refresh_token(user_id=user.id)
-    return {"access_token": access_token, "refresh_token": refresh_token, "user": user}
+```text
+http://localhost:8000/auth/oauth/google/callback
 ```
+
+Copy Client ID và Client Secret vào hai biến `GOOGLE_*` trên backend. Luồng hiện tại
+đi qua trình duyệt hệ thống và backend, nên dùng web client cho cả web/mobile.
+Xem [Google OpenID Connect](https://developers.google.com/identity/openid-connect/openid-connect).
+
+**Facebook:** mở [Meta for Developers](https://developers.facebook.com/apps/),
+tạo/chọn app có Facebook Login; cấu hình đăng nhập web và **Valid OAuth Redirect URIs**.
+Điền URL công khai của Gateway, ví dụ:
+
+```text
+https://api.your-domain.com/auth/oauth/facebook/callback
+```
+
+Copy App ID, App Secret và phiên bản Graph API từ dashboard vào `FACEBOOK_*`.
+Dùng tài khoản có quyền thử nghiệm trong app khi app chưa được mở cho người dùng
+thực tế; hoàn tất các yêu cầu hiển thị trong dashboard trước khi phát hành.
+Xem [Facebook Login](https://developers.facebook.com/docs/facebook-login/).
+
+Khi thử Facebook hoặc điện thoại thật, dùng Gateway HTTPS có địa chỉ ổn định.
+Cập nhật `OAUTH_PUBLIC_URL`, `EXPO_PUBLIC_API_URL` và callback đăng ký ở nhà cung cấp
+cho cùng địa chỉ đó. Tunnel đổi hostname thì phải cập nhật lại các giá trị này.
+Không dùng cổng nội bộ `8010` làm callback công khai.
+
+### 11.4. Chạy frontend
+
+Trong `frontend_app/.env`, đặt `EXPO_PUBLIC_USE_MOCK=0` và
+`EXPO_PUBLIC_API_URL=http://localhost:8000` khi thử web cùng máy, hoặc URL HTTPS
+Gateway khi dùng điện thoại. Không đặt Google/Meta secrets trong biến `EXPO_PUBLIC_*`.
+
+```powershell
+cd frontend_app
+npm ci
+npm run web
+```
+
+Web callback là `http://localhost:8081/oauth/callback`. Nếu thay domain/cổng frontend,
+thêm chính xác URL callback mới vào `OAUTH_REDIRECT_URIS`; không dùng wildcard.
+Web production cần HTTPS và cấu hình hosting trả `index.html` cho đường dẫn
+`/oauth/callback` (SPA fallback). Cho phép popup trên trình duyệt.
+
+Mobile đã khai báo scheme `wildnote`; callback là `wildnote://oauth/callback`.
+Cần **development build hoặc bản cài native**, rồi build lại sau khi đổi scheme/plugin.
+Expo Go không hỗ trợ đầy đủ luồng OAuth này. Trên Windows có thể build Android bằng
+`npx expo run:android` khi đã cài Android SDK; iOS cần macOS hoặc EAS Build.
+Xem [hướng dẫn OAuth của Expo](https://docs.expo.dev/guides/authentication/).
+
+### 11.5. Kiểm tra và API
+
+| Method | Gateway endpoint | Mục đích |
+|---|---|---|
+| GET | `/auth/oauth/providers` | Trả `{google: boolean, facebook: boolean}`; không trả secrets |
+| GET | `/auth/oauth/{provider}/authorize` | Bắt đầu đăng nhập; nhận `redirect_uri`, `state`, `code_challenge`, `code_challenge_method=S256`, `response_type=code` |
+| GET | `/auth/oauth/{provider}/callback` | Google/Facebook gọi; kiểm tra state và cookie cùng trình duyệt |
+| POST | `/auth/oauth/exchange` | JSON `{code, codeVerifier, redirectUri}`; trả `{user, tokens}` |
+
+`provider` là `google` hoặc `facebook`. Backend dọn phiên SSO hết hạn mỗi giờ.
+Chạy test bằng Python environment của Auth Service:
+
+```powershell
+cd backend_services/service_auth
+$env:AUTH_TEST_DB_PATH = Join-Path $env:TEMP 'wildnote-sso-tests.db'
+python -m pytest tests/test_oauth.py -q
+```
+
+Test mô phỏng provider để kiểm tra chữ ký, audience, expiry, state/cookie, PKCE,
+chống dùng lại mã, email trùng và tài khoản bị khóa. Test này không thay thế lần đăng
+nhập thật trên Google/Meta sau khi đã điền credentials và cấu hình callback.
 
 ---
 
@@ -890,3 +925,76 @@ Start-Process powershell "-NoExit","-Command","cloudflared tunnel --url http://l
 # 5. KHỞI CHẠY DESKTOP WEB ADMIN (Cổng :5173) VÀ CLIENT APP (Web :8081 & Mobile Expo)
 Start-Process powershell "-NoExit","-Command","cd admin; npm run dev"; Start-Process powershell "-NoExit","-Command","cd frontend_app; npx expo start -c"
 ```
+
+---
+
+## 14. Ghi chú các file thay đổi — Google/Facebook SSO và database
+
+Cập nhật ngày **05/11/2026**. Phạm vi: các thay đổi đang có trong working tree so với commit hiện tại, thuộc đợt tích hợp SSO, chuẩn bị database và chạy local. Đây không phải danh sách toàn bộ thay đổi trong lịch sử dự án. Các đường dẫn bên dưới tính từ thư mục gốc repository.
+
+**Trạng thái thực tế:** người dùng đã xác nhận đăng nhập Google bằng tài khoản Gmail thành công trên web local. Facebook đã được cấu hình riêng trên máy với Graph API `v27.0`; đã kiểm tra backend chuyển hướng tới Facebook đúng callback, chưa xác nhận đăng nhập Facebook thật hoàn tất. Luồng mobile đã được chuẩn bị trong code, chưa xác nhận đăng nhập trên thiết bị thật. Cấu trúc thư mục cũ được giữ nguyên.
+
+### 14.1. Backend đăng nhập — `backend_services/service_auth/`
+
+| File | Thay đổi | Chức năng / lý do |
+|---|---|---|
+| `backend_services/service_auth/app/core/oauth.py` | Thêm mới | Giao tiếp với Google/Facebook: tạo URL đăng nhập, đổi mã từ nhà cung cấp và xác minh danh tính. Kiểm tra Google ID token và Facebook token trước khi chấp nhận người dùng. |
+| `backend_services/service_auth/app/routes/oauth.py` | Thêm mới | Cung cấp 4 API SSO: danh sách provider, bắt đầu đăng nhập, callback và đổi mã lấy phiên Wildnote. Kiểm tra state, cookie, callback được cho phép và PKCE; mã đăng nhập chỉ dùng một lần. |
+| `backend_services/service_auth/app/config.py` | Sửa | Đọc cấu hình Google/Meta, URL Gateway công khai và danh sách callback frontend được cho phép từ biến môi trường. |
+| `backend_services/service_auth/app/models_auth.py` | Sửa | Thêm model `OAuthAccount` cho liên kết tài khoản với provider và `OAuthLogin` cho trạng thái đăng nhập tạm thời. |
+| `backend_services/service_auth/app/main.py` | Sửa | Đăng ký router OAuth vào FastAPI và bổ sung dọn các phiên OAuth hết hạn. |
+| `backend_services/service_auth/requirements.txt` | Sửa | Chuyển `httpx` từ nhóm ghi chú dành cho test sang dependency dùng khi chạy OAuth; giữ phiên bản `0.27.0`. |
+| `backend_services/service_auth/.env.example` | Sửa | Bổ sung tên biến và cấu hình mẫu cho OAuth để người khác biết cần thiết lập gì; không chứa credentials thật. |
+| `backend_services/service_auth/tests/test_oauth.py` | Thêm mới | Kiểm thử đăng nhập, xác minh provider, callback, PKCE, hết hạn, chống dùng lại mã, email trùng và tài khoản bị khóa. |
+| `backend_services/service_auth/README.md` | Sửa | Bổ sung mô tả SSO, API liên quan, thứ tự migration và liên kết đến hướng dẫn cấu hình. |
+
+Tài khoản SSO mới nhận vai trò customer. Code không tự động ghép vào tài khoản cũ chỉ vì trùng email; đăng nhập quản trị vẫn dùng luồng hiện có.
+
+### 14.2. Ứng dụng người dùng — `frontend_app/`
+
+| File | Thay đổi | Chức năng / lý do |
+|---|---|---|
+| `frontend_app/src/hooks/useSocialSignIn.ts` | Thêm mới | Điều phối đăng nhập Google/Facebook: tạo state và PKCE, mở cửa sổ đăng nhập, nhận callback, đổi mã và lưu phiên qua luồng auth hiện có. |
+| `frontend_app/src/components/common/SocialAuthButtons.tsx` | Sửa | Nối nút Google/Facebook với SSO thật, kiểm tra provider khả dụng và hiển thị trạng thái xử lý/lỗi. |
+| `frontend_app/src/features/authen/SignIn.tsx` | Sửa | Kết nối các nút đăng nhập mạng xã hội với màn hình đăng nhập. |
+| `frontend_app/src/features/authen/SignUp.tsx` | Sửa | Kết nối các nút mạng xã hội với màn hình đăng ký. |
+| `frontend_app/src/types/auth.ts` | Sửa | Bổ sung thông báo cho các mã lỗi SSO do backend trả về. |
+| `frontend_app/index.ts` | Sửa | Hoàn tất callback trong popup web; khi popup hoàn tất thì không khởi tạo lại toàn bộ ứng dụng trong cửa sổ đó. |
+| `frontend_app/app.json` | Sửa | Khai báo scheme `wildnote` cho callback mobile và plugin `expo-web-browser`. |
+| `frontend_app/package.json` | Sửa | Thêm `expo-auth-session`, `expo-web-browser`, `expo-crypto` phục vụ luồng OAuth. |
+| `frontend_app/package-lock.json` | Sửa tự động | Ghi lại phiên bản và cây dependency sau khi thêm thư viện; cần giữ để cài đặt nhất quán bằng `npm ci`. |
+
+### 14.3. Database và tài liệu chung
+
+| File | Thay đổi | Chức năng / lý do |
+|---|---|---|
+| `wildnote_database/migrations/000_auth_id_compatibility.sql` | Thêm mới | Chuyển kiểu ID của users/roles và các khóa ngoại liên quan trong schema auth từ UUID sang chuỗi 36 ký tự để khớp code Auth hiện tại, giữ giá trị ID và dữ liệu. Bổ sung `user_uuid`, đồng bộ bằng trigger và điều chỉnh view bảng xếp hạng. |
+| `wildnote_database/migrations/001_oauth_login.sql` | Thêm mới | Bảo đảm có bảng `auth.oauth_accounts`, thêm `auth.oauth_login_attempts`, index và quyền truy cập cho service. Chạy sau migration `000`. |
+| `README.md` | Sửa | Cập nhật mục 11 về SSO thật, cấu hình Google/Meta, migration, callback web/mobile và kiểm thử; bổ sung mục 14 này để ghi lại từng file đã thay đổi. |
+
+Hai migration đã được thử trên database khôi phục từ backup rồi áp dụng vào PostgreSQL local. Khi áp dụng đã kiểm tra dữ liệu của 38 bảng có sẵn được giữ nguyên, ngoại trừ phần cột mới được bổ sung theo migration. Việc này xác nhận phần chuẩn bị database cho SSO, không có nghĩa mọi tính năng của toàn bộ hệ thống đã được kiểm thử đầy đủ.
+
+### 14.4. Cấu hình và file sinh ra riêng trên máy
+
+- `backend_services/service_auth/.env`: tạo/cập nhật kết nối PostgreSQL local, JWT secret, cấu hình OAuth, credentials Google lấy từ JSON đã tải và cấu hình Facebook do người dùng cung cấp. Bổ sung các biến `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` để các service đọc chung theo cơ chế có sẵn. File được Git bỏ qua; không đưa nội dung bí mật vào README hoặc commit.
+- File JSON OAuth do người dùng tải nằm ngoài repository, trong Downloads; chỉ đọc để nhập cấu hình vào `.env`, không thêm JSON này vào source code.
+- Các thư mục `.venv/` của service, `node_modules/` của frontend/Admin và cache do công cụ tạo là môi trường chạy local, không thuộc 21 file mã nguồn/tài liệu liệt kê ở trên và không cần commit.
+- Log chạy dịch vụ nằm ngoài repository tại `%LOCALAPPDATA%/Wildnote/logs/`. Backup trước migration và bản ghi đối chiếu nằm tại `%LOCALAPPDATA%/Wildnote/backups/`, gồm `wildnote-before-sso-20261104-191209.dump` và `sso-migration-state.json`. Không đưa backup dữ liệu người dùng vào Git.
+
+### 14.5. Kiểm tra đã thực hiện
+
+- Bộ test riêng SSO: **35 test pass** trong lần kiểm tra trước khi chạy ứng dụng; frontend đã qua typecheck và build web. Đây không phải khẳng định toàn bộ test của repository đều pass.
+- Trước khi commit ngày 05/11/2026, chạy lại bộ test OAuth và logout trên database test riêng: **40 test pass**, 29 test khác không được chọn trong lần chạy này.
+- Khi khởi động local ngày 05/11/2026: PostgreSQL hoạt động; Gateway báo đủ 5 backend service đang chạy; trang người dùng và Admin tải được; các API danh sách loài, sự kiện, bảng xếp hạng và catalog trả HTTP 200.
+- Người dùng xác nhận đăng nhập Google thật thành công trên web local ngày 05/11/2026.
+- Chưa xác nhận đăng nhập Facebook/mobile; chatbot còn thiếu khóa API để gọi mô hình. Các kiểm tra khởi động không thay thế kiểm thử toàn bộ chức năng.
+
+### 14.6. Sửa thông báo đăng xuất trên web — 05/11/2026
+
+- File sửa thêm: `frontend_app/src/features/profile_settings/Settings.tsx`.
+- Quy tắc backend có sẵn `AUTH_SIGNOUT_COOLDOWN_DAYS` mặc định là 7, chặn tài khoản mới đăng xuất trên web. Trước đây giao diện gọi `Alert.alert`, nhưng hàm này không hiển thị thông báo trong bản React Native Web đang cài, khiến người dùng không thấy lý do bị chặn.
+- Hiển thị lỗi ngay dưới nút đăng xuất trên cả web/mobile; thêm trạng thái `Signing out…`, khóa nút khi đang xử lý và đổi nhãn `Sign out (dev)` thành `Sign out`.
+- Bản sửa giao diện không thay đổi quy tắc cooldown hay việc thu hồi refresh token. Có thể cấu hình `AUTH_SIGNOUT_COOLDOWN_DAYS=0` trong `.env` của Auth để tắt cooldown, rồi khởi động lại Auth Service.
+- Kiểm tra: `npm run typecheck` thành công.
+- Theo yêu cầu người dùng, đã đặt `AUTH_SIGNOUT_COOLDOWN_DAYS=0` trong `backend_services/service_auth/.env` riêng trên máy và khởi động lại Auth Service. Giá trị mặc định trong source code vẫn được giữ nguyên.
+- Đã kiểm tra bằng database SQLite tạm, tách khỏi dữ liệu thật: tài khoản mới đăng xuất trên web trả HTTP 200; refresh token vừa đăng xuất bị từ chối; gọi đăng xuất lại vẫn thành công. Auth Service local hoạt động và cả Google/Facebook đều đã có cấu hình; đăng nhập Facebook thật vẫn cần người dùng thử.

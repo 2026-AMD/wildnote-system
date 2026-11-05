@@ -162,7 +162,7 @@ export default function SignIn({ navigation }: AuthScreenProps<'SignIn'>) {
           />
 
           <DividerText text="or continue with" />
-          <SocialAuthButtons layout="row" />
+          <SocialAuthButtons layout="row" disabled={loading} />
         </View>
     </AuthLayout>
   );
