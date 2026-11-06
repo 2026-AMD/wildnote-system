@@ -35,6 +35,7 @@ export default function Settings({
   const signOut = useAuthStore((s) => s.signOut);
   const [signingOut, setSigningOut] = useState(false);
   const [signOutError, setSignOutError] = useState<string | null>(null);
+  const status = useAuthStore((s) => s.status);
   const mode = useThemeStore((s) => s.mode);
   const setMode = useThemeStore((s) => s.setMode);
   const colors = useTheme().colors;
@@ -234,13 +235,16 @@ export default function Settings({
     </View>
   );
 
+  // Chưa đăng nhập → không hiện logout ở đâu cả.
+  const showSignOut = status === 'authenticated';
+
   if (isDesktop) {
     return (
       <AppScreen title="Setting">
         <View style={styles.columns}>
           <View style={styles.colLeft}>
             {appearanceBlock}
-            {signOutBlock}
+            {showSignOut && signOutBlock}
           </View>
           <View style={styles.colRight}>{rowsBlock}</View>
         </View>
@@ -252,7 +256,7 @@ export default function Settings({
     <AppScreen title="Setting">
       {appearanceBlock}
       {rowsBlock}
-      {signOutBlock}
+      {showSignOut && signOutBlock}
     </AppScreen>
   );
 }
