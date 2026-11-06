@@ -1,4 +1,7 @@
 """Admin user-management tests (super-admin gate + camelCase payloads)."""
+import uuid
+
+import pytest
 from sqlalchemy import select
 
 from app.db.database import SessionLocal
@@ -112,3 +115,96 @@ def test_deactivate_blocks_login_and_revokes_sessions(client, otp_outbox):
         "/auth/login", json={"email": target_email, "password": "Password1!"}
     )
     assert response.status_code == 200
+
+
+def _create_provisioned_admin(client, headers, role="science_moderator", **overrides):
+    body = {
+        "username": "mod_" + uuid.uuid4().hex[:10],
+        "email": unique_email(),
+        "displayName": "Provisioned Admin",
+        "password": "AdminPass123!",
+        "roleCode": role,
+        **overrides,
+    }
+    response = client.post("/admin/users", headers=headers, json=body)
+    return body, response
+
+
+@pytest.mark.parametrize("role", ["science_moderator", "community_manager"])
+def test_provisioned_admin_logs_in_by_username_without_email_otp(client, otp_outbox, role):
+    _, headers, _ = _admin_client(client, otp_outbox)
+    sent_before = len(otp_outbox)
+    body, created = _create_provisioned_admin(client, headers, role)
+    assert created.status_code == 201, created.text
+    assert created.json()["username"] == body["username"]
+    response = client.post('/admin/auth/login', json={"username": body['username'].upper(), "password": body['password']})
+    assert response.status_code == 200, response.text
+    assert response.json()['user']['emailVerified'] is False
+    assert response.json()['user']['role'] == {"science_moderator": "SCIENCE_MOD", "community_manager": "COMMUNITY_MGR"}[role]
+    assert len(otp_outbox) == sent_before
+    assert client.post('/auth/login', json={"email": body['email'], "password": body['password']}).status_code == 401
+    assert client.post('/admin/auth/login', json={"email": body['email'], "password": body['password']}).status_code == 422
+    assert client.post('/admin/auth/login', json={"username": body['username'], "password": "Incorrect123"}).status_code == 401
+
+
+def test_admin_username_validation_and_duplicates(client, otp_outbox):
+    _, headers, _ = _admin_client(client, otp_outbox)
+    body, created = _create_provisioned_admin(client, headers, username="Mixed_" + uuid.uuid4().hex[:8])
+    assert created.status_code == 201
+    assert created.json()['username'] == body['username'].lower()
+    _, duplicate = _create_provisioned_admin(client, headers, username=body['username'].upper())
+    assert duplicate.status_code == 409
+    _, duplicate_email = _create_provisioned_admin(client, headers, email=body['email'].upper())
+    assert duplicate_email.status_code == 409
+    for invalid in ['ab', 'email@example.com', '-starts-with-dash', 'with space', 'a'*51]:
+        _, response = _create_provisioned_admin(client, headers, username=invalid)
+        assert response.status_code == 422
+    _, response = _create_provisioned_admin(client, headers, displayName='   ')
+    assert response.status_code == 422
+    _, response = _create_provisioned_admin(client, headers, role='super_admin')
+    assert response.status_code == 422
+
+
+def test_only_super_admin_can_provision_and_disabled_admin_cannot_login(client, otp_outbox):
+    _, headers, _ = _admin_client(client, otp_outbox)
+    body, created = _create_provisioned_admin(client, headers)
+    assert created.status_code == 201
+    session = client.post('/admin/auth/login', json={"username": body['username'], "password": body['password']}).json()
+    mod_headers = {"Authorization": "Bearer " + session['tokens']['accessToken']}
+    _, denied = _create_provisioned_admin(client, mod_headers)
+    assert denied.status_code == 403
+    assert client.post('/admin/users/'+created.json()['userId']+'/deactivate', headers=headers).status_code == 200
+    assert client.post('/admin/auth/login', json={"username": body['username'], "password": body['password']}).status_code == 403
+    customer = register_and_verify(client)
+    _, denied = _create_provisioned_admin(client, {"Authorization": "Bearer " + customer['tokens']['accessToken']})
+    assert denied.status_code == 403
+
+
+def test_admin_password_recovery_uses_email_otp_and_revokes_old_session(client, otp_outbox):
+    from tests.helpers import read_last_otp
+
+    _, headers, _ = _admin_client(client, otp_outbox)
+    body, created = _create_provisioned_admin(client, headers)
+    assert created.status_code == 201
+    session = client.post('/admin/auth/login', json={"username": body['username'], "password": body['password']}).json()
+    assert client.post('/auth/forgot-password', json={"email": body['email']}).status_code == 200
+    assert otp_outbox[-1].to == body['email']
+    assert otp_outbox[-1].purpose == 'reset'
+    code = read_last_otp()
+    verify = client.post('/auth/verify-otp', json={"email": body['email'], "otp": code, "purpose": "reset"})
+    assert verify.status_code == 200
+    token = verify.json()['resetToken']
+    assert client.post('/auth/reset-password', json={"resetToken": "invalid", "newPassword": "NewAdmin123!"}).status_code == 400
+    assert client.post('/auth/reset-password', json={"resetToken": token, "newPassword": "NewAdmin123!"}).status_code == 200
+    assert client.post('/auth/reset-password', json={"resetToken": token, "newPassword": "Again123!"}).status_code == 400
+    assert client.post('/auth/refresh', json={"refreshToken": session['tokens']['refreshToken']}).status_code == 400
+    assert client.post('/admin/auth/login', json={"username": body['username'], "password": body['password']}).status_code == 401
+    assert client.post('/admin/auth/login', json={"username": body['username'], "password": "NewAdmin123!"}).status_code == 200
+
+
+def test_super_admin_cannot_demote_self(client, otp_outbox):
+    _, headers, email = _admin_client(client, otp_outbox)
+    with SessionLocal() as db:
+        admin = db.scalar(select(User).where(User.email == email))
+        uid = admin.id
+    assert client.put('/admin/users/'+uid+'/role', headers=headers, json={"roleCode": "customer"}).status_code == 403

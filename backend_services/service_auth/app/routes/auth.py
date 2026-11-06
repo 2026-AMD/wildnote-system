@@ -26,6 +26,7 @@ from fastapi import APIRouter, BackgroundTasks, Depends, File, HTTPException, Qu
 from fastapi.responses import FileResponse
 from sqlalchemy import delete, func, or_, select, text, update
 from sqlalchemy.orm import Session
+from sqlalchemy.exc import IntegrityError
 from pydantic import BaseModel, EmailStr, Field, field_validator
 
 from app import config
@@ -62,8 +63,9 @@ from app.core.security import (
 )
 from app.db.database import get_db
 from app.db.models_user import Role, User, UserRole
-from app.models_auth import OtpCode, PasswordResetToken, RefreshToken
+from app.models_auth import AdminAuditLog, OtpCode, PasswordResetToken, RefreshToken
 from app.routes.schemas import (
+    AdminLoginRequest,
     AdminUserResponse,
     AdminUserUpdateRequest,
     AuthSessionResponse,
@@ -83,6 +85,7 @@ from app.routes.schemas import (
     VerifyOtpResult,
     VerifyOtpSessionResult,
     validate_password_policy,
+    normalize_admin_username,
 )
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
@@ -179,6 +182,7 @@ def admin_user_payload(user: User) -> AdminUserResponse:
     base = user_payload(user)
     return AdminUserResponse(
         **base.model_dump(),
+        username=user.username,
         isActive=user.is_active,
         createdAt=user.created_at,
         updatedAt=user.updated_at,
@@ -275,10 +279,26 @@ def _revoke_all_refresh_tokens(db: Session, user_id) -> None:
 
 
 class CreateAdminUserRequest(BaseModel):
+    username: str
     email: EmailStr
     displayName: str = Field(min_length=1, max_length=150)
     password: str = Field(min_length=8, max_length=128)
     roleCode: Literal["science_moderator", "community_manager"]
+
+    _normalize_username = field_validator("username")(normalize_admin_username)
+
+    @field_validator("email")
+    @classmethod
+    def normalize_email(cls, value: str) -> str:
+        return value.strip().lower()
+
+    @field_validator("displayName")
+    @classmethod
+    def trim_name(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            raise ValueError("Display name must not be blank")
+        return value
 
 class RoleAssignmentRequest(BaseModel):
     roleCode: Literal["customer", "science_moderator", "community_manager"]
@@ -337,9 +357,6 @@ def register(
 def _login_session(
     body: LoginRequest,
     db: Session,
-    *,
-    admin_only: bool = False,
-    background_tasks: BackgroundTasks | None = None,
 ):
     login_email = body.email.strip().lower()
     if login_email == "the_admin":
@@ -355,31 +372,14 @@ def _login_session(
             status_code=status.HTTP_401_UNAUTHORIZED,
         )
     role_codes = {role.code for role in user.roles}
-    admin_roles = {ROLE_SUPER_ADMIN, "science_moderator", "community_manager"}
-    allowed = bool(role_codes.intersection(admin_roles)) if admin_only else ROLE_CUSTOMER in role_codes
-    if not allowed:
+    if ROLE_CUSTOMER not in role_codes:
         # Each web app has its own entry point and receives only its audience's sessions.
         raise ApiError(
             ERROR_INVALID_CREDENTIALS,
-            "Admin access is not enabled for this account." if admin_only else "Email or password is incorrect.",
+            "Email or password is incorrect.",
             status_code=status.HTTP_401_UNAUTHORIZED,
         )
     if not user.is_verified:
-        if admin_only and background_tasks is not None:
-            # Accounts provisioned by a super admin receive their code here, on
-            # first sign-in — not at creation time. Cooldown keeps a spamming
-            # login form from flooding the mailbox.
-            record = db.get(OtpCode, {"email": user.email, "purpose": "signup"})
-            sent_at = _aware(record.last_sent_at) if record is not None else None
-            if record is None or sent_at is None or (_now() - sent_at).total_seconds() >= config.RESEND_COOLDOWN_SECONDS:
-                _issue_otp(
-                    db,
-                    email=user.email,
-                    purpose="signup",
-                    background_tasks=background_tasks,
-                    display_name=user.display_name,
-                )
-                db.commit()
         raise ApiError(
             ERROR_EMAIL_NOT_VERIFIED,
             "Please verify your email first.",
@@ -407,12 +407,20 @@ def login(
 
 @system_admin_router.post("/auth/login", response_model=AuthSessionResponse)
 def admin_login(
-    body: LoginRequest,
-    background_tasks: BackgroundTasks,
+    body: AdminLoginRequest,
     db: Session = Depends(get_db),
 ):
-    """Separate admin login endpoint; customer accounts cannot use it."""
-    return _login_session(body, db, admin_only=True, background_tasks=background_tasks)
+    """Provisioned admins use username/password; email is only for recovery."""
+    user = db.scalar(select(User).where(User.username == body.username))
+    if user is None or not verify_password(body.password, user.password_hash):
+        raise ApiError(ERROR_INVALID_CREDENTIALS, "Username or password is incorrect.", 401)
+    if not {r.code for r in user.roles}.intersection({ROLE_SUPER_ADMIN, "science_moderator", "community_manager"}):
+        raise ApiError(ERROR_INVALID_CREDENTIALS, "Username or password is incorrect.", 401)
+    if not user.is_active:
+        raise ApiError(ERROR_ACCOUNT_DISABLED, "This account is inactive.", 403)
+    tokens = _issue_token_pair(db, user)
+    db.commit()
+    return AuthSessionResponse(user=user_payload(user), tokens=tokens)
 
 @router.post("/verify-otp", response_model=VerifyOtpResult)
 def verify_otp(
@@ -768,40 +776,42 @@ def create_admin_user(
     admin: User = Depends(require_admin),
     db: Session = Depends(get_db),
 ):
-    """Create a moderator/manager account provisioned by a super admin.
-
-    The account is created unverified and no OTP is emailed here — the code is
-    minted only when the new admin first signs in (see ``admin_login``), so the
-    super admin never has to relay a time-limited code out of band.
-    """
+    """Create an admin username and password, with an email for OTP recovery."""
     validate_password_policy(body.password)
-    if _find_user_by_email(db, body.email):
+    if db.scalar(select(User.id).where(func.lower(User.email) == body.email)):
         raise ApiError(ERROR_EMAIL_TAKEN, "This email is already registered.", status_code=409)
+    if db.scalar(select(User.id).where(func.lower(User.username) == body.username)):
+        raise ApiError("USERNAME_TAKEN", "This username is already in use.", 409)
     role = db.scalar(select(Role).where(Role.code == body.roleCode))
     if role is None:
         ensure_default_roles(db)
         role = db.scalar(select(Role).where(Role.code == body.roleCode))
     user = User(
+        username=body.username,
         email=body.email,
         password_hash=hash_password(body.password),
         display_name=body.displayName,
         is_active=True,
         is_verified=False,
     )
-    db.add(user)
-    db.flush()
-    db.add(UserRole(user_id=user.id, role_id=role.id, assigned_by=admin.id))
-    db.execute(
-        text("INSERT INTO auth.admin_audit_log (actor_user_id, target_user_id, action_code, payload) VALUES (:actor, :target, 'admin.account.created', CAST(:payload AS jsonb))"),
-        {"actor": str(admin.id), "target": str(user.id), "payload": '{"roleCode":"' + body.roleCode + '"}'},
-    )
-    db.commit()
+    try:
+        db.add(user)
+        db.flush()
+        db.add(UserRole(user_id=user.id, role_id=role.id, assigned_by=admin.id))
+        db.add(AdminAuditLog(actor_user_id=admin.id, target_user_id=user.id,
+                            action_code="admin.account.created",
+                            payload={"roleCode": body.roleCode, "username": body.username}))
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        raise ApiError("ACCOUNT_CONFLICT", "Username or recovery email is already in use.", 409) from None
     return {
         "userId": str(user.id),
+        "username": user.username,
         "email": user.email,
         "role": body.roleCode,
         "verificationEmailQueued": False,
-        "note": "No OTP sent yet. The code is emailed when this admin first signs in.",
+        "note": "Sign in with the assigned username and password. Email is used for password recovery.",
     }
 @admin_router.get("", response_model=dict)
 def list_users(
@@ -821,6 +831,7 @@ def list_users(
         condition = (
             or_(
                 User.email.ilike(pattern),
+                User.username.ilike(pattern),
                 User.display_name.ilike(pattern),
             )
         )
@@ -1251,7 +1262,9 @@ def assign_user_role(
     user = db.get(User, user_id)
     if user is None:
         raise ApiError(ERROR_UNKNOWN, "User not found.", 404)
-    if body.roleCode != ROLE_CUSTOMER and not user.is_verified:
+    if user.id == admin.id and any(r.code == ROLE_SUPER_ADMIN for r in user.roles):
+        raise ApiError(ERROR_FORBIDDEN, "You cannot remove your own Super Admin role.", 403)
+    if body.roleCode != ROLE_CUSTOMER and not user.is_verified and not user.username:
         raise ApiError(ERROR_UNKNOWN, "Verify this user's email before granting an admin role.", 409)
     role = db.scalar(select(Role).where(Role.code == body.roleCode))
     if role is None:
@@ -1284,6 +1297,7 @@ def bootstrap_admin(db: Session) -> None:
     admin_role = db.scalar(select(Role).where(Role.code == ROLE_SUPER_ADMIN))
 
     admin_user = User(
+        username=normalize_admin_username(config.BOOTSTRAP_ADMIN_USERNAME),
         email=email,
         password_hash=hash_password(password),
         display_name=config.BOOTSTRAP_ADMIN_NAME,

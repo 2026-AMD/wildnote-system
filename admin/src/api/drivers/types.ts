@@ -29,7 +29,10 @@ export interface UserUpdatePatch {
 }
 
 export interface AdminDriver {
-  login(email: string, password: string): Promise<AuthSession>;
+  login(username: string, password: string): Promise<AuthSession>;
+  forgotPassword(email: string): Promise<void>;
+  verifyResetOtp(email: string, otp: string): Promise<string>;
+  resetPassword(resetToken: string, newPassword: string): Promise<void>;
   refreshSession(refreshToken: string): Promise<AuthSession['tokens']>;
   getDashboard(): Promise<DashboardData>;
   getAdminAudit(): Promise<AdminAuditEntry[]>;
@@ -38,6 +41,7 @@ export interface AdminDriver {
   listUsers(params: ListUsersParams): Promise<ListUsersResult>;
   getUser(id: string): Promise<AdminUser>;
   createUser(input: {
+    username: string;
     displayName: string;
     email: string;
     password: string;

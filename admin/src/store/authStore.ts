@@ -38,7 +38,7 @@ interface AuthState {
   permissionsError: string | null;
 
   hydrate: () => void;
-  login: (email: string, password: string) => Promise<boolean>;
+  login: (username: string, password: string) => Promise<boolean>;
   logout: () => Promise<void>;
 }
 
@@ -95,10 +95,10 @@ export const useAuthStore = create<AuthState>((set) => ({
     }
   },
 
-  async login(email, password) {
+  async login(username, password) {
     set({ loggingIn: true, loginError: null });
     try {
-      const session = await driver.login(email, password);
+      const session = await driver.login(username, password);
       const stored: StoredSession = {
         user: session.user,
         accessToken: session.tokens.accessToken,

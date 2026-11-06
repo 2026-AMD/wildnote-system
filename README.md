@@ -998,3 +998,78 @@ Hai migration đã được thử trên database khôi phục từ backup rồi 
 - Kiểm tra: `npm run typecheck` thành công.
 - Theo yêu cầu người dùng, đã đặt `AUTH_SIGNOUT_COOLDOWN_DAYS=0` trong `backend_services/service_auth/.env` riêng trên máy và khởi động lại Auth Service. Giá trị mặc định trong source code vẫn được giữ nguyên.
 - Đã kiểm tra bằng database SQLite tạm, tách khỏi dữ liệu thật: tài khoản mới đăng xuất trên web trả HTTP 200; refresh token vừa đăng xuất bị từ chối; gọi đăng xuất lại vẫn thành công. Auth Service local hoạt động và cả Google/Facebook đều đã có cấu hình; đăng nhập Facebook thật vẫn cần người dùng thử.
+
+### 14.7. Admin đăng nhập bằng username — 06/11/2026
+
+Super Admin tạo tài khoản tại **Users → Add New Account**, nhập username,
+mật khẩu, tên hiển thị, email khôi phục và chọn **Science Moderator** hoặc
+**Community Manager**. Sau đó giao username và mật khẩu cho người quản trị.
+Đăng nhập Admin không yêu cầu nhập email hay OTP. Mỗi tài khoản vẫn có vai trò
+và quyền trong database; chỉ Super Admin được tạo hai loại tài khoản này.
+
+Khi quên mật khẩu, chọn **Forgot password?** trên trang Admin, nhập email khôi phục,
+nhập OTP gửi đến email rồi đặt mật khẩu mới. Email phải là hộp thư thật và Auth
+phải được cấu hình SMTP. Đổi mật khẩu thu hồi các refresh token đang hoạt động;
+access token đã cấp vẫn theo thời hạn hết hạn hiện có. Luồng đăng nhập người dùng
+thường và Google/Facebook không thay đổi.
+
+**Database:** chạy lần lượt migration `000`, `001`, rồi
+`wildnote_database/migrations/002_admin_usernames.sql` trước khi chạy Auth phiên bản
+này. Migration `002` thêm username cho Admin và bảng audit; không đổi mật khẩu,
+vai trò hoặc dữ liệu tài khoản cũ. Đã áp dụng trên máy local: hai username cũ là
+`science` và `community`. Email `.test` của chúng không nhận được OTP thật.
+Bản backup trước thay đổi nằm ngoài Git trong `%LOCALAPPDATA%/Wildnote/backups/`.
+
+**Super Admin đầu tiên:** cấu hình `BOOTSTRAP_ADMIN_USERNAME`,
+`BOOTSTRAP_ADMIN_EMAIL`, `BOOTSTRAP_ADMIN_PASSWORD` trong `.env` riêng của Auth,
+dùng email chưa thuộc tài khoản khác, sau đó khởi động Auth. Xóa cấu hình mật khẩu
+bootstrap sau khi tạo thành công. Xem thêm
+[hướng dẫn Auth](backend_services/service_auth/README.md#admin-usernames-and-password-recovery).
+
+Các file thay đổi cho chức năng này:
+
+| File | Nội dung |
+|---|---|
+| `backend_services/service_auth/app/db/models_user.py` | Thêm username tùy chọn vào User |
+| `backend_services/service_auth/app/models_auth.py` | Model audit cho thao tác tạo Admin trong cùng transaction |
+| `backend_services/service_auth/app/routes/schemas.py` | Hợp đồng đăng nhập Admin bằng username và chuẩn hóa username |
+| `backend_services/service_auth/app/routes/auth.py` | Tạo Admin, kiểm tra trùng username/email, đăng nhập không OTP, bootstrap username và chặn Super Admin tự bỏ quyền |
+| `backend_services/service_auth/tests/test_admin_api.py` | Kiểm thử đăng nhập, phân quyền tạo tài khoản và khôi phục mật khẩu |
+| `wildnote_database/migrations/002_admin_usernames.sql` | Migration bổ sung, có thể chạy lại |
+| `admin/src/pages/Login.tsx` | Đăng nhập username và ba bước khôi phục mật khẩu |
+| `admin/src/components/users/UserFormModal.tsx` | Nhập username và email khôi phục khi tạo Admin |
+| `admin/src/components/users/UserDetailPanel.tsx` | Hiển thị username |
+| `admin/src/api/drivers/types.ts`, `admin/src/api/drivers/liveDriver.ts` | Kết nối API đăng nhập, tạo tài khoản và khôi phục mật khẩu |
+| `admin/src/store/authStore.ts`, `admin/src/types.ts` | Kiểu dữ liệu và trạng thái đăng nhập theo username |
+| `postman/Wildnote Local API.postman_collection.json` | Cập nhật request đăng nhập và tạo Admin |
+| `backend_services/service_auth/README.md`, `README.md` | Hướng dẫn sử dụng, migration và kiểm thử |
+
+Kiểm tra: build Admin thành công; **11 kiểm thử Admin trên PostgreSQL tạm đều
+pass**, migration chạy lại hai lần thành công. Bộ test Auth trên SQLite có **77
+pass, 3 fail**; ba lỗi đã tồn tại trước thay đổi này (bảng permission PostgreSQL
+không có trong SQLite và hai kiểm thử avatar liên quan Pillow). Chưa xác nhận
+gửi OTP đến Gmail thật vì máy chưa cấu hình SMTP; chưa có Super Admin local trước
+đợt thay đổi này.
+
+### 14.8. Sửa lỗi Dashboard thiếu bảng database — 06/11/2026
+
+- Triệu chứng: Super Admin đăng nhập thành công nhưng System Overview hiện
+  `Something went wrong. Please try again.`. API `GET /admin/dashboard` trả 500
+  vì PostgreSQL local chưa có `biodiversity.species_proposals`.
+- Đối chiếu schema local với `wildnote_database/wildnote_database.sql` phát hiện
+  còn thiếu `community.content_reports`, `community.support_tickets` và
+  `community.support_ticket_messages`.
+- Thêm `wildnote_database/migrations/003_admin_workflow_tables.sql`: bổ sung đúng
+  bốn bảng đã định nghĩa trong SQL gốc, gồm khóa ngoại, kiểm tra trạng thái,
+  index và quyền cho service. Chạy sau migration `002`. Không thay cấu trúc
+  thư mục hoặc nhập đè toàn bộ database.
+- Đã thử trên database PostgreSQL tạm: chạy migration hai lần, tạo dữ liệu mẫu,
+  kiểm tra trạng thái không hợp lệ bị từ chối, khóa ngoại xóa dây chuyền và số
+  lượng đề xuất chờ duyệt trên Dashboard. Database tạm đã được xóa sau kiểm tra.
+- Đã backup database local trước khi áp dụng vào
+  `%LOCALAPPDATA%/Wildnote/backups/wildnote-before-dashboard-fix-20261106-230045.dump`.
+  Đối chiếu nội dung của 40 bảng cũ trước/sau: giữ nguyên. Sau cập nhật,
+  `GET /admin/dashboard` qua Gateway trả HTTP 200 với đủ bốn chỉ số và sáu tháng
+  dữ liệu biểu đồ. Chỉ cần tải lại trang Admin; không cần đổi mật khẩu.
+- Các file thay đổi trong lần sửa này: migration `003`, `README.md` và
+  `backend_services/service_auth/README.md`.

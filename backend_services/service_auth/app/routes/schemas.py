@@ -95,6 +95,22 @@ class LoginRequest(BaseModel):
         return str(_EMAIL_TYPE_ADAPTER.validate_python(normalized))
 
 
+def normalize_admin_username(value: str) -> str:
+    import re
+
+    value = value.strip().lower()
+    if not re.fullmatch(r"[a-z0-9][a-z0-9._-]{2,49}", value):
+        raise ValueError("Username must be 3-50 characters: letters, numbers, dot, underscore or hyphen")
+    return value
+
+
+class AdminLoginRequest(BaseModel):
+    username: str
+    password: str = Field(min_length=1, max_length=128)
+
+    _normalize_username = field_validator("username")(normalize_admin_username)
+
+
 class VerifyOtpRequest(_OtpEmailMixin):
     email: str
     otp: str = Field(pattern=r"^\d{6}$")
@@ -152,6 +168,7 @@ class UserResponse(BaseModel):
 
 
 class AdminUserResponse(UserResponse):
+    username: str | None = None
     isActive: bool
     createdAt: datetime
     updatedAt: datetime

@@ -33,6 +33,8 @@ class User(Base):
         nullable=False,
     )
     password_hash: Mapped[str] = mapped_column(Text, nullable=False)
+    # Only provisioned administrators have a username; customers keep email/SSO.
+    username: Mapped[str | None] = mapped_column(String(50), unique=True, nullable=True)
     display_name: Mapped[str] = mapped_column(String(150), nullable=False)
     avatar_url: Mapped[str | None] = mapped_column(Text, nullable=True)
 

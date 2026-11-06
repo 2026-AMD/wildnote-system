@@ -39,6 +39,7 @@ export interface AuthSession {
 
 export interface AdminUser {
   id: string;
+  username?: string | null;
   email: string;
   displayName: string;
   avatarUrl?: string | null;
