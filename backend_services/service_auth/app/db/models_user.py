@@ -37,6 +37,11 @@ class User(Base):
     username: Mapped[str | None] = mapped_column(String(50), unique=True, nullable=True)
     display_name: Mapped[str] = mapped_column(String(150), nullable=False)
     avatar_url: Mapped[str | None] = mapped_column(Text, nullable=True)
+    phone: Mapped[str | None] = mapped_column(String(30), nullable=True)
+    location: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    # Incrementing this value invalidates every access JWT minted earlier.
+    # Refresh tokens are still revoked separately so both token types stop.
+    session_version: Mapped[int] = mapped_column(default=0, nullable=False)
 
     is_active: Mapped[bool] = mapped_column(
         Boolean, default=True, nullable=False

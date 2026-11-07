@@ -5,7 +5,7 @@ import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-nati
 
 import { API_BASE } from '../../api/base';
 import { isDevDriver } from '../../api/drivers';
-import { useSocialSignIn, SocialProvider } from '../../hooks/useSocialSignIn';
+import { isSocialSignInSupported, useSocialSignIn, SocialProvider } from '../../hooks/useSocialSignIn';
 import { messageForError } from '../../types/auth';
 
 import { useTheme } from '../../theme/useTheme';
@@ -28,7 +28,12 @@ export function SocialAuthButtons({ layout = 'row', disabled = false }: SocialAu
   const [busy, setBusy] = useState<SocialProvider | null>(null);
   const [error, setError] = useState<string>();
   const [checked, setChecked] = useState(false);
+  const supported = isSocialSignInSupported();
   useEffect(() => {
+    if (!supported) {
+      setChecked(true);
+      return;
+    }
     if (isDevDriver) {
       setChecked(true);
       return;
@@ -39,7 +44,7 @@ export function SocialAuthButtons({ layout = 'row', disabled = false }: SocialAu
       .catch(() => { if (active) setError('Social sign-in is unavailable. Please try again later.'); })
       .finally(() => { if (active) setChecked(true); });
     return () => { active = false; };
-  }, []);
+  }, [supported]);
   const styles = useMemo(() => createStyles(colors), [colors]);
   return (
     <View style={styles.wrap}>
@@ -59,7 +64,11 @@ export function SocialAuthButtons({ layout = 'row', disabled = false }: SocialAu
         ))}
       </View>
       {error ? <Text accessibilityRole="alert" style={{ color: colors.error, marginTop: spacing.sm }}>{error}</Text> : null}
-      {checked && !error && !providers.google && !providers.facebook ? (
+      {!supported ? (
+        <Text style={{ color: colors.textMuted, marginTop: spacing.sm }}>
+          Google and Facebook sign-in require a Wildnote development build on mobile. Expo Go cannot return to this app after sign-in.
+        </Text>
+      ) : checked && !error && !providers.google && !providers.facebook ? (
         <Text style={{ color: colors.textMuted, marginTop: spacing.sm }}>
           Google and Facebook sign-in are not available yet. You can use email to continue.
         </Text>

@@ -66,12 +66,20 @@ def test_admin_update_user(client, otp_outbox):
     response = client.patch(
         f"/admin/users/{target.id}",
         headers=headers,
-        json={"displayName": "Renamed User", "isVerified": True},
+        json={"displayName": "Renamed User"},
     )
     assert response.status_code == 200
     body = response.json()
     assert body["displayName"] == "Renamed User"
     assert body["emailVerified"] is True
+
+    # Status changes must use the dedicated endpoints so sessions are revoked.
+    rejected = client.patch(
+        f"/admin/users/{target.id}",
+        headers=headers,
+        json={"isActive": False},
+    )
+    assert rejected.status_code == 422
 
 
 def test_admin_cannot_deactivate_self(client, otp_outbox):
@@ -89,6 +97,7 @@ def test_deactivate_blocks_login_and_revokes_sessions(client, otp_outbox):
     target_email = unique_email()
     session = register_and_verify(client, target_email)
     refresh_token = session["tokens"]["refreshToken"]
+    access_token = session["tokens"]["accessToken"]
 
     with SessionLocal() as db:
         target = db.scalar(select(User).where(User.email == target_email))
@@ -111,6 +120,11 @@ def test_deactivate_blocks_login_and_revokes_sessions(client, otp_outbox):
     # Reactivate → login works again.
     response = client.post(f"/admin/users/{target.id}/activate", headers=headers)
     assert response.status_code == 200
+    # Reactivation never revives an access token minted before deactivation.
+    response = client.get(
+        "/auth/me", headers={"Authorization": f"Bearer {access_token}"}
+    )
+    assert response.status_code == 401
     response = client.post(
         "/auth/login", json={"email": target_email, "password": "Password1!"}
     )

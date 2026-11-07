@@ -22,6 +22,8 @@ export interface AuthDriver {
   logout(refreshToken: string): Promise<void>;
   resetPassword(resetToken: string, newPassword: string): Promise<void>;
   me(accessToken: string): Promise<User>;
-  updateProfile(displayName: string, avatarUrl?: string): Promise<User>;
+  updateProfile(displayName: string, avatarUrl?: string, phone?: string, location?: string): Promise<User>;
   uploadAvatar(uri: string): Promise<string>;
+  requestDeletionCode(accessToken: string): Promise<void>;
+  deleteAccount(accessToken: string, deletionToken: string): Promise<void>;
 }

@@ -131,6 +131,7 @@ export interface SpeciesInput {
 export interface ListSpeciesParams {
   q?: string;
   threatened?: boolean;
+  missingImages?: boolean;
   offset: number;
   limit: number;
 }

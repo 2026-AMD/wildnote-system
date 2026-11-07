@@ -308,6 +308,57 @@
           }
         },
         {
+          "name": "Update current profile",
+          "request": {
+            "method": "PATCH",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{authUrl}}/auth/me",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"displayName\": \"{{displayName}}\",\n  \"phone\": \"+84 901 234 567\",\n  \"location\": \"Ho Chi Minh City\"\n}",
+              "options": {"raw": {"language": "json"}}
+            }
+          }
+        },
+        {
+          "name": "Request account deletion OTP",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{authUrl}}/auth/me/delete-code",
+            "description": "Sends a 6-digit deletion confirmation code to the signed-in customer's email."
+          }
+        },
+        {
+          "name": "Verify account deletion OTP",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{authUrl}}/auth/verify-otp",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"otp\": \"{{otp}}\",\n  \"purpose\": \"delete\"\n}",
+              "options": {"raw": {"language": "json"}}
+            },
+            "auth": {"type": "noauth"},
+            "description": "Copy deletionToken from the response into the environment before the next request."
+          }
+        },
+        {
+          "name": "Permanently delete current account",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{authUrl}}/auth/me",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"deletionToken\": \"{{deletionToken}}\"\n}",
+              "options": {"raw": {"language": "json"}}
+            },
+            "description": "Irreversible. Requires the one-use token returned by Verify account deletion OTP."
+          }
+        },
+        {
           "name": "Forgot password OTP",
           "request": {
             "method": "POST",
@@ -446,6 +497,28 @@
           }
         },
         {
+          "name": "Get user details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{authUrl}}/admin/users/{{adminUserId}}"
+          }
+        },
+        {
+          "name": "Update user profile",
+          "request": {
+            "method": "PATCH",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{authUrl}}/admin/users/{{adminUserId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"displayName\": \"Updated Admin Name\"\n}",
+              "options": {"raw": {"language": "json"}}
+            },
+            "description": "Status cannot be changed here; use deactivate/activate so sessions are invalidated safely."
+          }
+        },
+        {
           "name": "Create Science Moderator",
           "request": {
             "method": "POST",
@@ -525,6 +598,15 @@
             "method": "POST",
             "header": [],
             "url": "{{authUrl}}/admin/users/{{adminUserId}}/activate"
+          }
+        },
+        {
+          "name": "Permanently delete user (Super Admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{authUrl}}/admin/users/{{adminUserId}}",
+            "description": "Irreversible Super Admin operation. The caller cannot delete their own account."
           }
         }
       ]

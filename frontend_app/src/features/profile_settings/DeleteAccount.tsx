@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { AppScreen } from '../../components/app/AppScreen';
+import { InputField } from '../../components/common/InputField';
 import { ProfileStackScreenProps } from '../../navigation/types';
 import { useAuthStore } from '../../store/authStore';
 import { useTheme } from '../../theme/useTheme';
@@ -14,8 +15,14 @@ import { messageForError } from '../../types/auth';
 export default function DeleteAccount({
   navigation,
 }: ProfileStackScreenProps<'DeleteAccount'>) {
-  const signOut = useAuthStore((s) => s.signOut);
+  const user = useAuthStore((s) => s.user);
+  const verifyOtp = useAuthStore((s) => s.verifyOtp);
+  const requestDeletionCode = useAuthStore((s) => s.requestDeletionCode);
+  const deleteAccount = useAuthStore((s) => s.deleteAccount);
   const [checked, setChecked] = useState(false);
+  const [step, setStep] = useState<'warning' | 'code'>('warning');
+  const [otp, setOtp] = useState('');
+  const [loading, setLoading] = useState(false);
 
   const colors = useTheme().colors;
   const typography = useTypography();
@@ -120,16 +127,53 @@ export default function DeleteAccount({
       maxWidth: 640,
       alignSelf: 'center',
     },
+    codeWrap: {
+      marginTop: spacing.xl,
+    },
+    resend: {
+      alignSelf: 'center',
+      padding: spacing.sm,
+    },
+    resendText: {
+      color: colors.primary,
+      fontFamily: fontFamilies.bodySemi,
+      fontSize: 13,
+    },
   }), [colors]);
 
-  const handleDelete = () => {
-    if (!checked) return;
-    // Ghi chú: service_auth chưa có endpoint xóa tài khoản — flow này
-    // tạm thời chỉ đăng xuất. Nếu server chặn (SIGN_OUT_RESTRICTED trên
-    // web với tài khoản mới) thì giữ phiên và báo lý do.
-    signOut().catch((error) => {
-      Alert.alert('Cannot sign out yet', messageForError(error), [{ text: 'OK' }]);
-    });
+  const sendCode = async () => {
+    setLoading(true);
+    try {
+      await requestDeletionCode();
+      setStep('code');
+      Alert.alert('Confirmation code sent', `Check ${user?.email ?? 'your email'}.`);
+    } catch (error) {
+      Alert.alert('Could not send code', messageForError(error));
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleDelete = async () => {
+    if (!checked || loading) return;
+    if (step === 'warning') {
+      await sendCode();
+      return;
+    }
+    if (!/^\d{6}$/.test(otp) || !user?.email) {
+      Alert.alert('Invalid code', 'Enter the 6-digit code sent to your email.');
+      return;
+    }
+    setLoading(true);
+    try {
+      const result = await verifyOtp(user.email, otp, 'delete');
+      if (result.kind !== 'delete') throw new Error('Invalid deletion confirmation.');
+      await deleteAccount(result.deletionToken);
+    } catch (error) {
+      Alert.alert('Could not delete account', messageForError(error));
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -141,13 +185,31 @@ export default function DeleteAccount({
           </View>
         </View>
 
-        <Text style={styles.title}>Delete Your Account</Text>
+        <Text style={styles.title}>
+          {step === 'warning' ? 'Delete Your Account' : 'Confirm Account Deletion'}
+        </Text>
 
         <Text style={styles.body}>
-          Deleting your account will permanently remove all of your data,
-          including your observations, journal entries, and challenges. This
-          action cannot be undone.
+          {step === 'warning'
+            ? 'Deleting your account will permanently remove all of your data, including your observations, journal entries, and challenges. This action cannot be undone.'
+            : `Enter the 6-digit confirmation code sent to ${user?.email ?? 'your email'}.`}
         </Text>
+
+        {step === 'code' ? (
+          <View style={styles.codeWrap}>
+            <InputField
+              label="Confirmation code"
+              value={otp}
+              onChangeText={(value) => setOtp(value.replace(/\D/g, '').slice(0, 6))}
+              placeholder="000000"
+              keyboardType="number-pad"
+              autoComplete="one-time-code"
+            />
+            <Pressable onPress={() => void sendCode()} disabled={loading} style={styles.resend}>
+              <Text style={styles.resendText}>Send a new code</Text>
+            </Pressable>
+          </View>
+        ) : null}
 
         <Pressable
           onPress={() => setChecked((v) => !v)}
@@ -165,15 +227,17 @@ export default function DeleteAccount({
         <View style={styles.spacer} />
 
         <Pressable
-          onPress={handleDelete}
-          disabled={!checked}
+          onPress={() => void handleDelete()}
+          disabled={!checked || loading}
           style={({ pressed }) => [
             styles.deleteBtn,
-            !checked && styles.deleteDisabled,
-            pressed && checked && styles.deletePressed,
+            (!checked || loading) && styles.deleteDisabled,
+            pressed && checked && !loading && styles.deletePressed,
           ]}
         >
-          <Text style={styles.deleteText}>Delete account</Text>
+          <Text style={styles.deleteText}>
+            {loading ? 'Please wait…' : step === 'warning' ? 'Send confirmation code' : 'Permanently delete account'}
+          </Text>
         </Pressable>
 
         <Pressable

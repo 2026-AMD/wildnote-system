@@ -233,8 +233,25 @@ export function SpeciesEditorModal({
               {images.map((image) => (
                 <div key={image.id} className="overflow-hidden rounded-lg border border-line">
                   <img src={image.imageUrl} alt={image.altText ?? ''} className="h-28 w-full object-cover" />
-                  <div className="flex items-center justify-between gap-2 p-2">
-                    <span className="truncate text-xs text-ink-muted">{image.altText || image.photographer || 'Species photo'}</span>
+                  <div className="flex items-start justify-between gap-2 p-2">
+                    <div className="min-w-0 text-xs text-ink-muted">
+                      <p className="truncate">{image.altText?.split(' — Source: ')[0] || 'Species photo'}</p>
+                      {(image.photographer || image.licenseName) && (
+                        <p className="truncate" title={`${image.photographer ?? ''} · ${image.licenseName ?? ''}`}>
+                          {[image.photographer, image.licenseName].filter(Boolean).join(' · ')}
+                        </p>
+                      )}
+                      {image.altText?.includes(' — Source: https://commons.wikimedia.org/wiki/') && (
+                        <a
+                          href={image.altText.split(' — Source: ')[1]}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-forest-900 underline"
+                        >
+                          Wikimedia source
+                        </a>
+                      )}
+                    </div>
                     {canManageMedia && <Button
                       type="button"
                       size="sm"

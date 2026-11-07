@@ -119,7 +119,7 @@ interface CitizenState {
   setIdentification: (v: IdentificationAnalysis | null) => void;
   setChatConversationId: (v: string | null) => void;
   updateProfile: (patch: ProfilePatch) => void;
-  syncWithUser: (user: { id?: string; displayName?: string; email?: string; avatarUrl?: string | null } | null) => void;
+  syncWithUser: (user: { id?: string; displayName?: string; email?: string; avatarUrl?: string | null; phone?: string | null; location?: string | null } | null) => void;
   resetProfile: () => void;
   hydrateProfile: () => Promise<void>;
   hydrateJournal: () => Promise<void>;
@@ -202,6 +202,8 @@ export const useCitizenStore = create<CitizenState>((set, get) => ({
       if (user.email && user.email.trim().length > 0) {
         base.email = user.email.trim();
       }
+      base.phone = user.phone?.trim() ?? '';
+      base.location = user.location?.trim() || base.location;
       base.avatarUri = user.avatarUrl
         ? /^https?:\/\//i.test(user.avatarUrl) || user.avatarUrl.startsWith('data:')
           ? user.avatarUrl

@@ -42,7 +42,7 @@ that name is taken). Passwords, roles and customer accounts are preserved.
 - Forgotten password: `/auth/forgot-password` → `/auth/verify-otp`
   with `purpose: "reset"` → `/auth/reset-password`. The Admin login page includes
   these three steps. Reset revokes active refresh tokens; already-issued access
-  tokens retain their existing expiry behavior.
+  and immediately invalidates both refresh tokens and existing access tokens.
 - Configure real SMTP delivery in `.env` for recovery emails. Login itself does
   not need SMTP. Addresses ending in `.test` cannot receive real recovery emails.
 - To provision the first Super Admin, set `BOOTSTRAP_ADMIN_USERNAME`,
@@ -61,6 +61,12 @@ their constraints, indexes and grants. The Admin dashboard queries proposals;
 a missing table causes HTTP 500 even when admin sign-in succeeds. This migration
 preserves existing data and may be run again; do not reimport the entire baseline
 over a populated database to fix missing tables.
+
+Run `../../wildnote_database/migrations/004_user_profile_and_sessions.sql`
+after `003`. It adds persistent `phone`/`location` profile fields, a
+`session_version` used to invalidate old access JWTs, the one-use account deletion
+token table, and the `delete` OTP purpose. The migration is additive and
+idempotent; it preserves existing users and profile data.
 
 ## Architecture
 
@@ -113,18 +119,20 @@ mobile client's `AUTH_ERROR_MESSAGES`). Responses are camelCase.
 | POST | `/auth/login` | `{email, password}` | `{user, tokens}` | `INVALID_CREDENTIALS` 401, `EMAIL_NOT_VERIFIED` 403, `ACCOUNT_DISABLED` 403 |
 | POST | `/admin/auth/login` | `{username, password}` | `{user, tokens}` | `INVALID_CREDENTIALS` 401, `ACCOUNT_DISABLED` 403 |
 | POST | `/admin/users` | `{username, email, displayName, password, roleCode}` + Super Admin bearer | `201 {userId, username, email, role, verificationEmailQueued:false, note}` | `FORBIDDEN` 403, duplicate username/email 409 |
-| POST | `/auth/verify-otp` | `{email, otp, purpose}` | signup: `{kind:"session", session}` · reset: `{kind:"reset", resetToken}` | `OTP_INVALID` 400, `OTP_EXPIRED` 400, `TOO_MANY_ATTEMPTS` 429 |
+| POST | `/auth/verify-otp` | `{email, otp, purpose}` | signup session · reset token · delete token | `OTP_INVALID` 400, `OTP_EXPIRED` 400, `TOO_MANY_ATTEMPTS` 429 |
 | POST | `/auth/resend-otp` | `{email, purpose}` | `200` | `RESEND_TOO_FAST` 429, `UNKNOWN` 404 (signup only) |
 | POST | `/auth/forgot-password` | `{email}` | `200` (always — no email disclosure) | — |
 | POST | `/auth/refresh` | `{refreshToken}` | `TokenPair` (rotated) | `REFRESH_INVALID` 400 |
 | POST | `/auth/logout` | `{refreshToken}` | `200` (idempotent) | `SIGN_OUT_RESTRICTED` 403 — accounts younger than `AUTH_SIGNOUT_COOLDOWN_DAYS` (default 7 days) may not sign out yet |
 | POST | `/auth/reset-password` | `{resetToken, newPassword}` | `200` | `RESET_TOKEN_INVALID` 400, `PASSWORD_TOO_WEAK` 422 |
 | GET | `/auth/me` | `Authorization: Bearer` | `User` | `UNAUTHORIZED` 401 |
-| PATCH | `/auth/me` | `{displayName?, avatarUrl?}` | `User` | `UNAUTHORIZED` 401 |
+| PATCH | `/auth/me` | `{displayName?, avatarUrl?, phone?, location?}` | `User` | `UNAUTHORIZED` 401 |
+| POST | `/auth/me/delete-code` | Bearer token | `200` and email OTP | `RESEND_TOO_FAST` 429 |
+| DELETE | `/auth/me` | `{deletionToken}` + Bearer token | deleted account summary | `DELETE_TOKEN_INVALID` 400 |
 | GET/PATCH | `/admin/users[/{id}]` | Bearer (super admin) | user lists / `AdminUser` | `FORBIDDEN` 403 |
 | POST | `/admin/users/{id}/deactivate\|activate` | Bearer (super admin) | `{message, userId}` | `FORBIDDEN` 403 |
 
-Shapes: `User = {id, email, displayName, role, emailVerified}`,
+Shapes: `User = {id, email, displayName, role, emailVerified, avatarUrl, phone, location}`,
 `TokenPair = {accessToken, refreshToken, expiresIn}` (seconds),
 `AuthSession = {user, tokens}`.
 `role` is mapped from the DB RBAC codes: `customer → CITIZEN`,
@@ -246,7 +254,8 @@ only works in an emulator running on the same machine).
 
 Tests cover register/verify/login, OTP expiry and
 lockout, resend cooldown, forgot/reset flow, refresh rotation with
-reuse-detection, logout (incl. the 7-day sign-out cooldown), `/auth/me`
+reuse-detection, logout (incl. the 7-day sign-out cooldown), profile persistence,
+email-confirmed self-deletion, access-token invalidation, `/auth/me`
 and the admin user management.
 Admin tests also cover username login without signup OTP, normalized duplicate
 usernames/emails, Super Admin-only provisioning, disabled accounts, password

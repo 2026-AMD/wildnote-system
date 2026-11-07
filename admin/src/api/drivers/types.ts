@@ -24,8 +24,6 @@ import type {
 export interface UserUpdatePatch {
   displayName?: string;
   avatarUrl?: string;
-  isActive?: boolean;
-  isVerified?: boolean;
 }
 
 export interface AdminDriver {

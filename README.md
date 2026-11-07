@@ -797,6 +797,27 @@ Mobile đã khai báo scheme `wildnote`; callback là `wildnote://oauth/callback
 Cần **development build hoặc bản cài native**, rồi build lại sau khi đổi scheme/plugin.
 Expo Go không hỗ trợ đầy đủ luồng OAuth này. Trên Windows có thể build Android bằng
 `npx expo run:android` khi đã cài Android SDK; iOS cần macOS hoặc EAS Build.
+Nếu không cài Android SDK, đăng nhập tài khoản Expo rồi tạo Android APK trên EAS:
+
+```powershell
+cd frontend_app
+npx eas-cli login
+npx eas-cli build --platform android --profile development
+npx expo start --dev-client --tunnel
+```
+
+Lệnh trên tạo APK cho Android. Với iPhone, cần tài khoản Apple Developer có
+quyền ký ứng dụng và đăng ký iPhone bằng `npx eas-cli device:create`, sau đó
+chạy `npx eas-cli build --platform ios --profile development`. Cài bản build
+trên iPhone trước khi quét QR của Metro. Nếu có máy Mac và iPhone kết nối trực
+tiếp, có thể dùng `npx expo run:ios --device` thay cho EAS.
+`npm start` vẫn mở Expo Go để xem giao diện nhưng SSO native sẽ bị vô hiệu;
+`npm run start:dev -- --tunnel` mở dự án bằng development build để thử SSO.
+Backend và điện thoại phải truy cập cùng một Gateway HTTPS ổn định; cấu hình
+`OAUTH_PUBLIC_URL` trên backend và `EXPO_PUBLIC_API_URL` trong `frontend_app/.env`
+trỏ đến Gateway đó, đồng thời đăng ký callback Google/Meta theo URL HTTPS mới.
+Tài khoản Expo chỉ cần cho bước build, không đặt mật khẩu Expo hay OAuth secret
+vào mã nguồn.
 Xem [hướng dẫn OAuth của Expo](https://docs.expo.dev/guides/authentication/).
 
 ### 11.5. Kiểm tra và API

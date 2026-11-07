@@ -2,6 +2,7 @@ import axios from 'axios';
 import * as AuthSession from 'expo-auth-session';
 import * as Crypto from 'expo-crypto';
 import { useRef, useState } from 'react';
+import { Platform } from 'react-native';
 
 import { API_BASE } from '../api/base';
 import { extractApiError } from '../api/client';
@@ -9,6 +10,11 @@ import { useAuthStore } from '../store/authStore';
 import { ApiError, AuthSession as WildnoteSession } from '../types/auth';
 
 export type SocialProvider = 'google' | 'facebook';
+
+export function isSocialSignInSupported() {
+  const redirectUri = AuthSession.makeRedirectUri({ scheme: 'wildnote', path: 'oauth/callback' });
+  return Platform.OS === 'web' || redirectUri.startsWith('wildnote:');
+}
 
 function newState() {
   try {
@@ -24,6 +30,7 @@ export function useSocialSignIn(provider: SocialProvider) {
   const [state, setState] = useState(newState);
   const busy = useRef(false);
   const redirectUri = AuthSession.makeRedirectUri({ scheme: 'wildnote', path: 'oauth/callback' });
+  const supported = isSocialSignInSupported();
   const [request, , promptAsync] = AuthSession.useAuthRequest({
     clientId: 'wildnote-customer',
     redirectUri,
@@ -34,6 +41,9 @@ export function useSocialSignIn(provider: SocialProvider) {
   }, state ? { authorizationEndpoint: `${API_BASE}/auth/oauth/${provider}/authorize` } : null);
 
   async function signIn() {
+    if (!supported) {
+      throw new ApiError('SSO_INVALID_REDIRECT', 'Social sign-in requires a Wildnote development build on mobile.');
+    }
     if (!request || busy.current) return;
     busy.current = true;
     try {
@@ -44,6 +54,10 @@ export function useSocialSignIn(provider: SocialProvider) {
         const code = result.params?.error ?? 'SSO_INVALID_STATE';
         if (code === 'SSO_CANCELLED' || code === 'access_denied') return;
         throw new ApiError(code, 'Could not complete sign-in. Please try again.');
+      }
+      if (result.type === 'success' && result.params?.error) {
+        if (result.params.error === 'SSO_CANCELLED' || result.params.error === 'access_denied') return;
+        throw new ApiError(result.params.error, 'Could not complete sign-in. Please try again.');
       }
       if (result.type !== 'success' || !result.params.code || !request.codeVerifier) {
         throw new ApiError('SSO_INVALID_CODE', 'Could not complete sign-in. Please try again.');
@@ -62,5 +76,5 @@ export function useSocialSignIn(provider: SocialProvider) {
     }
   }
 
-  return { ready: !!request, signIn };
+  return { ready: !!request && supported, supported, signIn };
 }

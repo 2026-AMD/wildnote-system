@@ -1,5 +1,46 @@
 # Wildnote backend services
 
+## Species catalogue photos from Wikimedia Commons
+
+With PostgreSQL running, use `service_biodiversity/scripts/import_commons_images.py`
+from the `service_biodiversity` directory. Preview matches first:
+
+```powershell
+.venv\Scripts\python.exe scripts\import_commons_images.py --limit 20
+```
+
+To process all species without an existing image:
+
+```powershell
+.venv\Scripts\python.exe scripts\import_commons_images.py --apply
+```
+
+The importer only processes catalogue entries with a binomial scientific name and
+normally requires the Commons filename to begin with that name. A few manually
+reviewed files are explicitly approved in the script. Every image must report a
+free license. It saves
+the artist, license and Commons source in `biodiversity.species_media`. Existing
+images remain untouched. Species without a reliable match appear as `SKIP` and
+can be completed by uploading a photo in Admin → Species Catalogue.
+
+The reviewed local catalogue currently has 236 of 249 species images. The
+image files are in `service_biodiversity/uploads/species/`, and their database
+metadata is backed up in `service_biodiversity/data/commons_species_media.json`.
+After creating a fresh database and seeding the 249 species, restore the reviewed
+images with:
+
+```powershell
+cd backend_services/service_biodiversity
+.venv\Scripts\python.exe scripts\seed_commons_media.py --check
+.venv\Scripts\python.exe scripts\seed_commons_media.py --apply
+```
+
+The restore skips species that already have an image. To refresh the manifest
+after reviewing or adding Commons images in the local database, run
+`scripts\seed_commons_media.py --export`. Thirteen catalogue entries still need
+a verified representative photo, mostly local breeds or ambiguous group names;
+the Admin **Missing images** filter lists them.
+
 ## Services and ports (single public port)
 
 Since the gateway rewrite everything is exposed through **one public port**:

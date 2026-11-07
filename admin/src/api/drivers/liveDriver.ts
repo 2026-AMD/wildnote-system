@@ -358,7 +358,7 @@ export const liveDriver: AdminDriver = {
     return updated;
   },
 
-  async listSpecies({ q, threatened, offset, limit }: ListSpeciesParams): Promise<ListSpeciesResult> {
+  async listSpecies({ q, threatened, missingImages, offset, limit }: ListSpeciesParams): Promise<ListSpeciesResult> {
     const response = await request<{
       items: {
         speciesKey: string;
@@ -374,7 +374,7 @@ export const liveDriver: AdminDriver = {
       count?: number;
     }>(() =>
       client.get('/admin/science/species', {
-        params: { q: q?.trim() || undefined, threatened, offset, limit },
+        params: { q: q?.trim() || undefined, threatened, missingImages, offset, limit },
       }),
     );
 

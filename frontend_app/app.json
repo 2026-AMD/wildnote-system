@@ -3,15 +3,16 @@
     "name": "Wildnote",
     "slug": "wildnote",
     "scheme": "wildnote",
-    "owner": "qhatsdaooos-team",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
+      "bundleIdentifier": "com.wildnote.app",
       "supportsTablet": true
     },
     "android": {
+      "package": "com.wildnote.app",
       "softwareKeyboardLayoutMode": "resize",
       "adaptiveIcon": {
         "backgroundColor": "#E9F2C9",

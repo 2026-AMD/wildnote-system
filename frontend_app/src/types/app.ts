@@ -10,6 +10,8 @@ export interface Species {
   scientific: string;
   group: PlantGroup;
   image: ImageSourcePropType;
+  imageCredit?: string;
+  imageSourceUrl?: string;
   overview: string;
   quickFacts?: string;
   tags: string[];

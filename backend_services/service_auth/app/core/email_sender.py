@@ -39,6 +39,16 @@ _TEMPLATES = {
             "— The Wildnote team"
         ),
     },
+    "delete": {
+        "subject": "Confirm deletion of your Wildnote account",
+        "body": (
+            "Hi {name},\n\n"
+            "Use this code to permanently delete your Wildnote account: {code}\n\n"
+            "It expires in {ttl_minutes} minutes. If you did not request "
+            "account deletion, change your password and contact support.\n\n"
+            "— The Wildnote team"
+        ),
+    },
 }
 
 

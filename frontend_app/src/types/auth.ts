@@ -1,6 +1,6 @@
 export type Role = 'CITIZEN' | 'SCIENCE_MOD' | 'COMMUNITY_MGR' | 'SUPER_ADMIN';
 
-export type OtpPurpose = 'signup' | 'reset';
+export type OtpPurpose = 'signup' | 'reset' | 'delete';
 
 export interface User {
   id: string;
@@ -9,6 +9,8 @@ export interface User {
   role: Role;
   emailVerified: boolean;
   avatarUrl?: string | null;
+  phone?: string | null;
+  location?: string | null;
 }
 
 export interface TokenPair {
@@ -24,7 +26,8 @@ export interface AuthSession {
 
 export type VerifyOtpResult =
   | { kind: 'session'; session: AuthSession }
-  | { kind: 'reset'; resetToken: string };
+  | { kind: 'reset'; resetToken: string }
+  | { kind: 'delete'; deletionToken: string };
 
 export interface ApiErrorBody {
   code: string;
@@ -62,6 +65,7 @@ export const AUTH_ERROR_MESSAGES: Record<string, string> = {
   TOO_MANY_ATTEMPTS: 'Too many attempts. Please request a new code.',
   RESEND_TOO_FAST: 'Please wait before requesting another code.',
   RESET_TOKEN_INVALID: 'This reset session has expired. Please start again.',
+  DELETE_TOKEN_INVALID: 'The deletion confirmation expired. Please request a new code.',
   REFRESH_INVALID: 'Your session has expired. Please sign in again.',
   UNAUTHORIZED: 'Please sign in to continue.',
   FORBIDDEN: 'You do not have permission to do that.',

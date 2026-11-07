@@ -5,6 +5,7 @@ import * as api from '../api/auth';
 import { setAuthTokenProvider, setUnauthorizedHandler } from '../api/client';
 import { getDevOtpHint, isDevDriver } from '../api/drivers';
 import { tokenStorage } from '../storage/tokenStorage';
+import { removeItem } from '../storage/persist';
 import { useCitizenStore } from './citizenStore';
 import {
   ApiError,
@@ -35,6 +36,8 @@ interface AuthState {
   resetPassword: (resetToken: string, newPassword: string) => Promise<void>;
   refreshTokens: () => Promise<boolean>;
   updateUser: (user: User) => Promise<void>;
+  requestDeletionCode: () => Promise<void>;
+  deleteAccount: (deletionToken: string) => Promise<void>;
   signOut: () => Promise<void>;
   setPaywallOpen: (v: boolean, reason?: 'scan' | 'community') => void;
   startAuthFlow: (resume?: 'scan') => void;
@@ -146,6 +149,30 @@ export const useAuthStore = create<AuthState>((set, get) => {
       await tokenStorage.saveUser(user);
       set({ user });
       useCitizenStore.getState().syncWithUser(user);
+    },
+
+    async requestDeletionCode() {
+      const accessToken = get().accessToken;
+      if (!accessToken) throw new ApiError('UNAUTHORIZED', 'Please sign in to continue.', 401);
+      await api.requestDeletionCode(accessToken);
+    },
+
+    async deleteAccount(deletionToken) {
+      const accessToken = get().accessToken;
+      if (!accessToken) throw new ApiError('UNAUTHORIZED', 'Please sign in to continue.', 401);
+      const userId = get().user?.id;
+      await api.deleteAccount(accessToken, deletionToken);
+      await clearSession();
+      if (userId) {
+        await Promise.all([
+          removeItem(`wildnote.profile.${userId}`),
+          removeItem(`wildnote.journal.${userId}`),
+          removeItem(`wildnote.observations.${userId}`),
+          removeItem(`wildnote.user_posts_v1.${userId}`),
+          removeItem(`wildnote.savedItems.${userId}`),
+        ]);
+      }
+      set({ guest: Platform.OS === 'web', paywallOpen: false, resumeAfterAuth: null });
     },
 
     async signOut() {

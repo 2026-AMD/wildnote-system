@@ -37,8 +37,8 @@ export default function EditProfile({
   const currentEmail = authUser?.email?.trim() || profile.email;
 
   const [name, setName] = useState(initialName);
-  const [phone, setPhone] = useState(profile.phone ?? '');
-  const [location, setLocation] = useState(profile.location);
+  const [phone, setPhone] = useState(authUser?.phone ?? profile.phone ?? '');
+  const [location, setLocation] = useState(authUser?.location ?? profile.location);
   const [avatarUri, setAvatarUri] = useState<string | null>(
     profile.avatarUri ?? null,
   );
@@ -79,29 +79,6 @@ export default function EditProfile({
       fontFamily: fontFamilies.body,
       fontSize: 12,
       color: colors.textSecondary,
-    },
-    label: {
-      fontFamily: fontFamilies.bodyMedium,
-      fontSize: 13,
-      color: colors.textPrimary,
-      marginBottom: spacing.sm,
-    },
-    select: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: spacing.sm,
-      backgroundColor: colors.surface,
-      borderWidth: 1,
-      borderColor: colors.border,
-      borderRadius: radius.lg,
-      height: 52,
-      paddingHorizontal: spacing.lg,
-    },
-    selectText: {
-      flex: 1,
-      fontFamily: fontFamilies.body,
-      fontSize: 15,
-      color: colors.textPrimary,
     },
     columns: {
       flexDirection: 'row',
@@ -169,6 +146,8 @@ export default function EditProfile({
         const updatedUser = await saveProfile(
           name.trim().length > 0 ? name.trim() : initialName,
           savedAvatarUrl,
+          phone.trim(),
+          location.trim(),
         );
         await updateAuthUser(updatedUser);
         savedAvatarUrl = updatedUser.avatarUrl ?? savedAvatarUrl;
@@ -177,7 +156,7 @@ export default function EditProfile({
         name: name.trim().length > 0 ? name.trim() : initialName,
         email: currentEmail,
         phone: phone.trim(),
-        location,
+        location: location.trim(),
         avatarUri: savedAvatarUrl ?? avatarUri,
       });
       navigation.goBack();
@@ -219,12 +198,13 @@ export default function EditProfile({
         autoCapitalize="none"
       />
 
-      <Text style={styles.label}>Location</Text>
-      <Pressable style={styles.select}>
-        <Feather name="map-pin" size={17} color={colors.textMuted} />
-        <Text style={styles.selectText}>{location}</Text>
-        <Feather name="chevron-down" size={17} color={colors.textMuted} />
-      </Pressable>
+      <InputField
+        label="Location"
+        value={location}
+        onChangeText={setLocation}
+        placeholder="Add city or region"
+        icon="map-pin"
+      />
 
       <Button
         label="Save Changes"

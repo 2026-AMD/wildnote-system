@@ -192,6 +192,7 @@ def review_observation(
 def admin_species(
     q: str | None = None,
     threatened: bool = False,
+    missingImages: bool = False,
     limit: int = Query(default=100, ge=1, le=200),
     offset: int = Query(default=0, ge=0),
     _: dict[str, Any] = Depends(require_permissions(
@@ -219,6 +220,8 @@ def admin_species(
             params.extend((search, search, search))
         if threatened:
             filters.append("s.conservation_status IN ('VU', 'EN', 'CR')")
+        if missingImages:
+            filters.append("NOT EXISTS (SELECT 1 FROM biodiversity.species_media m WHERE m.species_key=s.species_key)")
         where = " WHERE " + " AND ".join(filters) if filters else ""
         cur.execute(
             select + where + " ORDER BY s.common_name LIMIT %s OFFSET %s",
@@ -238,6 +241,8 @@ def admin_species(
             count_params.extend((search, search, search))
         if threatened:
             count_filters.append("conservation_status IN ('VU', 'EN', 'CR')")
+        if missingImages:
+            count_filters.append("NOT EXISTS (SELECT 1 FROM biodiversity.species_media m WHERE m.species_key=species.species_key)")
         count_where = " WHERE " + " AND ".join(count_filters) if count_filters else ""
         cur.execute("SELECT count(*) FROM biodiversity.species" + count_where, count_params)
         total = cur.fetchone()[0]

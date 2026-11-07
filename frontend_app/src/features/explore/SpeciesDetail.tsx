@@ -1,6 +1,6 @@
 // SpeciesDetail
 import { useEffect, useMemo, useState } from 'react';
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { Image, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { getSpeciesById } from '../../api/mock/mockData';
 import { fetchSpeciesDetail } from '../../api/mock/mockApi';
@@ -140,6 +140,16 @@ export default function SpeciesDetail({
       <View style={styles.heroWrap}>
         <Image source={species.image} style={styles.hero} resizeMode="cover" />
       </View>
+      {species.imageCredit ? (
+        <Pressable
+          disabled={!species.imageSourceUrl}
+          onPress={() => species.imageSourceUrl && void Linking.openURL(species.imageSourceUrl)}
+        >
+          <Text style={[typography.caption, { color: colors.textSecondary, marginTop: spacing.xs }]}>
+            Photo: {species.imageCredit}{species.imageSourceUrl ? ' · Wikimedia source' : ''}
+          </Text>
+        </Pressable>
+      ) : null}
       <Text style={styles.heroName}>{species.common}</Text>
       <Text style={styles.scientific}>{species.scientific}</Text>
 

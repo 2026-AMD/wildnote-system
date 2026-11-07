@@ -8,6 +8,7 @@ python-jose[cryptography]==3.4.0 # JWT
 pwdlib[argon2]==0.2.1 # password hashing
 email-validator==2.2.0 # EmailStr validation
 python-multipart>=0.0.9 # Profile image uploads
+Pillow>=11.0,<13 # Validate, orient and compress uploaded profile images
 httpx==0.27.0 # OAuth provider requests and API tests
 
 # Tests

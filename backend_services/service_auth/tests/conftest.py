@@ -25,6 +25,7 @@ if _TEST_DB.exists():
 os.environ["DATABASE_URL"] = f"sqlite:///{_TEST_DB}"
 os.environ["JWT_SECRET_KEY"] = "test-secret"
 os.environ["AUTH_DEV_MODE"] = "1"
+os.environ["AUTH_SIGNOUT_COOLDOWN_DAYS"] = "7"
 os.environ["BOOTSTRAP_ADMIN_EMAIL"] = ""
 os.environ["BOOTSTRAP_ADMIN_PASSWORD"] = ""
 
