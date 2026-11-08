@@ -15,7 +15,8 @@ from app.db.database import Base, SessionLocal, engine
 from app.db import models_user  # Register SQLAlchemy models
 from app.db_setup import configure_schema, ensure_auth_id_types
 from app import models_auth  # Register token/OTP models
-from app.models_auth import OtpCode, PasswordResetToken, RefreshToken
+from app.models_auth import OAuthLogin, OtpCode, PasswordResetToken, RefreshToken
+from app.routes.oauth import router as oauth_router
 from app.routes.auth import (
     admin_router,
     bootstrap_admin,
@@ -33,6 +34,7 @@ def cleanup_expired_auth_records() -> None:
     """Delete expired auth artifacts while retaining recent replay evidence."""
     cutoff = datetime.now(timezone.utc) - timedelta(days=1)
     with SessionLocal() as db:
+        db.execute(delete(OAuthLogin).where(OAuthLogin.expires_at < datetime.now(timezone.utc)))
         db.execute(delete(RefreshToken).where(RefreshToken.expires_at < cutoff))
         db.execute(
             delete(PasswordResetToken).where(
@@ -102,6 +104,7 @@ app.add_middleware(
 )
 
 app.include_router(auth_router)
+app.include_router(oauth_router)
 app.include_router(admin_router)
 app.include_router(system_admin_router)
 

@@ -34,6 +34,7 @@ interface OtpRecord {
 const users = new Map<string, StoredUser>();
 const otps = new Map<string, OtpRecord>();
 const resetTokens = new Map<string, { email: string; expiresAt: number }>();
+const deletionTokens = new Map<string, { userId: string; expiresAt: number }>();
 const sessions = new Map<string, string>();
 const refreshTokens = new Map<string, { userId: string; expiresAt: number }>();
 const lastOtpHint = new Map<string, string>();
@@ -166,6 +167,15 @@ export const devDriver: AuthDriver = {
       };
     }
 
+    if (purpose === 'delete') {
+      const deletionToken = `dev_delete_${Date.now()}_${Math.random().toString(36).slice(2)}`;
+      deletionTokens.set(deletionToken, {
+        userId: stored.user.id,
+        expiresAt: Date.now() + OTP_TTL_MS,
+      });
+      return { kind: 'delete', deletionToken };
+    }
+
     const resetToken = `dev_reset_${Date.now()}_${Math.random().toString(36).slice(2)}`;
     resetTokens.set(resetToken, { email: key, expiresAt: Date.now() + OTP_TTL_MS });
     return { kind: 'reset', resetToken };
@@ -179,7 +189,7 @@ export const devDriver: AuthDriver = {
       throw new ApiError('RESEND_TOO_FAST', 'Please wait before resending.', 429);
     }
     const stored = findUserByEmail(key);
-    if (!stored && purpose === 'reset') {
+    if (!stored && (purpose === 'reset' || purpose === 'delete')) {
       return;
     }
     if (!stored) {
@@ -268,6 +278,35 @@ export const devDriver: AuthDriver = {
       throw new ApiError('UNKNOWN', 'Account not found.', 404);
     }
     return stored.user;
+  },
+
+  async requestDeletionCode(accessToken) {
+    const userId = sessions.get(accessToken);
+    const stored = userId ? findByUserId(userId) : undefined;
+    if (!stored) {
+      throw new ApiError('UNAUTHORIZED', 'Please sign in to continue.', 401);
+    }
+    issueOtp(stored.user.email, 'delete');
+  },
+
+  async deleteAccount(accessToken, deletionToken) {
+    const userId = sessions.get(accessToken);
+    const token = deletionTokens.get(deletionToken);
+    if (!userId || !token || token.userId !== userId || Date.now() > token.expiresAt) {
+      throw new ApiError('DELETE_TOKEN_INVALID', 'Deletion confirmation expired.', 400);
+    }
+    const stored = findByUserId(userId);
+    if (!stored) {
+      throw new ApiError('UNKNOWN', 'Account not found.', 404);
+    }
+    users.delete(stored.user.email.toLowerCase());
+    deletionTokens.delete(deletionToken);
+    for (const [key, value] of sessions) {
+      if (value === userId) sessions.delete(key);
+    }
+    for (const [key, value] of refreshTokens) {
+      if (value.userId === userId) refreshTokens.delete(key);
+    }
   },
 
   async updateProfile() {

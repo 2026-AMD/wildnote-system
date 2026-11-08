@@ -39,6 +39,7 @@ oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
 
 def create_access_token(
     subject: str,
+    session_version: int = 0,
     expires_delta: timedelta | None = None,
 ) -> str:
     """Create a signed JWT for a user."""
@@ -50,6 +51,7 @@ def create_access_token(
 
     payload = {
         "sub": subject,
+        "ver": session_version,
         "iat": now,
         "exp": expires_at,
     }
@@ -95,7 +97,13 @@ def get_current_user(
 
     user = db.get(User, payload["sub"])
 
-    if user is None or not user.is_active:
+    token_version = payload.get("ver", 0)
+    if (
+        user is None
+        or not user.is_active
+        or not isinstance(token_version, int)
+        or token_version != user.session_version
+    ):
         raise ApiError(
             ERROR_UNAUTHORIZED,
             "User not found or inactive",

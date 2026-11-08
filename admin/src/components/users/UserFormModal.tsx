@@ -29,6 +29,7 @@ export function UserFormModal({ open, user, canAssignRole, onClose, onSaved }: U
   const isEdit = user !== null;
 
   const [displayName, setDisplayName] = useState('');
+  const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [role, setRole] = useState<RoleCode>('SCIENCE_MOD');
   const [password, setPassword] = useState('');
@@ -38,6 +39,7 @@ export function UserFormModal({ open, user, canAssignRole, onClose, onSaved }: U
   useEffect(() => {
     if (open) {
       setDisplayName(user?.displayName ?? '');
+      setUsername(user?.username ?? '');
       setEmail(user?.email ?? '');
       setRole(user?.role ?? 'SCIENCE_MOD');
       setPassword('');
@@ -59,7 +61,7 @@ export function UserFormModal({ open, user, canAssignRole, onClose, onSaved }: U
         if (role === 'CITIZEN' || role === 'SUPER_ADMIN') {
           throw new Error('Choose a moderator or community manager role for a new admin account.');
         }
-        const created = await driver.createUser({ displayName, email, password, role });
+        const created = await driver.createUser({ username, displayName, email, password, role });
         onSaved(created);
       }
       onClose();
@@ -83,7 +85,7 @@ export function UserFormModal({ open, user, canAssignRole, onClose, onSaved }: U
           <Button
             loading={saving}
             onClick={() => void onSubmit()}
-            disabled={!displayName.trim() || (!isEdit && (!email || password.length < 8))}
+            disabled={!displayName.trim() || (!isEdit && (!/^[a-z0-9][a-z0-9._-]{2,49}$/i.test(username.trim()) || !email || password.length < 8))}
           >
             {isEdit ? 'Save Changes' : 'Add Account'}
           </Button>
@@ -91,6 +93,17 @@ export function UserFormModal({ open, user, canAssignRole, onClose, onSaved }: U
       }
     >
       <div className="space-y-4">
+        {(!isEdit || user.username) && (
+          <Input
+            label="Username"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            disabled={isEdit}
+            autoComplete="off"
+            placeholder="science.admin"
+            hint="Use this username to sign in. 3–50 letters, numbers, dots, underscores or hyphens."
+          />
+        )}
         <Input
           label="Display name"
           placeholder="e.g. Alex Nguyen"
@@ -98,13 +111,13 @@ export function UserFormModal({ open, user, canAssignRole, onClose, onSaved }: U
           onChange={(e) => setDisplayName(e.target.value)}
         />
         <Input
-          label="Email address"
+          label="Recovery email"
           type="email"
           placeholder="user@wildnote.vn"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           disabled={isEdit}
-          hint={isEdit ? 'Email cannot be changed here.' : undefined}
+          hint={isEdit ? 'Email cannot be changed here.' : 'Use the administrator’s real Gmail/email for password recovery. No OTP is required to log in.'}
         />
         {!isEdit && (
           <Input
@@ -113,7 +126,7 @@ export function UserFormModal({ open, user, canAssignRole, onClose, onSaved }: U
             autoComplete="new-password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            hint="At least 8 characters. The account must verify its email before signing in."
+            hint="At least 8 characters, including a letter and a number. Give this password and the username to the administrator."
           />
         )}
         <Select

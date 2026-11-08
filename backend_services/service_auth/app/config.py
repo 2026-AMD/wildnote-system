@@ -96,6 +96,21 @@ CORS_ORIGINS = [
     if origin.strip()
 ]
 
+# ---------- Social sign-in ----------
+# OAuth callbacks use the public Gateway URL, never a client-supplied Host.
+OAUTH_PUBLIC_URL = os.getenv("OAUTH_PUBLIC_URL", "http://localhost:8000").rstrip("/")
+OAUTH_REDIRECT_URIS = [
+    uri.strip() for uri in os.getenv(
+        "OAUTH_REDIRECT_URIS", "http://localhost:8081/oauth/callback,wildnote://oauth/callback"
+    ).split(",") if uri.strip()
+]
+GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID", "").strip()
+GOOGLE_CLIENT_SECRET = os.getenv("GOOGLE_CLIENT_SECRET", "").strip()
+FACEBOOK_APP_ID = os.getenv("FACEBOOK_APP_ID", "").strip()
+FACEBOOK_APP_SECRET = os.getenv("FACEBOOK_APP_SECRET", "").strip()
+# Set the supported version shown in your Meta app dashboard.
+FACEBOOK_GRAPH_VERSION = os.getenv("FACEBOOK_GRAPH_VERSION", "").strip()
+
 # ---------- Bootstrap admin ----------
 BOOTSTRAP_ADMIN_EMAIL = os.getenv("BOOTSTRAP_ADMIN_EMAIL", "").strip().lower()
 BOOTSTRAP_ADMIN_USERNAME = os.getenv("BOOTSTRAP_ADMIN_USERNAME", "admin").strip().lower()

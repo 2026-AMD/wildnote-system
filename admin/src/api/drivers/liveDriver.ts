@@ -64,13 +64,29 @@ function withAbsoluteAvatarUrl(user: AdminUser): AdminUser {
 }
 
 export const liveDriver: AdminDriver = {
-  login(email, password) {
+  login(username, password) {
     return request<AuthSession>(() =>
       client.post('/admin/auth/login', {
-        email: email.trim().toLowerCase(),
+        username: username.trim().toLowerCase(),
         password,
       }),
     );
+  },
+
+  async forgotPassword(email) {
+    await request(() => client.post('/auth/forgot-password', { email: email.trim().toLowerCase() }));
+  },
+
+  async verifyResetOtp(email, otp) {
+    const result = await request<{ kind: string; resetToken: string }>(() =>
+      client.post('/auth/verify-otp', { email: email.trim().toLowerCase(), otp, purpose: 'reset' }),
+    );
+    if (result.kind !== 'reset' || !result.resetToken) throw new Error('Invalid password reset session.');
+    return result.resetToken;
+  },
+
+  async resetPassword(resetToken, newPassword) {
+    await request(() => client.post('/auth/reset-password', { resetToken, newPassword }));
   },
 
   refreshSession(refreshToken) {
@@ -120,9 +136,10 @@ export const liveDriver: AdminDriver = {
     return withAbsoluteAvatarUrl(user);
   },
 
-  async createUser({ displayName, email, password, role }) {
+  async createUser({ username, displayName, email, password, role }) {
     const result = await request<{ userId: string }>(() =>
       client.post('/admin/users', {
+        username: username.trim().toLowerCase(),
         displayName: displayName.trim(),
         email: email.trim().toLowerCase(),
         password,
@@ -341,7 +358,7 @@ export const liveDriver: AdminDriver = {
     return updated;
   },
 
-  async listSpecies({ q, threatened, offset, limit }: ListSpeciesParams): Promise<ListSpeciesResult> {
+  async listSpecies({ q, threatened, missingImages, offset, limit }: ListSpeciesParams): Promise<ListSpeciesResult> {
     const response = await request<{
       items: {
         speciesKey: string;
@@ -357,7 +374,7 @@ export const liveDriver: AdminDriver = {
       count?: number;
     }>(() =>
       client.get('/admin/science/species', {
-        params: { q: q?.trim() || undefined, threatened, offset, limit },
+        params: { q: q?.trim() || undefined, threatened, missingImages, offset, limit },
       }),
     );
 

@@ -102,6 +102,7 @@ export async function fetchSpeciesDetail(speciesKey: string): Promise<Species> {
       scientific_name?: string | null;
       color_hex?: string | null;
       image_url?: string | null;
+      media?: Array<{ alt_text?: string | null; photographer?: string | null; license_name?: string | null }>;
       description?: string | null;
       wikipedia_summary?: string | null;
       color_description?: string | null;
@@ -125,6 +126,10 @@ export async function fetchSpeciesDetail(speciesKey: string): Promise<Species> {
       scientific: details.scientific_name || local.scientific || '',
       group,
       image: imageSource(details.image_url, local.image),
+      imageCredit: details.media?.[0]
+        ? [details.media[0].photographer, details.media[0].license_name].filter(Boolean).join(' · ')
+        : undefined,
+      imageSourceUrl: details.media?.[0]?.alt_text?.split(' — Source: ')[1],
       overview: details.description || details.wikipedia_summary || local.overview,
       quickFacts: details.color_description || local.quickFacts,
       tags: isAnimal ? ['Animal', 'Wildlife', 'Vietnam'] : (local.tags || ['wildlife']),

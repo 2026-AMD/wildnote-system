@@ -43,10 +43,18 @@ export function me(accessToken: string): Promise<User> {
   return authDriver.me(accessToken);
 }
 
-export function updateProfile(displayName: string, avatarUrl?: string): Promise<User> {
-  return authDriver.updateProfile(displayName, avatarUrl);
+export function updateProfile(displayName: string, avatarUrl?: string, phone?: string, location?: string): Promise<User> {
+  return authDriver.updateProfile(displayName, avatarUrl, phone, location);
 }
 
 export function uploadAvatar(uri: string): Promise<string> {
   return authDriver.uploadAvatar(uri);
+}
+
+export function requestDeletionCode(accessToken: string): Promise<void> {
+  return authDriver.requestDeletionCode(accessToken);
+}
+
+export function deleteAccount(accessToken: string, deletionToken: string): Promise<void> {
+  return authDriver.deleteAccount(accessToken, deletionToken);
 }

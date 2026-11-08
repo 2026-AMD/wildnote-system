@@ -26,6 +26,7 @@ from fastapi import APIRouter, BackgroundTasks, Depends, File, HTTPException, Qu
 from fastapi.responses import FileResponse
 from sqlalchemy import delete, func, or_, select, text, update
 from sqlalchemy.orm import Session
+from sqlalchemy.exc import IntegrityError
 from pydantic import BaseModel, EmailStr, Field, field_validator
 
 from app import config
@@ -62,11 +63,20 @@ from app.core.security import (
 )
 from app.db.database import get_db
 from app.db.models_user import Role, User, UserRole
-from app.models_auth import OtpCode, PasswordResetToken, RefreshToken
+from app.models_auth import (
+    AccountDeletionToken,
+    AdminAuditLog,
+    OAuthAccount,
+    OtpCode,
+    PasswordResetToken,
+    RefreshToken,
+)
 from app.routes.schemas import (
+    AdminLoginRequest,
     AdminUserResponse,
     AdminUserUpdateRequest,
     AuthSessionResponse,
+    DeleteAccountRequest,
     ForgotPasswordRequest,
     LoginRequest,
     LogoutRequest,
@@ -79,10 +89,12 @@ from app.routes.schemas import (
     TokenPairResponse,
     UserResponse,
     VerifyOtpRequest,
+    VerifyOtpDeleteResult,
     VerifyOtpResetResult,
     VerifyOtpResult,
     VerifyOtpSessionResult,
     validate_password_policy,
+    normalize_admin_username,
 )
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
@@ -109,6 +121,10 @@ def require_permissions(*permission_codes: str):
     ) -> User:
         if any(role.code == ROLE_SUPER_ADMIN for role in user.roles):
             return user
+        # Unit tests use a schema-less SQLite DB and have no permission tables.
+        # Production always resolves the fine-grained grants in PostgreSQL.
+        if db.get_bind().dialect.name != "postgresql":
+            raise ApiError(ERROR_FORBIDDEN, "Insufficient permission.", 403)
         rows = db.execute(
             text(
                 """SELECT DISTINCT p.code
@@ -172,6 +188,8 @@ def user_payload(user: User) -> UserResponse:
         role=ROLE_TO_FRONTEND.get(primary_role, "CITIZEN"),
         emailVerified=user.is_verified,
         avatarUrl=user.avatar_url,
+        phone=user.phone,
+        location=user.location,
     )
 
 
@@ -179,6 +197,7 @@ def admin_user_payload(user: User) -> AdminUserResponse:
     base = user_payload(user)
     return AdminUserResponse(
         **base.model_dump(),
+        username=user.username,
         isActive=user.is_active,
         createdAt=user.created_at,
         updatedAt=user.updated_at,
@@ -230,7 +249,7 @@ def _issue_token_pair(
         supersede.revoked_at = _now()
         supersede.replaced_by = token_id
     return TokenPairResponse(
-        accessToken=create_access_token(str(user.id)),
+        accessToken=create_access_token(str(user.id), user.session_version),
         refreshToken=raw_refresh,
         expiresIn=access_token_ttl_seconds(),
     )
@@ -274,11 +293,33 @@ def _revoke_all_refresh_tokens(db: Session, user_id) -> None:
     )
 
 
+def _invalidate_all_sessions(db: Session, user: User) -> None:
+    """Immediately invalidate access JWTs and revoke every refresh token."""
+    user.session_version += 1
+    _revoke_all_refresh_tokens(db, user.id)
+
+
 class CreateAdminUserRequest(BaseModel):
+    username: str
     email: EmailStr
     displayName: str = Field(min_length=1, max_length=150)
     password: str = Field(min_length=8, max_length=128)
     roleCode: Literal["science_moderator", "community_manager"]
+
+    _normalize_username = field_validator("username")(normalize_admin_username)
+
+    @field_validator("email")
+    @classmethod
+    def normalize_email(cls, value: str) -> str:
+        return value.strip().lower()
+
+    @field_validator("displayName")
+    @classmethod
+    def trim_name(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            raise ValueError("Display name must not be blank")
+        return value
 
 class RoleAssignmentRequest(BaseModel):
     roleCode: Literal["customer", "science_moderator", "community_manager"]
@@ -337,9 +378,6 @@ def register(
 def _login_session(
     body: LoginRequest,
     db: Session,
-    *,
-    admin_only: bool = False,
-    background_tasks: BackgroundTasks | None = None,
 ):
     login_email = body.email.strip().lower()
     if login_email == "the_admin":
@@ -355,31 +393,14 @@ def _login_session(
             status_code=status.HTTP_401_UNAUTHORIZED,
         )
     role_codes = {role.code for role in user.roles}
-    admin_roles = {ROLE_SUPER_ADMIN, "science_moderator", "community_manager"}
-    allowed = bool(role_codes.intersection(admin_roles)) if admin_only else ROLE_CUSTOMER in role_codes
-    if not allowed:
+    if ROLE_CUSTOMER not in role_codes:
         # Each web app has its own entry point and receives only its audience's sessions.
         raise ApiError(
             ERROR_INVALID_CREDENTIALS,
-            "Admin access is not enabled for this account." if admin_only else "Email or password is incorrect.",
+            "Email or password is incorrect.",
             status_code=status.HTTP_401_UNAUTHORIZED,
         )
     if not user.is_verified:
-        if admin_only and background_tasks is not None:
-            # Accounts provisioned by a super admin receive their code here, on
-            # first sign-in — not at creation time. Cooldown keeps a spamming
-            # login form from flooding the mailbox.
-            record = db.get(OtpCode, {"email": user.email, "purpose": "signup"})
-            sent_at = _aware(record.last_sent_at) if record is not None else None
-            if record is None or sent_at is None or (_now() - sent_at).total_seconds() >= config.RESEND_COOLDOWN_SECONDS:
-                _issue_otp(
-                    db,
-                    email=user.email,
-                    purpose="signup",
-                    background_tasks=background_tasks,
-                    display_name=user.display_name,
-                )
-                db.commit()
         raise ApiError(
             ERROR_EMAIL_NOT_VERIFIED,
             "Please verify your email first.",
@@ -407,12 +428,20 @@ def login(
 
 @system_admin_router.post("/auth/login", response_model=AuthSessionResponse)
 def admin_login(
-    body: LoginRequest,
-    background_tasks: BackgroundTasks,
+    body: AdminLoginRequest,
     db: Session = Depends(get_db),
 ):
-    """Separate admin login endpoint; customer accounts cannot use it."""
-    return _login_session(body, db, admin_only=True, background_tasks=background_tasks)
+    """Provisioned admins use username/password; email is only for recovery."""
+    user = db.scalar(select(User).where(User.username == body.username))
+    if user is None or not verify_password(body.password, user.password_hash):
+        raise ApiError(ERROR_INVALID_CREDENTIALS, "Username or password is incorrect.", 401)
+    if not {r.code for r in user.roles}.intersection({ROLE_SUPER_ADMIN, "science_moderator", "community_manager"}):
+        raise ApiError(ERROR_INVALID_CREDENTIALS, "Username or password is incorrect.", 401)
+    if not user.is_active:
+        raise ApiError(ERROR_ACCOUNT_DISABLED, "This account is inactive.", 403)
+    tokens = _issue_token_pair(db, user)
+    db.commit()
+    return AuthSessionResponse(user=user_payload(user), tokens=tokens)
 
 @router.post("/verify-otp", response_model=VerifyOtpResult)
 def verify_otp(
@@ -457,6 +486,18 @@ def verify_otp(
             session=AuthSessionResponse(user=user_payload(user), tokens=tokens)
         )
 
+    if body.purpose == "delete":
+        raw_token = generate_opaque_token()
+        db.add(
+            AccountDeletionToken(
+                user_id=str(user.id),
+                token_hash=hash_opaque_token(raw_token),
+                expires_at=_now() + timedelta(minutes=config.RESET_TOKEN_TTL_MINUTES),
+            )
+        )
+        db.commit()
+        return VerifyOtpDeleteResult(deletionToken=raw_token)
+
     # purpose == "reset"
     raw_token = generate_opaque_token()
     db.add(
@@ -476,6 +517,9 @@ def resend_otp(
     background_tasks: BackgroundTasks,
     db: Session = Depends(get_db),
 ):
+    if body.purpose == "delete":
+        # Deletion codes may only be requested by the authenticated owner.
+        raise ApiError(ERROR_FORBIDDEN, "Use the account deletion confirmation flow.", 403)
     record = db.get(OtpCode, {"email": body.email, "purpose": body.purpose})
     if record is not None:
         sent_at = _aware(record.last_sent_at)
@@ -489,7 +533,7 @@ def resend_otp(
     user = _find_user_by_email(db, body.email)
     if user is None:
         # Reset flow never reveals whether the email exists.
-        if body.purpose == "reset":
+        if body.purpose in ("reset", "delete"):
             return None
         raise ApiError(ERROR_UNKNOWN, "Account not found.", 404)
 
@@ -521,6 +565,40 @@ def forgot_password(
         purpose="reset",
         background_tasks=background_tasks,
         display_name=user.display_name,
+    )
+    db.commit()
+    return None
+
+
+@router.post("/me/delete-code", status_code=status.HTTP_200_OK)
+def request_account_deletion_code(
+    background_tasks: BackgroundTasks,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Email a fresh confirmation code to the signed-in account owner."""
+    if {role.code for role in current_user.roles}.intersection(
+        {ROLE_SUPER_ADMIN, "science_moderator", "community_manager"}
+    ):
+        raise ApiError(ERROR_FORBIDDEN, "Admin accounts cannot self-delete here.", 403)
+    record = db.get(
+        OtpCode,
+        {"email": current_user.email, "purpose": "delete"},
+    )
+    if record is not None:
+        sent_at = _aware(record.last_sent_at)
+        if sent_at and (_now() - sent_at).total_seconds() < config.RESEND_COOLDOWN_SECONDS:
+            raise ApiError(
+                ERROR_RESEND_TOO_FAST,
+                "Please wait before requesting another code.",
+                429,
+            )
+    _issue_otp(
+        db,
+        email=current_user.email,
+        purpose="delete",
+        background_tasks=background_tasks,
+        display_name=current_user.display_name,
     )
     db.commit()
     return None
@@ -625,7 +703,7 @@ def reset_password(
     user.password_hash = hash_password(body.newPassword)
     record.used_at = _now()
     # A password change ends every existing session.
-    _revoke_all_refresh_tokens(db, user.id)
+    _invalidate_all_sessions(db, user)
     db.commit()
     return None
 
@@ -647,10 +725,12 @@ def _detect_and_save_avatar(contents: bytes, current_user: User, db: Session) ->
 
     import base64
     import io
-    from PIL import Image, ImageOps
+    from PIL import Image, ImageOps, UnidentifiedImageError
 
     try:
         raw_img = Image.open(io.BytesIO(contents))
+        if raw_img.format not in {"JPEG", "PNG", "WEBP"}:
+            raise ValueError("Unsupported image format")
         img = ImageOps.exif_transpose(raw_img).convert("RGB")
         # Resize avatar chuẩn 256x256 tối ưu dung lượng lưu trữ trực tiếp trong PostgreSQL DB
         img.thumbnail((256, 256), Image.Resampling.LANCZOS)
@@ -659,15 +739,11 @@ def _detect_and_save_avatar(contents: bytes, current_user: User, db: Session) ->
         compressed_bytes = buf.getvalue()
         b64_str = base64.b64encode(compressed_bytes).decode("ascii")
         avatar_data_url = f"data:image/jpeg;base64,{b64_str}"
-    except Exception:
-        # Fallback nếu ảnh định dạng lạ nhưng đã match signature
-        mime = "image/jpeg"
-        for m, (_, matches_sig) in AVATAR_TYPES.items():
-            if matches_sig(contents):
-                mime = m
-                break
-        b64_str = base64.b64encode(contents).decode("ascii")
-        avatar_data_url = f"data:{mime};base64,{b64_str}"
+    except (UnidentifiedImageError, OSError, ValueError, Image.DecompressionBombError):
+        raise HTTPException(
+            status_code=415,
+            detail="The uploaded file is not a valid JPEG, PNG, or WebP image",
+        ) from None
 
     previous_url = current_user.avatar_url
     current_user.avatar_url = avatar_data_url
@@ -709,7 +785,7 @@ def upload_my_avatar_base64(
         raw = raw.split(",", 1)[1]
     raw = "".join(raw.split())
     try:
-        contents = base64.b64decode(raw, validate=False)
+        contents = base64.b64decode(raw, validate=True)
     except Exception:
         raise HTTPException(status_code=415, detail="Invalid base64 image data")
     return _detect_and_save_avatar(contents, current_user, db)
@@ -749,10 +825,15 @@ def update_my_profile(
     db: Session = Depends(get_db),
 ):
     # Customers can only change their own profile fields.
-    if body.displayName is not None:
-        current_user.display_name = body.displayName
-    if body.avatarUrl is not None:
-        current_user.avatar_url = body.avatarUrl
+    data = body.model_dump(exclude_unset=True)
+    if "displayName" in data and data["displayName"] is not None:
+        current_user.display_name = data["displayName"]
+    if "avatarUrl" in data:
+        current_user.avatar_url = data["avatarUrl"]
+    if "phone" in data:
+        current_user.phone = data["phone"]
+    if "location" in data:
+        current_user.location = data["location"]
 
     db.commit()
     db.refresh(current_user)
@@ -768,40 +849,42 @@ def create_admin_user(
     admin: User = Depends(require_admin),
     db: Session = Depends(get_db),
 ):
-    """Create a moderator/manager account provisioned by a super admin.
-
-    The account is created unverified and no OTP is emailed here — the code is
-    minted only when the new admin first signs in (see ``admin_login``), so the
-    super admin never has to relay a time-limited code out of band.
-    """
+    """Create an admin username and password, with an email for OTP recovery."""
     validate_password_policy(body.password)
-    if _find_user_by_email(db, body.email):
+    if db.scalar(select(User.id).where(func.lower(User.email) == body.email)):
         raise ApiError(ERROR_EMAIL_TAKEN, "This email is already registered.", status_code=409)
+    if db.scalar(select(User.id).where(func.lower(User.username) == body.username)):
+        raise ApiError("USERNAME_TAKEN", "This username is already in use.", 409)
     role = db.scalar(select(Role).where(Role.code == body.roleCode))
     if role is None:
         ensure_default_roles(db)
         role = db.scalar(select(Role).where(Role.code == body.roleCode))
     user = User(
+        username=body.username,
         email=body.email,
         password_hash=hash_password(body.password),
         display_name=body.displayName,
         is_active=True,
         is_verified=False,
     )
-    db.add(user)
-    db.flush()
-    db.add(UserRole(user_id=user.id, role_id=role.id, assigned_by=admin.id))
-    db.execute(
-        text("INSERT INTO auth.admin_audit_log (actor_user_id, target_user_id, action_code, payload) VALUES (:actor, :target, 'admin.account.created', CAST(:payload AS jsonb))"),
-        {"actor": str(admin.id), "target": str(user.id), "payload": '{"roleCode":"' + body.roleCode + '"}'},
-    )
-    db.commit()
+    try:
+        db.add(user)
+        db.flush()
+        db.add(UserRole(user_id=user.id, role_id=role.id, assigned_by=admin.id))
+        db.add(AdminAuditLog(actor_user_id=admin.id, target_user_id=user.id,
+                            action_code="admin.account.created",
+                            payload={"roleCode": body.roleCode, "username": body.username}))
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        raise ApiError("ACCOUNT_CONFLICT", "Username or recovery email is already in use.", 409) from None
     return {
         "userId": str(user.id),
+        "username": user.username,
         "email": user.email,
         "role": body.roleCode,
         "verificationEmailQueued": False,
-        "note": "No OTP sent yet. The code is emailed when this admin first signs in.",
+        "note": "Sign in with the assigned username and password. Email is used for password recovery.",
     }
 @admin_router.get("", response_model=dict)
 def list_users(
@@ -821,6 +904,7 @@ def list_users(
         condition = (
             or_(
                 User.email.ilike(pattern),
+                User.username.ilike(pattern),
                 User.display_name.ilike(pattern),
             )
         )
@@ -869,23 +953,10 @@ def admin_update_user(
     if user is None:
         raise ApiError(ERROR_UNKNOWN, "User not found.", 404)
 
-    data = body.model_dump(exclude_unset=True)
-
-    if user.id == admin.id and data.get("isActive") is False:
-        raise ApiError(
-            ERROR_UNKNOWN,
-            "Admin cannot deactivate their own account",
-            400,
-        )
-
     if body.displayName is not None:
         user.display_name = body.displayName
-    if body.avatarUrl is not None:
+    if "avatarUrl" in body.model_fields_set:
         user.avatar_url = body.avatarUrl
-    if body.isActive is not None:
-        user.is_active = body.isActive
-    if body.isVerified is not None:
-        user.is_verified = body.isVerified
 
     db.commit()
     db.refresh(user)
@@ -909,7 +980,7 @@ def deactivate_user(
         )
 
     user.is_active = False
-    _revoke_all_refresh_tokens(db, user.id)
+    _invalidate_all_sessions(db, user)
     db.commit()
     return {"message": "User deactivated", "userId": str(user.id)}
 
@@ -929,80 +1000,137 @@ def activate_user(
     return {"message": "User activated", "userId": str(user.id)}
 
 
+def _permanently_delete_user(
+    db: Session,
+    user: User,
+    *,
+    actor_user_id: str | None,
+) -> dict[str, Any]:
+    """Delete an account and its owned records in one transaction."""
+    uid = str(user.id)
+    email = user.email
+    role_codes = sorted(role.code for role in user.roles)
+
+    db.execute(delete(RefreshToken).where(RefreshToken.user_id == uid))
+    db.execute(delete(PasswordResetToken).where(PasswordResetToken.user_id == uid))
+    db.execute(delete(AccountDeletionToken).where(AccountDeletionToken.user_id == uid))
+    db.execute(delete(OAuthAccount).where(OAuthAccount.user_id == uid))
+    db.execute(delete(OtpCode).where(OtpCode.email == email))
+
+    if db.get_bind().dialect.name == "postgresql":
+        # User-owned data spans multiple service schemas in the shared DB.
+        for stmt in (
+            "DELETE FROM community.post_reactions WHERE user_id = CAST(:uid AS uuid)",
+            "DELETE FROM community.comments WHERE author_user_id = CAST(:uid AS uuid)",
+            "DELETE FROM community.posts WHERE author_user_id = CAST(:uid AS uuid)",
+            "DELETE FROM community.field_journals WHERE owner_user_id = CAST(:uid AS uuid)",
+            "DELETE FROM community.event_participants WHERE user_id = CAST(:uid AS uuid)",
+            "DELETE FROM community.challenge_participants WHERE user_id = CAST(:uid AS uuid)",
+            "DELETE FROM community.user_badges WHERE user_id = CAST(:uid AS uuid)",
+            "DELETE FROM community.xp_transactions WHERE user_id = CAST(:uid AS uuid)",
+            "DELETE FROM community.user_xp WHERE user_id = CAST(:uid AS uuid)",
+            "DELETE FROM community.support_tickets WHERE user_id = :uid",
+            "DELETE FROM community.content_reports WHERE reporter_user_id = :uid",
+            "DELETE FROM biodiversity.observations WHERE user_id = CAST(:uid AS uuid)",
+            "DELETE FROM biodiversity.species_proposals WHERE proposed_by = :uid",
+            "DELETE FROM ai_vision.scan_feedback WHERE user_id = CAST(:uid AS uuid)",
+            "DELETE FROM ai_vision.scans WHERE user_id = CAST(:uid AS uuid)",
+            "DELETE FROM chatbot.message_feedback WHERE user_id = CAST(:uid AS uuid)",
+            "DELETE FROM chatbot.conversations WHERE user_id = CAST(:uid AS uuid)",
+        ):
+            db.execute(text(stmt), {"uid": uid})
+
+        db.execute(
+            text("UPDATE auth.admin_audit_log SET actor_user_id = NULL WHERE actor_user_id = :uid"),
+            {"uid": uid},
+        )
+        db.execute(text("DELETE FROM auth.users WHERE id = :uid"), {"uid": uid})
+        db.execute(
+            text(
+                "INSERT INTO auth.admin_audit_log "
+                "(actor_user_id, action_code, payload) "
+                "VALUES (:actor, 'user.deleted', CAST(:payload AS jsonb))"
+            ),
+            {
+                "actor": actor_user_id,
+                "payload": json.dumps(
+                    {"userId": uid, "email": email, "roleCodes": role_codes}
+                ),
+            },
+        )
+    else:
+        # SQLite test databases contain auth tables only.
+        db.execute(
+            update(UserRole).where(UserRole.assigned_by == uid).values(assigned_by=None)
+        )
+        db.execute(delete(UserRole).where(UserRole.user_id == uid))
+        db.execute(
+            update(AdminAuditLog)
+            .where(AdminAuditLog.actor_user_id == uid)
+            .values(actor_user_id=None)
+        )
+        db.execute(
+            update(AdminAuditLog)
+            .where(AdminAuditLog.target_user_id == uid)
+            .values(target_user_id=None)
+        )
+        db.execute(delete(User).where(User.id == uid))
+        db.add(
+            AdminAuditLog(
+                actor_user_id=actor_user_id,
+                action_code="user.deleted",
+                payload={"userId": uid, "email": email, "roleCodes": role_codes},
+            )
+        )
+
+    db.commit()
+    return {"deleted": True, "userId": uid, "email": email, "roleCodes": role_codes}
+
+
 @admin_router.delete("/{user_id}", status_code=status.HTTP_200_OK)
 def delete_user(
     user_id: str,
     admin: User = Depends(require_admin),
     db: Session = Depends(get_db),
 ):
-    """Permanently remove an account (super admin only).
-
-    Child rows are cleaned up explicitly: session tokens and OAuth links are
-    deleted, the audit trail keeps existing but forgets who acted, and anything
-    the user authored follows the database's own CASCADE/SET NULL rules.
-    """
+    """Permanently remove an account (super admin only)."""
     user = db.get(User, user_id)
     if user is None:
         raise ApiError(ERROR_UNKNOWN, "User not found.", 404)
     if str(user.id) == str(admin.id):
         raise ApiError(ERROR_UNKNOWN, "You cannot delete your own account.", 400)
 
-    # Snapshot for the response — the ORM object is gone once the row is deleted.
-    email = user.email
-    role_codes = {role.code for role in user.roles}
+    return _permanently_delete_user(db, user, actor_user_id=str(admin.id))
 
-    # NOTE: no "last super admin" guard is needed here. `require_admin` already
-    # forces the caller to be a super admin and the self-delete check above
-    # keeps them alive, so at least one super admin always survives a delete.
 
-    # NO ACTION FKs and all user-owned data across schemas must be purged.
-    uid = str(user.id)
-    db.execute(delete(RefreshToken).where(RefreshToken.user_id == uid))
-    db.execute(delete(PasswordResetToken).where(PasswordResetToken.user_id == uid))
-    db.execute(text("DELETE FROM auth.oauth_accounts WHERE user_id = :uid"), {"uid": uid})
-    db.execute(text("DELETE FROM auth.otp_codes WHERE email = :email"), {"email": email})
-
-    # Purge user content across community, biodiversity, ai_vision, and chatbot schemas
-    for stmt in (
-        "DELETE FROM community.post_reactions WHERE user_id = CAST(:uid AS uuid)",
-        "DELETE FROM community.comments WHERE author_user_id = CAST(:uid AS uuid)",
-        "DELETE FROM community.posts WHERE author_user_id = CAST(:uid AS uuid)",
-        "DELETE FROM community.field_journals WHERE owner_user_id = CAST(:uid AS uuid)",
-        "DELETE FROM community.event_participants WHERE user_id = CAST(:uid AS uuid)",
-        "DELETE FROM community.challenge_participants WHERE user_id = CAST(:uid AS uuid)",
-        "DELETE FROM community.user_badges WHERE user_id = CAST(:uid AS uuid)",
-        "DELETE FROM community.xp_transactions WHERE user_id = CAST(:uid AS uuid)",
-        "DELETE FROM community.user_xp WHERE user_id = CAST(:uid AS uuid)",
-        "DELETE FROM community.support_tickets WHERE user_id = :uid",
-        "DELETE FROM community.content_reports WHERE reporter_user_id = :uid",
-        "DELETE FROM biodiversity.observations WHERE user_id = CAST(:uid AS uuid)",
-        "DELETE FROM biodiversity.species_proposals WHERE proposed_by = :uid",
-        "DELETE FROM ai_vision.scan_feedback WHERE user_id = CAST(:uid AS uuid)",
-        "DELETE FROM ai_vision.scans WHERE user_id = CAST(:uid AS uuid)",
-        "DELETE FROM chatbot.message_feedback WHERE user_id = CAST(:uid AS uuid)",
-        "DELETE FROM chatbot.conversations WHERE user_id = CAST(:uid AS uuid)",
+@router.delete("/me", status_code=status.HTTP_200_OK)
+def delete_my_account(
+    body: DeleteAccountRequest,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Permanently delete the signed-in customer after email OTP confirmation."""
+    role_codes = {role.code for role in current_user.roles}
+    if ROLE_CUSTOMER not in role_codes or role_codes.intersection(
+        {ROLE_SUPER_ADMIN, "science_moderator", "community_manager"}
     ):
-        db.execute(text(stmt), {"uid": uid})
+        raise ApiError(ERROR_FORBIDDEN, "Admin accounts cannot self-delete here.", 403)
 
-    # RESTRICT FK: keep the audit rows, just drop the actor reference.
-    db.execute(
-        text("UPDATE auth.admin_audit_log SET actor_user_id = NULL WHERE actor_user_id = :uid"),
-        {"uid": uid},
+    record = db.scalar(
+        select(AccountDeletionToken).where(
+            AccountDeletionToken.token_hash == hash_opaque_token(body.deletionToken)
+        )
     )
-    db.execute(text("DELETE FROM auth.users WHERE id = :uid"), {"uid": uid})
-    # target_user_id is SET NULL by the FK once the row is gone, so the email
-    # lives on in the payload.
-    db.execute(
-        text("INSERT INTO auth.admin_audit_log (actor_user_id, action_code, payload) VALUES (:actor, 'user.deleted', CAST(:payload AS jsonb))"),
-        {"actor": str(admin.id), "payload": json.dumps({"userId": user_id, "email": email, "roleCodes": sorted(role_codes)})},
-    )
-    db.commit()
-    return {
-        "deleted": True,
-        "userId": user_id,
-        "email": email,
-        "roleCodes": sorted(role_codes),
-    }
+    if (
+        record is None
+        or record.user_id != str(current_user.id)
+        or record.used_at is not None
+        or _now() > _aware(record.expires_at)
+    ):
+        raise ApiError("DELETE_TOKEN_INVALID", "Deletion confirmation has expired.", 400)
+
+    record.used_at = _now()
+    return _permanently_delete_user(db, current_user, actor_user_id=None)
 
 
 
@@ -1251,7 +1379,9 @@ def assign_user_role(
     user = db.get(User, user_id)
     if user is None:
         raise ApiError(ERROR_UNKNOWN, "User not found.", 404)
-    if body.roleCode != ROLE_CUSTOMER and not user.is_verified:
+    if user.id == admin.id and any(r.code == ROLE_SUPER_ADMIN for r in user.roles):
+        raise ApiError(ERROR_FORBIDDEN, "You cannot remove your own Super Admin role.", 403)
+    if body.roleCode != ROLE_CUSTOMER and not user.is_verified and not user.username:
         raise ApiError(ERROR_UNKNOWN, "Verify this user's email before granting an admin role.", 409)
     role = db.scalar(select(Role).where(Role.code == body.roleCode))
     if role is None:
@@ -1284,6 +1414,7 @@ def bootstrap_admin(db: Session) -> None:
     admin_role = db.scalar(select(Role).where(Role.code == ROLE_SUPER_ADMIN))
 
     admin_user = User(
+        username=normalize_admin_username(config.BOOTSTRAP_ADMIN_USERNAME),
         email=email,
         password_hash=hash_password(password),
         display_name=config.BOOTSTRAP_ADMIN_NAME,

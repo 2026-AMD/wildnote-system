@@ -39,6 +39,7 @@ export interface AuthSession {
 
 export interface AdminUser {
   id: string;
+  username?: string | null;
   email: string;
   displayName: string;
   avatarUrl?: string | null;
@@ -130,6 +131,7 @@ export interface SpeciesInput {
 export interface ListSpeciesParams {
   q?: string;
   threatened?: boolean;
+  missingImages?: boolean;
   offset: number;
   limit: number;
 }

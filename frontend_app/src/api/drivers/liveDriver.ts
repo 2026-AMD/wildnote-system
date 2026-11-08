@@ -116,10 +116,18 @@ export const liveDriver: AuthDriver = {
     return request<User>(() => client.get('/auth/me')).then(withAbsoluteAvatarUrl);
   },
 
-  updateProfile(displayName, avatarUrl) {
+  updateProfile(displayName, avatarUrl, phone, location) {
     return request<User>(() =>
-      client.patch('/auth/me', { displayName, avatarUrl }),
+      client.patch('/auth/me', { displayName, avatarUrl, phone, location }),
     ).then(withAbsoluteAvatarUrl);
+  },
+
+  requestDeletionCode() {
+    return request(() => client.post('/auth/me/delete-code'));
+  },
+
+  deleteAccount(_accessToken, deletionToken) {
+    return request(() => client.delete('/auth/me', { data: { deletionToken } }));
   },
 
   async uploadAvatar(uri) {

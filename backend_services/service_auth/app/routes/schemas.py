@@ -6,11 +6,11 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Literal, Union
 
-from pydantic import BaseModel, EmailStr, Field, TypeAdapter, field_validator
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, TypeAdapter, field_validator
 
 from app.core.errors import ERROR_PASSWORD_TOO_WEAK, ApiError
 
-OtpPurpose = Literal["signup", "reset"]
+OtpPurpose = Literal["signup", "reset", "delete"]
 
 PASSWORD_MIN_LENGTH = 8
 _EMAIL_TYPE_ADAPTER = TypeAdapter(EmailStr)
@@ -95,6 +95,22 @@ class LoginRequest(BaseModel):
         return str(_EMAIL_TYPE_ADAPTER.validate_python(normalized))
 
 
+def normalize_admin_username(value: str) -> str:
+    import re
+
+    value = value.strip().lower()
+    if not re.fullmatch(r"[a-z0-9][a-z0-9._-]{2,49}", value):
+        raise ValueError("Username must be 3-50 characters: letters, numbers, dot, underscore or hyphen")
+    return value
+
+
+class AdminLoginRequest(BaseModel):
+    username: str
+    password: str = Field(min_length=1, max_length=128)
+
+    _normalize_username = field_validator("username")(normalize_admin_username)
+
+
 class VerifyOtpRequest(_OtpEmailMixin):
     email: str
     otp: str = Field(pattern=r"^\d{6}$")
@@ -130,13 +146,40 @@ class ResetPasswordRequest(BaseModel):
 class ProfileUpdateRequest(BaseModel):
     displayName: str | None = Field(default=None, min_length=1, max_length=150)
     avatarUrl: str | None = None
+    phone: str | None = Field(default=None, max_length=30)
+    location: str | None = Field(default=None, max_length=255)
+
+    @field_validator("displayName")
+    @classmethod
+    def _trim_display_name(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        trimmed = value.strip()
+        if not trimmed:
+            raise ValueError("displayName must not be empty")
+        return trimmed
+
+    @field_validator("phone", "location")
+    @classmethod
+    def _trim_optional_text(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        return value.strip() or None
 
 
 class AdminUserUpdateRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     displayName: str | None = Field(default=None, min_length=1, max_length=150)
     avatarUrl: str | None = None
-    isActive: bool | None = None
-    isVerified: bool | None = None
+
+    _trim_display_name = field_validator("displayName")(
+        ProfileUpdateRequest._trim_display_name.__func__
+    )
+
+
+class DeleteAccountRequest(BaseModel):
+    deletionToken: str = Field(min_length=1)
 
 
 # ---------- Responses ----------
@@ -149,9 +192,12 @@ class UserResponse(BaseModel):
     role: str
     emailVerified: bool
     avatarUrl: str | None = None
+    phone: str | None = None
+    location: str | None = None
 
 
 class AdminUserResponse(UserResponse):
+    username: str | None = None
     isActive: bool
     createdAt: datetime
     updatedAt: datetime
@@ -182,4 +228,9 @@ class VerifyOtpResetResult(BaseModel):
     resetToken: str
 
 
-VerifyOtpResult = Union[VerifyOtpSessionResult, VerifyOtpResetResult]
+class VerifyOtpDeleteResult(BaseModel):
+    kind: Literal["delete"] = "delete"
+    deletionToken: str
+
+
+VerifyOtpResult = Union[VerifyOtpSessionResult, VerifyOtpResetResult, VerifyOtpDeleteResult]

@@ -21,6 +21,7 @@ export function SpeciesCatalogue() {
   const canManageMedia = permissionCodes.includes('biodiversity.media.manage');
   const [query, setQuery] = useState('');
   const [threatenedOnly, setThreatenedOnly] = useState(false);
+  const [missingImages, setMissingImages] = useState(false);
   const [offset, setOffset] = useState(0);
   const [items, setItems] = useState<Species[]>([]);
   const [total, setTotal] = useState<number | undefined>(undefined);
@@ -37,6 +38,7 @@ export function SpeciesCatalogue() {
       const result = await driver.listSpecies({
         q: query,
         threatened: threatenedOnly,
+        missingImages,
         offset,
         limit: PAGE_SIZE,
       });
@@ -47,7 +49,7 @@ export function SpeciesCatalogue() {
     } finally {
       setLoading(false);
     }
-  }, [query, threatenedOnly, offset]);
+  }, [query, threatenedOnly, missingImages, offset]);
 
   async function editSpecies(id: string) {
     setLoadingSpeciesId(id);
@@ -82,7 +84,7 @@ export function SpeciesCatalogue() {
   // Reset to first page when search/filter changes
   useEffect(() => {
     setOffset(0);
-  }, [query, threatenedOnly]);
+  }, [query, threatenedOnly, missingImages]);
 
   return (
     <div className="space-y-5">
@@ -138,6 +140,14 @@ export function SpeciesCatalogue() {
         <p className="text-[12px] text-ink-muted">
           Threatened = <span className="font-semibold">VU · EN · CR</span> (IUCN)
         </p>
+        <label className="flex items-center gap-2 text-[13px] text-ink-soft">
+          <input
+            type="checkbox"
+            checked={missingImages}
+            onChange={(event) => setMissingImages(event.target.checked)}
+          />
+          Missing images
+        </label>
         {canCreateSpecies && (
           <Button
             icon={<Plus size={16} />}

@@ -1,6 +1,6 @@
 export type Role = 'CITIZEN' | 'SCIENCE_MOD' | 'COMMUNITY_MGR' | 'SUPER_ADMIN';
 
-export type OtpPurpose = 'signup' | 'reset';
+export type OtpPurpose = 'signup' | 'reset' | 'delete';
 
 export interface User {
   id: string;
@@ -9,6 +9,8 @@ export interface User {
   role: Role;
   emailVerified: boolean;
   avatarUrl?: string | null;
+  phone?: string | null;
+  location?: string | null;
 }
 
 export interface TokenPair {
@@ -24,7 +26,8 @@ export interface AuthSession {
 
 export type VerifyOtpResult =
   | { kind: 'session'; session: AuthSession }
-  | { kind: 'reset'; resetToken: string };
+  | { kind: 'reset'; resetToken: string }
+  | { kind: 'delete'; deletionToken: string };
 
 export interface ApiErrorBody {
   code: string;
@@ -45,6 +48,14 @@ export class ApiError extends Error {
 
 // Khớp contract mã lỗi của service_auth (app/core/errors.py).
 export const AUTH_ERROR_MESSAGES: Record<string, string> = {
+  SSO_NOT_CONFIGURED: 'This sign-in provider is not available yet. Please use email.',
+  SSO_ACCOUNT_EXISTS: 'This email already has a Wildnote account. Use your original sign-in method.',
+  SSO_EMAIL_REQUIRED: 'Allow email access in Google/Facebook or sign up with your email address.',
+  SSO_INVALID_IDENTITY: 'Google/Facebook could not verify your sign-in. Please try again.',
+  SSO_PROVIDER_UNAVAILABLE: 'Google/Facebook is temporarily unavailable. Please try again.',
+  SSO_INVALID_STATE: 'Your sign-in session expired. Please try again.',
+  SSO_INVALID_CODE: 'Your sign-in code expired or was already used. Please try again.',
+  SSO_INVALID_REDIRECT: 'Social sign-in is not configured for this app address yet.',
   INVALID_CREDENTIALS: 'Email or password is incorrect.',
   EMAIL_TAKEN: 'This email is already registered.',
   EMAIL_NOT_VERIFIED: 'Please verify your email first.',
@@ -54,6 +65,7 @@ export const AUTH_ERROR_MESSAGES: Record<string, string> = {
   TOO_MANY_ATTEMPTS: 'Too many attempts. Please request a new code.',
   RESEND_TOO_FAST: 'Please wait before requesting another code.',
   RESET_TOKEN_INVALID: 'This reset session has expired. Please start again.',
+  DELETE_TOKEN_INVALID: 'The deletion confirmation expired. Please request a new code.',
   REFRESH_INVALID: 'Your session has expired. Please sign in again.',
   UNAUTHORIZED: 'Please sign in to continue.',
   FORBIDDEN: 'You do not have permission to do that.',

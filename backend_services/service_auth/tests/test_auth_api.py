@@ -90,7 +90,8 @@ def test_login_shape_and_ttls(client, otp_outbox):
     session = register_and_verify(client)
     assert set(session) == {"user", "tokens"}
     assert set(session["user"]) == {
-        "id", "email", "displayName", "role", "emailVerified", "avatarUrl"
+        "id", "email", "displayName", "role", "emailVerified", "avatarUrl",
+        "phone", "location",
     }
     assert session["user"]["role"] == "CITIZEN"
     assert session["user"]["emailVerified"] is True
@@ -230,6 +231,7 @@ def test_full_reset_flow_revokes_sessions(client, otp_outbox):
     email, old_password = "reset-flow@wildnote.app", "OldPass123"
     session = register_and_verify(client, email, old_password)
     old_refresh = session["tokens"]["refreshToken"]
+    old_access = session["tokens"]["accessToken"]
 
     response = client.post("/auth/forgot-password", json={"email": email})
     assert response.status_code == 200
@@ -262,6 +264,10 @@ def test_full_reset_flow_revokes_sessions(client, otp_outbox):
     response = client.post("/auth/refresh", json={"refreshToken": old_refresh})
     assert response.status_code == 400
     assert response.json()["code"] == "REFRESH_INVALID"
+    response = client.get(
+        "/auth/me", headers={"Authorization": f"Bearer {old_access}"}
+    )
+    assert response.status_code == 401
     response = client.post(
         "/auth/reset-password",
         json={"resetToken": reset_token, "newPassword": "Another789"},
@@ -411,11 +417,83 @@ def test_me_returns_camel_case_user(client, otp_outbox):
     assert "password_hash" not in body
 
 
-def test_avatar_upload_and_public_fetch(client, otp_outbox, monkeypatch, tmp_path):
-    monkeypatch.setattr(auth_routes, "AVATAR_DIR", tmp_path)
+def test_profile_update_persists_phone_location_and_validates_name(client, otp_outbox):
     session = register_and_verify(client)
     headers = {"Authorization": f"Bearer {session['tokens']['accessToken']}"}
-    image = b"\x89PNG\r\n\x1a\nprofile image bytes"
+
+    response = client.patch(
+        "/auth/me",
+        headers=headers,
+        json={
+            "displayName": "  Forest Explorer  ",
+            "phone": "  +84 901 234 567  ",
+            "location": "  Da Nang  ",
+        },
+    )
+    assert response.status_code == 200
+    assert response.json()["displayName"] == "Forest Explorer"
+    assert response.json()["phone"] == "+84 901 234 567"
+    assert response.json()["location"] == "Da Nang"
+
+    response = client.get("/auth/me", headers=headers)
+    assert response.json()["phone"] == "+84 901 234 567"
+    assert response.json()["location"] == "Da Nang"
+
+    response = client.patch(
+        "/auth/me", headers=headers, json={"displayName": "   "}
+    )
+    assert response.status_code == 422
+
+
+def test_email_confirmed_customer_self_delete(client, otp_outbox):
+    session = register_and_verify(client)
+    email = session["user"]["email"]
+    access = session["tokens"]["accessToken"]
+    headers = {"Authorization": f"Bearer {access}"}
+
+    # A public resend request cannot send deletion codes for arbitrary users.
+    public_resend = client.post(
+        "/auth/resend-otp", json={"email": email, "purpose": "delete"}
+    )
+    assert public_resend.status_code == 403
+
+    response = client.post("/auth/me/delete-code", headers=headers)
+    assert response.status_code == 200
+    assert otp_outbox[-1].purpose == "delete"
+
+    response = client.post(
+        "/auth/verify-otp",
+        json={"email": email, "otp": otp_outbox[-1].code, "purpose": "delete"},
+    )
+    assert response.status_code == 200
+    assert response.json()["kind"] == "delete"
+    deletion_token = response.json()["deletionToken"]
+
+    invalid = client.request(
+        "DELETE", "/auth/me", headers=headers, json={"deletionToken": "invalid"}
+    )
+    assert invalid.status_code == 400
+
+    deleted = client.request(
+        "DELETE", "/auth/me", headers=headers, json={"deletionToken": deletion_token}
+    )
+    assert deleted.status_code == 200
+    assert deleted.json()["deleted"] is True
+    assert client.get("/auth/me", headers=headers).status_code == 401
+    assert client.post(
+        "/auth/login", json={"email": email, "password": "Password1!"}
+    ).status_code == 401
+
+
+def test_avatar_upload_and_public_fetch(client, otp_outbox):
+    import io
+    from PIL import Image
+
+    session = register_and_verify(client)
+    headers = {"Authorization": f"Bearer {session['tokens']['accessToken']}"}
+    buffer = io.BytesIO()
+    Image.new("RGB", (32, 24), color=(30, 120, 60)).save(buffer, format="PNG")
+    image = buffer.getvalue()
 
     upload = client.post(
         "/auth/me/avatar",
@@ -425,14 +503,11 @@ def test_avatar_upload_and_public_fetch(client, otp_outbox, monkeypatch, tmp_pat
 
     assert upload.status_code == 200
     avatar_url = upload.json()["avatarUrl"]
-    assert avatar_url.startswith("/auth/avatars/")
+    assert avatar_url.startswith("data:image/jpeg;base64,")
     profile = client.get("/auth/me", headers=headers)
     assert profile.status_code == 200
     assert profile.json()["avatarUrl"] == avatar_url
 
-    avatar = client.get(avatar_url)
-    assert avatar.status_code == 200
-    assert avatar.content == image
 
 
 def test_avatar_upload_requires_authentication(client):

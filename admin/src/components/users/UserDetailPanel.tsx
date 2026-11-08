@@ -72,6 +72,7 @@ export function UserDetailPanel({
             <Avatar name={user.displayName} src={user.avatarUrl} size={72} />
             <h4 className="mt-3 text-lg font-bold text-ink">{user.displayName}</h4>
             <p className="text-[13px] text-ink-muted">{user.email}</p>
+            {user.username && <p className="text-[13px] text-ink-muted">Username: {user.username}</p>}
             <div className="mt-2.5 flex items-center gap-2">
               <Badge tone={ROLE_BADGE_TONE[user.role]}>
                 <ShieldCheck size={12} /> {ROLE_LABELS[user.role]}

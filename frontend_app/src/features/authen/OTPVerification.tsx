@@ -126,8 +126,10 @@ export default function OTPVerification({
       const result = await verifyOtp(email, code, purpose);
       if (result.kind === 'session') {
         navigation.replace('VerificationSuccess', { purpose, session: result.session });
-      } else {
+      } else if (result.kind === 'reset') {
         navigation.replace('VerificationSuccess', { purpose, resetToken: result.resetToken });
+      } else {
+        throw new Error('This confirmation code belongs to a different action.');
       }
     } catch (err) {
       setError(messageForError(err));

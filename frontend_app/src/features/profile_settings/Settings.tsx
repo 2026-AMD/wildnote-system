@@ -1,6 +1,6 @@
 // Settings
 import { Feather } from '@expo/vector-icons';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { AppScreen } from '../../components/app/AppScreen';
@@ -33,22 +33,25 @@ export default function Settings({
   navigation,
 }: ProfileStackScreenProps<'Settings'>) {
   const signOut = useAuthStore((s) => s.signOut);
+  const [signingOut, setSigningOut] = useState(false);
+  const [signOutError, setSignOutError] = useState<string | null>(null);
+  const status = useAuthStore((s) => s.status);
   const mode = useThemeStore((s) => s.mode);
   const setMode = useThemeStore((s) => s.setMode);
   const colors = useTheme().colors;
   const isDesktop = useIsDesktop();
 
-  // Web chặn sign-out với tài khoản mới (cooldown 7 ngày) — giữ phiên
-  // và báo lý do thay vì out "im lặng" rồi token vẫn sống trên server.
   const handleSignOut = async () => {
+    if (signingOut) return;
+    setSigningOut(true);
+    setSignOutError(null);
     try {
       await signOut();
     } catch (error) {
-      Alert.alert(
-        'Cannot sign out yet',
-        messageForError(error),
-        [{ text: 'OK' }],
-      );
+      // React Native Web's Alert.alert is a no-op; render errors on both platforms.
+      setSignOutError(messageForError(error));
+    } finally {
+      setSigningOut(false);
     }
   };
 
@@ -213,14 +216,27 @@ export default function Settings({
   );
 
   const signOutBlock = (
-    <Pressable
-      onPress={() => void handleSignOut()}
-      style={({ pressed }) => [styles.signOut, pressed && styles.rowPressed]}
-    >
-      <Feather name="log-out" size={17} color={colors.error} />
-      <Text style={styles.signOutText}>Sign out (dev)</Text>
-    </Pressable>
+    <View>
+      <Pressable
+        onPress={() => void handleSignOut()}
+        disabled={signingOut}
+        accessibilityRole="button"
+        accessibilityState={{ disabled: signingOut, busy: signingOut }}
+        style={({ pressed }) => [styles.signOut, pressed && styles.rowPressed]}
+      >
+        <Feather name="log-out" size={17} color={colors.error} />
+        <Text style={styles.signOutText}>{signingOut ? 'Signing out…' : 'Sign out'}</Text>
+      </Pressable>
+      {signOutError && (
+        <Text accessibilityRole="alert" style={[styles.signOutText, { marginTop: spacing.sm }]}>
+          {signOutError}
+        </Text>
+      )}
+    </View>
   );
+
+  // Chưa đăng nhập → không hiện logout ở đâu cả.
+  const showSignOut = status === 'authenticated';
 
   if (isDesktop) {
     return (
@@ -228,7 +244,7 @@ export default function Settings({
         <View style={styles.columns}>
           <View style={styles.colLeft}>
             {appearanceBlock}
-            {signOutBlock}
+            {showSignOut && signOutBlock}
           </View>
           <View style={styles.colRight}>{rowsBlock}</View>
         </View>
@@ -240,7 +256,7 @@ export default function Settings({
     <AppScreen title="Setting">
       {appearanceBlock}
       {rowsBlock}
-      {signOutBlock}
+      {showSignOut && signOutBlock}
     </AppScreen>
   );
 }

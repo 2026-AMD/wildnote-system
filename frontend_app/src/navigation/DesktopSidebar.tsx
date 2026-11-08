@@ -1,7 +1,7 @@
 // DesktopSidebar
 import { Feather } from '@expo/vector-icons';
 import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useTheme } from '../theme/useTheme';
@@ -10,6 +10,7 @@ import { useAuthStore } from '../store/authStore';
 import { useCitizenStore } from '../store/citizenStore';
 import { useThemeStore } from '../store/themeStore';
 import { fontFamilies } from '../theme/typography';
+import { messageForError } from '../types/auth';
 
 export const SIDEBAR_WIDTH = 240;
 
@@ -29,6 +30,10 @@ export default function DesktopSidebar({ state, navigation }: BottomTabBarProps)
   const { colors, mode } = useTheme();
   const isGuest = useAuthStore((s) => s.guest);
   const authUser = useAuthStore((s) => s.user);
+  const status = useAuthStore((s) => s.status);
+  const signOut = useAuthStore((s) => s.signOut);
+  const [signingOut, setSigningOut] = useState(false);
+  const [signOutError, setSignOutError] = useState<string | null>(null);
   const setPaywallOpen = useAuthStore((s) => s.setPaywallOpen);
   const profile = useCitizenStore((s) => s.profile);
   const setMode = useThemeStore((s) => s.setMode);
@@ -165,6 +170,19 @@ export default function DesktopSidebar({ state, navigation }: BottomTabBarProps)
           fontSize: 11,
           color: colors.textMuted,
         },
+        logoutRow: {
+          marginTop: 10,
+        },
+        logoutLabel: {
+          fontFamily: fontFamilies.bodyMedium,
+          fontSize: 14,
+          color: colors.error,
+        },
+        logoutError: {
+          marginTop: spacing.xs,
+          paddingHorizontal: 8,
+          fontSize: 12,
+        },
       }),
     [colors],
   );
@@ -175,6 +193,21 @@ export default function DesktopSidebar({ state, navigation }: BottomTabBarProps)
       return;
     }
     if (!isFocused) navigation.navigate(routeName);
+  };
+
+  // Web chặn sign-out với tài khoản mới (SIGN_OUT_RESTRICTED) — giữ phiên
+  // và báo lý do inline (Alert.alert là no-op trên react-native-web).
+  const handleSignOut = async () => {
+    if (signingOut) return;
+    setSigningOut(true);
+    setSignOutError(null);
+    try {
+      await signOut();
+    } catch (error) {
+      setSignOutError(messageForError(error));
+    } finally {
+      setSigningOut(false);
+    }
   };
 
   return (
@@ -275,6 +308,37 @@ export default function DesktopSidebar({ state, navigation }: BottomTabBarProps)
         </View>
         <Feather name="chevron-right" size={16} color={colors.textMuted} />
       </Pressable>
+
+      {/* Logout — chỉ hiện khi đã đăng nhập */}
+      {status === 'authenticated' && (
+        <View>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Log out"
+            accessibilityState={{ disabled: signingOut, busy: signingOut }}
+            disabled={signingOut}
+            style={({ pressed }) => [
+              styles.navRow,
+              styles.logoutRow,
+              pressed && styles.navRowPressed,
+            ]}
+            onPress={() => void handleSignOut()}
+          >
+            <Feather name="log-out" size={19} color={colors.error} />
+            <Text style={styles.logoutLabel}>
+              {signingOut ? 'Signing out…' : 'Log out'}
+            </Text>
+          </Pressable>
+          {signOutError && (
+            <Text
+              accessibilityRole="alert"
+              style={[styles.logoutLabel, styles.logoutError]}
+            >
+              {signOutError}
+            </Text>
+          )}
+        </View>
+      )}
     </View>
   );
 }

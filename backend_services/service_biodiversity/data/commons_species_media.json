@@ -1,0 +1,1654 @@
+[
+  {
+    "species_key": "acacia",
+    "object_key": "species/acacia/7c3663e8d5674718a9d79e1b155c1944.jpg",
+    "alt_text": "Acacia — Source: https://commons.wikimedia.org/wiki/File%3AAcacia_baileyana_3%2C_Canberra_ACT.JPG",
+    "photographer": "Thennicke",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "aedes_mosquito",
+    "object_key": "species/aedes_mosquito/b6194add8aa24ff0a75f07850af4292b.jpg",
+    "alt_text": "Aedes mosquito — Source: https://commons.wikimedia.org/wiki/File%3AAedes_aegypti_CDC-Gathany.jpg",
+    "photographer": "James Gathany",
+    "license_name": "Public domain"
+  },
+  {
+    "species_key": "aegiceras",
+    "object_key": "species/aegiceras/04614f0977ae4905832de3cd6c938fbf.jpg",
+    "alt_text": "Aegiceras — Source: https://commons.wikimedia.org/wiki/File%3AAegiceras_corniculatum_06190.JPG",
+    "photographer": "Vengolis",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "african_mahogany",
+    "object_key": "species/african_mahogany/eb02640b519e4d58b34d28fa50cf3e7a.jpg",
+    "alt_text": "Khaya senegalensis — Source: https://commons.wikimedia.org/wiki/File%3AKhaya_senegalensis_MS_2037.JPG",
+    "photographer": "Marco Schmidt [1]",
+    "license_name": "CC BY-SA 2.5"
+  },
+  {
+    "species_key": "aloe_vera",
+    "object_key": "species/aloe_vera/76b83b5b4218480a8c6be6893f2d8666.jpg",
+    "alt_text": "Aloe vera — Source: https://commons.wikimedia.org/wiki/File%3AAloe_vera_Lanzarote.jpg",
+    "photographer": "H. Zell",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "amaranth",
+    "object_key": "species/amaranth/6959beaf943541d19864187025b0d656.jpg",
+    "alt_text": "Amaranth — Source: https://commons.wikimedia.org/wiki/File%3AAmaranthus_tricolor0.jpg",
+    "photographer": "Kurt Stüber [1]",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "anchovy",
+    "object_key": "species/anchovy/326cf8b1c8574bafb915d586d7ed57dd.jpg",
+    "alt_text": "Anchovy — Source: https://commons.wikimedia.org/wiki/File%3AAnchovy_closeup.jpg",
+    "photographer": "Wikimedia Commons contributor",
+    "license_name": "Public domain"
+  },
+  {
+    "species_key": "anubias",
+    "object_key": "species/anubias/5191c7740f924a6f86b256cfba7c0080.jpg",
+    "alt_text": "Anubias — Source: https://commons.wikimedia.org/wiki/File%3AAnubias_barteri_var_nana_on_a_bogwood.jpg",
+    "photographer": "No machine-readable author provided. Soulkeeper assumed (based on copyright claims).",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "apple_snail",
+    "object_key": "species/apple_snail/ce2ab2e3c20d454c95b7ef75cc7d0fa5.jpg",
+    "alt_text": "Pomacea urceus — Source: https://commons.wikimedia.org/wiki/File%3APomacea_urceus.jpg",
+    "photographer": "Luis Ruiz Berti",
+    "license_name": "CC BY 2.5"
+  },
+  {
+    "species_key": "asian_black_bear",
+    "object_key": "species/asian_black_bear/4058b61f7a7d46548d8a99b8e2732802.jpg",
+    "alt_text": "Ursus thibetanus — Source: https://commons.wikimedia.org/wiki/File%3AUrsus_thibetanus_01.JPG",
+    "photographer": "H. Zell",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "asian_elephant",
+    "object_key": "species/asian_elephant/49651710c0cd452fa2d7fca83961ef3e.jpg",
+    "alt_text": "Elephas maximus — Source: https://commons.wikimedia.org/wiki/File%3AElephas_maximus_%28Bandipur%29.jpg",
+    "photographer": "Yathin S Krishnappa",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "asian_painted_frog",
+    "object_key": "species/asian_painted_frog/d1b493b9570f4f7bbd0a12321ac8e760.jpg",
+    "alt_text": "Asian painted frog — Source: https://commons.wikimedia.org/wiki/File%3AKaloula_pulchra%2C_Banded_bullfrog_-_Nong_Phai%2C_Phetchabun_%2820253335546%29_%28cropped%29.jpg",
+    "photographer": "Rushen",
+    "license_name": "CC BY-SA 2.0"
+  },
+  {
+    "species_key": "asian_palm_civet",
+    "object_key": "species/asian_palm_civet/f3dbf76ee2614de199543003041951fb.jpg",
+    "alt_text": "Paradoxurus hermaphroditus — Source: https://commons.wikimedia.org/wiki/File%3AParadoxurus_hermaphroditus_49122932.jpg",
+    "photographer": "Prashanth N S",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "asian_small_clawed_otter",
+    "object_key": "species/asian_small_clawed_otter/d6604e8cdf304977b01c1ba872f58e68.jpg",
+    "alt_text": "Asian small clawed otter — Source: https://commons.wikimedia.org/wiki/File%3A2017-07-02_AT_Wien_13_Hietzing%2C_Tiergarten_Sch%C3%B6nbrunn%2C_Aonyx_cinereus_%2849883255181%29.jpg",
+    "photographer": "Paul Korecky",
+    "license_name": "CC BY-SA 2.0"
+  },
+  {
+    "species_key": "atlas_moth",
+    "object_key": "species/atlas_moth/7d8cf24cfe5a4891b8764f179144038f.jpg",
+    "alt_text": "Atlas moth — Source: https://commons.wikimedia.org/wiki/File%3AAttacus_atlas_qtl3.jpg",
+    "photographer": "Quartl",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "avicennia",
+    "object_key": "species/avicennia/843425494d64458a90cfd21de5650d55.jpg",
+    "alt_text": "Avicennia — Source: https://commons.wikimedia.org/wiki/File%3AAvicennia_germinans.jpg",
+    "photographer": "Wikimedia Commons contributor",
+    "license_name": "Public domain"
+  },
+  {
+    "species_key": "babylonia_areolata",
+    "object_key": "species/babylonia_areolata/67a413e5a4394822a1804d7cf747b45c.jpg",
+    "alt_text": "Babylonia areolata — Source: https://commons.wikimedia.org/wiki/File%3ABabylonia_areolata.jpg",
+    "photographer": "Lilcrabbygal at English Wikipedia",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "bamboo",
+    "object_key": "species/bamboo/d9909b1851814aa5ab8526b76dbba287.jpg",
+    "alt_text": "Bamboo — Source: https://commons.wikimedia.org/wiki/File%3ABamboo_forest.jpg",
+    "photographer": "Kamakura",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "bamboo_rat",
+    "object_key": "species/bamboo_rat/3255379b96014b46b5d8f1e7b4ff71cd.jpg",
+    "alt_text": "Bamboo rat — Source: https://commons.wikimedia.org/wiki/File%3ALesser_bamboo_rat.jpg",
+    "photographer": "Roadnottaken",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "banana_tree",
+    "object_key": "species/banana_tree/197d99454ef34dbc908bbdbe31a888ed.jpg",
+    "alt_text": "Banana tree — Source: https://commons.wikimedia.org/wiki/File%3AStarr_050826-4195_Musa_sp..jpg",
+    "photographer": "Forest & Kim Starr",
+    "license_name": "CC BY 3.0"
+  },
+  {
+    "species_key": "banded_krait",
+    "object_key": "species/banded_krait/33635157c05445f0a9b39a169732a939.jpg",
+    "alt_text": "Bungarus fasciatus — Source: https://commons.wikimedia.org/wiki/File%3ABungarus_fasciatus%2C_Banded_krait_-_Prachantakham_District_%2823937391991%29.jpg",
+    "photographer": "Rushen",
+    "license_name": "CC BY-SA 2.0"
+  },
+  {
+    "species_key": "banyan_tree",
+    "object_key": "species/banyan_tree/bfbf3202b699457f9e04fcff3ce0cb73.jpg",
+    "alt_text": "Banyan tree — Source: https://commons.wikimedia.org/wiki/File%3ABig_Banyan_Tree_at_Bangalore.jpg",
+    "photographer": "Kiran Gopi",
+    "license_name": "CC BY-SA 2.5 in"
+  },
+  {
+    "species_key": "barringtonia",
+    "object_key": "species/barringtonia/a75c73570e7448f8afa91f5b92c19256.jpg",
+    "alt_text": "Barringtonia — Source: https://commons.wikimedia.org/wiki/File%3ABarringtonia-acutangula-SF23323-08.jpg",
+    "photographer": "Steve Fitzgerald",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "beach_morning_glory",
+    "object_key": "species/beach_morning_glory/5d5d18b2d07946689edcbc798dfffdf8.jpg",
+    "alt_text": "Ipomoea imperati — Source: https://commons.wikimedia.org/wiki/File%3AIpomoea_imperati_52836280.jpg",
+    "photographer": "Alex Abair",
+    "license_name": "CC BY 4.0"
+  },
+  {
+    "species_key": "bengal_monitor",
+    "object_key": "species/bengal_monitor/0736a35a15de4500b5e58fc7d36c880a.jpg",
+    "alt_text": "Varanus bengalensis — Source: https://commons.wikimedia.org/wiki/File%3AVaranus_bengalensis.JPG",
+    "photographer": "Cherubino",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "black_eagle",
+    "object_key": "species/black_eagle/4bcab4da68d2405a8cefcbea3d8a50ad.jpg",
+    "alt_text": "Black eagle — Source: https://commons.wikimedia.org/wiki/File%3ABlack_eagle.jpg",
+    "photographer": "en:User:Kalyanvarma",
+    "license_name": "Public domain"
+  },
+  {
+    "species_key": "black_pepper_plant",
+    "object_key": "species/black_pepper_plant/8c78dc6617f144f193198b6433e1b262.jpg",
+    "alt_text": "Piper nigrum — Source: https://commons.wikimedia.org/wiki/File%3APiper_nigrum.jpg",
+    "photographer": "Amada44",
+    "license_name": "CC BY 3.0"
+  },
+  {
+    "species_key": "black_tiger_shrimp",
+    "object_key": "species/black_tiger_shrimp/5c84fa1191584ae4808a1471f7659778.jpg",
+    "alt_text": "Penaeus monodon — Source: https://commons.wikimedia.org/wiki/File%3APenaeus_monodon.jpg",
+    "photographer": "self",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "blood_cockle",
+    "object_key": "species/blood_cockle/1b78b66bbeb54bf18cdab6c783df40f2.jpg",
+    "alt_text": "Tegillarca granosa — Source: https://commons.wikimedia.org/wiki/File%3ATegillarca_granosa_01.jpg",
+    "photographer": "H. Zell",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "blue_swimmer_crab",
+    "object_key": "species/blue_swimmer_crab/18bd30b266c74bfd9ae086c2c48f31c7.jpg",
+    "alt_text": "Blue swimmer crab — Source: https://commons.wikimedia.org/wiki/File%3APortunus_pelagicus_male.jpg",
+    "photographer": "self",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "bougainvillea",
+    "object_key": "species/bougainvillea/1dcedb28446742c6bc2a39dada031ea4.jpg",
+    "alt_text": "Bougainvillea — Source: https://commons.wikimedia.org/wiki/File%3ABougainvillea_closeup.jpg",
+    "photographer": "Clint Budd",
+    "license_name": "CC BY 2.0"
+  },
+  {
+    "species_key": "british_shorthair",
+    "object_key": "species/british_shorthair/1afdcfea0d4c46fba51474912cc84bfd.jpg",
+    "alt_text": "British shorthair — Source: https://commons.wikimedia.org/wiki/File%3AMystica_from_British_Empire_Cattery.jpg",
+    "photographer": "BritishEmpire",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "brown_algae",
+    "object_key": "species/brown_algae/bdef9cebe6ed44b2a3c621fa9cedcee1.jpg",
+    "alt_text": "Brown algae — Source: https://commons.wikimedia.org/wiki/File%3AKelp-forest-Monterey.jpg",
+    "photographer": "Stef Maruch",
+    "license_name": "CC BY-SA 2.0"
+  },
+  {
+    "species_key": "bruguiera",
+    "object_key": "species/bruguiera/c6e1b086f63d430c9bd4022062049b5d.jpg",
+    "alt_text": "Bruguiera — Source: https://commons.wikimedia.org/wiki/File%3ABruguiera_gymnorhiza.jpg",
+    "photographer": "Dinkum",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "bulbul",
+    "object_key": "species/bulbul/63ead70c7bd047d1ac135507cf74bc52.jpg",
+    "alt_text": "Bulbul — Source: https://commons.wikimedia.org/wiki/File%3ABrown-eared_Bulbul_1.jpg",
+    "photographer": "Wikimedia Commons contributor",
+    "license_name": "CC BY-SA 2.0"
+  },
+  {
+    "species_key": "bulrush",
+    "object_key": "species/bulrush/00861b72de7f425fb1980673b07f3900.jpg",
+    "alt_text": "Typha latifolia — Source: https://commons.wikimedia.org/wiki/File%3ATypha_latifolia_Finland.jpg",
+    "photographer": "Petritap",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "cactus",
+    "object_key": "species/cactus/7c4324d7ff894d219aa5670a2644a2d0.jpg",
+    "alt_text": "Cactus — Source: https://commons.wikimedia.org/wiki/File%3AFishhook_Barrel_Cactus.jpg",
+    "photographer": "Bernard Gagnon",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "cassava",
+    "object_key": "species/cassava/0dfd9842339b4c479001a601e3b32947.jpg",
+    "alt_text": "Manihot esculenta — Source: https://commons.wikimedia.org/wiki/File%3AManihot_esculenta_%27Variegata%27.jpg",
+    "photographer": "James Steakley",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "cattail",
+    "object_key": "species/cattail/57fe1bc2d2bf456882cf26fba797dba1.jpg",
+    "alt_text": "Cattail — Source: https://commons.wikimedia.org/wiki/File%3ATypha-cattails-in-indiana.jpg",
+    "photographer": "Wikimedia Commons contributor",
+    "license_name": "Public domain"
+  },
+  {
+    "species_key": "centipede",
+    "object_key": "species/centipede/2f33966ad1d3414aa944a85ea77cb9dc.png",
+    "alt_text": "Centipede — Source: https://commons.wikimedia.org/wiki/File%3AChilopoda_collage.png",
+    "photographer": "Thomas Brown AfroBrazilian Warut Siriwut, Gregory D. Edgecombe, Chirasak Sutcharit, Piyoros Tongkerd, Somsak Panha Katja Schulz",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "chinese_ferret_badger",
+    "object_key": "species/chinese_ferret_badger/79fa5d24ae7b4b819762f50e7d9e26b3.jpg",
+    "alt_text": "Melogale moschata — Source: https://commons.wikimedia.org/wiki/File%3AMelogale_moschata_560313453.jpg",
+    "photographer": "angryphyco",
+    "license_name": "CC BY 4.0"
+  },
+  {
+    "species_key": "clouded_leopard",
+    "object_key": "species/clouded_leopard/441a74b169c845e392e83a21948a2dc7.jpg",
+    "alt_text": "Neofelis nebulosa — Source: https://commons.wikimedia.org/wiki/File%3ANeofelis_nebulosa_1.jpg",
+    "photographer": "Cliff from I now live in Arlington, VA (Outside Washington DC), USA",
+    "license_name": "CC BY 2.0"
+  },
+  {
+    "species_key": "cobia",
+    "object_key": "species/cobia/83bac3e11e704ec189f8556379470d3c.jpg",
+    "alt_text": "Cobia — Source: https://commons.wikimedia.org/wiki/File%3ARachycentron_canadum_Robertson.jpg",
+    "photographer": "D Ross Robertson",
+    "license_name": "Public domain"
+  },
+  {
+    "species_key": "cockroach",
+    "object_key": "species/cockroach/e8c7678c7bb042c1bb80174f5253288a.jpg",
+    "alt_text": "Cockroach — Source: https://commons.wikimedia.org/wiki/File%3AAmerican-cockroach.jpg",
+    "photographer": "Gary Alpert",
+    "license_name": "CC BY 2.5"
+  },
+  {
+    "species_key": "coffee_tree",
+    "object_key": "species/coffee_tree/f23bf612876c4d12863d016fb2d7d734.jpg",
+    "alt_text": "Coffee tree — Source: https://commons.wikimedia.org/wiki/File%3ACoffee_Flowers.JPG",
+    "photographer": "Marcelo Corrêa",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "common_carp",
+    "object_key": "species/common_carp/5718333512ee483eb2b375d52ecf50b0.jpg",
+    "alt_text": "Cyprinus carpio — Source: https://commons.wikimedia.org/wiki/File%3ACyprinus_carpio_5763.jpg",
+    "photographer": "Rob Hille",
+    "license_name": "Public domain"
+  },
+  {
+    "species_key": "corbicula",
+    "object_key": "species/corbicula/b6db9416fdc54079b122ff33d07d764c.jpg",
+    "alt_text": "Corbicula — Source: https://commons.wikimedia.org/wiki/File%3AMasijimi_01.jpg",
+    "photographer": "Yaca2671",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "corn",
+    "object_key": "species/corn/c6712ac1f1f442ce84726d39eb7a58b0.jpg",
+    "alt_text": "Zea mays — Source: https://commons.wikimedia.org/wiki/File%3AZea_mays_005.JPG",
+    "photographer": "H. Zell",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "crepe_myrtle",
+    "object_key": "species/crepe_myrtle/53ce7e03f06e42a2a5c34a6c0dd968b7.jpg",
+    "alt_text": "Crepe myrtle — Source: https://commons.wikimedia.org/wiki/File%3AExtremosa_%28Lagerstroemia_indica%29_em_um_fim_de_tarde_em_Bag%C3%A9-RS_-_55013179934.jpg",
+    "photographer": "Gabriel Collares",
+    "license_name": "CC BY 4.0"
+  },
+  {
+    "species_key": "cricket",
+    "object_key": "species/cricket/4e794c817e3047fba6325d2ee59e01d3.jpg",
+    "alt_text": "Cricket — Source: https://commons.wikimedia.org/wiki/File%3AGryllus_campestris_MHNT.jpg",
+    "photographer": "Didier Descouens",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "cryptocoryne",
+    "object_key": "species/cryptocoryne/49842c8b6b094688b1bc6a3cfb200899.jpg",
+    "alt_text": "Cryptocoryne — Source: https://commons.wikimedia.org/wiki/File%3ACryptocoryne_wendtii_Green.jpg",
+    "photographer": "Tommy Kronkvist",
+    "license_name": "CC BY 3.0"
+  },
+  {
+    "species_key": "cuttlefish",
+    "object_key": "species/cuttlefish/831b6bd274a4494ea697a0f116290a04.jpg",
+    "alt_text": "Cuttlefish — Source: https://commons.wikimedia.org/wiki/File%3ASepia_com%C3%BAn_%28Sepia_officinalis%29%2C_Parque_natural_de_la_Arr%C3%A1bida%2C_Portugal%2C_2020-07-21%2C_DD_62.jpg",
+    "photographer": "Diego Delso",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "cymodocea",
+    "object_key": "species/cymodocea/c3ec61b052b248b2ab260cc1615116aa.jpg",
+    "alt_text": "Cymodocea — Source: https://commons.wikimedia.org/wiki/File%3ACymodocea_nodosa.jpg",
+    "photographer": "Sylvain Le Bris",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "dalbergia",
+    "object_key": "species/dalbergia/4175fd10275940119111ac04de4e16e5.jpg",
+    "alt_text": "Dalbergia — Source: https://commons.wikimedia.org/wiki/File%3ADalbergia_sissoo_mature_tree.jpg",
+    "photographer": "5ezez8",
+    "license_name": "CC BY 4.0"
+  },
+  {
+    "species_key": "diatom",
+    "object_key": "species/diatom/aabc48a30d4b40a692d640220c036012.jpg",
+    "alt_text": "Diatom — Source: https://commons.wikimedia.org/wiki/File%3ADiatoms_through_the_microscope.jpg",
+    "photographer": "Prof. Gordon T. Taylor, Stony Brook University",
+    "license_name": "Public domain"
+  },
+  {
+    "species_key": "dong_tao_chicken",
+    "object_key": "species/dong_tao_chicken/5528c44a0a574de7b27a6329c0e85e5e.jpg",
+    "alt_text": "Dong tao chicken — Source: https://commons.wikimedia.org/wiki/File%3APouletdong.jpg",
+    "photographer": "Computer0001",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "dragonfly",
+    "object_key": "species/dragonfly/d07d717913b143b6ab78514f4611868e.jpg",
+    "alt_text": "Dragonfly — Source: https://commons.wikimedia.org/wiki/File%3ARed_grasshawk_%28Neurothemis_fluctuans%29_male_Phuket_2.jpg",
+    "photographer": "Charles J. Sharp",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "duckweed",
+    "object_key": "species/duckweed/a578ecba90364164b7c469f0508bcd8b.jpg",
+    "alt_text": "Duckweed — Source: https://commons.wikimedia.org/wiki/File%3ADuckweeds.jpg",
+    "photographer": "Wikimedia Commons contributor",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "dugong",
+    "object_key": "species/dugong/03c07e263acf4b47a562fb18c49a43e4.jpg",
+    "alt_text": "Dugong — Source: https://commons.wikimedia.org/wiki/File%3ADugong.JPG",
+    "photographer": "Gejuni",
+    "license_name": "CC BY-SA 3.0 de"
+  },
+  {
+    "species_key": "dung_beetle",
+    "object_key": "species/dung_beetle/f0bac15ba2964202a905fe68b5f79ece.jpg",
+    "alt_text": "Dung beetle — Source: https://commons.wikimedia.org/wiki/File%3AScarabaeus_viettei_01.jpg",
+    "photographer": "Axel Strauß",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "earthworm",
+    "object_key": "species/earthworm/9ea884b6f17443719e1603a7ea628241.jpg",
+    "alt_text": "Lumbricus terrestris — Source: https://commons.wikimedia.org/wiki/File%3ALumbricus_terrestris_R.H_%281%29.JPG",
+    "photographer": "Rob Hille",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "egret",
+    "object_key": "species/egret/0defd1364fc5462d93e9d65d6753677e.jpg",
+    "alt_text": "Egret — Source: https://commons.wikimedia.org/wiki/File%3AArdea_modesta.jpg",
+    "photographer": "JJ Harrison (https://www.jjharrison.com.au/)",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "eleocharis",
+    "object_key": "species/eleocharis/148e236f9c9047669ca5cbe32e670af6.jpg",
+    "alt_text": "Eleocharis — Source: https://commons.wikimedia.org/wiki/File%3AStarr_081230-0543_Eleocharis_calva.jpg",
+    "photographer": "Forest & Kim Starr",
+    "license_name": "CC BY 3.0"
+  },
+  {
+    "species_key": "elongated_tortoise",
+    "object_key": "species/elongated_tortoise/90fd91de7ee24318afa0c7be85f96fff.jpg",
+    "alt_text": "Indotestudo elongata — Source: https://commons.wikimedia.org/wiki/File%3AIndotestudo_elongata.jpg",
+    "photographer": "Khyem",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "enhalus",
+    "object_key": "species/enhalus/65fd03bd148f4e9ba32427856898dd79.jpg",
+    "alt_text": "Enhalus — Source: https://commons.wikimedia.org/wiki/File%3AEnhalus_acoroides01.jpg",
+    "photographer": "Ria Tan",
+    "license_name": "CC BY-SA 2.0"
+  },
+  {
+    "species_key": "eucalyptus",
+    "object_key": "species/eucalyptus/6093190ad219478db3d3ea8f1bcde091.jpg",
+    "alt_text": "Eucalyptus — Source: https://commons.wikimedia.org/wiki/File%3AEucalyptus_tereticornis_flowers%2C_capsules%2C_buds_and_foliage.jpeg",
+    "photographer": "Ethel Aardvark",
+    "license_name": "CC BY 3.0"
+  },
+  {
+    "species_key": "eucheuma",
+    "object_key": "species/eucheuma/eef87848d35c40f5b4fa8b41888b2cc1.jpg",
+    "alt_text": "Eucheuma — Source: https://commons.wikimedia.org/wiki/File%3AEucheuma_Farming.jpg",
+    "photographer": "Clu028",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "ferret",
+    "object_key": "species/ferret/16ca4abfe84b416b8a3030bc54e3b37c.png",
+    "alt_text": "Ferret — Source: https://commons.wikimedia.org/wiki/File%3AFerret_2008.png",
+    "photographer": "Alfredo Gutiérrez",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "field_mouse",
+    "object_key": "species/field_mouse/769d154d2aba40a7a0890a4fa8a1dffb.jpg",
+    "alt_text": "Field mouse — Source: https://commons.wikimedia.org/wiki/File%3AApodemusSylvaticus.jpg",
+    "photographer": "Christian Fischer",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "fire_bellied_toad",
+    "object_key": "species/fire_bellied_toad/b34f31c8fac2489191f06b8f14fd73bb.jpg",
+    "alt_text": "Fire bellied toad — Source: https://commons.wikimedia.org/wiki/File%3ABombina_bombina_2_%28Marek_Szczepanek%29.jpg",
+    "photographer": "Wikimedia Commons contributor",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "firefly",
+    "object_key": "species/firefly/48eedc5e82be4d8e91921083454f7c8a.jpg",
+    "alt_text": "Firefly — Source: https://commons.wikimedia.org/wiki/File%3APhoturis_lucicrescens.jpg",
+    "photographer": "Bruce Marlin",
+    "license_name": "CC BY-SA 2.5"
+  },
+  {
+    "species_key": "flamboyant_tree",
+    "object_key": "species/flamboyant_tree/12cf7aed4e92419484a21e0fbe5e25bd.jpg",
+    "alt_text": "Flamboyant tree — Source: https://commons.wikimedia.org/wiki/File%3ARoyal_Poinciana.jpg",
+    "photographer": "Averette",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "forest_scorpion",
+    "object_key": "species/forest_scorpion/a30c6db4af1d4a339f9d3d40c34b96f7.jpg",
+    "alt_text": "Forest scorpion — Source: https://commons.wikimedia.org/wiki/File%3AHeterometrus_spinifer_%28Ehrenberg%2C_1828%29_Asian_Forest_Scorpion_%286246043808%29.jpg",
+    "photographer": "Len Worthington",
+    "license_name": "CC BY-SA 2.0"
+  },
+  {
+    "species_key": "freshwater_clam",
+    "object_key": "species/freshwater_clam/58662b0b4bac4770a34f52d76babc54f.png",
+    "alt_text": "Freshwater clam — Source: https://commons.wikimedia.org/wiki/File%3ALouisiana_pearlshell_mussels.png",
+    "photographer": "USFWS",
+    "license_name": "Public domain"
+  },
+  {
+    "species_key": "freshwater_mussel",
+    "object_key": "species/freshwater_mussel/68553991e59e4ccca57891a0fa7a1281.png",
+    "alt_text": "Freshwater mussel — Source: https://commons.wikimedia.org/wiki/File%3ALouisiana_pearlshell_mussels.png",
+    "photographer": "USFWS",
+    "license_name": "Public domain"
+  },
+  {
+    "species_key": "fruit_bat",
+    "object_key": "species/fruit_bat/3a55c344ecc94c98b4412e9fcaf14ef4.jpg",
+    "alt_text": "Fruit bat — Source: https://commons.wikimedia.org/wiki/File%3A047_Indian_flying_fox_in_Keoladeo_National_Park_Photo_by_Giles_Laurent.jpg",
+    "photographer": "Giles Laurent",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "gaur",
+    "object_key": "species/gaur/cc4f6c1c4cf9491a841757cf37f9241a.jpg",
+    "alt_text": "Gaur — Source: https://commons.wikimedia.org/wiki/File%3AIndian_Gaur_from_anaimalai_hills_JEG5290.jpg",
+    "photographer": "PJeganathan",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "giant_freshwater_prawn",
+    "object_key": "species/giant_freshwater_prawn/9b1b4e7efa8645fd87c38711e5e59bf5.jpg",
+    "alt_text": "Giant freshwater prawn — Source: https://commons.wikimedia.org/wiki/File%3AMacrobrachium_rosenbergii.jpg",
+    "photographer": "This illustration was made by Citron You must credit this : Citron / CC-BY-SA-3.0",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "giant_salvinia",
+    "object_key": "species/giant_salvinia/33ef969fc90b41b6958309a64bc4f03b.jpg",
+    "alt_text": "Giant salvinia — Source: https://commons.wikimedia.org/wiki/File%3ASalvinia_molesta.jpg",
+    "photographer": "No machine-readable author provided. Marshman~commonswiki assumed (based on copyright claims).",
+    "license_name": "CC BY 2.5"
+  },
+  {
+    "species_key": "ginger",
+    "object_key": "species/ginger/7cf0dfbe06e54bbda0e1c116f59cf022.jpg",
+    "alt_text": "Ginger — Source: https://commons.wikimedia.org/wiki/File%3AZingiber_officinale_1123783.jpg",
+    "photographer": "Colin Meurk",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "goby",
+    "object_key": "species/goby/a144a0d901de42cba369b3daf46bf9a7.jpg",
+    "alt_text": "Goby — Source: https://commons.wikimedia.org/wiki/File%3ACryptocentrus_cinctus.JPG",
+    "photographer": "User:Haplochromis",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "golden_apple_snail",
+    "object_key": "species/golden_apple_snail/1ad3566347b7457187dcba87da37ee26.jpg",
+    "alt_text": "Pomacea canaliculata — Source: https://commons.wikimedia.org/wiki/File%3APomacea_canaliculata.jpg",
+    "photographer": "Iranshahi.Amir Ali",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "gracilaria",
+    "object_key": "species/gracilaria/432bad571aec4c72b22230a0dce23f74.jpg",
+    "alt_text": "Gracilaria — Source: https://commons.wikimedia.org/wiki/File%3AGracilaria2.JPG",
+    "photographer": "Emoody26 at English Wikipedia",
+    "license_name": "CC BY 3.0"
+  },
+  {
+    "species_key": "grass_carp",
+    "object_key": "species/grass_carp/2e7b39950a564f1aae5ffa8a63a9e057.jpg",
+    "alt_text": "Ctenopharyngodon idella — Source: https://commons.wikimedia.org/wiki/File%3ACtenopharyngodon_idella.jpg",
+    "photographer": "Dezidor",
+    "license_name": "CC BY 3.0"
+  },
+  {
+    "species_key": "great_white_shark",
+    "object_key": "species/great_white_shark/6cb4109963aa4d2d98b753f77c9d4240.jpg",
+    "alt_text": "Carcharodon carcharias — Source: https://commons.wikimedia.org/wiki/File%3AWhite_shark.jpg",
+    "photographer": "Pterantula (Terry Goss) at en.wikipedia",
+    "license_name": "CC BY 2.5"
+  },
+  {
+    "species_key": "green_algae",
+    "object_key": "species/green_algae/99b1f28e68e4450293b647d8d0bc836b.png",
+    "alt_text": "Green algae — Source: https://commons.wikimedia.org/wiki/File%3AGreen_algae.png",
+    "photographer": "Snoteleks",
+    "license_name": "CC0"
+  },
+  {
+    "species_key": "green_spiny_lobster",
+    "object_key": "species/green_spiny_lobster/02ab478156c345dd828e52e99dfe243b.jpg",
+    "alt_text": "Green spiny lobster — Source: https://commons.wikimedia.org/wiki/File%3APanulirus_homarus_130.jpg",
+    "photographer": "Vengolis",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "ground_squirrel",
+    "object_key": "species/ground_squirrel/6ab9fbe09b0b46318aa9245415bec45b.jpg",
+    "alt_text": "Ground squirrel — Source: https://commons.wikimedia.org/wiki/File%3AYer_sincab%C4%B1.jpg",
+    "photographer": "Rotadefterim",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "hairgrass",
+    "object_key": "species/hairgrass/defae58d5c234c2b87d0f3f0e5389841.jpg",
+    "alt_text": "Avenella flexuosa — Source: https://commons.wikimedia.org/wiki/File%3AAvenella_flexuosa_kz02.jpg",
+    "photographer": "Krzysztof Ziarnek, Kenraiz",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "halodule",
+    "object_key": "species/halodule/846fa0c0c1d74491a51ad9aa028e5590.jpg",
+    "alt_text": "Halodule — Source: https://commons.wikimedia.org/wiki/File%3AHalodulesp.jpg",
+    "photographer": "Unknown authorUnknown author",
+    "license_name": "Public domain"
+  },
+  {
+    "species_key": "halophila",
+    "object_key": "species/halophila/fa1dbb9d44944ef69507acb9c6c73346.jpg",
+    "alt_text": "Halophila — Source: https://commons.wikimedia.org/wiki/File%3AH._engelmannii_picture.jpg",
+    "photographer": "Marinescientist74",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "hawk",
+    "object_key": "species/hawk/5295763def1a442a884d78df65fdb312.jpg",
+    "alt_text": "Hawk — Source: https://commons.wikimedia.org/wiki/File%3ANorthern_Goshawk_ad_M2.jpg",
+    "photographer": "Norbert Kenntner, Berlin",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "hibiscus",
+    "object_key": "species/hibiscus/ed882b3cf1d44edc8a3015367f571222.jpg",
+    "alt_text": "Hibiscus — Source: https://commons.wikimedia.org/wiki/File%3AHibiscus_Brilliant.jpg",
+    "photographer": "Andy / Andrew Fogg from near Cambridge, UK",
+    "license_name": "CC BY 2.0"
+  },
+  {
+    "species_key": "hmong_bobtail_dog",
+    "object_key": "species/hmong_bobtail_dog/7e4faedd5fc1471d81c445e85f30964e.jpg",
+    "alt_text": "Hmong bobtail dog — Source: https://commons.wikimedia.org/wiki/File%3AHmong_Bobtail_1.jpg",
+    "photographer": "Stephanie See",
+    "license_name": "Public domain"
+  },
+  {
+    "species_key": "hog_badger",
+    "object_key": "species/hog_badger/ce3e499e969f473d93138f4c4059c198.jpg",
+    "alt_text": "Arctonyx collaris — Source: https://commons.wikimedia.org/wiki/File%3AArctonyx_collaris.jpg",
+    "photographer": "A. C. Tatarinov",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "honey_bee",
+    "object_key": "species/honey_bee/ce0533bb6c9448c6ac7e2de48a6b4f68.jpg",
+    "alt_text": "Apis mellifera — Source: https://commons.wikimedia.org/wiki/File%3AApis_mellifera%2C_France.jpg",
+    "photographer": "Clément Bardot",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "hornet",
+    "object_key": "species/hornet/483b9a0bb7de4671bbbe5f216c5c1d8b.jpg",
+    "alt_text": "Hornet — Source: https://commons.wikimedia.org/wiki/File%3AHornet.jpg",
+    "photographer": "Mehdi Taba",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "hornwort",
+    "object_key": "species/hornwort/f3b5408f9b964433bae9ed9c76959d9a.jpg",
+    "alt_text": "Ceratophyllum demersum — Source: https://commons.wikimedia.org/wiki/File%3ACeratophyllum_demersum_240907a.jpg",
+    "photographer": "Bernd Haynold",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "huntsman_spider",
+    "object_key": "species/huntsman_spider/efff6a35a86a4c269606c35dd7af0194.jpg",
+    "alt_text": "Huntsman spider — Source: https://commons.wikimedia.org/wiki/File%3ASparassidae_Palystes_castaneus_mature_female_9923s.jpg",
+    "photographer": "JonRichfield",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "hydrangea",
+    "object_key": "species/hydrangea/1a94a71c08b84b2da3a01bd67707563c.jpg",
+    "alt_text": "Hydrangea — Source: https://commons.wikimedia.org/wiki/File%3AHydrangea_arborescens_139866012.jpg",
+    "photographer": "Jacob Malcom",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "indian_almond",
+    "object_key": "species/indian_almond/9c05d91a94884523999c829eb5d92772.jpg",
+    "alt_text": "Terminalia catappa — Source: https://commons.wikimedia.org/wiki/File%3ATerminalia_catappa_5.jpg",
+    "photographer": "Franz Xaver",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "indochinese_tiger",
+    "object_key": "species/indochinese_tiger/5e1118e3c07a4e98accb065dc34daab6.jpg",
+    "alt_text": "Indochinese tiger — Source: https://commons.wikimedia.org/wiki/File%3APanthera_tigris_corbetti_01.jpg",
+    "photographer": "H. Zell",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "jackfruit_tree",
+    "object_key": "species/jackfruit_tree/177d70dc1de4414bb26874aecc6481eb.jpg",
+    "alt_text": "Artocarpus heterophyllus — Source: https://commons.wikimedia.org/wiki/File%3AArtocarpus_heterophyllus_2.jpg",
+    "photographer": "Franz Xaver",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "jellyfish",
+    "object_key": "species/jellyfish/2a97c74514d146d78b1583e2d50aeb13.jpg",
+    "alt_text": "Jellyfish — Source: https://commons.wikimedia.org/wiki/File%3AJelly_cc11.jpg",
+    "photographer": "Dan90266",
+    "license_name": "CC BY-SA 2.0"
+  },
+  {
+    "species_key": "kelp",
+    "object_key": "species/kelp/267df01ca0f84aa4aad28e7757e566f2.jpg",
+    "alt_text": "Kelp — Source: https://commons.wikimedia.org/wiki/File%3AKelp_In_Freycinet_Tasmania.jpg",
+    "photographer": "Bjørn Christian Tørrissen",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "king_cobra",
+    "object_key": "species/king_cobra/a822f24867694951bdd07e079a63e2f4.jpg",
+    "alt_text": "Ophiophagus hannah — Source: https://commons.wikimedia.org/wiki/File%3AOphiophagus_hannah.jpg",
+    "photographer": "TimVickers",
+    "license_name": "Public domain"
+  },
+  {
+    "species_key": "kingfisher",
+    "object_key": "species/kingfisher/ece16d6ff1c446948f6cb510fe28c456.jpg",
+    "alt_text": "Kingfisher — Source: https://commons.wikimedia.org/wiki/File%3AAlcedo_azurea_-_Julatten.jpg",
+    "photographer": "JJ Harrison (https://www.jjharrison.com.au/)",
+    "license_name": "CC BY 3.0"
+  },
+  {
+    "species_key": "ladybug",
+    "object_key": "species/ladybug/643fb14acb2a4a83bf8423a8ef73fd50.jpg",
+    "alt_text": "Ladybug — Source: https://commons.wikimedia.org/wiki/File%3ACoccinella-septempunctata-15-fws.jpg",
+    "photographer": "Francisco Welter-Schultes",
+    "license_name": "CC0"
+  },
+  {
+    "species_key": "lemongrass",
+    "object_key": "species/lemongrass/117da4838cd04e8c81eb8af1992592dd.jpg",
+    "alt_text": "Cymbopogon citratus — Source: https://commons.wikimedia.org/wiki/File%3ACymbopogon_citratus.jpg",
+    "photographer": "Nativeplants garden",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "lily",
+    "object_key": "species/lily/7c4b57e6e9f94d5ca474fd18422cd9ba.jpg",
+    "alt_text": "Lily — Source: https://commons.wikimedia.org/wiki/File%3ALilium_candidum_1.jpg",
+    "photographer": "Stan Shebs",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "loach",
+    "object_key": "species/loach/d2dbe16a7187483b9c5d28106756aba0.jpg",
+    "alt_text": "Loach — Source: https://commons.wikimedia.org/wiki/File%3ALoaches.jpg",
+    "photographer": "Edited by Davidaboyd",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "longan_tree",
+    "object_key": "species/longan_tree/d14d8b2697b542db91941c721c27e8e4.jpg",
+    "alt_text": "Longan tree — Source: https://commons.wikimedia.org/wiki/File%3ALongan_tree_at_Pine_Island_Nursery.jpg",
+    "photographer": "Pouletic",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "lotus",
+    "object_key": "species/lotus/41db3b25117d4f5ea7eb43e89af25f33.jpg",
+    "alt_text": "Lotus — Source: https://commons.wikimedia.org/wiki/File%3ASacred_lotus_Nelumbo_nucifera.jpg",
+    "photographer": "T.Voekler",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "lychee_tree",
+    "object_key": "species/lychee_tree/766a38c0f3954620ac34f52531a14ffe.jpg",
+    "alt_text": "Lychee tree — Source: https://commons.wikimedia.org/wiki/File%3ALitchi_chinensis_fruits.JPG",
+    "photographer": "B.navez",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "mackerel",
+    "object_key": "species/mackerel/9d707c5e3d9843928d189243bd493191.jpg",
+    "alt_text": "Scomber scombrus — Source: https://commons.wikimedia.org/wiki/File%3AScomber_scombrus.jpg",
+    "photographer": "Hans Hillewaert",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "magpie_robin",
+    "object_key": "species/magpie_robin/3c1e703ab2044924866f2c53da4c7dd8.jpg",
+    "alt_text": "Magpie robin — Source: https://commons.wikimedia.org/wiki/File%3AOriental_magpie-robin_%28Copsychus_saularis_ceylonensis%29_male.jpg",
+    "photographer": "Charles J. Sharp",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "malabar_spinach",
+    "object_key": "species/malabar_spinach/ef8923314ce3438888703860101db886.jpg",
+    "alt_text": "Basella alba — Source: https://commons.wikimedia.org/wiki/File%3ABasella_alba_HDR.jpg",
+    "photographer": "Sbose wk",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "mango_tree",
+    "object_key": "species/mango_tree/d5662ff57af243889e7e5e475b6b90a8.jpg",
+    "alt_text": "Mangifera indica — Source: https://commons.wikimedia.org/wiki/File%3AMangifera_indica.jpg",
+    "photographer": "Sayed lincoln",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "mangrove",
+    "object_key": "species/mangrove/a8a12ccdc4ac4bdabe2ea355549f23cd.jpg",
+    "alt_text": "Mangrove — Source: https://commons.wikimedia.org/wiki/File%3ASonneratia_alba_-_Manado_%282%29.JPG",
+    "photographer": "Ariefrahman",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "microbat",
+    "object_key": "species/microbat/f022113184b948379bb7c113705ecc8f.jpg",
+    "alt_text": "Microbat — Source: https://commons.wikimedia.org/wiki/File%3ATownsends_in_music_hall.jpg",
+    "photographer": "Dave Bunnell / Under Earth Images",
+    "license_name": "CC BY-SA 2.5"
+  },
+  {
+    "species_key": "millipede",
+    "object_key": "species/millipede/5e96540f1c8d4c93863b30c301d54894.jpg",
+    "alt_text": "Millipede — Source: https://commons.wikimedia.org/wiki/File%3AMillipede_collage.jpg",
+    "photographer": "Golovatch, S.; Mikhaljova, E.; Chang, H.Hedin, MarshalIoannou, N. VandenSpiegel, D., Golovatch, S.Chen, C.; Golovatch, S.; Chang, H.JoydeepStoev, P.; Akkari, N.; Enghoff, H.Akkari, N.USGS Native Bee Inventory and Monitoring Laboratory Collage created by A",
+    "license_name": "CC BY 4.0"
+  },
+  {
+    "species_key": "moon_snail",
+    "object_key": "species/moon_snail/a72e3557068e46899a92470bdc9ea6bb.jpg",
+    "alt_text": "Moon snail — Source: https://commons.wikimedia.org/wiki/File%3ANatica_hebraea.jpg",
+    "photographer": "Blenni – blenni@gmail.com (Thomas Huelsken, Bochum)",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "moss_rose",
+    "object_key": "species/moss_rose/1942675d2a94436ba74b349de9246496.jpg",
+    "alt_text": "Moss rose — Source: https://commons.wikimedia.org/wiki/File%3APortulacaGrandiflora.jpg",
+    "photographer": "Anshik Kumar Tiwari",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "mountain_goat",
+    "object_key": "species/mountain_goat/c10a838cf64e48019664767018e60a8d.jpg",
+    "alt_text": "Oreamnos americanus — Source: https://commons.wikimedia.org/wiki/File%3AOreamnos_americanus_1.jpg",
+    "photographer": "Lawrence S. Smith",
+    "license_name": "Public domain"
+  },
+  {
+    "species_key": "mouse_deer",
+    "object_key": "species/mouse_deer/b7bdd4a5858a47f993aaec4e05744287.jpg",
+    "alt_text": "Mouse deer — Source: https://commons.wikimedia.org/wiki/File%3AMouse-deer_Singapore_Zoo_2012.JPG",
+    "photographer": "Uspn (Bjørn Christian Tørrissen).",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "mrigal_carp",
+    "object_key": "species/mrigal_carp/5d5257565fca48378e7ba8ad047f7e14.jpg",
+    "alt_text": "Cirrhinus cirrhosus — Source: https://commons.wikimedia.org/wiki/File%3ACirrhinus_cirrhosus_from_the_Nandu_River.jpg",
+    "photographer": "Anna Frodesiak",
+    "license_name": "CC0"
+  },
+  {
+    "species_key": "mud_crab",
+    "object_key": "species/mud_crab/b0b0e53e6c734c9681ad0349a35f86f0.jpg",
+    "alt_text": "Scylla serrata — Source: https://commons.wikimedia.org/wiki/File%3AScylla_serrata.jpg",
+    "photographer": "Almandine",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "mudskipper",
+    "object_key": "species/mudskipper/898b72e4993946ab9f753fa40678e869.jpg",
+    "alt_text": "Mudskipper — Source: https://commons.wikimedia.org/wiki/File%3AGambianMudskippers.jpg",
+    "photographer": "Bjørn Christian Tørrissen",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "mugwort",
+    "object_key": "species/mugwort/288a24d84a784c248c7186b4ead85ea9.jpg",
+    "alt_text": "Mugwort — Source: https://commons.wikimedia.org/wiki/File%3AArtemisiaVulgaris.jpg",
+    "photographer": "Wikimedia Commons contributor",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "muntjac",
+    "object_key": "species/muntjac/29437bbc44b24902b66071af64638708.jpg",
+    "alt_text": "Muntjac — Source: https://commons.wikimedia.org/wiki/File%3AIndian_Muntjac_Muntiacus_muntjak_by_Raju_Kasambe_DSCN3312_%281%29_02.jpg",
+    "photographer": "Dr. Raju Kasambe",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "myna",
+    "object_key": "species/myna/fcbce0bb8ad947788f6dc6747923b60b.jpg",
+    "alt_text": "Acridotheres tristis — Source: https://commons.wikimedia.org/wiki/File%3AAcridotheres_tristis_2.jpg",
+    "photographer": "Nativeplants garden",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "night_heron",
+    "object_key": "species/night_heron/53504b736e4d4e56a0b066a0e8bed454.jpg",
+    "alt_text": "Nycticorax nycticorax — Source: https://commons.wikimedia.org/wiki/File%3ANycticorax_nycticorax_May_2026-1.jpg",
+    "photographer": "Alvesgaspar",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "nipa_palm",
+    "object_key": "species/nipa_palm/4b66dc50ea664ac59bab248fb61fd9d9.jpg",
+    "alt_text": "Nipa palm — Source: https://commons.wikimedia.org/wiki/File%3ANipa_palms.jpg",
+    "photographer": "Qaalvin",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "octopus",
+    "object_key": "species/octopus/ad5bdc8b93334e6dbf4b302285bde34c.jpg",
+    "alt_text": "Octopus — Source: https://commons.wikimedia.org/wiki/File%3AOctopus2.jpg",
+    "photographer": "albert kok",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "orange_tree",
+    "object_key": "species/orange_tree/457ff41499744636b881ba48e3a77e65.jpg",
+    "alt_text": "Citrus sinensis — Source: https://commons.wikimedia.org/wiki/File%3ACitrus_sinensis_5zz.jpg",
+    "photographer": "Photo by David J. Stang",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "orchid",
+    "object_key": "species/orchid/a025c3b927364634bbff11fa7cf29883.jpg",
+    "alt_text": "Orchid — Source: https://commons.wikimedia.org/wiki/File%3APlant_Orchid_Cymbidium_aloifolium_P1110661_05_-_cropped.jpg",
+    "photographer": "Rohit Naniwadekar",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "oriole",
+    "object_key": "species/oriole/4a046854137441829d16d432480f98fd.jpg",
+    "alt_text": "Oriole — Source: https://commons.wikimedia.org/wiki/File%3ABlack-naped_Oriole_eyeing_on_Lannea_coromandelica_fruits_W_IMG_7449.jpg",
+    "photographer": "J.M.Garg",
+    "license_name": "CC BY 3.0"
+  },
+  {
+    "species_key": "owl",
+    "object_key": "species/owl/c1a038f450e7422a872442f5ffc66453.jpg",
+    "alt_text": "Owl — Source: https://commons.wikimedia.org/wiki/File%3ABubo_bubo_sibiricus_-_01.JPG",
+    "photographer": "Carlos Delgado",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "pandanus",
+    "object_key": "species/pandanus/2d66005734a8479a85ab99e28a4e92d7.jpg",
+    "alt_text": "Pandanus — Source: https://commons.wikimedia.org/wiki/File%3APandanus_utilis_fruit.JPG",
+    "photographer": "B.navez",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "pangolin",
+    "object_key": "species/pangolin/b9bf391f29be4b1b8f195014c140dede.jpg",
+    "alt_text": "Pangolin — Source: https://commons.wikimedia.org/wiki/File%3AEupholidota.jpg",
+    "photographer": "derivative work: user:The Explaner",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "papaya_tree",
+    "object_key": "species/papaya_tree/9324d20ab3bd4ee2a3b37657300bdfcf.jpg",
+    "alt_text": "Papaya tree — Source: https://commons.wikimedia.org/wiki/File%3ACarica_papaya_19zz.jpg",
+    "photographer": "Photo by David J. Stang",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "peach_blossom",
+    "object_key": "species/peach_blossom/492b1e5e2ece4387925ca3a8f8d5b719.jpg",
+    "alt_text": "Peach blossom — Source: https://commons.wikimedia.org/wiki/File%3APink_Peach%28Prunus_persica%29_Blossom_Over_the_Kathmandu_City.jpg",
+    "photographer": "Sabina Bajracharya",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "perilla",
+    "object_key": "species/perilla/4ad6c0e80e844a2bafd85794b54dacff.jpg",
+    "alt_text": "Perilla frutescens — Source: https://commons.wikimedia.org/wiki/File%3APerilla_frutescens_in_Gimpo.jpg",
+    "photographer": "Dalgial",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "phu_quoc_ridgeback",
+    "object_key": "species/phu_quoc_ridgeback/35e5ec2ace5c4f5e9ddf543cfbf34d39.jpg",
+    "alt_text": "Phu quoc ridgeback — Source: https://commons.wikimedia.org/wiki/File%3APhu_Quoc_breed.JPG",
+    "photographer": "Phó Nháy",
+    "license_name": "Public domain"
+  },
+  {
+    "species_key": "pigeon",
+    "object_key": "species/pigeon/c047e0e052ae4cb18c408db07f1a8a02.jpg",
+    "alt_text": "Pigeon — Source: https://commons.wikimedia.org/wiki/File%3ATreron_vernans_male_-_Kent_Ridge_Park.jpg",
+    "photographer": "JJ Harrison (https://tiny.jjharrison.com.au/t/3rUZckpXLJTJuAko)",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "pig_tailed_macaque",
+    "object_key": "species/pig_tailed_macaque/39a354f6a6b74b1ea1cfcc0dab605ea3.jpg",
+    "alt_text": "Pig tailed macaque — Source: https://commons.wikimedia.org/wiki/File%3ASouthern_Pig-tailed_Macaque_-_Shreeram_MV.jpg",
+    "photographer": "Mvshreeram",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "pine_tree",
+    "object_key": "species/pine_tree/bfab3ef77cea4118824f9ae1a66bef9d.jpg",
+    "alt_text": "Pine tree — Source: https://commons.wikimedia.org/wiki/File%3APinus_jeffreyi_at_Lassen_Volcanic_National_Park.jpg",
+    "photographer": "Vlad & Marina Butsky on Flickr",
+    "license_name": "CC BY 2.0"
+  },
+  {
+    "species_key": "pomelo_tree",
+    "object_key": "species/pomelo_tree/801dbe73fae64093b9f1dadc793310d0.jpg",
+    "alt_text": "Pomelo tree — Source: https://commons.wikimedia.org/wiki/File%3APomelo_fruit.jpg",
+    "photographer": "Ivar Leidus",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "pomfret",
+    "object_key": "species/pomfret/cf200d0f18e247b4bc030bd248c70251.jpg",
+    "alt_text": "Pomfret — Source: https://commons.wikimedia.org/wiki/File%3APampus_argenteus_1.jpg",
+    "photographer": "Hamid Badar Osmany",
+    "license_name": "CC BY 3.0"
+  },
+  {
+    "species_key": "porcupine",
+    "object_key": "species/porcupine/35ce514605e64060a49588dcce53cefe.jpg",
+    "alt_text": "Porcupine — Source: https://commons.wikimedia.org/wiki/File%3AErethizon_dorsatum_-_Prince_Rupert.jpg",
+    "photographer": "The Cosmonaut",
+    "license_name": "CC BY-SA 2.5 ca"
+  },
+  {
+    "species_key": "red_algae",
+    "object_key": "species/red_algae/aaf34703f1154229b6639f018f31be45.jpg",
+    "alt_text": "Red algae — Source: https://commons.wikimedia.org/wiki/File%3ASea_grapes_%28Botryocladia_pseudodichotoma%29_2.jpg",
+    "photographer": "Coughdrop12",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "red_crowned_crane",
+    "object_key": "species/red_crowned_crane/59b4321f403e422b8575768b8a54da80.jpg",
+    "alt_text": "Grus japonensis — Source: https://commons.wikimedia.org/wiki/File%3AGrus_japonensis_4zz.jpg",
+    "photographer": "Photo by David J. Stang",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "red_dragonfly",
+    "object_key": "species/red_dragonfly/ca68cc443695489f910ffe945060026e.jpg",
+    "alt_text": "Red dragonfly — Source: https://commons.wikimedia.org/wiki/File%3ACrocothemis_servilia_male_by_kadavoor.jpg",
+    "photographer": "Jeevan Jose, Kerala, India",
+    "license_name": "CC0"
+  },
+  {
+    "species_key": "red_grouper",
+    "object_key": "species/red_grouper/7a84124808014867baaf288ce16af8e3.jpg",
+    "alt_text": "Epinephelus morio — Source: https://commons.wikimedia.org/wiki/File%3AEpinephelus_morio_%28FDA_261%29.jpg",
+    "photographer": "The U.S. Food and Drug Administration",
+    "license_name": "Public domain"
+  },
+  {
+    "species_key": "red_shanked_douc",
+    "object_key": "species/red_shanked_douc/49d092f19414467295b7d852bad08933.jpg",
+    "alt_text": "Pygathrix nemaeus — Source: https://commons.wikimedia.org/wiki/File%3APygathrix_nemaeus.jpg",
+    "photographer": "Doppelklecks",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "red_squirrel",
+    "object_key": "species/red_squirrel/72c39bc4e0c7426a84e21120bbfd6b60.jpg",
+    "alt_text": "Sciurus vulgaris — Source: https://commons.wikimedia.org/wiki/File%3ASciurus_vulgaris_%28DFdB%29.jpg",
+    "photographer": "Dein Freund der Baum",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "reticulated_python",
+    "object_key": "species/reticulated_python/13e4604ed5cd44ff856cc4e59918b2c1.jpg",
+    "alt_text": "Python reticulatus — Source: https://commons.wikimedia.org/wiki/File%3APython_reticulatus_%281%29.jpg",
+    "photographer": "TimVickers",
+    "license_name": "Public domain"
+  },
+  {
+    "species_key": "rhesus_macaque",
+    "object_key": "species/rhesus_macaque/4c6d15da86be449f9b34a3b3bffbb1ac.jpg",
+    "alt_text": "Rhesus macaque — Source: https://commons.wikimedia.org/wiki/File%3ARhesus_macaque_%28Macaca_mulatta_mulatta%29%2C_male%2C_Gokarna.jpg",
+    "photographer": "Charles J. Sharp",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "rice_field_frog",
+    "object_key": "species/rice_field_frog/7cff31d38a75453a8b4ba3b0e695bad1.jpg",
+    "alt_text": "Rice field frog — Source: https://commons.wikimedia.org/wiki/File%3AFejervarya_limnocharis_%2843659333105%29.jpg",
+    "photographer": "LiCheng Shih",
+    "license_name": "CC BY 2.0"
+  },
+  {
+    "species_key": "rice_plant",
+    "object_key": "species/rice_plant/aeb97e0587404cba8f54a5bbf0861759.jpg",
+    "alt_text": "Rice plant — Source: https://commons.wikimedia.org/wiki/File%3A20201102.Hengnan.Hybrid_rice_Sanyou-1.6.jpg",
+    "photographer": "China News Service",
+    "license_name": "CC BY 3.0"
+  },
+  {
+    "species_key": "rock_oyster",
+    "object_key": "species/rock_oyster/c904eb4954da43a4ad294c1cb3d6401e.jpg",
+    "alt_text": "Rock oyster — Source: https://commons.wikimedia.org/wiki/File%3ASydney_rock_oysters.jpg",
+    "photographer": "No machine-readable author provided. Stevage assumed (based on copyright claims).",
+    "license_name": "CC BY 2.5"
+  },
+  {
+    "species_key": "rotala",
+    "object_key": "species/rotala/07d096336ef24d3f898f47ad5626d458.jpg",
+    "alt_text": "Rotala — Source: https://commons.wikimedia.org/wiki/File%3ARotala_rotundifolia.jpg",
+    "photographer": "Vinayaraj",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "rove_beetle",
+    "object_key": "species/rove_beetle/defed95869c14eebb650641c88b8bc5e.jpg",
+    "alt_text": "Rove beetle — Source: https://commons.wikimedia.org/wiki/File%3AStaphylinidae-o.jpg",
+    "photographer": "Magnefl",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "rubber_tree",
+    "object_key": "species/rubber_tree/69bd015d42224080a66f300eae4f3fca.jpg",
+    "alt_text": "Hevea brasiliensis — Source: https://commons.wikimedia.org/wiki/File%3AHevea_brasiliensis_01.JPG",
+    "photographer": "Vinayaraj",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "sambar_deer",
+    "object_key": "species/sambar_deer/ec943c0711314bc2bb74becd1561f410.jpg",
+    "alt_text": "Rusa unicolor — Source: https://commons.wikimedia.org/wiki/File%3ARusa_unicolor_128355083.jpg",
+    "photographer": "Rejoice Gassah",
+    "license_name": "CC BY 4.0"
+  },
+  {
+    "species_key": "saola",
+    "object_key": "species/saola/95ed8c2872594cf286bafcd3c0c94425.jpg",
+    "alt_text": "Pseudoryx nghetinhensis — Source: https://commons.wikimedia.org/wiki/File%3APseudoryx_nghetinhensis_318196.jpg",
+    "photographer": "Dao Nguyen and James Hardcastle",
+    "license_name": "CC BY 4.0"
+  },
+  {
+    "species_key": "sargassum",
+    "object_key": "species/sargassum/d49f96099b134a53979307abff9f5498.jpg",
+    "alt_text": "Sargassum — Source: https://commons.wikimedia.org/wiki/File%3ASargassum_weeds_closeup.jpg",
+    "photographer": "Unknown authorUnknown author",
+    "license_name": "Public domain"
+  },
+  {
+    "species_key": "scad",
+    "object_key": "species/scad/e684d64223a84c2d9c5768921c5bada2.jpg",
+    "alt_text": "Scad — Source: https://commons.wikimedia.org/wiki/File%3ADecapterus_maruadsi.jpg",
+    "photographer": "re_nebel",
+    "license_name": "CC BY 4.0"
+  },
+  {
+    "species_key": "scallop",
+    "object_key": "species/scallop/698ce71e9901471282311c15e0f8eff3.jpg",
+    "alt_text": "Scallop — Source: https://commons.wikimedia.org/wiki/File%3AArgopecten_irradians.jpg",
+    "photographer": "Rachael Norris and Marina Freudzon / Mayscallop at en.wikipedia",
+    "license_name": "Public domain"
+  },
+  {
+    "species_key": "sea_cucumber",
+    "object_key": "species/sea_cucumber/c8c74592f35b4e11bd92535b63bffcbe.png",
+    "alt_text": "Sea cucumber — Source: https://commons.wikimedia.org/wiki/File%3AHolothuroidea_orders_collage.png",
+    "photographer": "Diego Delso / Diego Delso",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "sea_grapes",
+    "object_key": "species/sea_grapes/3fa049e20bde4c0091daa74e18af1817.jpg",
+    "alt_text": "Sea grapes — Source: https://commons.wikimedia.org/wiki/File%3ATiny_Marine_Plant.jpg",
+    "photographer": "Harsha K R",
+    "license_name": "CC BY-SA 2.0"
+  },
+  {
+    "species_key": "seahorse",
+    "object_key": "species/seahorse/74e58fea576f4b5c987ff55cef9d5e71.jpg",
+    "alt_text": "Seahorse — Source: https://commons.wikimedia.org/wiki/File%3AHippocampus_hippocampus_%28on_Ascophyllum_nodosum%29.jpg",
+    "photographer": "Hans Hillewaert",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "sea_turtle",
+    "object_key": "species/sea_turtle/1e8aaf1b7a084a9380437d4438916e3e.jpg",
+    "alt_text": "Sea turtle — Source: https://commons.wikimedia.org/wiki/File%3AChelonia_mydas_is_going_for_the_air_edit.jpg",
+    "photographer": "Brocken Inaglory",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "sea_urchin",
+    "object_key": "species/sea_urchin/8aa410697b56431cb7b5f840236c8ca6.jpg",
+    "alt_text": "Sea urchin — Source: https://commons.wikimedia.org/wiki/File%3ATripneustes_ventricosus_%28West_Indian_Sea_Egg-top%29_and_Echinometra_viridis_%28Reef_Urchin_-_bottom%29.jpg",
+    "photographer": "Nhobgood (talk) Nick Hobgood",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "sedge",
+    "object_key": "species/sedge/3f09a21216bc4308916b1708deb0d943.jpg",
+    "alt_text": "Sedge — Source: https://commons.wikimedia.org/wiki/File%3APycreus.jpg",
+    "photographer": "Wikimedia Commons contributor",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "shrew",
+    "object_key": "species/shrew/2a312ea239a7439abf97fefe4f23fd6d.jpg",
+    "alt_text": "Shrew — Source: https://commons.wikimedia.org/wiki/File%3A4_shrews.jpg",
+    "photographer": "Sorex-araneus.jpg: Soricida Suncus_etruscus.jpg: Trebol-a Crocidura_russula_(Huisspitsmuis).jpg: Rasbak Blarina_brevicauda_2.jpg: Gilles Gonthier from Canada derivative work: Salix (talk)",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "sika_deer",
+    "object_key": "species/sika_deer/efbbd7e02f9a485aa383790c18f32c65.jpg",
+    "alt_text": "Sika deer — Source: https://commons.wikimedia.org/wiki/File%3ACervus_nippon_002.jpg",
+    "photographer": "Lilly M",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "silver_carp",
+    "object_key": "species/silver_carp/019a102819774e38abceca7d481350be.jpg",
+    "alt_text": "Hypophthalmichthys molitrix — Source: https://commons.wikimedia.org/wiki/File%3AHypophthalmichthys_molitrix.jpg",
+    "photographer": "Wikimedia Commons contributor",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "skink",
+    "object_key": "species/skink/2c10c642690d4489ba4c7a3eecfc5344.jpg",
+    "alt_text": "Skink — Source: https://commons.wikimedia.org/wiki/File%3AAfrican_striped_skinks_%28Trachylepis_striata%29_Malolotja.jpg",
+    "photographer": "Charles J. Sharp",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "snail",
+    "object_key": "species/snail/0c1ef9c5520d4cb8b25a1c5fadaf9bcc.jpg",
+    "alt_text": "Snail — Source: https://commons.wikimedia.org/wiki/File%3ASnail.jpg",
+    "photographer": "Geierunited",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "snakehead_fish",
+    "object_key": "species/snakehead_fish/21d71a68d89d49d38416f6dde573d76c.jpg",
+    "alt_text": "Snakehead fish — Source: https://commons.wikimedia.org/wiki/File%3ASnakehead_-_Channa_argus_2.jpg",
+    "photographer": "Brian Gratwicke",
+    "license_name": "CC BY 2.0"
+  },
+  {
+    "species_key": "softshell_turtle",
+    "object_key": "species/softshell_turtle/ce276dea747d403a94552fffbbf9faa0.jpg",
+    "alt_text": "Softshell turtle — Source: https://commons.wikimedia.org/wiki/File%3APelodiscus.jpg",
+    "photographer": "Wikimedia Commons contributor",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "sonneratia",
+    "object_key": "species/sonneratia/97d9faec560a43b4913b946c4453d19e.jpg",
+    "alt_text": "Sonneratia — Source: https://commons.wikimedia.org/wiki/File%3AMangrove_Apple.JPG",
+    "photographer": "Anton",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "sparrow",
+    "object_key": "species/sparrow/4cc6de6e37544551915b1610dacc6a70.jpg",
+    "alt_text": "Sparrow — Source: https://commons.wikimedia.org/wiki/File%3AHouse_sparrow_male_in_Prospect_Park_%2853532%29.jpg",
+    "photographer": "Rhododendrites",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "spotted_dove",
+    "object_key": "species/spotted_dove/2b7427b711a4493fa1fd9dc581a7556a.jpg",
+    "alt_text": "Spilopelia chinensis — Source: https://commons.wikimedia.org/wiki/File%3ASpilopelia_chinensis_tigrina%2C_Bardhaman%2C_West_Bengal_04-08-2012_%281%29.jpg",
+    "photographer": "Joydeep",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "squid",
+    "object_key": "species/squid/15d7373460c64abdb878edfdf565ae28.jpg",
+    "alt_text": "Squid — Source: https://commons.wikimedia.org/wiki/File%3ASepioteuthis_sepioidea_%28Caribbean_Reef_Squid%29.jpg",
+    "photographer": "Nhobgood Nick Hobgood",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "starfish",
+    "object_key": "species/starfish/0e2ca4a220be44b1a4dc324ea83d2a4f.png",
+    "alt_text": "Starfish — Source: https://commons.wikimedia.org/wiki/File%3AStarfish_montage.png",
+    "photographer": "Top left: Klaus Rassinger (Museum Wiesbaden) Top right: Katie Ahlfeld Bottom right: Jon Zander (Digon3) Bottom left: Espen Rekdal",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "star_gooseberry",
+    "object_key": "species/star_gooseberry/2bf007ee69a54d518f413af0fd48d29b.jpg",
+    "alt_text": "Phyllanthus acidus — Source: https://commons.wikimedia.org/wiki/File%3APhyllanthus_acidus.jpg",
+    "photographer": "No machine-readable author provided. Hans B.~commonswiki assumed (based on copyright claims).",
+    "license_name": "Public domain"
+  },
+  {
+    "species_key": "stingray",
+    "object_key": "species/stingray/b5bc8fcd76db4b44b3e1e93dae58a491.jpg",
+    "alt_text": "Stingray — Source: https://commons.wikimedia.org/wiki/File%3ASStringray.jpg",
+    "photographer": "Wrtiii3644 at English Wikipedia",
+    "license_name": "Public domain"
+  },
+  {
+    "species_key": "striped_dolphin",
+    "object_key": "species/striped_dolphin/ed3cecd542c74ba1b3c76d307a71ae63.jpg",
+    "alt_text": "Stenella coeruleoalba — Source: https://commons.wikimedia.org/wiki/File%3AStenella_coeruleoalba.jpg",
+    "photographer": "Scott HillNational Marine Mammal Laboratory (subdivision of National Oceanic and Atmospheric Administration)",
+    "license_name": "Public domain"
+  },
+  {
+    "species_key": "sun_bear",
+    "object_key": "species/sun_bear/829f62c767af487fb31732bfe859af2d.jpg",
+    "alt_text": "Helarctos malayanus — Source: https://commons.wikimedia.org/wiki/File%3AHelarctos_malayanus_8zz.jpg",
+    "photographer": "Photo by David J. Stang",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "sunbird",
+    "object_key": "species/sunbird/cb2a48cd255e40498c76b60a20330524.jpg",
+    "alt_text": "Sunbird — Source: https://commons.wikimedia.org/wiki/File%3A%E2%99%82_Vigors%27s_sunbird_%28Aethopyga_vigorsii%29_Photograph_by_Shantanu_Kuveskar.jpg",
+    "photographer": "Shantanu Kuveskar",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "swallow",
+    "object_key": "species/swallow/27c571e472de46f99e50c41bc6f12a5d.jpg",
+    "alt_text": "Swallow — Source: https://commons.wikimedia.org/wiki/File%3APied-winged_swallow_%28Hirundo_leucosoma%29.jpg",
+    "photographer": "Charles J. Sharp",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "swallowtail_butterfly",
+    "object_key": "species/swallowtail_butterfly/d5782187499247a1adc4848ce5adb26e.jpg",
+    "alt_text": "Papilio schmeltzi — Source: https://commons.wikimedia.org/wiki/File%3APapilio_schmeltzi.jpg",
+    "photographer": "iNaturalist user: melianie_and_max",
+    "license_name": "CC BY 4.0"
+  },
+  {
+    "species_key": "swamp_eel",
+    "object_key": "species/swamp_eel/27c87996160f44b4981ff3b65414135c.jpg",
+    "alt_text": "Monopterus albus — Source: https://commons.wikimedia.org/wiki/File%3AMonopterus_albus_1.jpg",
+    "photographer": "Wikimedia Commons contributor",
+    "license_name": "Public domain"
+  },
+  {
+    "species_key": "sweet_potato",
+    "object_key": "species/sweet_potato/deea6ae80ea74a60ae8a49f09fe0f677.jpg",
+    "alt_text": "Ipomoea batatas — Source: https://commons.wikimedia.org/wiki/File%3AIpomoea_batatas.jpg",
+    "photographer": "Wikimedia Commons contributor",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "swiftlet",
+    "object_key": "species/swiftlet/859c2f42e7ec42e284b6cb2abc24b6cf.jpg",
+    "alt_text": "Swiftlet — Source: https://commons.wikimedia.org/wiki/File%3AAerodramusMaximus.Wokoti.jpg",
+    "photographer": "wokoti",
+    "license_name": "CC BY-SA 2.0"
+  },
+  {
+    "species_key": "syringodium",
+    "object_key": "species/syringodium/5f4a327eaf28410c83cec3454b1096ba.jpg",
+    "alt_text": "Syringodium — Source: https://commons.wikimedia.org/wiki/File%3ASyringodium_isoetifolium_et_Acropora_sp..jpg",
+    "photographer": "The original uploader was Elapied at French Wikipedia.",
+    "license_name": "CC BY-SA 2.0 fr"
+  },
+  {
+    "species_key": "tabby_cat",
+    "object_key": "species/tabby_cat/ffd839f2f7f44e07b6ed8f69f509a896.jpg",
+    "alt_text": "Tabby cat — Source: https://commons.wikimedia.org/wiki/File%3ACat_November_2010-1a.jpg",
+    "photographer": "Alvesgaspar",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "tailorbird",
+    "object_key": "species/tailorbird/f930c1f602f940419ea29f40d2d5454e.jpg",
+    "alt_text": "Tailorbird — Source: https://commons.wikimedia.org/wiki/File%3AOrthotomus_sutorius.jpg",
+    "photographer": "Wikimedia Commons contributor",
+    "license_name": "CC BY 2.5"
+  },
+  {
+    "species_key": "tea_plant",
+    "object_key": "species/tea_plant/b8adb1a561224f99afa4ea6cc09eff6f.jpg",
+    "alt_text": "Tea plant — Source: https://commons.wikimedia.org/wiki/File%3ACsinensis.jpg",
+    "photographer": "AxelBoldt at en.wikipedia",
+    "license_name": "Public domain"
+  },
+  {
+    "species_key": "termite",
+    "object_key": "species/termite/898b73961d2a4a01989ad4e7af882483.jpg",
+    "alt_text": "Termite — Source: https://commons.wikimedia.org/wiki/File%3ACoptotermes_formosanus_shiraki_USGov_k8204-7.jpg",
+    "photographer": "Photo by Scott Bauer.",
+    "license_name": "Public domain"
+  },
+  {
+    "species_key": "thalassia",
+    "object_key": "species/thalassia/dcefaab2cd2a44c8b71d25ee18b5441c.jpg",
+    "alt_text": "Thalassia — Source: https://commons.wikimedia.org/wiki/File%3AThalassia_testudinum_%28turtle_grass%29_%28South_Pigeon_Creek_estuary%2C_San_Salvador_Island%2C_Bahamas%29_3_%2815859724719%29.jpg",
+    "photographer": "James St. John",
+    "license_name": "CC BY 2.0"
+  },
+  {
+    "species_key": "tilapia",
+    "object_key": "species/tilapia/f4a0d19f25aa4bc9b1c72d82c0949c16.jpg",
+    "alt_text": "Tilapia — Source: https://commons.wikimedia.org/wiki/File%3AOreochromis-niloticus-Nairobi.JPG",
+    "photographer": "Bjørn Christian Tørrissen",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "tokay_gecko",
+    "object_key": "species/tokay_gecko/1718fa6868c140809ddbfb4e0ac43843.jpg",
+    "alt_text": "Gekko gecko — Source: https://commons.wikimedia.org/wiki/File%3AGekko_gecko_0zz.jpg",
+    "photographer": "Photo by David J. Stang",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "tree_frog",
+    "object_key": "species/tree_frog/73d5e92e3e3d42ecadd371b7dbd82997.jpg",
+    "alt_text": "Tree frog — Source: https://commons.wikimedia.org/wiki/File%3ALaubfrosch_cropped.jpg",
+    "photographer": "Christoph Leeb",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "turmeric",
+    "object_key": "species/turmeric/9a3d65aa7deb4ce992bfcb152e23f7e2.jpg",
+    "alt_text": "Curcuma longa — Source: https://commons.wikimedia.org/wiki/File%3ACurcuma_longa.jpg",
+    "photographer": "Lucien Monfils",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "vietnamese_balm",
+    "object_key": "species/vietnamese_balm/77c6a5469c104d3aaa0da09d99c79c17.jpg",
+    "alt_text": "Vietnamese balm — Source: https://commons.wikimedia.org/wiki/File%3AElsholtzia_ciliata_LJM-5450558.jpg",
+    "photographer": "Leslie J. Mehrhoff, University of Connecticut, Bugwood.org",
+    "license_name": "CC BY 3.0"
+  },
+  {
+    "species_key": "walking_catfish",
+    "object_key": "species/walking_catfish/16be5cf5bae546528686d8c9d3708a25.jpg",
+    "alt_text": "Clarias batrachus — Source: https://commons.wikimedia.org/wiki/File%3AClarias_batrachus.jpg",
+    "photographer": "\"Image by: Pam Fuller, USGS\"",
+    "license_name": "Public domain"
+  },
+  {
+    "species_key": "water_buffalo",
+    "object_key": "species/water_buffalo/a0b6d04c5b754c8a8213b203b7885ff5.jpg",
+    "alt_text": "Bubalus bubalis — Source: https://commons.wikimedia.org/wiki/File%3ABubalus_bubalis_%289394388583%29.jpg",
+    "photographer": "Marco d'Itri from Milano, Italy",
+    "license_name": "CC BY-SA 2.0"
+  },
+  {
+    "species_key": "water_caltrop",
+    "object_key": "species/water_caltrop/b29a8911a10140779d056afdbb2fe3de.jpg",
+    "alt_text": "Trapa natans — Source: https://commons.wikimedia.org/wiki/File%3ATrapa_natans_kz6.JPG",
+    "photographer": "Krzysztof Ziarnek, Kenraiz",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "water_dropwort",
+    "object_key": "species/water_dropwort/67d7ef0ad69444e6b8afa0419489a879.jpg",
+    "alt_text": "Water dropwort — Source: https://commons.wikimedia.org/wiki/File%3AOenanthe_javanica_iNat-153293280-4.jpg",
+    "photographer": "Yung-Lun Lin",
+    "license_name": "CC BY 4.0"
+  },
+  {
+    "species_key": "water_fern_plant",
+    "object_key": "species/water_fern_plant/bf052cd5bdf8402ca1e33b3c725d4fcc.jpg",
+    "alt_text": "Water fern plant — Source: https://commons.wikimedia.org/wiki/File%3AAzolla_caroliniana0.jpg",
+    "photographer": "Kurt Stüber [1]",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "water_hyacinth",
+    "object_key": "species/water_hyacinth/6933e651f624448db7f96e0c5cbb95a2.jpg",
+    "alt_text": "Eichhornia crassipes — Source: https://commons.wikimedia.org/wiki/File%3AEichhornia_crassipes_0zz.jpg",
+    "photographer": "Photo by David J. Stang",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "water_lily",
+    "object_key": "species/water_lily/86a730da913843cc9723af43cc6934d9.jpg",
+    "alt_text": "Water lily — Source: https://commons.wikimedia.org/wiki/File%3ANymphaea_alba.001_-_Breendonk.jpg",
+    "photographer": "Fernando Losada Rodríguez",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "water_mimosa",
+    "object_key": "species/water_mimosa/f8cf83f9b40a41f18053dc2996cfdbf8.jpg",
+    "alt_text": "Water mimosa — Source: https://commons.wikimedia.org/wiki/File%3ANeptunia_oleracea1.jpg",
+    "photographer": "KENPEI",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "water_spinach",
+    "object_key": "species/water_spinach/451e486ed4b04f2e8e8f88306bfb6812.jpg",
+    "alt_text": "Ipomoea aquatica — Source: https://commons.wikimedia.org/wiki/File%3AIpomoea_aquatica_bd_2.jpg",
+    "photographer": "Plague",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "water_wisteria",
+    "object_key": "species/water_wisteria/7518cfbdd0214154aa8d2f69687681c0.jpg",
+    "alt_text": "Water wisteria — Source: https://commons.wikimedia.org/wiki/File%3AHygrophila_difformis.jpg",
+    "photographer": "en:User:Tsunamicarlos",
+    "license_name": "Public domain"
+  },
+  {
+    "species_key": "weaver_ant",
+    "object_key": "species/weaver_ant/eaae7f3304b6498182b35e45effcd547.jpg",
+    "alt_text": "Weaver ant — Source: https://commons.wikimedia.org/wiki/File%3AOecophylla_smaragdina-biting.jpg",
+    "photographer": "Peterwchen",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "weeping_fig",
+    "object_key": "species/weeping_fig/9a68bc8e547441459cf7937d1f55e1af.jpg",
+    "alt_text": "Ficus benjamina — Source: https://commons.wikimedia.org/wiki/File%3AFicus_benjamina_kz01.jpg",
+    "photographer": "Krzysztof Ziarnek, Kenraiz",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "whale",
+    "object_key": "species/whale/9fffa2e78f3048e7ab3d8e287c386b75.jpg",
+    "alt_text": "Whale — Source: https://commons.wikimedia.org/wiki/File%3ASouthern_right_whale.jpg",
+    "photographer": "Michaël CATANZARITI",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "white_cheeked_gibbon",
+    "object_key": "species/white_cheeked_gibbon/bcc0454bf208478eb14db6495568bb15.jpg",
+    "alt_text": "White cheeked gibbon — Source: https://commons.wikimedia.org/wiki/File%3AWitwanggibbon_M.jpg",
+    "photographer": "Hasekamp at Dutch Wikipedia",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "white_eye",
+    "object_key": "species/white_eye/d01e9122009949eab226d0db9379a816.jpg",
+    "alt_text": "White eye — Source: https://commons.wikimedia.org/wiki/File%3AIndian_white-eye_%28Zosterops_palpebrosus_egregius%29.jpg",
+    "photographer": "Charles J. Sharp",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "white_horse",
+    "object_key": "species/white_horse/7ebc91193c6740e8a073708b8dc906a3.jpg",
+    "alt_text": "White horse — Source: https://commons.wikimedia.org/wiki/File%3ADominantWhiteHorsesD.jpg",
+    "photographer": "Haase B, Brooks SA, Schlumbaum A, Azor PJ, Bailey E, et al.",
+    "license_name": "CC BY-SA 2.5"
+  },
+  {
+    "species_key": "whiteleg_shrimp",
+    "object_key": "species/whiteleg_shrimp/79c356de641345f290be21ebab30dc2f.jpg",
+    "alt_text": "Litopenaeus vannamei — Source: https://commons.wikimedia.org/wiki/File%3APenaeus_vannamei_01.jpg",
+    "photographer": "Wikimedia Commons contributor",
+    "license_name": "Public domain"
+  },
+  {
+    "species_key": "white_lipped_pit_viper",
+    "object_key": "species/white_lipped_pit_viper/de7d5a643e2349bf8b779035c068b6bd.jpg",
+    "alt_text": "White lipped pit viper — Source: https://commons.wikimedia.org/wiki/File%3ATrimeresurus_albolabris_male.jpg",
+    "photographer": "W.A. Djatmiko",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "white_rose",
+    "object_key": "species/white_rose/15d0c05f682640f28f565dfd6e8cb814.jpg",
+    "alt_text": "White rose — Source: https://commons.wikimedia.org/wiki/File%3AWhite_Rose_flower.jpg",
+    "photographer": "Maina Tudu",
+    "license_name": "CC0"
+  },
+  {
+    "species_key": "wild_boar",
+    "object_key": "species/wild_boar/029f8de8f34e4242a17133dc76a7051d.jpg",
+    "alt_text": "Sus scrofa — Source: https://commons.wikimedia.org/wiki/File%3ASus_scrofa_LC0074.jpg",
+    "photographer": "Jörg Hempel",
+    "license_name": "CC BY-SA 2.0 de"
+  },
+  {
+    "species_key": "wild_rabbit",
+    "object_key": "species/wild_rabbit/214a3231a472496d8c098051bcd2e912.jpg",
+    "alt_text": "Oryctolagus cuniculus — Source: https://commons.wikimedia.org/wiki/File%3AOryctolagus_cuniculus_Rcdo.jpg",
+    "photographer": "JM Ligero Loarte",
+    "license_name": "CC BY 3.0"
+  },
+  {
+    "species_key": "wild_rice",
+    "object_key": "species/wild_rice/23800d57d1024a759be738bcda508545.jpg",
+    "alt_text": "Oryza rufipogon — Source: https://commons.wikimedia.org/wiki/File%3AOryza_rufipogon_-_National_Taiwan_University_-_DSC01106.JPG",
+    "photographer": "Daderot",
+    "license_name": "CC0"
+  },
+  {
+    "species_key": "woodpecker",
+    "object_key": "species/woodpecker/acff28cf9e4b4516b80ddc7fc57a909c.jpg",
+    "alt_text": "Woodpecker — Source: https://commons.wikimedia.org/wiki/File%3APileatedWoodpeckerFeedingonTree%2C_crop.jpg",
+    "photographer": "Joshlaymon",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "yellow_apricot_blossom",
+    "object_key": "species/yellow_apricot_blossom/b48d9782e0d14a31b1ec665d149f6faa.jpg",
+    "alt_text": "Yellow apricot blossom — Source: https://commons.wikimedia.org/wiki/File%3AHoa_mai_v%C3%A0ng_2016.jpg",
+    "photographer": "Mrfly911",
+    "license_name": "CC BY-SA 4.0"
+  },
+  {
+    "species_key": "yellow_burr_head",
+    "object_key": "species/yellow_burr_head/31e26367ff6b49b2b2babd9c1278b6ea.jpg",
+    "alt_text": "Yellow burr head — Source: https://commons.wikimedia.org/wiki/File%3ALimnocharis_flava_HabitusFlower_BotGardBln0906.jpg",
+    "photographer": "Wikimedia Commons contributor",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "yellow_chrysanthemum",
+    "object_key": "species/yellow_chrysanthemum/39d57caa4a5f490eaba1e0da372402af.jpg",
+    "alt_text": "Yellow chrysanthemum — Source: https://commons.wikimedia.org/wiki/File%3AChrysanthemum.JPG",
+    "photographer": "Aruna at Malayalam Wikipedia",
+    "license_name": "CC BY-SA 3.0"
+  },
+  {
+    "species_key": "yellowfin_tuna",
+    "object_key": "species/yellowfin_tuna/c6a9dac9b10e4e239643ea30760f9564.jpg",
+    "alt_text": "Thunnus albacares — Source: https://commons.wikimedia.org/wiki/File%3AThunnus_albacares_247699300.jpg",
+    "photographer": "steve b",
+    "license_name": "CC0"
+  },
+  {
+    "species_key": "zostera",
+    "object_key": "species/zostera/7d793dd5563a477787f223c7bb227123.jpg",
+    "alt_text": "Zostera — Source: https://commons.wikimedia.org/wiki/File%3AEelgrass.jpg",
+    "photographer": "The original uploader was Menchi at English Wikipedia.",
+    "license_name": "CC BY-SA 3.0"
+  }
+]

@@ -5,6 +5,79 @@ FastAPI microservice implementing the auth contract used by
 Runs against the shared PostgreSQL database (`auth` schema) defined in
 `infrastructure/postgres`.
 
+## Google / Facebook social sign-in
+
+Customer web/mobile SSO is implemented in `app/routes/oauth.py` and
+`app/core/oauth.py`. Run `../../wildnote_database/migrations/000_auth_id_compatibility.sql`
+followed by `../../wildnote_database/migrations/001_oauth_login.sql`
+as the database owner, then configure the provider credentials in `.env`.
+The existing `auth.oauth_accounts` table stores provider identities; the added
+`auth.oauth_login_attempts` table stores short-lived state and hashed login codes.
+See [the project setup guide](../../README.md#11-đăng-nhập-google-và-facebook)
+for Google/Meta setup, exact callback URLs, frontend configuration and tests.
+
+Endpoints: `GET /auth/oauth/providers`,
+`GET /auth/oauth/{google|facebook}/authorize`,
+`GET /auth/oauth/{google|facebook}/callback`, `POST /auth/oauth/exchange`.
+The final exchange requires PKCE and returns the existing `{user, tokens}` contract.
+Existing email accounts are not automatically linked. Social sign-in is for customers;
+admin accounts use the username/password flow below.
+
+## Admin usernames and password recovery
+
+Run `../../wildnote_database/migrations/002_admin_usernames.sql` after migrations
+`000` and `001`, before starting this version of Auth. It adds a nullable unique
+username for admin accounts and the admin audit table. Existing admins receive a
+username derived from their email (Super Admin: `admin`, or a unique fallback if
+that name is taken). Passwords, roles and customer accounts are preserved.
+
+- Super Admin creates Science Moderator or Community Manager accounts using
+  `POST /admin/users`: `{username, email, displayName, password, roleCode}`.
+  `roleCode` is `science_moderator` or `community_manager`.
+- `POST /admin/auth/login` accepts `{username, password}`. It does not send an OTP
+  or require email verification. The account must be active and have an admin role.
+- Usernames are normalized to lowercase, must be unique and contain 3–50
+  characters: letters, digits, dots, underscores or hyphens; first character must
+  be a letter or digit. Email is a unique recovery address; use a real inbox.
+- Forgotten password: `/auth/forgot-password` → `/auth/verify-otp`
+  with `purpose: "reset"` → `/auth/reset-password`. The Admin login page includes
+  these three steps. Reset revokes active refresh tokens; already-issued access
+  and immediately invalidates both refresh tokens and existing access tokens.
+- Configure real SMTP delivery in `.env` for recovery emails. Login itself does
+  not need SMTP. Addresses ending in `.test` cannot receive real recovery emails.
+- To provision the first Super Admin, set `BOOTSTRAP_ADMIN_USERNAME`,
+  `BOOTSTRAP_ADMIN_EMAIL`, `BOOTSTRAP_ADMIN_PASSWORD` and optionally
+  `BOOTSTRAP_ADMIN_NAME` in the ignored local `.env`, then start Auth. Use an email
+  not already assigned to another account. On startup `bootstrap_admin()`
+  (`app/routes/auth.py`) creates the account with an Argon2 hash and the
+  `super_admin` role **only when the email is not in the database yet** — it never
+  overwrites an existing account or password. The database therefore stores only
+  the hash; the plaintext credential lives in `.env`, which is gitignored and must
+  stay out of Git.
+- Keep the `BOOTSTRAP_ADMIN_*` values in `.env` for as long as you want Auth to
+  re-provision the Super Admin automatically on a fresh database (the normal local
+  setup). This deployment's Super Admin signs in at `POST /admin/auth/login` with
+  username `admin` (database email `admin@wildnote.local`). To rotate that
+  password, either use the forgot-password OTP flow above, or delete the admin row
+  and restart Auth so bootstrap re-creates it from the `.env` values.
+
+Customer email/password and Google/Facebook login are unchanged.
+
+For older databases, also run
+`../../wildnote_database/migrations/003_admin_workflow_tables.sql` after `002`.
+It restores the four tables already defined in `wildnote_database.sql`:
+species proposals, content reports, support tickets and ticket messages, with
+their constraints, indexes and grants. The Admin dashboard queries proposals;
+a missing table causes HTTP 500 even when admin sign-in succeeds. This migration
+preserves existing data and may be run again; do not reimport the entire baseline
+over a populated database to fix missing tables.
+
+Run `../../wildnote_database/migrations/004_user_profile_and_sessions.sql`
+after `003`. It adds persistent `phone`/`location` profile fields, a
+`session_version` used to invalidate old access JWTs, the one-use account deletion
+token table, and the `delete` OTP purpose. The migration is additive and
+idempotent; it preserves existing users and profile data.
+
 ## Architecture
 
 File layout follows the team's three flow diagrams (Register & Verify OTP,
@@ -54,18 +127,22 @@ mobile client's `AUTH_ERROR_MESSAGES`). Responses are camelCase.
 |---|---|---|---|---|
 | POST | `/auth/register` | `{email, password, displayName}` | `201 {userId}` | `EMAIL_TAKEN` 409, `PASSWORD_TOO_WEAK` 422, `VALIDATION_ERROR` 422 |
 | POST | `/auth/login` | `{email, password}` | `{user, tokens}` | `INVALID_CREDENTIALS` 401, `EMAIL_NOT_VERIFIED` 403, `ACCOUNT_DISABLED` 403 |
-| POST | `/auth/verify-otp` | `{email, otp, purpose}` | signup: `{kind:"session", session}` · reset: `{kind:"reset", resetToken}` | `OTP_INVALID` 400, `OTP_EXPIRED` 400, `TOO_MANY_ATTEMPTS` 429 |
+| POST | `/admin/auth/login` | `{username, password}` | `{user, tokens}` | `INVALID_CREDENTIALS` 401, `ACCOUNT_DISABLED` 403 |
+| POST | `/admin/users` | `{username, email, displayName, password, roleCode}` + Super Admin bearer | `201 {userId, username, email, role, verificationEmailQueued:false, note}` | `FORBIDDEN` 403, duplicate username/email 409 |
+| POST | `/auth/verify-otp` | `{email, otp, purpose}` | signup session · reset token · delete token | `OTP_INVALID` 400, `OTP_EXPIRED` 400, `TOO_MANY_ATTEMPTS` 429 |
 | POST | `/auth/resend-otp` | `{email, purpose}` | `200` | `RESEND_TOO_FAST` 429, `UNKNOWN` 404 (signup only) |
 | POST | `/auth/forgot-password` | `{email}` | `200` (always — no email disclosure) | — |
 | POST | `/auth/refresh` | `{refreshToken}` | `TokenPair` (rotated) | `REFRESH_INVALID` 400 |
 | POST | `/auth/logout` | `{refreshToken}` | `200` (idempotent) | `SIGN_OUT_RESTRICTED` 403 — accounts younger than `AUTH_SIGNOUT_COOLDOWN_DAYS` (default 7 days) may not sign out yet |
 | POST | `/auth/reset-password` | `{resetToken, newPassword}` | `200` | `RESET_TOKEN_INVALID` 400, `PASSWORD_TOO_WEAK` 422 |
 | GET | `/auth/me` | `Authorization: Bearer` | `User` | `UNAUTHORIZED` 401 |
-| PATCH | `/auth/me` | `{displayName?, avatarUrl?}` | `User` | `UNAUTHORIZED` 401 |
+| PATCH | `/auth/me` | `{displayName?, avatarUrl?, phone?, location?}` | `User` | `UNAUTHORIZED` 401 |
+| POST | `/auth/me/delete-code` | Bearer token | `200` and email OTP | `RESEND_TOO_FAST` 429 |
+| DELETE | `/auth/me` | `{deletionToken}` + Bearer token | deleted account summary | `DELETE_TOKEN_INVALID` 400 |
 | GET/PATCH | `/admin/users[/{id}]` | Bearer (super admin) | user lists / `AdminUser` | `FORBIDDEN` 403 |
 | POST | `/admin/users/{id}/deactivate\|activate` | Bearer (super admin) | `{message, userId}` | `FORBIDDEN` 403 |
 
-Shapes: `User = {id, email, displayName, role, emailVerified}`,
+Shapes: `User = {id, email, displayName, role, emailVerified, avatarUrl, phone, location}`,
 `TokenPair = {accessToken, refreshToken, expiresIn}` (seconds),
 `AuthSession = {user, tokens}`.
 `role` is mapped from the DB RBAC codes: `customer → CITIZEN`,
@@ -185,9 +262,13 @@ only works in an emulator running on the same machine).
 .venv\Scripts\python -m pytest tests -q
 ```
 
-34 tests cover the full contract: register/verify/login, OTP expiry and
+Tests cover register/verify/login, OTP expiry and
 lockout, resend cooldown, forgot/reset flow, refresh rotation with
-reuse-detection, logout (incl. the 7-day sign-out cooldown), `/auth/me`
+reuse-detection, logout (incl. the 7-day sign-out cooldown), profile persistence,
+email-confirmed self-deletion, access-token invalidation, `/auth/me`
 and the admin user management.
+Admin tests also cover username login without signup OTP, normalized duplicate
+usernames/emails, Super Admin-only provisioning, disabled accounts, password
+recovery and refresh-token revocation, and preventing self-demotion of Super Admin.
 Tests run on SQLite automatically (schema qualification is disabled for
 sqlite URLs).
