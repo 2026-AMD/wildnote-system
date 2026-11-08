@@ -38,8 +38,20 @@ def _cookie_name(state: str) -> str:
     return f"wildnote_oauth_{hash_opaque_token(state)[:16]}"
 
 
+# Expo Go hands the app an ``exp://<tunnel-host>/--/oauth/callback`` deep link whose
+# host changes on every ``expo start``, so it cannot be pinned in OAUTH_REDIRECT_URIS
+# like the other redirect URIs. Only the app's fixed callback path is accepted, and the
+# sign-in code remains bound to the PKCE verifier held by the app.
+EXPO_CALLBACK_PATH = "/--/oauth/callback"
+
+
 def _check_redirect(uri: str) -> None:
     parsed = urlsplit(uri)
+    if parsed.scheme in {"exp", "exps"}:
+        if (not parsed.netloc or parsed.path != EXPO_CALLBACK_PATH or parsed.query
+                or parsed.fragment or parsed.username or parsed.password):
+            raise ApiError("SSO_INVALID_REDIRECT", "The app callback URL is not allowed.")
+        return
     valid_scheme = (parsed.scheme == "https" or
                     (parsed.scheme == "http" and parsed.hostname in {"localhost", "127.0.0.1"}) or
                     parsed.scheme == "wildnote")

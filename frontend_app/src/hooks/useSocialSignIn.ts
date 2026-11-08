@@ -13,7 +13,14 @@ export type SocialProvider = 'google' | 'facebook';
 
 export function isSocialSignInSupported() {
   const redirectUri = AuthSession.makeRedirectUri({ scheme: 'wildnote', path: 'oauth/callback' });
-  return Platform.OS === 'web' || redirectUri.startsWith('wildnote:');
+  // Expo Go strips the custom scheme and returns an exp:// redirect; the backend
+  // accepts both the app scheme and Expo Go redirects (/--/oauth/callback).
+  return (
+    Platform.OS === 'web' ||
+    redirectUri.startsWith('wildnote:') ||
+    redirectUri.startsWith('exp://') ||
+    redirectUri.startsWith('exps://')
+  );
 }
 
 function newState() {

@@ -100,6 +100,37 @@ def test_native_redirect_and_https_cookie(client, provider_config):
     assert "Secure" in begin(client).headers["set-cookie"]
 
 
+EXP_REDIRECT = "exp://c-theadmin-gcllz1-mw7z3vnk4ri2f6gd.on.expo.app/--/oauth/callback"
+
+
+def test_expo_go_signin_roundtrip(client, identity, provider_config):
+    """Expo Go hands the app an exp:// deep link whose host changes on every restart,
+    so it cannot be pinned in OAUTH_REDIRECT_URIS like the other redirect URIs."""
+    start = begin(client, redirect_uri=EXP_REDIRECT)
+    assert start.status_code == 302
+    assert "accounts.google.com" in start.headers["location"]
+    callback = finish(client, start)
+    assert callback.status_code == 302
+    assert callback.headers["location"].startswith(EXP_REDIRECT + "?")
+    body = {"code": parse_qs(urlsplit(callback.headers["location"]).query)["code"][0],
+            "codeVerifier": VERIFIER, "redirectUri": EXP_REDIRECT}
+    response = client.post("/auth/oauth/exchange", json=body)
+    assert response.status_code == 200, response.text
+    assert response.json()["user"]["email"] == identity.email
+
+
+@pytest.mark.parametrize("redirect", [
+    "exp://host/--/other",
+    "exp://host/--/oauth/callback?next=evil",
+    "exp://host/--/oauth/callback#frag",
+    "exp:///oauth/callback",
+    "exp://user@host/--/oauth/callback",
+    "javascript:alert(1)",
+])
+def test_expo_go_redirect_still_constrained(client, provider_config, redirect):
+    assert begin(client, redirect_uri=redirect).json()["code"] == "SSO_INVALID_REDIRECT"
+
+
 @pytest.mark.parametrize("changes", [{"code_challenge_method": "plain"}, {"code_challenge": "short"}, {"state": "short"}])
 def test_requires_pkce_and_state(client, provider_config, changes):
     assert begin(client, **changes).status_code == 422

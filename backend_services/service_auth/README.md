@@ -48,8 +48,18 @@ that name is taken). Passwords, roles and customer accounts are preserved.
 - To provision the first Super Admin, set `BOOTSTRAP_ADMIN_USERNAME`,
   `BOOTSTRAP_ADMIN_EMAIL`, `BOOTSTRAP_ADMIN_PASSWORD` and optionally
   `BOOTSTRAP_ADMIN_NAME` in the ignored local `.env`, then start Auth. Use an email
-  not already assigned to another account. This setup does not overwrite existing
-  accounts or passwords. Remove the bootstrap password from `.env` after setup.
+  not already assigned to another account. On startup `bootstrap_admin()`
+  (`app/routes/auth.py`) creates the account with an Argon2 hash and the
+  `super_admin` role **only when the email is not in the database yet** — it never
+  overwrites an existing account or password. The database therefore stores only
+  the hash; the plaintext credential lives in `.env`, which is gitignored and must
+  stay out of Git.
+- Keep the `BOOTSTRAP_ADMIN_*` values in `.env` for as long as you want Auth to
+  re-provision the Super Admin automatically on a fresh database (the normal local
+  setup). This deployment's Super Admin signs in at `POST /admin/auth/login` with
+  username `admin` (database email `admin@wildnote.local`). To rotate that
+  password, either use the forgot-password OTP flow above, or delete the admin row
+  and restart Auth so bootstrap re-creates it from the `.env` values.
 
 Customer email/password and Google/Facebook login are unchanged.
 
