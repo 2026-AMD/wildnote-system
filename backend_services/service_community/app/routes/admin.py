@@ -93,14 +93,14 @@ def moderate_comment(comment_id:uuid.UUID,body:ContentModeration,principal:dict[
         return _record(cur,row)
 
 @router.get("/reports")
-def admin_reports(report_status:str=Query(default="open",alias="status",pattern="^(open|in_review|resolved|dismissed)$"),limit:int=Query(default=50,ge=1,le=200),offset:int=Query(default=0,ge=0),_:dict[str,Any]=Depends(require_roles("community_manager"))):
+def admin_reports(report_status:str=Query(default="open",alias="status",pattern="^(open|in_review|resolved|dismissed)$"),limit:int=Query(default=50,ge=1,le=200),offset:int=Query(default=0,ge=0),_:dict[str,Any]=Depends(require_permissions("community.posts.moderate","community.comments.moderate"))):
     with psycopg.connect(get_dsn(),connect_timeout=10) as conn,conn.cursor() as cur:
         cur.execute("SELECT id,reporter_user_id,subject_type,subject_id,reason_code,details,status,assigned_to,resolution,created_at,updated_at FROM community.content_reports WHERE status=%s ORDER BY created_at DESC LIMIT %s OFFSET %s",(report_status,limit,offset));items=[_record(cur,r) for r in cur.fetchall()]
         cur.execute("SELECT count(*) FROM community.content_reports WHERE status=%s",(report_status,));total=cur.fetchone()[0]
     return {"items":items,"total":total,"limit":limit,"offset":offset}
 
 @router.patch("/reports/{report_id}")
-def review_report(report_id:uuid.UUID,body:ReportReview,principal:dict[str,Any]=Depends(require_roles("community_manager"))):
+def review_report(report_id:uuid.UUID,body:ReportReview,principal:dict[str,Any]=Depends(require_permissions("community.posts.moderate","community.comments.moderate"))):
     with psycopg.connect(get_dsn(),connect_timeout=10) as conn,conn.cursor() as cur:
         cur.execute("UPDATE community.content_reports SET status=%s,resolution=%s,assigned_to=%s,resolved_at=CASE WHEN %s IN ('resolved','dismissed') THEN now() ELSE NULL END,updated_at=now() WHERE id=%s RETURNING id,status,resolution,assigned_to,resolved_at",(body.status,body.resolution,principal["id"],body.status,report_id));row=cur.fetchone()
         if row is None:raise HTTPException(status_code=404,detail="Report not found")
