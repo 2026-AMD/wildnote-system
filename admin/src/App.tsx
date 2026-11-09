@@ -13,6 +13,7 @@ import { Roles } from './pages/Roles';
 import { Users } from './pages/Users';
 import { AiFeedback } from './pages/AiFeedback';
 import { Moderation } from './pages/Moderation';
+import { Reports } from './pages/Reports';
 import { SpeciesCatalogue } from './pages/SpeciesCatalogue';
 import { useAuthStore } from './store/authStore';
 
@@ -81,6 +82,14 @@ export default function App() {
             element={
               <RequirePerm perm="moderation.review">
                 <Moderation />
+              </RequirePerm>
+            }
+          />
+          <Route
+            path="/reports"
+            element={
+              <RequirePerm perm="reports.view">
+                <Reports />
               </RequirePerm>
             }
           />

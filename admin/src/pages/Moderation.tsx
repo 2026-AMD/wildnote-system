@@ -5,6 +5,7 @@ import { driver } from '../api/drivers';
 import { Badge } from '../components/ui/Badge';
 import { Card } from '../components/ui/Card';
 import { EmptyState } from '../components/ui/EmptyState';
+import { timeAgo } from '../lib/time';
 import type { ModerationItem, ModerationStatus } from '../types';
 
 type Filter = 'all' | ModerationStatus;
@@ -13,22 +14,16 @@ const FILTERS: { key: Filter; label: string }[] = [
   { key: 'pending', label: 'Pending' },
   { key: 'approved', label: 'Approved' },
   { key: 'rejected', label: 'Rejected' },
+  { key: 'deleted', label: 'Deleted' },
   { key: 'all', label: 'All' },
 ];
 
-const STATUS_TONE: Record<ModerationStatus, 'warn' | 'ok' | 'danger'> = {
+const STATUS_TONE: Record<ModerationStatus, 'warn' | 'ok' | 'danger' | 'neutral'> = {
   pending: 'warn',
   approved: 'ok',
   rejected: 'danger',
+  deleted: 'neutral',
 };
-
-function timeAgo(iso: string): string {
-  const diff = Date.now() - new Date(iso).getTime();
-  const hours = Math.floor(diff / 3_600_000);
-  if (hours < 1) return 'just now';
-  if (hours < 24) return `${hours} h ago`;
-  return `${Math.floor(hours / 24)} d ago`;
-}
 
 export function Moderation() {
   const [items, setItems] = useState<ModerationItem[]>([]);
@@ -59,6 +54,7 @@ export function Moderation() {
       pending: items.filter((i) => i.status === 'pending').length,
       approved: items.filter((i) => i.status === 'approved').length,
       rejected: items.filter((i) => i.status === 'rejected').length,
+      deleted: items.filter((i) => i.status === 'deleted').length,
       all: items.length,
     }),
     [items],
@@ -86,7 +82,7 @@ export function Moderation() {
       <div>
         <h2 className="text-xl font-bold text-ink">Content Moderation</h2>
         <p className="mt-0.5 text-[13px] text-ink-muted">
-          Review community posts and biodiversity observations before they are visible to clients.
+          Review community posts, comments and biodiversity observations before they are visible to clients.
         </p>
       </div>
 
@@ -97,12 +93,13 @@ export function Moderation() {
       )}
 
       {/* Summary strip */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
         {(
           [
             { key: 'pending', label: 'Pending' },
             { key: 'approved', label: 'Approved' },
             { key: 'rejected', label: 'Rejected' },
+            { key: 'deleted', label: 'Deleted' },
             { key: 'all', label: 'Total' },
           ] as const
         ).map(({ key, label }) => (
@@ -179,7 +176,11 @@ export function Moderation() {
               <div className="px-4 py-3.5">
                 <p className="text-[14px] font-semibold text-ink">{item.species}</p>
                 <p className="text-[11px] font-semibold uppercase tracking-wide text-forest-700">
-                  {item.contentType === 'post' ? 'Community post' : 'Observation'}
+                  {item.contentType === 'post'
+                    ? 'Community post'
+                    : item.contentType === 'comment'
+                      ? 'Comment'
+                      : 'Observation'}
                 </p>
                 <p className="text-[12px] italic text-ink-muted">{item.scientificName}</p>
 
@@ -232,7 +233,7 @@ export function Moderation() {
                       disabled={busyId === item.id}
                       className="h-9 w-full rounded-xl border border-line-strong bg-cream text-[13px] font-semibold text-ink-soft transition-colors hover:bg-line disabled:opacity-50"
                     >
-                      Move back to pending
+                      Restore
                     </button>
                   </div>
                 )}

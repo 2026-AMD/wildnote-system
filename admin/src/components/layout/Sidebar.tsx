@@ -1,6 +1,7 @@
 import {
   Gauge,
   ExternalLink,
+  Inbox,
   Leaf,
   ShieldCheck,
   Sparkles,
@@ -32,6 +33,7 @@ const NAV_ITEMS: NavItem[] = [
   { to: '/roles', label: 'Roles & Permissions', icon: ShieldCheck, perm: 'roles.manage' },
   { to: '/gamification', label: 'Gamification & Challenges', icon: Trophy, perm: 'gamification.manage' },
   { to: '/moderation', label: 'Content Moderation', icon: ClipboardCheck, perm: 'moderation.review' },
+  { to: '/reports', label: 'Content Reports', icon: Inbox, perm: 'reports.view' },
   { to: '/species', label: 'Species Catalogue', icon: Trees, perm: 'species.view' },
   { to: '/ai-feedback', label: 'AI Feedback', icon: Flag, perm: 'aiFeedback.review' },
   { to: '/ai-api', label: 'AI & API', icon: Sparkles, perm: 'ai.quota' },

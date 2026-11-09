@@ -4,6 +4,7 @@ import type {
   ApiHealth,
   AuthSession,
   Challenge,
+  ContentReport,
   DashboardData,
   GameEvent,
   LeaderboardEntry,
@@ -13,6 +14,7 @@ import type {
   ListUsersResult,
   ModerationItem,
   ModerationStatus,
+  ReportStatus,
   RoleCode,
   RoleSummary,
   ScanFeedback,
@@ -68,6 +70,13 @@ export interface AdminDriver {
     status: ModerationStatus,
     contentType: ModerationItem['contentType'],
   ): Promise<ModerationItem>;
+
+  listReports(status: ReportStatus): Promise<ContentReport[]>;
+  reviewReport(
+    id: string,
+    status: Exclude<ReportStatus, 'open'>,
+    resolution?: string | null,
+  ): Promise<void>;
 
   listSpecies(params: ListSpeciesParams): Promise<ListSpeciesResult>;
   getSpecies(id: string): Promise<Species>;

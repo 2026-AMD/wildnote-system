@@ -72,7 +72,9 @@ hoặc khôi phục session.
 | Roles & Permissions | `/roles` | Super Admin only | ✅ | ❌ | ❌ |
 | Gamification / Events | `/gamification` | `community.events.manage` | ✅ | Có thể gán | Có thể gán |
 | Community posts | `/moderation` | `community.posts.moderate` | ✅ | Mặc định ✅ | Có thể gán |
+| Community comments | `/moderation` | `community.comments.moderate` | ✅ | Mặc định ✅ | Có thể gán |
 | Observations | `/moderation` | `biodiversity.observations.review` | ✅ | Có thể gán | Mặc định ✅ |
+| Content reports | `/reports` | `community.posts.moderate` hoặc `community.comments.moderate` | ✅ | Mặc định ✅ | Có thể gán |
 | Species catalogue | `/species` | `biodiversity.species.*`, `biodiversity.media.manage` | ✅ | Có thể gán | Mặc định ✅ |
 | AI Feedback | `/ai-feedback` | `ai.feedback.review` | ✅ | Có thể gán | Mặc định ✅ |
 | AI health / quota | `/ai-api` | `ai.quota.view` | ✅ | Có thể gán | Mặc định ✅ |

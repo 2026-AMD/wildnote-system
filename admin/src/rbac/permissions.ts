@@ -16,6 +16,7 @@ export type Perm =
   | 'ai.configure'
   | 'ai.quota'
   | 'moderation.review'
+  | 'reports.view'
   | 'species.view'
   | 'aiFeedback.review';
 
@@ -45,6 +46,10 @@ const PERMISSION_CODES: Record<Perm, string[]> = {
     'biodiversity.species.update',
     'biodiversity.media.manage',
   ],
+  'reports.view': [
+    'community.posts.moderate',
+    'community.comments.moderate',
+  ],
   'aiFeedback.review': ['ai.feedback.review'],
 };
 const ALL_PERMISSION_CODES = new Set(Object.values(PERMISSION_CODES).flat());
@@ -72,6 +77,7 @@ export const ROUTES: { to: string; perm: Perm }[] = [
   { to: '/roles', perm: 'roles.manage' },
   { to: '/gamification', perm: 'gamification.manage' },
   { to: '/moderation', perm: 'moderation.review' },
+  { to: '/reports', perm: 'reports.view' },
   { to: '/species', perm: 'species.view' },
   { to: '/ai-feedback', perm: 'aiFeedback.review' },
   { to: '/ai-api', perm: 'ai.quota' },

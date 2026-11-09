@@ -226,11 +226,27 @@ export interface LeaderboardEntry {
   rank: number;
 }
 
-export type ModerationStatus = 'pending' | 'approved' | 'rejected';
+export type ModerationStatus = 'pending' | 'approved' | 'rejected' | 'deleted';
+
+export type ReportStatus = 'open' | 'in_review' | 'resolved' | 'dismissed';
+
+export interface ContentReport {
+  id: string;
+  reporterUserId: string | null;
+  subjectType: string;
+  subjectId: string;
+  reasonCode: string;
+  details: string | null;
+  status: ReportStatus;
+  assignedTo: string | null;
+  resolution: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
 
 export interface ModerationItem {
   id: string;
-  contentType: 'observation' | 'post';
+  contentType: 'observation' | 'post' | 'comment';
   species: string;
   scientificName: string;
   thumbnail: string | null;

@@ -1,4 +1,4 @@
-import { Flag, Gauge, ClipboardCheck, LogOut, ShieldCheck, Sparkles, Target, Trees, Trophy, Users } from 'lucide-react';
+import { Flag, Gauge, ClipboardCheck, Inbox, LogOut, ShieldCheck, Sparkles, Target, Trees, Trophy, Users } from 'lucide-react';
 import { Navigate, NavLink, Outlet, useNavigate } from 'react-router-dom';
 
 import { Sidebar } from './Sidebar';
@@ -13,6 +13,7 @@ const MOBILE_NAV: { to: string; label: string; icon: typeof Gauge; end: boolean;
   { to: '/roles', label: 'Roles', icon: ShieldCheck, end: false, perm: 'roles.manage' },
   { to: '/gamification', label: 'Events', icon: Trophy, end: false, perm: 'gamification.manage' },
   { to: '/moderation', label: 'Moderation', icon: ClipboardCheck, end: false, perm: 'moderation.review' },
+  { to: '/reports', label: 'Reports', icon: Inbox, end: false, perm: 'reports.view' },
   { to: '/species', label: 'Species', icon: Trees, end: false, perm: 'species.view' },
   { to: '/ai-feedback', label: 'AI Feedback', icon: Flag, end: false, perm: 'aiFeedback.review' },
   { to: '/ai-api', label: 'AI & API', icon: Sparkles, end: false, perm: 'ai.quota' },

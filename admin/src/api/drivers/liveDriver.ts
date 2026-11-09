@@ -5,6 +5,7 @@ import type {
   ApiHealth,
   AuthSession,
   Challenge,
+  ContentReport,
   DashboardData,
   GameEvent,
   IucnStatus,
@@ -15,6 +16,7 @@ import type {
   ListUsersResult,
   ModerationItem,
   ModerationStatus,
+  ReportStatus,
   RoleCode,
   RoleSummary,
   ScanFeedback,
@@ -38,6 +40,22 @@ const roleToApi: Record<RoleCode, string> = {
   SCIENCE_MOD: 'science_moderator',
   COMMUNITY_MGR: 'community_manager',
   SUPER_ADMIN: 'super_admin',
+};
+
+// Backend status vocab differs per content type; map it onto the console's
+// unified moderation vocabulary (observations already speak it natively).
+const POST_STATUS_MAP: Record<'pending' | 'active' | 'hidden' | 'deleted', ModerationStatus> = {
+  pending: 'pending',
+  active: 'approved',
+  hidden: 'rejected',
+  deleted: 'deleted',
+};
+
+// Comments have no pending state (the queue only accepts active|hidden|deleted).
+const COMMENT_STATUS_MAP: Record<'active' | 'hidden' | 'deleted', ModerationStatus> = {
+  active: 'approved',
+  hidden: 'rejected',
+  deleted: 'deleted',
 };
 
 const validStatus = (value: string | null | undefined): IucnStatus => {
@@ -311,14 +329,14 @@ export const liveDriver: AdminDriver = {
     }
 
     if (permissionCodes.includes('community.posts.moderate')) {
-      const statuses = ['pending', 'active', 'hidden'] as const;
+      const statuses = ['pending', 'active', 'hidden', 'deleted'] as const;
       requests.push(Promise.all(statuses.map((status) =>
         request<{ items: {
           id: string;
           body: string;
           authorDisplayName: string | null;
           createdAt: string;
-          status: 'pending' | 'active' | 'hidden';
+          status: 'pending' | 'active' | 'hidden' | 'deleted';
           imageUrl: string | null;
         }[] }>(() => client.get('/admin/community/posts', {
           params: { status, limit: 200 },
@@ -335,7 +353,34 @@ export const liveDriver: AdminDriver = {
         confidence: null,
         uploaderRef: item.authorDisplayName ?? 'Community member',
         submittedAt: item.createdAt,
-        status: item.status === 'active' ? 'approved' : item.status === 'hidden' ? 'rejected' : 'pending',
+        status: POST_STATUS_MAP[item.status],
+      })))));
+    }
+
+    if (permissionCodes.includes('community.comments.moderate')) {
+      const statuses = ['active', 'hidden', 'deleted'] as const;
+      requests.push(Promise.all(statuses.map((status) =>
+        request<{ items: {
+          id: string;
+          postId: string;
+          authorUserId: string | null;
+          body: string;
+          status: 'active' | 'hidden' | 'deleted';
+          createdAt: string;
+        }[] }>(() => client.get('/admin/community/comments', {
+          params: { status, limit: 200 },
+        })),
+      )).then((results) => results.flatMap(({ items }) => items.map((item): ModerationItem => ({
+        id: item.id,
+        contentType: 'comment',
+        species: item.body,
+        scientificName: '',
+        thumbnail: null,
+        location: 'Community comment',
+        confidence: null,
+        uploaderRef: item.authorUserId ? `User ${item.authorUserId.slice(0, 8)}` : 'Community member',
+        submittedAt: item.createdAt,
+        status: COMMENT_STATUS_MAP[item.status],
       })))));
     }
 
@@ -348,6 +393,14 @@ export const liveDriver: AdminDriver = {
       await request(() =>
         client.patch(`/admin/community/posts/${encodeURIComponent(id)}`, { status: postStatus }),
       );
+    } else if (contentType === 'comment') {
+      // Never send 'pending' for comments: the queue only lists
+      // active|hidden|deleted, so a pending comment would vanish entirely.
+      await request(() =>
+        client.patch(`/admin/community/comments/${encodeURIComponent(id)}`, {
+          status: status === 'rejected' ? 'hidden' : 'active',
+        }),
+      );
     } else {
       await request(() =>
         client.patch(`/admin/science/observations/${encodeURIComponent(id)}/review`, { status }),
@@ -356,6 +409,24 @@ export const liveDriver: AdminDriver = {
     const updated = (await liveDriver.listModeration()).find((item) => item.id === id);
     if (!updated) throw new Error('Reviewed content was not returned by the server.');
     return updated;
+  },
+
+  async listReports(status: ReportStatus) {
+    const result = await request<{ items: ContentReport[] }>(() =>
+      client.get('/admin/community/reports', {
+        params: { status, limit: 200 },
+      }),
+    );
+    return result.items;
+  },
+
+  async reviewReport(id, status, resolution) {
+    await request(() =>
+      client.patch(`/admin/community/reports/${encodeURIComponent(id)}`, {
+        status,
+        resolution: resolution ?? null,
+      }),
+    );
   },
 
   async listSpecies({ q, threatened, missingImages, offset, limit }: ListSpeciesParams): Promise<ListSpeciesResult> {
