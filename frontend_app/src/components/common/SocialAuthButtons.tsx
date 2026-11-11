@@ -3,7 +3,7 @@ import axios from 'axios';
 import { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { API_BASE } from '../../api/base';
+import { API_BASE, NGROK_SKIP_HEADERS } from '../../api/base';
 import { isDevDriver } from '../../api/drivers';
 import { isSocialSignInSupported, useSocialSignIn, SocialProvider } from '../../hooks/useSocialSignIn';
 import { messageForError } from '../../types/auth';
@@ -39,7 +39,7 @@ export function SocialAuthButtons({ layout = 'row', disabled = false }: SocialAu
       return;
     }
     let active = true;
-    axios.get<Record<SocialProvider, boolean>>(`${API_BASE}/auth/oauth/providers`, { timeout: 10000 })
+    axios.get<Record<SocialProvider, boolean>>(`${API_BASE}/auth/oauth/providers`, { timeout: 10000, headers: { ...NGROK_SKIP_HEADERS } })
       .then(({ data }) => { if (active) setProviders(data); })
       .catch(() => { if (active) setError('Social sign-in is unavailable. Please try again later.'); })
       .finally(() => { if (active) setChecked(true); });

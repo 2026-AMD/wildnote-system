@@ -4,3 +4,10 @@ export const API_BASE = (process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:80
   /\/+$/,
   '',
 );
+
+// Ngrok free tra ve trang canh bao HTML (ERR_NGROK_6024) cho request browser
+// thieu header nay, khong co CORS header -> web goi API that bai. Native client
+// (Expo Go) khong bi anh huong, nhung gui them header nay van on (ngrok bo qua).
+export const NGROK_SKIP_HEADERS: Record<string, string> = API_BASE.includes('ngrok')
+  ? { 'ngrok-skip-browser-warning': '1' }
+  : {};

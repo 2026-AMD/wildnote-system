@@ -3,7 +3,7 @@ import { ChatMessage } from '../types/app';
 import { sendChatMessage as mockSendChatMessage } from './mock/mockApi';
 import { useAuthStore } from '../store/authStore';
 
-import { API_BASE } from './base';
+import { API_BASE, NGROK_SKIP_HEADERS } from './base';
 
 interface ChatApiResponse {
   conversationId: string;
@@ -36,6 +36,7 @@ export async function sendChatMessage(
     headers: {
       Authorization: `Bearer ${token}`,
       'Content-Type': 'application/json',
+      ...NGROK_SKIP_HEADERS,
     },
     body: JSON.stringify({ message: text, conversationId: conversationId || undefined }),
   });

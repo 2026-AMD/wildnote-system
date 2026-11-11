@@ -19,6 +19,10 @@ export function createApiClient(baseURL: string): AxiosInstance {
   });
 
   client.interceptors.request.use((config) => {
+    // Canh bao ngrok free (ERR_NGROK_6024) chan XHR browser -> phai skip.
+    if (config.baseURL?.includes('ngrok')) {
+      config.headers.set('ngrok-skip-browser-warning', '1');
+    }
     const token = authTokenProvider();
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;

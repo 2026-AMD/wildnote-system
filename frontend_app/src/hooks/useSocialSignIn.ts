@@ -4,7 +4,7 @@ import * as Crypto from 'expo-crypto';
 import { useRef, useState } from 'react';
 import { Platform } from 'react-native';
 
-import { API_BASE } from '../api/base';
+import { API_BASE, NGROK_SKIP_HEADERS } from '../api/base';
 import { extractApiError } from '../api/client';
 import { useAuthStore } from '../store/authStore';
 import { ApiError, AuthSession as WildnoteSession } from '../types/auth';
@@ -71,7 +71,7 @@ export function useSocialSignIn(provider: SocialProvider) {
       }
       const { data } = await axios.post<WildnoteSession>(`${API_BASE}/auth/oauth/exchange`, {
         code: result.params.code, codeVerifier: request.codeVerifier, redirectUri,
-      }, { timeout: 15000 });
+      }, { timeout: 15000, headers: { ...NGROK_SKIP_HEADERS } });
       await useAuthStore.getState().startSession(data);
     } catch (error) {
       if (error instanceof ApiError) throw error;
