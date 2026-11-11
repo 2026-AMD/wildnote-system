@@ -748,10 +748,12 @@ Các secrets chỉ nằm trong `.env` backend đã được Git bỏ qua.
 **Google:** mở [Google Cloud Console](https://console.cloud.google.com/), chọn/tạo
 project, cấu hình Google Auth Platform (branding, audience và test users khi ở chế
 độ thử nghiệm). Tạo OAuth client loại **Web application** vì backend nhận callback.
-Thêm Authorized redirect URI đúng tuyệt đối:
+Thêm Authorized redirect URI đúng tuyệt đối — URI local cho dev web và URI tunnel
+cố định cho điện thoại:
 
 ```text
 http://localhost:8000/auth/oauth/google/callback
+https://unexcessive-previsible-susie.ngrok-free.dev/auth/oauth/google/callback
 ```
 
 Copy Client ID và Client Secret vào hai biến `GOOGLE_*` trên backend. Luồng hiện tại
@@ -772,9 +774,13 @@ thực tế; hoàn tất các yêu cầu hiển thị trong dashboard trước k
 Xem [Facebook Login](https://developers.facebook.com/docs/facebook-login/).
 
 Khi thử Facebook hoặc điện thoại thật, dùng Gateway HTTPS có địa chỉ ổn định.
-Cập nhật `OAUTH_PUBLIC_URL`, `EXPO_PUBLIC_API_URL` và callback đăng ký ở nhà cung cấp
-cho cùng địa chỉ đó. Tunnel đổi hostname thì phải cập nhật lại các giá trị này.
-Không dùng cổng nội bộ `8010` làm callback công khai.
+Chiến lược hiện tại là **ngrok static domain**
+(`https://unexcessive-previsible-susie.ngrok-free.dev`) — hostname giữ nguyên qua
+mỗi lần restart, nên chỉ cần đăng ký callback ở nhà cung cấp một lần. Nếu đổi
+domain (hoặc quay lại quick tunnel ngẫu nhiên), phải cập nhật đồng bộ
+`OAUTH_PUBLIC_URL` (backend `.env`), `EXPO_PUBLIC_API_URL`
+(`frontend_app/.env`) và callback đã đăng ký ở Google/Meta. Không dùng cổng nội
+bộ `8010` làm callback công khai.
 
 ### 11.4. Chạy frontend
 
@@ -844,42 +850,56 @@ nhập thật trên Google/Meta sau khi đã điền credentials và cấu hình
 
 ---
 
-## 12. Hướng dẫn Chạy Cloudflare Tunnel (4G/Internet) & Các File Cần Thay Đổi
+## 12. Hướng dẫn Chạy Tunnel Công Khai (4G/Internet) & Các File Cần Thay Đổi
 
-Khi kiểm thử ngoài thực địa (dùng mạng 4G/5G trên điện thoại), kiểm thử từ xa qua Internet, hoặc khi mạng Wi-Fi trường học/công ty chặn kết nối LAN giữa điện thoại và máy tính, hệ thống hỗ trợ kết nối qua **Cloudflare Quick Tunnel**.
+Khi kiểm thử ngoài thực địa (dùng mạng 4G/5G trên điện thoại), kiểm thử từ xa qua Internet, hoặc khi mạng Wi-Fi trường học/công ty chặn kết nối LAN giữa điện thoại và máy tính, hệ thống hỗ trợ kết nối qua tunnel công khai.
 
-### 12.1. Lệnh Khởi Chạy Cloudflare Tunnel
+### 12.1. Ngrok static domain (đang dùng — hostname cố định)
 
-Mở Terminal (PowerShell) trên máy chủ / máy tính dev và chạy lệnh:
+Google/Facebook chỉ chấp nhận đúng `redirect_uri` đã đăng ký trong console, nên
+**SSO mobile cần hostname không đổi giữa các lần restart**. Dự án đang dùng ngrok
+free static domain: `https://unexcessive-previsible-susie.ngrok-free.dev`.
+
+Mở terminal riêng và chạy:
 
 ```powershell
-cloudflared tunnel --url http://localhost:8000
+# Lần đầu trên máy mới: lấy authtoken từ https://dashboard.ngrok.com/get-started/your-authtoken
+ngrok config add-authtoken <NGROK_AUTHTOKEN>
+
+# Mỗi lần cần mở tunnel (hoặc dùng script kèm sẵn):
+ngrok http 8000 --domain=unexcessive-previsible-susie.ngrok-free.dev
 ```
 
-_(Nếu muốn chạy ngầm tự động mở cửa sổ riêng: `Start-Process powershell "-NoExit","-Command","cloudflared tunnel --url http://localhost:8000"`)_
-
-Terminal của Cloudflare sẽ in ra một đường dẫn HTTPS công khai ngẫu nhiên (hoàn toàn miễn phí, có sẵn chứng chỉ SSL hợp lệ), ví dụ:
-
-```
-+--------------------------------------------------------------------------------------------+
-|  Your quick Tunnel has been created! Visit it at (it may take some time to be reachable):  |
-|  https://dad-attorneys-documentary-integrated.trycloudflare.com                             |
-+--------------------------------------------------------------------------------------------+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\start-tunnel.ps1
 ```
 
-### 12.2. Danh Sách Các File Cần Thay Đổi Khi Dùng Cloudflare Tunnel
+Domain giữ nguyên qua mỗi lần restart → callback đã đăng ký ở Google/Meta vẫn
+đúng, không phải vào console đổi gì cả.
 
-Sau khi có đường dẫn Tunnel, bạn cần cập nhật địa chỉ này vào các tệp cấu hình sau:
+> ⚠️ Lần đầu mở `https://...ngrok-free.dev` bằng trình duyệt sẽ thấy trang cảnh
+> báo của ngrok — bấm **Visit Site** một lần cho mỗi phiên (cookie được lưu lại).
+> Lệnh `fetch`/`axios` từ app **không** bị ảnh hưởng; chỉ điều hướng trình duyệt
+> (như callback của Google) mới thấy trang này.
+
+Cloudflare Quick Tunnel (`cloudflared tunnel --url http://localhost:8000`) vẫn
+dùng được cho test thường, nhưng hostname đổi mỗi lần khởi động → với SSO phải
+vào Google/Facebook Console đổi lại URI **mỗi lần**. Chỉ dùng quick tunnel khi
+không cần đăng nhập Google/Facebook.
+
+### 12.2. Danh Sách Các File Cần Thay Đổi Khi Đổi Địa Chỉ Tunnel
+
+Với static domain thì chỉ cần cấu hình một lần. Khi đổi sang domain khác, cập
+thế các file sau cho cùng một địa chỉ:
 
 #### 1. File 1: `frontend_app/.env` (Bắt buộc cho Mobile App & Web Client)
 
-Mở tệp `frontend_app/.env` và cập nhật biến `EXPO_PUBLIC_API_URL` trỏ vào URL trycloudflare vừa sinh ra:
+Mở tệp `frontend_app/.env` và cập nhật biến `EXPO_PUBLIC_API_URL` trỏ vào URL tunnel:
 
 ```env
 EXPO_PUBLIC_USE_MOCK=0
 
-# Dán URL Cloudflare Tunnel vừa tạo vào đây (thay thế URL cũ):
-EXPO_PUBLIC_API_URL=https://dad-attorneys-documentary-integrated.trycloudflare.com
+EXPO_PUBLIC_API_URL=https://unexcessive-previsible-susie.ngrok-free.dev
 ```
 
 > ⚠️ **LƯU Ý SỐNG CÒN (CRITICAL)**:  
@@ -897,8 +917,8 @@ EXPO_PUBLIC_API_URL=https://dad-attorneys-documentary-integrated.trycloudflare.c
 Nếu bạn mở giao diện Web Admin từ một máy tính khác qua Internet, tạo hoặc sửa tệp `admin/.env` (sao chép từ `admin/.env.example`):
 
 ```env
-# Trỏ Web Admin về API Gateway qua Cloudflare Tunnel:
-VITE_API_URL=https://dad-attorneys-documentary-integrated.trycloudflare.com
+# Trỏ Web Admin về API Gateway qua tunnel:
+VITE_API_URL=https://unexcessive-previsible-susie.ngrok-free.dev
 ```
 
 Sau đó khởi động lại Web Admin:
@@ -908,7 +928,21 @@ cd admin
 npm run dev
 ```
 
-#### 3. Chạy Expo Metro Bundler ở Chế độ Tunnel (Khi Quét mã QR từ 4G)
+#### 3. File 3: `backend_services/service_auth/.env` (Bắt buộc cho SSO Google/Facebook)
+
+Biến `OAUTH_PUBLIC_URL` quyết định `redirect_uri` mà backend gửi lên Google/Meta.
+Phải trùng khớp tuyệt đối với URI đã đăng ký trong Google Cloud Console / Meta
+Dashboard:
+
+```env
+OAUTH_PUBLIC_URL=https://unexcessive-previsible-susie.ngrok-free.dev
+```
+
+Khởi động lại **Auth Service** (port 8010) sau khi sửa — env chỉ được đọc lúc
+service start. Nếu `OAUTH_PUBLIC_URL` không khớp với domain đang mở trên
+ngrok/cloudflared, lỗi SSO là `400: redirect_uri_mismatch`.
+
+#### 4. Chạy Expo Metro Bundler ở Chế độ Tunnel (Khi Quét mã QR từ 4G)
 
 Nếu điện thoại di động dùng 4G khác mạng Wi-Fi với máy tính, ứng dụng **Expo Go** trên điện thoại sẽ không tải được mã nguồn JS qua địa chỉ IP nội bộ `192.168.x.x`. Hãy bật chế độ Tunnel cho cả Expo:
 
@@ -923,7 +957,9 @@ _(Điện thoại quét mã QR sẽ tải gói bundle mã nguồn thông qua má
 
 ## 13. Lệnh Terminal Khởi Chạy Nhanh Cho Developer (Quickstart Commands)
 
-Dành cho lập trình viên mới clone dự án về máy. Mở **Terminal (PowerShell)** tại thư mục gốc `d:\wildnote-system-main\wildnote-system-main`:
+Dành cho lập trình viên mới clone dự án về máy. Mở **Terminal (PowerShell)** tại thư mục gốc repository.
+
+> **Máy dev có file local `start-all.bat` / `stop-all.bat`** (công cụ cá nhân, không nằm trong repo): chỉ cần chạy `start-all.bat` để khởi động toàn bộ hệ thống theo đúng trình tự bên dưới — PostgreSQL → 6 backend → Admin `:5173` → Expo `:8081` (`--tunnel`) → ngrok gateway. Script tự bỏ qua cổng đã đang chạy (chạy lại nhiều lần được), tự kiểm tra sức khỏe và tự mở trình duyệt. Dừng tất cả bằng `stop-all.bat`. Thêm `--noopen` (không tự mở trình duyệt) hoặc `--nopause` (không pause cuối cửa sổ) nếu cần. Không có file thì làm theo các bước tay:
 
 ```powershell
 # 1. CÀI ĐẶT PACKAGE CHO TOÀN BỘ HỆ THỐNG
@@ -940,11 +976,25 @@ psql -U postgres -d wildnote -f wildnote_database.sql
 # 3. KHỞI CHẠY TOÀN BỘ 6 DỊCH VỤ BACKEND (CHỈ BẰNG 1 DÒNG LỆNH DUY NHẤT)
 Start-Process powershell "-NoExit","-Command","cd backend_services/service_auth; .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8010"; Start-Process powershell "-NoExit","-Command","cd backend_services/service_ai_vision; .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8012"; Start-Process powershell "-NoExit","-Command","cd backend_services/service_biodiversity; .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8013"; Start-Process powershell "-NoExit","-Command","cd backend_services/service_community; .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8014"; Start-Process powershell "-NoExit","-Command","cd backend_services/service_chatbot; .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8015"; Start-Process powershell "-NoExit","-Command","cd backend_services/gateway; .\.venv\Scripts\python.exe -m uvicorn main:app --host 0.0.0.0 --port 8000"
 
-# 4. (TÙY CHỌN CHO 4G/INTERNET) KHỞI CHẠY CLOUDFLARE TUNNEL (CHỈ BẰNG 1 DÒNG LỆNH)
-Start-Process powershell "-NoExit","-Command","cloudflared tunnel --url http://localhost:8000"
+# 4. (TÙY CHỌN CHO 4G/INTERNET) KHỞI CHẠY TUNNEL CÔNG KHAI (NGROK STATIC DOMAIN)
+Start-Process powershell "-NoExit","-Command","ngrok http 8000 --domain=unexcessive-previsible-susie.ngrok-free.dev"
+# hoặc dùng script kèm sẵn (khuyến nghị):
+# powershell -ExecutionPolicy Bypass -File scripts\start-tunnel.ps1
 
 # 5. KHỞI CHẠY DESKTOP WEB ADMIN (Cổng :5173) VÀ CLIENT APP (Web :8081 & Mobile Expo)
-Start-Process powershell "-NoExit","-Command","cd admin; npm run dev"; Start-Process powershell "-NoExit","-Command","cd frontend_app; npx expo start -c"
+Start-Process powershell "-NoExit","-Command","cd admin; npm run dev"; Start-Process powershell "-NoExit","-Command","cd frontend_app; npx expo start -c --tunnel"
+# - Web máy tính: http://localhost:8081  (SSO Google/Facebook dùng redirect_uri của localhost:8081)
+# - Điện thoại: quét QR trong cửa sổ Expo — URL tunnel https://...on.expo.app, chạy được cả qua 4G.
+#   QR mặc định trỏ development build; nếu dùng Expo Go thì bấm phím `s` để chuyển sang QR cho Expo Go.
+
+# 6. KIỂM TRA TRẠNG THÁI HỆ THỐNG
+curl -s http://localhost:8000/health        # Gateway tổng (6 service)
+curl -s https://unexcessive-previsible-susie.ngrok-free.dev/health   # Gateway qua tunnel công khai
+# Web Admin : http://localhost:5173
+# Web App   : http://localhost:8081
+
+# 7. DỪNG HỆ THỐNG: Ctrl+C từng cửa sổ, hoặc chạy stop-all.bat nếu có
+#    (stop-all kill các cửa sổ wn-* và mọi process ngrok).
 ```
 
 ---
