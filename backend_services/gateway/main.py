@@ -141,6 +141,11 @@ async def proxy(path: str, request: Request) -> Response:
         for key, value in request.headers.items()
         if key.lower() not in DROP_REQUEST_HEADERS
     }
+    lower_header_keys = {key.lower() for key in headers}
+    if "x-forwarded-host" not in lower_header_keys and "host" in request.headers:
+        headers["x-forwarded-host"] = request.headers["host"]
+    if "x-forwarded-proto" not in lower_header_keys:
+        headers["x-forwarded-proto"] = request.url.scheme
     body = await request.body()
 
     try:

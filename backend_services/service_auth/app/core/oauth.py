@@ -40,14 +40,17 @@ def configured(provider: str) -> bool:
     return False
 
 
-def callback_uri(provider: str) -> str:
-    return f"{config.OAUTH_PUBLIC_URL}/auth/oauth/{provider}/callback"
+def callback_uri(provider: str, public_url: str | None = None) -> str:
+    base = (public_url or config.OAUTH_PUBLIC_URL).rstrip("/")
+    return f"{base}/auth/oauth/{provider}/callback"
 
 
-def authorization_url(provider: str, state: str, nonce: str, verifier: str) -> str:
+def authorization_url(
+    provider: str, state: str, nonce: str, verifier: str, public_url: str | None = None
+) -> str:
     if not configured(provider):
         raise ApiError("SSO_NOT_CONFIGURED", "This sign-in provider is not configured yet.", 503)
-    params = {"redirect_uri": callback_uri(provider), "state": state, "response_type": "code"}
+    params = {"redirect_uri": callback_uri(provider, public_url), "state": state, "response_type": "code"}
     if provider == "google":
         endpoint = "https://accounts.google.com/o/oauth2/v2/auth"
         params.update(client_id=config.GOOGLE_CLIENT_ID, scope="openid email profile",
@@ -67,7 +70,9 @@ def _json(response: httpx.Response) -> dict:
     return data
 
 
-def fetch_identity(provider: str, code: str, nonce: str, verifier: str) -> Identity:
+def fetch_identity(
+    provider: str, code: str, nonce: str, verifier: str, public_url: str | None = None
+) -> Identity:
     if not configured(provider):
         raise ApiError("SSO_NOT_CONFIGURED", "This sign-in provider is not configured yet.", 503)
     try:
@@ -76,7 +81,7 @@ def fetch_identity(provider: str, code: str, nonce: str, verifier: str) -> Ident
                 tokens = _json(client.post("https://oauth2.googleapis.com/token", data={
                     "code": code, "client_id": config.GOOGLE_CLIENT_ID,
                     "client_secret": config.GOOGLE_CLIENT_SECRET,
-                    "redirect_uri": callback_uri(provider), "grant_type": "authorization_code",
+                    "redirect_uri": callback_uri(provider, public_url), "grant_type": "authorization_code",
                     "code_verifier": verifier,
                 }))
                 keys = _json(client.get("https://www.googleapis.com/oauth2/v3/certs"))
@@ -98,7 +103,7 @@ def fetch_identity(provider: str, code: str, nonce: str, verifier: str) -> Ident
                 base = f"https://graph.facebook.com/{config.FACEBOOK_GRAPH_VERSION}"
                 tokens = _json(client.post(f"{base}/oauth/access_token", data={
                     "client_id": config.FACEBOOK_APP_ID, "client_secret": config.FACEBOOK_APP_SECRET,
-                    "redirect_uri": callback_uri(provider), "code": code,
+                    "redirect_uri": callback_uri(provider, public_url), "code": code,
                 }))
                 access = tokens["access_token"]
                 debug = _json(client.get(f"{base}/debug_token", params={"input_token": access},

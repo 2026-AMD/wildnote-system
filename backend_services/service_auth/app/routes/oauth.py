@@ -43,12 +43,29 @@ def _cookie_name(state: str) -> str:
 # like the other redirect URIs. Only the app's fixed callback path is accepted, and the
 # sign-in code remains bound to the PKCE verifier held by the app.
 EXPO_CALLBACK_PATH = "/--/oauth/callback"
+EXPO_CALLBACK_PATHS = {EXPO_CALLBACK_PATH, "/oauth/callback"}
+LOCAL_GATEWAY_URLS = {"http://localhost:8000", "http://127.0.0.1:8000"}
+
+
+def _public_url_for_request(request: Request) -> str:
+    configured = [
+        u.strip().rstrip("/") for u in config.OAUTH_PUBLIC_URL.split(",") if u.strip()
+    ]
+    primary = configured[0] if configured else "http://localhost:8000"
+    proto = (request.headers.get("x-forwarded-proto") or request.url.scheme or "").split(",")[0].strip().lower()
+    host = (request.headers.get("x-forwarded-host") or request.headers.get("host") or "").split(",")[0].strip().lower()
+    if proto and host:
+        candidate = f"{proto}://{host}".rstrip("/")
+        allowed = {u.lower() for u in configured} | LOCAL_GATEWAY_URLS
+        if candidate in allowed:
+            return candidate
+    return primary
 
 
 def _check_redirect(uri: str) -> None:
     parsed = urlsplit(uri)
     if parsed.scheme in {"exp", "exps"}:
-        if (not parsed.netloc or parsed.path != EXPO_CALLBACK_PATH or parsed.query
+        if (not parsed.netloc or parsed.path not in EXPO_CALLBACK_PATHS or parsed.query
                 or parsed.fragment or parsed.username or parsed.password):
             raise ApiError("SSO_INVALID_REDIRECT", "The app callback URL is not allowed.")
         return
@@ -103,6 +120,7 @@ def providers(response: Response):
 @router.get("/{provider}/authorize")
 def authorize(
     provider: Provider,
+    request: Request,
     redirect_uri: str = Query(max_length=2048),
     state: str = Query(min_length=16, max_length=256, pattern=r"^[A-Za-z0-9._~-]+$"),
     code_challenge: str = Query(pattern=r"^[A-Za-z0-9_-]{43}$"),
@@ -111,9 +129,10 @@ def authorize(
     db: Session = Depends(get_db),
 ):
     _check_redirect(redirect_uri)
+    public_url = _public_url_for_request(request)
     server_state, browser_secret = secrets.token_urlsafe(32), secrets.token_urlsafe(32)
     nonce, verifier = secrets.token_urlsafe(32), secrets.token_urlsafe(48)
-    destination = oauth.authorization_url(provider, server_state, nonce, verifier)
+    destination = oauth.authorization_url(provider, server_state, nonce, verifier, public_url)
     db.add(OAuthLogin(
         state_hash=hash_opaque_token(server_state), provider=provider, redirect_uri=redirect_uri,
         client_state=state, code_challenge=code_challenge,
@@ -124,7 +143,7 @@ def authorize(
     response = RedirectResponse(destination, status_code=302, headers=PRIVATE_HEADERS)
     response.set_cookie(_cookie_name(server_state), browser_secret, max_age=600,
                         httponly=True, samesite="lax", path=COOKIE_PATH,
-                        secure=config.OAUTH_PUBLIC_URL.startswith("https://"))
+                        secure=public_url.startswith("https://"))
     return response
 
 
@@ -152,13 +171,14 @@ def callback(
         raise ApiError("SSO_INVALID_STATE", "This sign-in session expired or was already used.")
     # Commit before contacting the provider so parallel callbacks cannot replay it.
     db.commit()
+    public_url = _public_url_for_request(request)
     params = {"state": attempt.client_state}
     try:
         if error:
             raise ApiError("SSO_CANCELLED", "Sign-in was cancelled.")
         if not code:
             raise ApiError("SSO_INVALID_IDENTITY", "The provider did not return a sign-in code.")
-        identity = oauth.fetch_identity(provider, code, attempt.nonce, attempt.provider_verifier)
+        identity = oauth.fetch_identity(provider, code, attempt.nonce, attempt.provider_verifier, public_url)
         user = _resolve_user(db, provider, identity)
         login_code = secrets.token_urlsafe(32)
         attempt.user_id = user.id

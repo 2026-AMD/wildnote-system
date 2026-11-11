@@ -71,6 +71,16 @@ CREATE TABLE IF NOT EXISTS community.support_ticket_messages (
 CREATE INDEX IF NOT EXISTS idx_support_ticket_messages_ticket
     ON community.support_ticket_messages (ticket_id, created_at);
 
+ALTER TABLE community.posts
+    ADD COLUMN IF NOT EXISTS moderation_reason text,
+    ADD COLUMN IF NOT EXISTS moderated_by varchar(36) REFERENCES auth.users(id) ON DELETE SET NULL,
+    ADD COLUMN IF NOT EXISTS moderated_at timestamptz;
+
+ALTER TABLE community.comments
+    ADD COLUMN IF NOT EXISTS moderation_reason text,
+    ADD COLUMN IF NOT EXISTS moderated_by varchar(36) REFERENCES auth.users(id) ON DELETE SET NULL,
+    ADD COLUMN IF NOT EXISTS moderated_at timestamptz;
+
 GRANT SELECT, INSERT, UPDATE, DELETE ON
     biodiversity.species_proposals, community.content_reports,
     community.support_tickets, community.support_ticket_messages TO wildnote_dev;
