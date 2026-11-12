@@ -81,7 +81,7 @@ if "!LISTENING!"=="1" (
     echo       [OK] Frontend App is already running on port 8081.
 ) else (
     REM Keep wn-expo window visible so developer can scan the QR code & see the tunnel URL
-    start "wn-expo" /D "%ROOT%\frontend_app" cmd /k "title wn-expo && npx expo start --go --tunnel -c --port 8081"
+    start "wn-expo" /D "%ROOT%\frontend_app" cmd /k "title wn-expo && npx expo start --go --tunnel --port 8081"
     echo       [STARTED] Expo Tunnel window opened ^(scan QR code in the "wn-expo" window^).
 )
 
