@@ -170,6 +170,17 @@ exit /b 0
 
 :ensure_ngrok
 set "NGROK_DOMAIN=passage-ancient-squeeze.ngrok-free.dev"
+if exist "%ROOT%\backend_services\service_auth\.env" (
+    for /F "usebackq tokens=1,* delims==" %%K in ("%ROOT%\backend_services\service_auth\.env") do (
+        if /I "%%K"=="OAUTH_PUBLIC_URL" (
+            set "_RAW_URL=%%L"
+            set "_RAW_URL=!_RAW_URL:https://=!"
+            set "_RAW_URL=!_RAW_URL:http://=!"
+            set "_RAW_URL=!_RAW_URL:/=!"
+            if not "!_RAW_URL!"=="" set "NGROK_DOMAIN=!_RAW_URL!"
+        )
+    )
+)
 set "NGROK_EXE="
 where ngrok >nul 2>&1
 if !ERRORLEVEL! EQU 0 (
