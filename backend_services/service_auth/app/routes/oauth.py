@@ -51,15 +51,7 @@ def _public_url_for_request(request: Request) -> str:
     configured = [
         u.strip().rstrip("/") for u in config.OAUTH_PUBLIC_URL.split(",") if u.strip()
     ]
-    primary = configured[0] if configured else "http://localhost:8000"
-    proto = (request.headers.get("x-forwarded-proto") or request.url.scheme or "").split(",")[0].strip().lower()
-    host = (request.headers.get("x-forwarded-host") or request.headers.get("host") or "").split(",")[0].strip().lower()
-    if proto and host:
-        candidate = f"{proto}://{host}".rstrip("/")
-        allowed = {u.lower() for u in configured} | LOCAL_GATEWAY_URLS
-        if candidate in allowed:
-            return candidate
-    return primary
+    return configured[0] if configured else "http://localhost:8000"
 
 
 def _check_redirect(uri: str) -> None:

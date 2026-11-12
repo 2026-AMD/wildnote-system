@@ -1399,7 +1399,12 @@ def assign_user_role(
 # ---------- Initial admin setup ----------
 
 def bootstrap_admin(db: Session) -> None:
-    """Create the first super admin if credentials are configured."""
+    """Create the first super admin if credentials are configured.
+
+    Idempotent on BOTH email and username: a pre-existing account that
+    owns the bootstrap username (but a different email) must be left
+    alone instead of triggering a unique-constraint crash at startup.
+    """
     email = config.BOOTSTRAP_ADMIN_EMAIL
     password = config.BOOTSTRAP_ADMIN_PASSWORD
 
@@ -1408,6 +1413,10 @@ def bootstrap_admin(db: Session) -> None:
 
     existing = _find_user_by_email(db, email)
     if existing is not None:
+        return
+
+    username = normalize_admin_username(config.BOOTSTRAP_ADMIN_USERNAME)
+    if db.scalar(select(User).where(User.username == username)) is not None:
         return
 
     ensure_default_roles(db)
