@@ -169,7 +169,7 @@ ping 127.0.0.1 -n 3 >nul
 exit /b 0
 
 :ensure_ngrok
-set "NGROK_DOMAIN=passage-ancient-squeeze.ngrok-free.dev"
+set "NGROK_DOMAIN=observant-virtual-oval.ngrok-free.dev"
 if exist "%ROOT%\backend_services\service_auth\.env" (
     for /F "usebackq tokens=1,* delims==" %%K in ("%ROOT%\backend_services\service_auth\.env") do (
         if /I "%%K"=="OAUTH_PUBLIC_URL" (

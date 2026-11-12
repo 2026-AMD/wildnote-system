@@ -2,7 +2,7 @@
 # Hostname khong doi qua moi lan restart -> redirect_uri da dang ky o Google/
 # Facebook Console van dung. Thay doi DOMAIN neu ban claim domain khac.
 param(
-    [string]$Domain = "passage-ancient-squeeze.ngrok-free.dev",
+    [string]$Domain = "observant-virtual-oval.ngrok-free.dev",
     [int]$Port = 8000
 )
 
