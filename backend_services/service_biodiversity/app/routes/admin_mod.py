@@ -1,103 +1,176 @@
 """Science moderator/admin APIs for species and observation review."""
+# Nạp thành phần cần dùng: annotations.
 from __future__ import annotations
 
+# Nạp thành phần cần dùng: re.
 import re
+# Nạp thành phần cần dùng: uuid.
 import uuid
+# Nạp thành phần cần dùng: datetime.
 from datetime import datetime
+# Nạp thành phần cần dùng: Any, Literal.
 from typing import Any, Literal
 
+# Nạp thành phần cần dùng: psycopg.
 import psycopg
+# Nạp thành phần cần dùng: APIRouter, Depends, File.
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile, status
+# Nạp thành phần cần dùng: BaseModel, ConfigDict, Field.
 from pydantic import BaseModel, ConfigDict, Field
 
+# Nạp thành phần cần dùng: require_permissions, require_roles.
 from app.core.authentication import require_permissions, require_roles
+# Nạp thành phần cần dùng: get_dsn.
 from app.core.config import get_dsn
+# Nạp thành phần cần dùng: StorageError, delete_object, save_species_image.
 from app.core.storage import StorageError, delete_object, save_species_image
 
+# Gán giá trị cho router.
 router = APIRouter(prefix="/admin", tags=["Admin - Biodiversity"])
+# Gán giá trị cho client_router.
 client_router = APIRouter(tags=["Species proposals"])
 
 
+# Định nghĩa hàm _camel và các bước xử lý của hàm.
 def _camel(name: str) -> str:
+    # Trả kết quả cho nơi gọi hàm.
     return re.sub(r"_([a-z])", lambda m: m.group(1).upper(), name)
 
 
+# Định nghĩa hàm _record và các bước xử lý của hàm.
 def _record(cursor, row) -> dict[str, Any]:
+    # Gán giá trị cho result.
     result = {_camel(col.name): value for col, value in zip(cursor.description, row)}
+    # Duyệt lần lượt các phần tử qua (key, value).
     for key, value in result.items():
+        # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
         if isinstance(value, (datetime,)):
+            # Gán giá trị cho result[key].
             result[key] = value.isoformat()
+        # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
         elif isinstance(value, uuid.UUID):
+            # Gán giá trị cho result[key].
             result[key] = str(value)
+    # Trả kết quả cho nơi gọi hàm.
     return result
 
 
+# Định nghĩa lớp ProposalRequest để nhóm dữ liệu và hành vi liên quan.
 class ProposalRequest(BaseModel):
+    # Gán giá trị cho model_config.
     model_config = ConfigDict(populate_by_name=True)
+    # Gán giá trị cho speciesKey.
     speciesKey: str | None = Field(default=None, alias="speciesKey", max_length=120)
+    # Gán giá trị cho commonName.
     commonName: str = Field(alias="commonName", min_length=1, max_length=255)
+    # Gán giá trị cho scientificName.
     scientificName: str | None = Field(default=None, alias="scientificName", max_length=255)
+    # Gán giá trị cho description.
     description: str | None = None
+    # Gán giá trị cho habitatDescription.
     habitatDescription: str | None = Field(default=None, alias="habitatDescription")
+    # Gán giá trị cho distributionDescription.
     distributionDescription: str | None = Field(default=None, alias="distributionDescription")
 
 
+# Định nghĩa lớp ObservationReviewRequest để nhóm dữ liệu và hành vi liên quan.
 class ObservationReviewRequest(BaseModel):
+    # Gán giá trị cho status.
     status: Literal["approved", "rejected", "pending"]
+    # Gán giá trị cho reason.
     reason: str | None = Field(default=None, max_length=2000)
 
 
+# Định nghĩa lớp ProposalReviewRequest để nhóm dữ liệu và hành vi liên quan.
 class ProposalReviewRequest(BaseModel):
+    # Gán giá trị cho status.
     status: Literal["approved", "rejected"]
+    # Gán giá trị cho speciesKey.
     speciesKey: str | None = Field(default=None, alias="speciesKey", max_length=120)
+    # Gán giá trị cho reviewNotes.
     reviewNotes: str | None = Field(default=None, alias="reviewNotes", max_length=2000)
 
 
+# Định nghĩa lớp SpeciesUpdateRequest để nhóm dữ liệu và hành vi liên quan.
 class SpeciesUpdateRequest(BaseModel):
+    # Gán giá trị cho model_config.
     model_config = ConfigDict(populate_by_name=True)
+    # Gán giá trị cho commonName.
     commonName: str | None = Field(default=None, alias="commonName", max_length=255)
+    # Gán giá trị cho scientificName.
     scientificName: str | None = Field(default=None, alias="scientificName", max_length=255)
+    # Gán giá trị cho localName.
     localName: str | None = Field(default=None, alias="localName", max_length=255)
+    # Gán giá trị cho colorDescription.
     colorDescription: str | None = Field(default=None, alias="colorDescription")
+    # Gán giá trị cho colorHex.
     colorHex: str | None = Field(default=None, alias="colorHex", pattern=r"^(#[0-9A-Fa-f]{6})?$")
+    # Gán giá trị cho habitatDescription.
     habitatDescription: str | None = Field(default=None, alias="habitatDescription")
+    # Gán giá trị cho distributionDescription.
     distributionDescription: str | None = Field(default=None, alias="distributionDescription")
+    # Gán giá trị cho warningText.
     warningText: str | None = Field(default=None, alias="warningText")
+    # Gán giá trị cho description.
     description: str | None = None
+    # Gán giá trị cho conservationStatus.
     conservationStatus: str | None = Field(default=None, alias="conservationStatus", max_length=30)
 
 
+# Định nghĩa lớp SpeciesCreateRequest để nhóm dữ liệu và hành vi liên quan.
 class SpeciesCreateRequest(BaseModel):
+    # Gán giá trị cho model_config.
     model_config = ConfigDict(populate_by_name=True)
+    # Gán giá trị cho speciesKey.
     speciesKey: str = Field(alias="speciesKey", min_length=1, max_length=120, pattern=r"^[a-z0-9\-_]+$")
+    # Gán giá trị cho commonName.
     commonName: str = Field(alias="commonName", min_length=1, max_length=255)
+    # Gán giá trị cho scientificName.
     scientificName: str | None = Field(default=None, alias="scientificName", max_length=255)
+    # Gán giá trị cho localName.
     localName: str | None = Field(default=None, alias="localName", max_length=255)
+    # Gán giá trị cho colorDescription.
     colorDescription: str | None = Field(default=None, alias="colorDescription")
+    # Gán giá trị cho colorHex.
     colorHex: str | None = Field(default=None, alias="colorHex", pattern=r"^(#[0-9A-Fa-f]{6})?$")
+    # Gán giá trị cho habitatDescription.
     habitatDescription: str | None = Field(default=None, alias="habitatDescription")
+    # Gán giá trị cho distributionDescription.
     distributionDescription: str | None = Field(default=None, alias="distributionDescription")
+    # Gán giá trị cho warningText.
     warningText: str | None = Field(default=None, alias="warningText")
+    # Gán giá trị cho description.
     description: str | None = None
+    # Gán giá trị cho conservationStatus.
     conservationStatus: str | None = Field(default=None, alias="conservationStatus", max_length=30)
 
 
+# Định nghĩa lớp SpeciesMediaRequest để nhóm dữ liệu và hành vi liên quan.
 class SpeciesMediaRequest(BaseModel):
+    # Gán giá trị cho model_config.
     model_config = ConfigDict(populate_by_name=True)
+    # Gán giá trị cho objectKey.
     objectKey: str = Field(alias="objectKey", min_length=1, max_length=1000)
+    # Gán giá trị cho altText.
     altText: str | None = Field(default=None, alias="altText", max_length=500)
+    # Gán giá trị cho photographer.
     photographer: str | None = Field(default=None, alias="photographer", max_length=255)
+    # Gán giá trị cho licenseName.
     licenseName: str | None = Field(default=None, alias="licenseName", max_length=100)
 
 
+# Gán giá trị cho _MEDIA_COLUMNS.
 _MEDIA_COLUMNS = "id,object_key,alt_text,photographer,license_name,created_at"
+# Gán giá trị cho _COLOR_MIGRATION_DETAIL.
 _COLOR_MIGRATION_DETAIL = (
     "Species colors are not enabled in the database. Apply "
     "infrastructure/postgres/sql/08_species_color_hex.sql as the database owner."
 )
 
 
+# Định nghĩa hàm _has_color_hex_column và các bước xử lý của hàm.
 def _has_color_hex_column(cur) -> bool:
+    # Gọi cur.execute để thực hiện bước xử lý.
     cur.execute(
         """SELECT EXISTS (
                SELECT 1 FROM information_schema.columns
@@ -106,21 +179,28 @@ def _has_color_hex_column(cur) -> bool:
                  AND column_name='color_hex'
            )"""
     )
+    # Trả kết quả cho nơi gọi hàm.
     return cur.fetchone()[0]
 
 
+# Định nghĩa hàm media_public_url và các bước xử lý của hàm.
 def media_public_url(species_key: str, media_id: Any) -> str:
     """URL cong khai (relative den gateway) ma client/app/website dung de hinh.
 
     Relative vi gateway (port 8000) la diem vao duy nhat — host tu tinh ben client.
     """
+    # Trả kết quả cho nơi gọi hàm.
     return f"/species/{species_key}/media/{media_id}"
 
 
+# Định nghĩa hàm _media_record và các bước xử lý của hàm.
 def _media_record(cursor, species_key: str, row) -> dict[str, Any]:
     """Dong species_media kem imageUrl de admin ngay xem duoc anh."""
+    # Gán giá trị cho item.
     item = _record(cursor, row)
+    # Gán giá trị cho item['imageUrl'].
     item["imageUrl"] = media_public_url(species_key, item.get("id"))
+    # Trả kết quả cho nơi gọi hàm.
     return item
 
 
@@ -131,15 +211,25 @@ def dashboard(_: dict[str, Any] = Depends(require_permissions(
     "biodiversity.species.update",
     "biodiversity.media.manage",
 ))):
+    # Mở tài nguyên trong phạm vi được quản lý tự động.
     with psycopg.connect(get_dsn(), connect_timeout=10) as conn, conn.cursor() as cur:
+        # Gọi cur.execute để thực hiện bước xử lý.
         cur.execute("SELECT count(*) FROM biodiversity.species")
+        # Gán giá trị cho species.
         species = cur.fetchone()[0]
+        # Gọi cur.execute để thực hiện bước xử lý.
         cur.execute("SELECT count(*) FROM biodiversity.observations")
+        # Gán giá trị cho observations_total.
         observations_total = cur.fetchone()[0]
+        # Gọi cur.execute để thực hiện bước xử lý.
         cur.execute("SELECT count(*) FROM biodiversity.observations WHERE status = 'pending'")
+        # Gán giá trị cho pending_observations.
         pending_observations = cur.fetchone()[0]
+        # Gọi cur.execute để thực hiện bước xử lý.
         cur.execute("SELECT count(*) FROM biodiversity.species_proposals WHERE status = 'pending'")
+        # Gán giá trị cho pending_proposals.
         pending_proposals = cur.fetchone()[0]
+    # Trả kết quả cho nơi gọi hàm.
     return {"speciesCount": species, "observationTotal": observations_total, "pendingObservations": pending_observations, "pendingSpeciesProposals": pending_proposals}
 
 
@@ -150,7 +240,9 @@ def list_observations(
     offset: int = Query(default=0, ge=0),
     _: dict[str, Any] = Depends(require_permissions("biodiversity.observations.review")),
 ):
+    # Mở tài nguyên trong phạm vi được quản lý tự động.
     with psycopg.connect(get_dsn(), connect_timeout=10) as conn, conn.cursor() as cur:
+        # Gọi cur.execute để thực hiện bước xử lý.
         cur.execute(
             """SELECT o.id,o.user_id,o.species_key,s.common_name,s.scientific_name,
                       o.latitude,o.longitude,o.scan_id,sc.match_score,
@@ -161,9 +253,13 @@ def list_observations(
                WHERE o.status=%s ORDER BY o.created_at DESC LIMIT %s OFFSET %s""",
             (review_status, limit, offset),
         )
+        # Gán giá trị cho items.
         items = [_record(cur, row) for row in cur.fetchall()]
+        # Gọi cur.execute để thực hiện bước xử lý.
         cur.execute("SELECT count(*) FROM biodiversity.observations WHERE status=%s", (review_status,))
+        # Gán giá trị cho total.
         total = cur.fetchone()[0]
+    # Trả kết quả cho nơi gọi hàm.
     return {"items": items, "total": total, "limit": limit, "offset": offset}
 
 
@@ -173,18 +269,25 @@ def review_observation(
     body: ObservationReviewRequest,
     principal: dict[str, Any] = Depends(require_permissions("biodiversity.observations.review")),
 ):
+    # Mở tài nguyên trong phạm vi được quản lý tự động.
     with psycopg.connect(get_dsn(), connect_timeout=10) as conn, conn.cursor() as cur:
+        # Gọi cur.execute để thực hiện bước xử lý.
         cur.execute(
             "UPDATE biodiversity.observations SET status=%s, updated_at=now() WHERE id=%s RETURNING id,status",
             (body.status, observation_id),
         )
+        # Gán giá trị cho row.
         row = cur.fetchone()
+        # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
         if row is None:
+            # Báo lỗi để nơi gọi xử lý.
             raise HTTPException(status_code=404, detail="Observation not found")
+        # Gọi cur.execute để thực hiện bước xử lý.
         cur.execute(
             "INSERT INTO biodiversity.moderation_actions (observation_id,moderator_user_id,action,reason) VALUES (%s,%s,%s,%s)",
             (observation_id, uuid.UUID(principal["id"]), body.status, body.reason),
         )
+    # Trả kết quả cho nơi gọi hàm.
     return {"observationId": str(row[0]), "status": row[1], "reviewedBy": principal["id"]}
 
 
@@ -211,41 +314,74 @@ def admin_species(
                        (SELECT m.id FROM biodiversity.species_media m
                         WHERE m.species_key=s.species_key ORDER BY m.created_at DESC LIMIT 1) AS cover_media_id
                 FROM biodiversity.species s"""
+    # Mở tài nguyên trong phạm vi được quản lý tự động.
     with psycopg.connect(get_dsn(), connect_timeout=10) as conn, conn.cursor() as cur:
+        # Gán giá trị cho filters.
         filters = []
+        # Gán giá trị cho params.
         params: list[Any] = []
+        # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
         if q:
+            # Gọi filters.append để thực hiện bước xử lý.
             filters.append("(s.common_name ILIKE %s OR s.scientific_name ILIKE %s OR s.species_key ILIKE %s)")
+            # Gán giá trị cho search.
             search = f"%{q.strip()}%"
+            # Gọi params.extend để thực hiện bước xử lý.
             params.extend((search, search, search))
+        # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
         if threatened:
+            # Gọi filters.append để thực hiện bước xử lý.
             filters.append("s.conservation_status IN ('VU', 'EN', 'CR')")
+        # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
         if missingImages:
+            # Gọi filters.append để thực hiện bước xử lý.
             filters.append("NOT EXISTS (SELECT 1 FROM biodiversity.species_media m WHERE m.species_key=s.species_key)")
+        # Gán giá trị cho where.
         where = " WHERE " + " AND ".join(filters) if filters else ""
+        # Gọi cur.execute để thực hiện bước xử lý.
         cur.execute(
             select + where + " ORDER BY s.common_name LIMIT %s OFFSET %s",
             (*params, limit, offset),
         )
+        # Gán giá trị cho items.
         items = []
+        # Duyệt lần lượt các phần tử qua row.
         for row in cur.fetchall():
+            # Gán giá trị cho item.
             item = _record(cur, row)
+            # Gán giá trị cho cover_id.
             cover_id = item.pop("coverMediaId", None)
+            # Gán giá trị cho item['imageUrl'].
             item["imageUrl"] = media_public_url(item["speciesKey"], cover_id) if cover_id else None
+            # Gọi items.append để thực hiện bước xử lý.
             items.append(item)
+        # Gán giá trị cho count_filters.
         count_filters = []
+        # Gán giá trị cho count_params.
         count_params: list[Any] = []
+        # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
         if q:
+            # Gọi count_filters.append để thực hiện bước xử lý.
             count_filters.append("(common_name ILIKE %s OR scientific_name ILIKE %s OR species_key ILIKE %s)")
+            # Gán giá trị cho search.
             search = f"%{q.strip()}%"
+            # Gọi count_params.extend để thực hiện bước xử lý.
             count_params.extend((search, search, search))
+        # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
         if threatened:
+            # Gọi count_filters.append để thực hiện bước xử lý.
             count_filters.append("conservation_status IN ('VU', 'EN', 'CR')")
+        # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
         if missingImages:
+            # Gọi count_filters.append để thực hiện bước xử lý.
             count_filters.append("NOT EXISTS (SELECT 1 FROM biodiversity.species_media m WHERE m.species_key=species.species_key)")
+        # Gán giá trị cho count_where.
         count_where = " WHERE " + " AND ".join(count_filters) if count_filters else ""
+        # Gọi cur.execute để thực hiện bước xử lý.
         cur.execute("SELECT count(*) FROM biodiversity.species" + count_where, count_params)
+        # Gán giá trị cho total.
         total = cur.fetchone()[0]
+    # Trả kết quả cho nơi gọi hàm.
     return {"items": items, "count": len(items), "total": total, "limit": limit, "offset": offset}
 
 
@@ -255,29 +391,45 @@ def update_species(
     body: SpeciesUpdateRequest,
     _: dict[str, Any] = Depends(require_permissions("biodiversity.species.update")),
 ):
+    # Gán giá trị cho columns.
     columns = {
         "commonName": "common_name", "scientificName": "scientific_name", "localName": "local_name",
         "colorDescription": "color_description", "colorHex": "color_hex", "habitatDescription": "habitat_description",
         "distributionDescription": "distribution_description", "warningText": "warning_text",
         "description": "description", "conservationStatus": "conservation_status",
     }
+    # Gán giá trị cho values.
     values = {columns[key]: value for key, value in body.model_dump(exclude_unset=True, by_alias=True).items()}
+    # Mở tài nguyên trong phạm vi được quản lý tự động.
     with psycopg.connect(get_dsn(), connect_timeout=10) as conn, conn.cursor() as cur:
+        # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
         if "color_hex" in values and not _has_color_hex_column(cur):
+            # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
             if values["color_hex"] is not None:
+                # Báo lỗi để nơi gọi xử lý.
                 raise HTTPException(status_code=503, detail=_COLOR_MIGRATION_DETAIL)
+            # Gọi values.pop để thực hiện bước xử lý.
             values.pop("color_hex")
+        # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
         if not values:
+            # Báo lỗi để nơi gọi xử lý.
             raise HTTPException(status_code=422, detail="At least one field is required")
+        # Gán giá trị cho assignments.
         assignments = ", ".join(f"{column}=%({column})s" for column in values)
+        # Gán giá trị cho values['species_key'].
         values["species_key"] = species_key
+        # Gọi cur.execute để thực hiện bước xử lý.
         cur.execute(
             f"UPDATE biodiversity.species SET {assignments}, updated_at=now() WHERE species_key=%(species_key)s RETURNING species_key,common_name,scientific_name,local_name,color_description,habitat_description,distribution_description,warning_text,description,conservation_status",
             values,
         )
+        # Gán giá trị cho row.
         row = cur.fetchone()
+        # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
         if row is None:
+            # Báo lỗi để nơi gọi xử lý.
             raise HTTPException(status_code=404, detail="Species not found")
+        # Trả kết quả cho nơi gọi hàm.
         return _record(cur, row)
 
 
@@ -286,11 +438,17 @@ def create_species(
     body: SpeciesCreateRequest,
     _: dict[str, Any] = Depends(require_permissions("biodiversity.species.create")),
 ):
+    # Mở tài nguyên trong phạm vi được quản lý tự động.
     with psycopg.connect(get_dsn(), connect_timeout=10) as conn, conn.cursor() as cur:
+        # Gán giá trị cho has_color_column.
         has_color_column = _has_color_hex_column(cur)
+        # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
         if body.colorHex is not None and not has_color_column:
+            # Báo lỗi để nơi gọi xử lý.
             raise HTTPException(status_code=503, detail=_COLOR_MIGRATION_DETAIL)
+        # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
         if not has_color_column:
+            # Gọi cur.execute để thực hiện bước xử lý.
             cur.execute(
                 """INSERT INTO biodiversity.species
                    (species_key,common_name,scientific_name,local_name,color_description,
@@ -305,7 +463,9 @@ def create_species(
                     body.conservationStatus,
                 ),
             )
+            # Trả kết quả cho nơi gọi hàm.
             return _record(cur, cur.fetchone())
+        # Gọi cur.execute để thực hiện bước xử lý.
         cur.execute(
             """INSERT INTO biodiversity.species
                (species_key,common_name,scientific_name,local_name,color_description,color_hex,
@@ -320,10 +480,13 @@ def create_species(
                 body.conservationStatus,
             ),
         )
+        # Gán giá trị cho row.
         row = cur.fetchone()
+        # Trả kết quả cho nơi gọi hàm.
         return _record(cur, row)
 
 
+# Gán giá trị cho _SPECIES_COLUMNS.
 _SPECIES_COLUMNS = (
     "s.species_key,s.common_name,s.scientific_name,s.local_name,s.color_description,"
     "to_jsonb(s)->>'color_hex' AS color_hex,"
@@ -340,20 +503,29 @@ def species_admin_detail(
         "biodiversity.media.manage",
     )),
 ):
+    # Mở tài nguyên trong phạm vi được quản lý tự động.
     with psycopg.connect(get_dsn(), connect_timeout=10) as conn, conn.cursor() as cur:
+        # Gọi cur.execute để thực hiện bước xử lý.
         cur.execute(f"SELECT {_SPECIES_COLUMNS} FROM biodiversity.species AS s WHERE s.species_key=%s", (species_key,))
+        # Gán giá trị cho row.
         row = cur.fetchone()
+        # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
         if row is None:
+            # Báo lỗi để nơi gọi xử lý.
             raise HTTPException(status_code=404, detail="Species not found")
+        # Gán giá trị cho species.
         species = _record(cur, row)
+        # Gọi cur.execute để thực hiện bước xử lý.
         cur.execute(
             """SELECT id,object_key,alt_text,photographer,license_name,created_at
                FROM biodiversity.species_media WHERE species_key=%s ORDER BY created_at DESC""",
             (species_key,),
         )
+        # Gán giá trị cho species['media'].
         species["media"] = [_media_record(cur, species_key, media_row) for media_row in cur.fetchall()]
         # imageUrl = anh dai dien (moi nhat) de admin + client dung chung
         species["imageUrl"] = species["media"][0]["imageUrl"] if species["media"] else None
+    # Trả kết quả cho nơi gọi hàm.
     return species
 
 
@@ -367,30 +539,47 @@ async def upload_species_media(
     _: dict[str, Any] = Depends(require_permissions("biodiversity.media.manage")),
 ):
     """Upload file anh tham chieu cho 1 loai (admin web chon file, khong can nhap tay object key)."""
+    # Gán giá trị cho data.
     data = await file.read()
+    # Thực hiện xử lý và chuẩn bị bắt lỗi nếu thao tác thất bại.
     try:
+        # Gán giá trị cho object_key.
         object_key = save_species_image(species_key, data)
     except StorageError as exc:
+        # Báo lỗi để nơi gọi xử lý.
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 
+    # Gán giá trị cho media.
     media = None
+    # Mở tài nguyên trong phạm vi được quản lý tự động.
     with psycopg.connect(get_dsn(), connect_timeout=10) as conn, conn.cursor() as cur:
+        # Gọi cur.execute để thực hiện bước xử lý.
         cur.execute("SELECT species_key FROM biodiversity.species WHERE species_key=%s", (species_key,))
+        # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
         if cur.fetchone() is None:
+            # Gọi delete_object để thực hiện bước xử lý.
             delete_object(object_key)  # khong de file moi khi loai khong ton tai
+            # Báo lỗi để nơi gọi xử lý.
             raise HTTPException(status_code=404, detail="Species not found")
+        # Thực hiện xử lý và chuẩn bị bắt lỗi nếu thao tác thất bại.
         try:
+            # Gọi cur.execute để thực hiện bước xử lý.
             cur.execute(
                 """INSERT INTO biodiversity.species_media (species_key,object_key,alt_text,photographer,license_name)
                    VALUES (%s,%s,%s,%s,%s)
                    RETURNING id,object_key,alt_text,photographer,license_name,created_at""",
                 (species_key, object_key, altText, photographer, licenseName),
             )
+            # Gán giá trị cho row.
             row = cur.fetchone()
+            # Gán giá trị cho media.
             media = _media_record(cur, species_key, row)
         except psycopg.Error:
+            # Gọi delete_object để thực hiện bước xử lý.
             delete_object(object_key)  # rollback DB thi file cung khong o lai
+            # Báo lỗi để nơi gọi xử lý.
             raise
+    # Trả kết quả cho nơi gọi hàm.
     return media
 
 
@@ -400,17 +589,24 @@ def add_species_media(
     body: SpeciesMediaRequest,
     _: dict[str, Any] = Depends(require_permissions("biodiversity.media.manage")),
 ):
+    # Mở tài nguyên trong phạm vi được quản lý tự động.
     with psycopg.connect(get_dsn(), connect_timeout=10) as conn, conn.cursor() as cur:
+        # Gọi cur.execute để thực hiện bước xử lý.
         cur.execute("SELECT species_key FROM biodiversity.species WHERE species_key=%s", (species_key,))
+        # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
         if cur.fetchone() is None:
+            # Báo lỗi để nơi gọi xử lý.
             raise HTTPException(status_code=404, detail="Species not found")
+        # Gọi cur.execute để thực hiện bước xử lý.
         cur.execute(
             """INSERT INTO biodiversity.species_media (species_key,object_key,alt_text,photographer,license_name)
                VALUES (%s,%s,%s,%s,%s)
                RETURNING id,object_key,alt_text,photographer,license_name,created_at""",
             (species_key, body.objectKey.strip(), body.altText, body.photographer, body.licenseName),
         )
+        # Gán giá trị cho row.
         row = cur.fetchone()
+        # Trả kết quả cho nơi gọi hàm.
         return _media_record(cur, species_key, row)
 
 
@@ -420,15 +616,22 @@ def delete_species_media(
     media_id: uuid.UUID,
     _: dict[str, Any] = Depends(require_permissions("biodiversity.media.manage")),
 ):
+    # Mở tài nguyên trong phạm vi được quản lý tự động.
     with psycopg.connect(get_dsn(), connect_timeout=10) as conn, conn.cursor() as cur:
+        # Gọi cur.execute để thực hiện bước xử lý.
         cur.execute(
             "DELETE FROM biodiversity.species_media WHERE id=%s AND species_key=%s RETURNING id,object_key",
             (media_id, species_key),
         )
+        # Gán giá trị cho row.
         row = cur.fetchone()
+        # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
         if row is None:
+            # Báo lỗi để nơi gọi xử lý.
             raise HTTPException(status_code=404, detail="Media not found")
+    # Gọi delete_object để thực hiện bước xử lý.
     delete_object(row[1])  # xoa luon file tren dia khi bo media
+    # Trả kết quả cho nơi gọi hàm.
     return {"deleted": True, "id": str(row[0])}
 
 
@@ -438,7 +641,9 @@ def observation_detail(
     _: dict[str, Any] = Depends(require_permissions("biodiversity.observations.review")),
 ):
     """Inspection view: photo media + GPS + AI Vision cosine similarity results."""
+    # Mở tài nguyên trong phạm vi được quản lý tự động.
     with psycopg.connect(get_dsn(), connect_timeout=10) as conn, conn.cursor() as cur:
+        # Gọi cur.execute để thực hiện bước xử lý.
         cur.execute(
             """SELECT o.id,o.user_id,o.species_key,s.common_name,s.scientific_name,
                       o.latitude,o.longitude,o.observed_at,o.notes,o.visibility,o.status,
@@ -448,38 +653,55 @@ def observation_detail(
                WHERE o.id=%s""",
             (observation_id,),
         )
+        # Gán giá trị cho row.
         row = cur.fetchone()
+        # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
         if row is None:
+            # Báo lỗi để nơi gọi xử lý.
             raise HTTPException(status_code=404, detail="Observation not found")
+        # Gán giá trị cho observation.
         observation = _record(cur, row)
 
+        # Gọi cur.execute để thực hiện bước xử lý.
         cur.execute(
             """SELECT id,object_key,caption,created_at
                FROM biodiversity.observation_media WHERE observation_id=%s ORDER BY created_at""",
             (observation_id,),
         )
+        # Gán giá trị cho observation['media'].
         observation["media"] = [_record(cur, media_row) for media_row in cur.fetchall()]
 
+        # Gán giá trị cho scan_id.
         scan_id = observation.get("scanId")
+        # Gán giá trị cho observation['scan'].
         observation["scan"] = None
+        # Gán giá trị cho observation['predictions'].
         observation["predictions"] = []
+        # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
         if scan_id:
+            # Gọi cur.execute để thực hiện bước xử lý.
             cur.execute(
                 """SELECT id,image_object_key,status,model_version,selected_species_key,
                           match_score,created_at,completed_at
                    FROM ai_vision.scans WHERE id=%s""",
                 (scan_id,),
             )
+            # Gán giá trị cho scan_row.
             scan_row = cur.fetchone()
+            # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
             if scan_row is not None:
+                # Gán giá trị cho observation['scan'].
                 observation["scan"] = _record(cur, scan_row)
+                # Gọi cur.execute để thực hiện bước xử lý.
                 cur.execute(
                     """SELECT species_key,similarity_score,model_version,created_at
                        FROM ai_vision.scan_predictions WHERE scan_id=%s
                        ORDER BY similarity_score DESC LIMIT 10""",
                     (scan_id,),
                 )
+                # Gán giá trị cho observation['predictions'].
                 observation["predictions"] = [_record(cur, pred_row) for pred_row in cur.fetchall()]
+    # Trả kết quả cho nơi gọi hàm.
     return observation
 
 
@@ -493,31 +715,48 @@ def delete_species(
     Blocked with409 while field observations still reference the species;
     reference images are removed together with the record.
     """
+    # Gán giá trị cho object_keys.
     object_keys: list[str] = []
+    # Mở tài nguyên trong phạm vi được quản lý tự động.
     with psycopg.connect(get_dsn(), connect_timeout=10) as conn, conn.cursor() as cur:
+        # Gọi cur.execute để thực hiện bước xử lý.
         cur.execute("SELECT species_key FROM biodiversity.species WHERE species_key=%s", (species_key,))
+        # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
         if cur.fetchone() is None:
+            # Báo lỗi để nơi gọi xử lý.
             raise HTTPException(status_code=404, detail="Species not found")
+        # Gọi cur.execute để thực hiện bước xử lý.
         cur.execute("SELECT count(*) FROM biodiversity.observations WHERE species_key=%s", (species_key,))
+        # Gán giá trị cho observations.
         observations = cur.fetchone()[0]
+        # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
         if observations:
+            # Báo lỗi để nơi gọi xử lý.
             raise HTTPException(
                 status_code=409,
                 detail=f"Cannot delete: {observations} field observation(s) still reference this species.",
             )
+        # Gọi cur.execute để thực hiện bước xử lý.
         cur.execute(
             "SELECT object_key FROM biodiversity.species_media WHERE species_key=%s",
             (species_key,),
         )
+        # Gán giá trị cho object_keys.
         object_keys = [row[0] for row in cur.fetchall()]
+        # Gọi cur.execute để thực hiện bước xử lý.
         cur.execute("DELETE FROM biodiversity.species_media WHERE species_key=%s", (species_key,))
+        # Gọi cur.execute để thực hiện bước xử lý.
         cur.execute(
             "DELETE FROM biodiversity.species WHERE species_key=%s RETURNING species_key",
             (species_key,),
         )
+        # Gán giá trị cho row.
         row = cur.fetchone()
+    # Duyệt lần lượt các phần tử qua object_key.
     for object_key in object_keys:
+        # Gọi delete_object để thực hiện bước xử lý.
         delete_object(object_key)
+    # Trả kết quả cho nơi gọi hàm.
     return {"deleted": True, "speciesKey": row[0]}
 
 
@@ -526,7 +765,9 @@ def submit_species_proposal(
     body: ProposalRequest,
     principal: dict[str, Any] = Depends(require_roles("customer")),
 ):
+    # Mở tài nguyên trong phạm vi được quản lý tự động.
     with psycopg.connect(get_dsn(), connect_timeout=10) as conn, conn.cursor() as cur:
+        # Gọi cur.execute để thực hiện bước xử lý.
         cur.execute(
             """INSERT INTO biodiversity.species_proposals
                (proposed_by,suggested_species_key,common_name,scientific_name,description,habitat_description,distribution_description)
@@ -534,6 +775,7 @@ def submit_species_proposal(
             (principal["id"], body.speciesKey, body.commonName.strip(), body.scientificName,
              body.description, body.habitatDescription, body.distributionDescription),
         )
+        # Trả kết quả cho nơi gọi hàm.
         return _record(cur, cur.fetchone())
 
 
@@ -544,16 +786,22 @@ def list_species_proposals(
     offset: int = Query(default=0, ge=0),
     _: dict[str, Any] = Depends(require_permissions("biodiversity.species.approve")),
 ):
+    # Mở tài nguyên trong phạm vi được quản lý tự động.
     with psycopg.connect(get_dsn(), connect_timeout=10) as conn, conn.cursor() as cur:
+        # Gọi cur.execute để thực hiện bước xử lý.
         cur.execute(
             """SELECT id,proposed_by,suggested_species_key,common_name,scientific_name,description,
                       habitat_description,distribution_description,status,review_notes,created_at
                FROM biodiversity.species_proposals WHERE status=%s ORDER BY created_at DESC LIMIT %s OFFSET %s""",
             (proposal_status, limit, offset),
         )
+        # Gán giá trị cho items.
         items = [_record(cur, row) for row in cur.fetchall()]
+        # Gọi cur.execute để thực hiện bước xử lý.
         cur.execute("SELECT count(*) FROM biodiversity.species_proposals WHERE status=%s", (proposal_status,))
+        # Gán giá trị cho total.
         total = cur.fetchone()[0]
+    # Trả kết quả cho nơi gọi hàm.
     return {"items": items, "total": total, "limit": limit, "offset": offset}
 
 
@@ -563,18 +811,27 @@ def review_species_proposal(
     body: ProposalReviewRequest,
     principal: dict[str, Any] = Depends(require_permissions("biodiversity.species.approve")),
 ):
+    # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
     if body.status == "approved" and not body.speciesKey:
+        # Báo lỗi để nơi gọi xử lý.
         raise HTTPException(status_code=422, detail="speciesKey is required when approving a proposal")
+    # Mở tài nguyên trong phạm vi được quản lý tự động.
     with psycopg.connect(get_dsn(), connect_timeout=10) as conn, conn.cursor() as cur:
+        # Gọi cur.execute để thực hiện bước xử lý.
         cur.execute(
             """SELECT common_name,scientific_name,description,habitat_description,distribution_description
                FROM biodiversity.species_proposals WHERE id=%s FOR UPDATE""",
             (proposal_id,),
         )
+        # Gán giá trị cho proposal.
         proposal = cur.fetchone()
+        # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
         if proposal is None:
+            # Báo lỗi để nơi gọi xử lý.
             raise HTTPException(status_code=404, detail="Species proposal not found")
+        # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
         if body.status == "approved":
+            # Gọi cur.execute để thực hiện bước xử lý.
             cur.execute(
                 """INSERT INTO biodiversity.species
                    (species_key,common_name,scientific_name,description,habitat_description,distribution_description)
@@ -585,10 +842,13 @@ def review_species_proposal(
                      distribution_description=EXCLUDED.distribution_description,updated_at=now()""",
                 (body.speciesKey, *proposal),
             )
+        # Gọi cur.execute để thực hiện bước xử lý.
         cur.execute(
             """UPDATE biodiversity.species_proposals SET status=%s,reviewed_by=%s,review_notes=%s,
                       reviewed_at=now(),updated_at=now() WHERE id=%s RETURNING id,status,review_notes,reviewed_at""",
             (body.status, principal["id"], body.reviewNotes, proposal_id),
         )
+        # Gán giá trị cho row.
         row = _record(cur, cur.fetchone())
+    # Trả kết quả cho nơi gọi hàm.
     return row

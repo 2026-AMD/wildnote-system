@@ -3,14 +3,19 @@
 # Chi duoc goi khi co request that (khong ghi DB trong test: test mock module nay).
 # Quy uoc: khong FK xuyen schema -> user_id/ species_key luu tham chieu thuan (UUID/ VARCHAR).
 
+# Nạp thành phần cần dùng: uuid.
 import uuid
+# Nạp thành phần cần dùng: Any, Iterable.
 from typing import Any, Iterable
 
+# Nạp thành phần cần dùng: psycopg.
 import psycopg
 
+# Nạp thành phần cần dùng: get_dsn.
 from app.core.config import get_dsn
 
 
+# Định nghĩa hàm insert_scan và các bước xử lý của hàm.
 def insert_scan(
     conn,
     user_id: uuid.UUID | None,
@@ -20,8 +25,11 @@ def insert_scan(
     match_score: float | None,
     status: str = "completed",
 ) -> uuid.UUID:
+    # Gán giá trị cho scan_id.
     scan_id = uuid.uuid4()
+    # Mở tài nguyên trong phạm vi được quản lý tự động.
     with conn.cursor() as cur:
+        # Gọi cur.execute để thực hiện bước xử lý.
         cur.execute(
             """
             INSERT INTO ai_vision.scans (
@@ -39,22 +47,29 @@ def insert_scan(
                 match_score,
             ),
         )
+    # Trả kết quả cho nơi gọi hàm.
     return scan_id
 
 
+# Định nghĩa hàm insert_predictions và các bước xử lý của hàm.
 def insert_predictions(
     conn,
     scan_id: uuid.UUID,
     predictions: Iterable[tuple[str, float]],
     model_version: str,
 ) -> int:
+    # Gán giá trị cho rows.
     rows = [
         (scan_id, species_key, float(score), model_version)
         for species_key, score in predictions
     ]
+    # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
     if not rows:
+        # Trả kết quả cho nơi gọi hàm.
         return 0
+    # Mở tài nguyên trong phạm vi được quản lý tự động.
     with conn.cursor() as cur:
+        # Gọi cur.executemany để thực hiện bước xử lý.
         cur.executemany(
             """
             INSERT INTO ai_vision.scan_predictions (
@@ -63,9 +78,11 @@ def insert_predictions(
             """,
             rows,
         )
+    # Trả kết quả cho nơi gọi hàm.
     return len(rows)
 
 
+# Định nghĩa hàm record_scan và các bước xử lý của hàm.
 def record_scan(
     user_id: uuid.UUID | None,
     image_object_key: str,
@@ -74,10 +91,14 @@ def record_scan(
     min_confidence: float,
 ) -> uuid.UUID:
     """Ghi 1 scan + cac prediction. Return scan_id. Bat buoc DB phai ket noi duoc."""
+    # Gán giá trị cho (best_key, best_score).
     best_key, best_score = (top_matches[0] if top_matches else (None, None))
+    # Gán giá trị cho matched.
     matched = best_key is not None and best_score is not None and best_score >= min_confidence
 
+    # Mở tài nguyên trong phạm vi được quản lý tự động.
     with psycopg.connect(get_dsn(), connect_timeout=10) as conn:
+        # Gán giá trị cho scan_id.
         scan_id = insert_scan(
             conn,
             user_id=user_id,
@@ -87,6 +108,7 @@ def record_scan(
             match_score=float(best_score) if best_score is not None else None,
             status="completed" if matched else "no_match",
         )
+        # Gọi insert_predictions để thực hiện bước xử lý.
         insert_predictions(conn, scan_id, top_matches, model_version)
         # conn context manager = commit tu dong
     return scan_id

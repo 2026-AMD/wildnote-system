@@ -13,6 +13,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { WebView } from 'react-native-webview';
 
 import { identifySpecies, OfflineVisualFeatures } from '../../api/ai/offlineVision';
+import type { IdentificationAnalysis } from '../../types/app';
 import { API_BASE } from '../../api/base';
 import { createApiClient } from '../../api/client';
 import { speciesImages } from '../../api/mock/mockData';
@@ -39,6 +40,7 @@ export default function AILoading({
   const setIdentification = useCitizenStore((s) => s.setIdentification);
   const featureResolverRef = useRef<((features: OfflineVisualFeatures) => void) | null>(null);
   const extractedFeaturesRef = useRef<OfflineVisualFeatures | null>(null);
+  const analysisRef = useRef<{ key: string; promise: Promise<IdentificationAnalysis> } | null>(null);
 
   const webViewHtml = useMemo(() => {
     if (Platform.OS === 'web' || !pickedPhotoBase64) return null;
@@ -138,6 +140,9 @@ export default function AILoading({
 
     (async () => {
       try {
+        const requestKey = `${attempt}:${pickedPhotoBase64 ?? ''}`;
+        if (analysisRef.current?.key !== requestKey) {
+          analysisRef.current = { key: requestKey, promise: (async () => {
         let visualFeatures: OfflineVisualFeatures | undefined;
         if (Platform.OS !== 'web' && pickedPhotoBase64) {
           if (extractedFeaturesRef.current) {
@@ -157,7 +162,10 @@ export default function AILoading({
           }
         }
 
-        const result = await identifySpecies(pickedPhotoBase64 ?? '', visualFeatures);
+            return identifySpecies(pickedPhotoBase64 ?? '', visualFeatures);
+          })() };
+        }
+        const result = await analysisRef.current.promise;
         if (cancelled) return;
         setIdentification(result);
 
