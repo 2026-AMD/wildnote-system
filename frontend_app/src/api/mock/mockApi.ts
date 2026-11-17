@@ -43,22 +43,75 @@ function imageSource(imageUrl: unknown, fallback: Species['image']): Species['im
   return {uri: `${API_BASE}${imageUrl}`};
 }
 
+type SpeciesRecord = {
+  species_key: string;
+  common_name: string;
+  scientific_name?: string | null;
+  color_hex?: string | null;
+  description?: string | null;
+  color_description?: string | null;
+  distribution_description?: string | null;
+  warning_text?: string | null;
+  image_url?: string | null;
+};
+
+/** Chuyển 1 record thô từ /species về Species của app (dùng chung cho trang & danh sách đầy đủ). */
+function mapSpeciesRecord(item: SpeciesRecord): Species {
+  const local = getSpeciesById(item.species_key);
+  const group = classifySpeciesGroup(
+    item.species_key,
+    item.common_name || local.common || '',
+    item.description || local.overview || '',
+  );
+  const isAnimal = group === 'animals';
+  return {
+    id: item.species_key,
+    common: item.common_name || local.common || item.species_key,
+    scientific: item.scientific_name || local.scientific || '',
+    group,
+    image: imageSource(item.image_url, local.image),
+    overview: item.description || local.overview || item.common_name,
+    quickFacts: item.color_description || local.quickFacts,
+    tags: isAnimal ? ['Animal', 'Wildlife', 'Vietnam'] : [group.charAt(0).toUpperCase() + group.slice(1), 'Wildlife', 'Vietnam'],
+    colorSwatches: item.color_hex ? [item.color_hex] : [],
+    warning: item.warning_text || local.warning,
+    locationText: item.distribution_description || local.locationText || 'Vietnam',
+  };
+}
+
+/**
+ * Tải 1 trang loài (phân trang thật phía server) cho màn Explore:
+ * `hasMore` cho biết còn trang kế tiếp hay không (items.length < limit => hết).
+ */
+export async function fetchSpeciesPage(
+  limit: number,
+  offset: number,
+): Promise<{ items: Species[]; hasMore: boolean }> {
+  if (isLive) {
+    const res = await client.get<{ items: SpeciesRecord[] }>(
+      `/species?limit=${limit}&offset=${offset}`,
+    );
+    if (!Array.isArray(res.data?.items)) {
+      throw new Error('Species service returned an invalid catalogue response.');
+    }
+    return {
+      items: res.data.items.map(mapSpeciesRecord),
+      hasMore: res.data.items.length >= limit,
+    };
+  }
+  await delay(350);
+  return {
+    items: speciesCatalog.slice(offset, offset + limit),
+    hasMore: offset + limit < speciesCatalog.length,
+  };
+}
+
 export async function fetchSpeciesList(): Promise<Species[]> {
   if (isLive) {
-    const records: {
-      species_key: string;
-      common_name: string;
-      scientific_name?: string | null;
-      color_hex?: string | null;
-      description?: string | null;
-      color_description?: string | null;
-      distribution_description?: string | null;
-      warning_text?: string | null;
-      image_url?: string | null;
-    }[] = [];
+    const records: SpeciesRecord[] = [];
     const pageSize = 200;
     for (let offset = 0; ; offset += pageSize) {
-      const res = await client.get<{ items: typeof records }>(
+      const res = await client.get<{ items: SpeciesRecord[] }>(
         `/species?limit=${pageSize}&offset=${offset}`,
       );
       if (!Array.isArray(res.data?.items)) {
@@ -67,28 +120,7 @@ export async function fetchSpeciesList(): Promise<Species[]> {
       records.push(...res.data.items);
       if (res.data.items.length < pageSize) break;
     }
-    return records.map((item) => {
-      const local = getSpeciesById(item.species_key);
-      const group = classifySpeciesGroup(
-        item.species_key,
-        item.common_name || local.common || '',
-        item.description || local.overview || '',
-      );
-      const isAnimal = group === 'animals';
-      return {
-        id: item.species_key,
-        common: item.common_name || local.common || item.species_key,
-        scientific: item.scientific_name || local.scientific || '',
-        group,
-        image: imageSource(item.image_url, local.image),
-        overview: item.description || local.overview || item.common_name,
-        quickFacts: item.color_description || local.quickFacts,
-        tags: isAnimal ? ['Animal', 'Wildlife', 'Vietnam'] : [group.charAt(0).toUpperCase() + group.slice(1), 'Wildlife', 'Vietnam'],
-        colorSwatches: item.color_hex ? [item.color_hex] : [],
-        warning: item.warning_text || local.warning,
-        locationText: item.distribution_description || local.locationText || 'Vietnam',
-      };
-    });
+    return records.map(mapSpeciesRecord);
   }
   await delay(350);
   return speciesCatalog;

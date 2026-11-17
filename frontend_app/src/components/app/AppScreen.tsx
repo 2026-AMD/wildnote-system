@@ -1,5 +1,6 @@
 import { ReactNode, useMemo } from 'react';
 import { Platform, ScrollView, StyleSheet, View, ViewStyle } from 'react-native';
+import type { LayoutChangeEvent, NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -33,6 +34,13 @@ interface AppScreenProps {
   contentBottomSpace?: number;
   centerContent?: boolean;
   style?: ViewStyle;
+  /** Tùy chọn: theo dõi cuộn (dùng cho phân trang / load-more). */
+  onScroll?: (event: NativeSyntheticEvent<NativeScrollEvent>) => void;
+  scrollEventThrottle?: number;
+  /** Tùy chọn: kích thước nội dung thay đổi (dùng phát hiện nội dung chưa tràn màn hình). */
+  onContentSizeChange?: (contentWidth: number, contentHeight: number) => void;
+  /** Tùy chọn: kích thước khung scroll thay đổi (dùng phát hiện nội dung chưa tràn màn hình). */
+  onLayout?: (event: LayoutChangeEvent) => void;
 }
 
 export function AppScreen({
@@ -48,6 +56,10 @@ export function AppScreen({
   contentBottomSpace = 0,
   centerContent = false,
   style,
+  onScroll,
+  scrollEventThrottle = 16,
+  onContentSizeChange,
+  onLayout,
 }: AppScreenProps) {
   const colors = useTheme().colors;
   const navigation = useNavigation<any>();
@@ -127,6 +139,10 @@ export function AppScreen({
               ]}
               showsVerticalScrollIndicator={false}
               keyboardShouldPersistTaps="handled"
+              onScroll={onScroll}
+              scrollEventThrottle={scrollEventThrottle}
+              onContentSizeChange={onContentSizeChange}
+              onLayout={onLayout}
             >
               {children}
             </ScrollView>
