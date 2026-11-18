@@ -2,6 +2,7 @@ import { Check, Clock, ClipboardCheck, MapPin, X } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 
 import { driver } from '../api/drivers';
+import { useAuthStore } from '../store/authStore';
 import { Badge } from '../components/ui/Badge';
 import { Card } from '../components/ui/Card';
 import { EmptyState } from '../components/ui/EmptyState';
@@ -26,6 +27,8 @@ const STATUS_TONE: Record<ModerationStatus, 'warn' | 'ok' | 'danger' | 'neutral'
 };
 
 export function Moderation() {
+  const role = useAuthStore((state) => state.user?.role);
+  const permissionCodes = useAuthStore((state) => state.permissionCodes);
   const [items, setItems] = useState<ModerationItem[]>([]);
   const [filter, setFilter] = useState<Filter>('pending');
   const [loading, setLoading] = useState(true);
@@ -33,21 +36,38 @@ export function Moderation() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    if (busyId) return;
     let cancelled = false;
-    void driver.listModeration()
-      .then((rows) => {
-        if (!cancelled) setItems(rows);
-      })
-      .catch((err: unknown) => {
-        if (!cancelled) setError(err instanceof Error ? err.message : 'Could not load observations.');
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false);
-      });
+    let inFlight = false;
+    const refresh = () => {
+      if (inFlight || document.visibilityState === 'hidden') return;
+      inFlight = true;
+      void driver.listModeration(permissionCodes)
+        .then((rows) => {
+          if (!cancelled) {
+            setItems(rows);
+            setError(null);
+          }
+        })
+        .catch((err: unknown) => {
+          if (!cancelled) setError(err instanceof Error ? err.message : 'Could not load moderation queue.');
+        })
+        .finally(() => {
+          inFlight = false;
+          if (!cancelled) setLoading(false);
+        });
+    };
+    refresh();
+    window.addEventListener('focus', refresh);
+    document.addEventListener('visibilitychange', refresh);
+    const interval = window.setInterval(refresh, 15_000);
     return () => {
       cancelled = true;
+      window.removeEventListener('focus', refresh);
+      document.removeEventListener('visibilitychange', refresh);
+      window.clearInterval(interval);
     };
-  }, []);
+  }, [busyId, permissionCodes]);
 
   const counts = useMemo(
     () => ({
@@ -68,7 +88,7 @@ export function Moderation() {
     try {
       const current = items.find((item) => item.id === id);
       if (!current) throw new Error('The selected item is no longer in the moderation queue.');
-      const updated = await driver.setModerationStatus(id, status, current.contentType);
+      const updated = await driver.setModerationStatus(current, status);
       setItems((prev) => prev.map((i) => (i.id === id ? updated : i)));
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not update observation status.');
@@ -82,7 +102,11 @@ export function Moderation() {
       <div>
         <h2 className="text-xl font-bold text-ink">Content Moderation</h2>
         <p className="mt-0.5 text-[13px] text-ink-muted">
-          Review community posts, comments and biodiversity observations before they are visible to clients.
+          {role === 'COMMUNITY_MGR'
+            ? 'Review community posts and comments.'
+            : role === 'SCIENCE_MOD'
+              ? 'Review biodiversity observations and species proposals.'
+              : 'Review community posts, comments, biodiversity observations and species proposals.'}
         </p>
       </div>
 

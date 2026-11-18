@@ -294,13 +294,12 @@ export const liveDriver: AdminDriver = {
     return result.items;
   },
 
-  async listModeration() {
-    const permissionCodes = await liveDriver.getMyPermissionCodes();
+  async listModeration(permissionCodes) {
+    permissionCodes ??= await liveDriver.getMyPermissionCodes();
     const requests: Promise<ModerationItem[]>[] = [];
 
     if (permissionCodes.includes('biodiversity.observations.review')) {
-      const statuses: ModerationStatus[] = ['pending', 'approved', 'rejected'];
-      requests.push(Promise.all(statuses.map((status) =>
+      requests.push(
         request<{ items: {
         id: string;
         userId: string;
@@ -312,9 +311,8 @@ export const liveDriver: AdminDriver = {
         createdAt: string;
         status: ModerationStatus;
         }[] }>(() => client.get('/admin/science/observations', {
-          params: { status, limit: 200 },
-        })),
-      )).then((results) => results.flatMap(({ items }) => items.map((item): ModerationItem => ({
+          params: { status: 'all', limit: 200 },
+        })).then(({ items }) => items.map((item): ModerationItem => ({
         id: item.id,
         contentType: 'observation',
         species: item.commonName ?? item.scientificName ?? 'Unidentified species',
@@ -325,15 +323,14 @@ export const liveDriver: AdminDriver = {
         uploaderRef: `User ${item.userId.slice(0, 8)}`,
         submittedAt: item.createdAt,
         status: item.status,
-      })))));
+      }))));
     }
 
     if (
       permissionCodes.includes('biodiversity.species.approve') ||
       permissionCodes.includes('biodiversity.observations.review')
     ) {
-      const statuses = ['pending', 'approved', 'rejected'] as const;
-      requests.push(Promise.all(statuses.map((status) =>
+      requests.push(
         request<{ items: {
           id: string;
           proposedBy: string;
@@ -346,9 +343,8 @@ export const liveDriver: AdminDriver = {
           status: 'pending' | 'approved' | 'rejected';
           createdAt: string;
         }[] }>(() => client.get('/admin/science/species-proposals', {
-          params: { status, limit: 200 },
-        })),
-      )).then((results) => results.flatMap(({ items }) => items.map((item): ModerationItem => ({
+          params: { status: 'all', limit: 200 },
+        })).then(({ items }) => items.map((item): ModerationItem => ({
         id: item.id,
         contentType: 'species_proposal',
         species: item.commonName,
@@ -359,12 +355,11 @@ export const liveDriver: AdminDriver = {
         uploaderRef: item.proposedBy ? `User ${item.proposedBy.slice(0, 8)}` : 'Citizen contributor',
         submittedAt: item.createdAt,
         status: item.status,
-      })))));
+      }))));
     }
 
     if (permissionCodes.includes('community.posts.moderate')) {
-      const statuses = ['pending', 'active', 'hidden', 'deleted'] as const;
-      requests.push(Promise.all(statuses.map((status) =>
+      requests.push(
         request<{ items: {
           id: string;
           body: string;
@@ -373,9 +368,8 @@ export const liveDriver: AdminDriver = {
           status: 'pending' | 'active' | 'hidden' | 'deleted';
           imageUrl: string | null;
         }[] }>(() => client.get('/admin/community/posts', {
-          params: { status, limit: 200 },
-        })),
-      )).then((results) => results.flatMap(({ items }) => items.map((item): ModerationItem => ({
+          params: { status: 'all', limit: 200 },
+        })).then(({ items }) => items.map((item): ModerationItem => ({
         id: item.id,
         contentType: 'post',
         species: item.body,
@@ -388,12 +382,11 @@ export const liveDriver: AdminDriver = {
         uploaderRef: item.authorDisplayName ?? 'Community member',
         submittedAt: item.createdAt,
         status: POST_STATUS_MAP[item.status],
-      })))));
+      }))));
     }
 
     if (permissionCodes.includes('community.comments.moderate')) {
-      const statuses = ['active', 'hidden', 'deleted'] as const;
-      requests.push(Promise.all(statuses.map((status) =>
+      requests.push(
         request<{ items: {
           id: string;
           postId: string;
@@ -402,9 +395,8 @@ export const liveDriver: AdminDriver = {
           status: 'active' | 'hidden' | 'deleted';
           createdAt: string;
         }[] }>(() => client.get('/admin/community/comments', {
-          params: { status, limit: 200 },
-        })),
-      )).then((results) => results.flatMap(({ items }) => items.map((item): ModerationItem => ({
+          params: { status: 'all', limit: 200 },
+        })).then(({ items }) => items.map((item): ModerationItem => ({
         id: item.id,
         contentType: 'comment',
         species: item.body,
@@ -415,14 +407,15 @@ export const liveDriver: AdminDriver = {
         uploaderRef: item.authorUserId ? `User ${item.authorUserId.slice(0, 8)}` : 'Community member',
         submittedAt: item.createdAt,
         status: COMMENT_STATUS_MAP[item.status],
-      })))));
+      }))));
     }
 
     const merged = (await Promise.all(requests)).flat();
     return merged.sort((a, b) => new Date(b.submittedAt).getTime() - new Date(a.submittedAt).getTime());
   },
 
-  async setModerationStatus(id, status: ModerationStatus, contentType) {
+  async setModerationStatus(item, status: ModerationStatus) {
+    const { id, contentType } = item;
     if (contentType === 'post') {
       const postStatus = status === 'approved' ? 'active' : status === 'rejected' ? 'hidden' : 'pending';
       await request(() =>
@@ -447,9 +440,7 @@ export const liveDriver: AdminDriver = {
         client.patch(`/admin/science/observations/${encodeURIComponent(id)}/review`, { status }),
       );
     }
-    const updated = (await liveDriver.listModeration()).find((item) => item.id === id);
-    if (!updated) throw new Error('Reviewed content was not returned by the server.');
-    return updated;
+    return { ...item, status: contentType === 'comment' && status === 'pending' ? 'approved' : status };
   },
 
   async listReports(status: ReportStatus) {

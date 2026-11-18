@@ -64,11 +64,10 @@ export interface AdminDriver {
   createEvent(input: Omit<GameEvent, 'id' | 'participants'>): Promise<GameEvent>;
   listLeaderboard(): Promise<LeaderboardEntry[]>;
 
-  listModeration(): Promise<ModerationItem[]>;
+  listModeration(permissionCodes?: string[]): Promise<ModerationItem[]>;
   setModerationStatus(
-    id: string,
+    item: ModerationItem,
     status: ModerationStatus,
-    contentType: ModerationItem['contentType'],
   ): Promise<ModerationItem>;
 
   listReports(status: ReportStatus): Promise<ContentReport[]>;

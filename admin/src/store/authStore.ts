@@ -14,7 +14,7 @@ interface StoredSession {
 
 function readStored(): StoredSession | null {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = sessionStorage.getItem(STORAGE_KEY);
     return raw ? (JSON.parse(raw) as StoredSession) : null;
   } catch {
     return null;
@@ -23,8 +23,10 @@ function readStored(): StoredSession | null {
 
 function writeStored(session: StoredSession | null) {
   if (session) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(session));
+    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(session));
+    localStorage.removeItem(STORAGE_KEY);
   } else {
+    sessionStorage.removeItem(STORAGE_KEY);
     localStorage.removeItem(STORAGE_KEY);
   }
 }

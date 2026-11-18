@@ -6,6 +6,7 @@ export interface MapPoint {
   speciesId: string;
   lat: number;
   lng: number;
+  observedAt?: string | null;
   sensitive?: boolean;
 }
 
@@ -19,6 +20,7 @@ export const mapPoints: MapPoint[] = [
     speciesId: 'lotus',
     lat: 10.7741,
     lng: 106.6978,
+    observedAt: new Date(Date.now() - 2 * 86400000).toISOString(),
   },
   {
     id: 'botanic',
@@ -27,6 +29,7 @@ export const mapPoints: MapPoint[] = [
     speciesId: 'orchid',
     lat: 10.7845,
     lng: 106.701,
+    observedAt: new Date(Date.now() - 5 * 86400000).toISOString(),
   },
   {
     id: 'thao-dien',
@@ -35,6 +38,7 @@ export const mapPoints: MapPoint[] = [
     speciesId: 'fern',
     lat: 10.802,
     lng: 106.734,
+    observedAt: new Date(Date.now() - 18 * 86400000).toISOString(),
     sensitive: true,
   },
   {
@@ -44,6 +48,7 @@ export const mapPoints: MapPoint[] = [
     speciesId: 'bamboo',
     lat: 10.8015,
     lng: 106.742,
+    observedAt: new Date(Date.now() - 45 * 86400000).toISOString(),
   },
   {
     id: 'cong-hoa',
@@ -52,6 +57,7 @@ export const mapPoints: MapPoint[] = [
     speciesId: 'sunflower',
     lat: 10.803,
     lng: 106.664,
+    observedAt: new Date(Date.now() - 80 * 86400000).toISOString(),
   },
 ];
 

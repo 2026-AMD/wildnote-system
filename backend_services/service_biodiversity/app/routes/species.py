@@ -175,7 +175,8 @@ def fetch_map_points(
                 cur.execute(
                     base_select
                     + """
-                    WHERE o.longitude >= %s AND o.latitude >= %s AND o.longitude <= %s AND o.latitude <= %s
+                    WHERE o.status = 'approved' AND o.visibility = 'public'
+                      AND o.longitude >= %s AND o.latitude >= %s AND o.longitude <= %s AND o.latitude <= %s
                     ORDER BY o.observed_at DESC NULLS LAST
                     LIMIT %s
                     """,
@@ -191,7 +192,8 @@ def fetch_map_points(
                 cur.execute(
                     base_select
                     + """
-                    WHERE o.longitude BETWEEN %s AND %s AND o.latitude BETWEEN %s AND %s
+                    WHERE o.status = 'approved' AND o.visibility = 'public'
+                      AND o.longitude BETWEEN %s AND %s AND o.latitude BETWEEN %s AND %s
                     ORDER BY o.observed_at DESC NULLS LAST
                     LIMIT %s
                     """,
@@ -202,6 +204,7 @@ def fetch_map_points(
                 cur.execute(
                     base_select
                     + """
+                    WHERE o.status = 'approved' AND o.visibility = 'public'
                     ORDER BY o.observed_at DESC NULLS LAST
                     LIMIT %s
                     """,

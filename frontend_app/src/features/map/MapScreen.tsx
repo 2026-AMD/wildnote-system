@@ -1,8 +1,9 @@
 // MapScreen
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Image, Platform, StyleSheet, Text, View } from 'react-native';
 
 import { getSpeciesById, speciesImages } from '../../api/mock/mockData';
+import { fetchMapPoints } from '../../api/map';
 import { AppScreen } from '../../components/app/AppScreen';
 import { PillTabs } from '../../components/app/PillTabs';
 import { useIsDesktop } from '../../hooks/useIsDesktop';
@@ -11,19 +12,50 @@ import { radius, shadows, spacing } from '../../theme/layout';
 import { fontFamilies } from '../../theme/typography';
 import { hasMapboxToken, MapboxWebView } from './MapboxWebView';
 import { MapboxDOM } from './MapboxDOM';
-import { mapPoints } from './mapPoints';
+import type { MapPoint } from './mapPoints';
 
 const AREA_TABS = [
   { key: 'all', label: 'All Areas' },
   { key: 'time', label: 'Time' },
 ];
+const TIME_TABS = [
+  { key: '7', label: '7 days' },
+  { key: '30', label: '30 days' },
+  { key: '90', label: '90 days' },
+];
 
 function MapBody() {
   const { colors, mode } = useTheme();
-  const [selectedId, setSelectedId] = useState(mapPoints[0].id);
+  const [points, setPoints] = useState<MapPoint[]>([]);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [activeTab, setActiveTab] = useState('all');
+  const [days, setDays] = useState('7');
+  const [loadingPoints, setLoadingPoints] = useState(true);
   const [mapError, setMapError] = useState<string | null>(null);
-  const selected = mapPoints.find((p) => p.id === selectedId) ?? mapPoints[0];
-  const species = getSpeciesById(selected.speciesId);
+  useEffect(() => {
+    let cancelled = false;
+    void fetchMapPoints()
+      .then((rows) => {
+        if (!cancelled) setPoints(rows);
+      })
+      .catch(() => {
+        if (!cancelled) setMapError('Could not load observations. Please try again later.');
+      })
+      .finally(() => {
+        if (!cancelled) setLoadingPoints(false);
+      });
+    return () => { cancelled = true; };
+  }, []);
+  const visiblePoints = useMemo(() => {
+    if (activeTab === 'all') return points;
+    const cutoff = Date.now() - Number(days) * 86400000;
+    return points.filter((point) => {
+      const observedAt = point.observedAt ? Date.parse(point.observedAt) : NaN;
+      return Number.isFinite(observedAt) && observedAt >= cutoff && observedAt <= Date.now();
+    });
+  }, [activeTab, days, points]);
+  const selected = visiblePoints.find((point) => point.id === selectedId) ?? visiblePoints[0];
+  const species = selected ? getSpeciesById(selected.speciesId) : null;
   const hasToken = hasMapboxToken();
   const isDesktop = useIsDesktop();
 
@@ -112,7 +144,11 @@ function MapBody() {
 
   const filtersBlock = (
     <View style={styles.filters}>
-      <PillTabs items={AREA_TABS} value="all" onChange={() => {}} />
+      <PillTabs items={AREA_TABS} value={activeTab} onChange={setActiveTab} />
+      {activeTab === 'time' ? <PillTabs items={TIME_TABS} value={days} onChange={setDays} /> : null}
+      <Text style={styles.fuzzed}>
+        {loadingPoints ? 'Loading observations…' : `${visiblePoints.length} observations shown`}
+      </Text>
     </View>
   );
 
@@ -121,13 +157,13 @@ function MapBody() {
       {hasToken ? (
         Platform.OS === 'web' ? (
           <MapboxDOM
-            points={mapPoints}
+            points={visiblePoints}
             dark={mode === 'dark'}
             onMarkerPress={setSelectedId}
           />
         ) : (
           <MapboxWebView
-            points={mapPoints}
+            points={visiblePoints}
             dark={mode === 'dark'}
             onMarkerPress={(id) => {
               setMapError(null);
@@ -146,7 +182,7 @@ function MapBody() {
     <Text style={styles.mapError}>Map error: {mapError}</Text>
   ) : null;
 
-  const cardBlock = (
+  const cardBlock = selected && species ? (
     <View style={styles.bottomCard}>
       <Image source={species.image} style={styles.thumb} resizeMode="cover" />
       <View style={styles.cardTexts}>
@@ -158,6 +194,8 @@ function MapBody() {
       </View>
       <Text style={styles.chevron}>›</Text>
     </View>
+  ) : loadingPoints ? null : (
+    <Text style={styles.fuzzed}>No observations match this time range.</Text>
   );
 
   if (isDesktop) {

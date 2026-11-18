@@ -114,19 +114,21 @@ def dashboard(_:dict[str,Any]=Depends(require_roles("community_manager"))):
     return result
 
 @router.get("/posts")
-def admin_posts(content_status:str=Query(default="pending",alias="status",pattern="^(pending|active|hidden|deleted)$"),limit:int=Query(default=50,ge=1,le=200),offset:int=Query(default=0,ge=0),_:dict[str,Any]=Depends(require_permissions("community.posts.moderate"))):
+def admin_posts(content_status:str=Query(default="pending",alias="status",pattern="^(all|pending|active|hidden|deleted)$"),limit:int=Query(default=50,ge=1,le=200),offset:int=Query(default=0,ge=0),_:dict[str,Any]=Depends(require_permissions("community.posts.moderate"))):
     # Mở tài nguyên trong phạm vi được quản lý tự động.
     with psycopg.connect(get_dsn(),connect_timeout=10) as conn,conn.cursor() as cur:
+        where = "" if content_status == "all" else "WHERE p.status=%s"
+        params = () if content_status == "all" else (content_status,)
         # Gọi cur.execute để thực hiện bước xử lý.
-        cur.execute("""SELECT p.id,p.author_user_id,p.body,p.visibility,p.status,p.created_at,p.updated_at,
+        cur.execute(f"""SELECT p.id,p.author_user_id,p.body,p.visibility,p.status,p.created_at,p.updated_at,
                               p.moderation_reason,u.display_name AS author_display_name,
                               (SELECT '/posts/media/' || pm.object_key FROM community.post_media pm
                                WHERE pm.post_id=p.id AND pm.media_type='image' ORDER BY pm.sort_order LIMIT 1) AS image_url
                        FROM community.posts p LEFT JOIN auth.users u ON u.id=p.author_user_id::text
-                       WHERE p.status=%s ORDER BY p.created_at DESC LIMIT %s OFFSET %s""",(content_status,limit,offset))
+                       {where} ORDER BY p.created_at DESC LIMIT %s OFFSET %s""",(*params,limit,offset))
         items=[_record(cur,r) for r in cur.fetchall()]
         # Gọi cur.execute để thực hiện bước xử lý.
-        cur.execute("SELECT count(*) FROM community.posts WHERE status=%s",(content_status,));total=cur.fetchone()[0]
+        cur.execute("SELECT count(*) FROM community.posts"+("" if content_status == "all" else " WHERE status=%s"),params);total=cur.fetchone()[0]
     # Trả kết quả cho nơi gọi hàm.
     return {"items":items,"total":total,"limit":limit,"offset":offset}
 
@@ -142,13 +144,15 @@ def moderate_post(post_id:uuid.UUID,body:ContentModeration,principal:dict[str,An
         return _record(cur,row)
 
 @router.get("/comments")
-def admin_comments(content_status:str=Query(default="active",alias="status",pattern="^(active|hidden|deleted)$"),limit:int=Query(default=50,ge=1,le=200),offset:int=Query(default=0,ge=0),_:dict[str,Any]=Depends(require_permissions("community.comments.moderate"))):
+def admin_comments(content_status:str=Query(default="active",alias="status",pattern="^(all|active|hidden|deleted)$"),limit:int=Query(default=50,ge=1,le=200),offset:int=Query(default=0,ge=0),_:dict[str,Any]=Depends(require_permissions("community.comments.moderate"))):
     # Mở tài nguyên trong phạm vi được quản lý tự động.
     with psycopg.connect(get_dsn(),connect_timeout=10) as conn,conn.cursor() as cur:
+        where = "" if content_status == "all" else "WHERE status=%s"
+        params = () if content_status == "all" else (content_status,)
         # Gọi cur.execute để thực hiện bước xử lý.
-        cur.execute("SELECT id,post_id,author_user_id,parent_comment_id,body,status,created_at,moderation_reason FROM community.comments WHERE status=%s ORDER BY created_at DESC LIMIT %s OFFSET %s",(content_status,limit,offset));items=[_record(cur,r) for r in cur.fetchall()]
+        cur.execute(f"SELECT id,post_id,author_user_id,parent_comment_id,body,status,created_at,moderation_reason FROM community.comments {where} ORDER BY created_at DESC LIMIT %s OFFSET %s",(*params,limit,offset));items=[_record(cur,r) for r in cur.fetchall()]
         # Gọi cur.execute để thực hiện bước xử lý.
-        cur.execute("SELECT count(*) FROM community.comments WHERE status=%s",(content_status,));total=cur.fetchone()[0]
+        cur.execute("SELECT count(*) FROM community.comments"+("" if content_status == "all" else " WHERE status=%s"),params);total=cur.fetchone()[0]
     # Trả kết quả cho nơi gọi hàm.
     return {"items":items,"total":total,"limit":limit,"offset":offset}
 

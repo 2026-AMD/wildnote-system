@@ -244,28 +244,33 @@ def dashboard(_: dict[str, Any] = Depends(require_permissions(
 
 @router.get("/observations")
 def list_observations(
-    review_status: str = Query(default="pending", alias="status", pattern="^(pending|approved|rejected)$"),
+    review_status: str = Query(default="pending", alias="status", pattern="^(all|pending|approved|rejected)$"),
     limit: int = Query(default=50, ge=1, le=200),
     offset: int = Query(default=0, ge=0),
     _: dict[str, Any] = Depends(require_permissions("biodiversity.observations.review")),
 ):
     # Mở tài nguyên trong phạm vi được quản lý tự động.
     with psycopg.connect(get_dsn(), connect_timeout=10) as conn, conn.cursor() as cur:
+        where = "" if review_status == "all" else "WHERE o.status=%s"
+        params = () if review_status == "all" else (review_status,)
         # Gọi cur.execute để thực hiện bước xử lý.
         cur.execute(
-            """SELECT o.id,o.user_id,o.species_key,s.common_name,s.scientific_name,
+            f"""SELECT o.id,o.user_id,o.species_key,s.common_name,s.scientific_name,
                       o.latitude,o.longitude,o.scan_id,sc.match_score,
                       o.observed_at,o.notes,o.visibility,o.status,o.created_at
                FROM biodiversity.observations o
                LEFT JOIN biodiversity.species s ON s.species_key=o.species_key
                LEFT JOIN ai_vision.scans sc ON sc.id=o.scan_id
-               WHERE o.status=%s ORDER BY o.created_at DESC LIMIT %s OFFSET %s""",
-            (review_status, limit, offset),
+               {where} ORDER BY o.created_at DESC LIMIT %s OFFSET %s""",
+            (*params, limit, offset),
         )
         # Gán giá trị cho items.
         items = [_record(cur, row) for row in cur.fetchall()]
         # Gọi cur.execute để thực hiện bước xử lý.
-        cur.execute("SELECT count(*) FROM biodiversity.observations WHERE status=%s", (review_status,))
+        cur.execute(
+            "SELECT count(*) FROM biodiversity.observations" + ("" if review_status == "all" else " WHERE status=%s"),
+            params,
+        )
         # Gán giá trị cho total.
         total = cur.fetchone()[0]
     # Trả kết quả cho nơi gọi hàm.
@@ -833,7 +838,7 @@ def submit_species_proposal(
 
 @router.get("/species-proposals")
 def list_species_proposals(
-    proposal_status: str = Query(default="pending", alias="status", pattern="^(pending|approved|rejected)$"),
+    proposal_status: str = Query(default="pending", alias="status", pattern="^(all|pending|approved|rejected)$"),
     limit: int = Query(default=50, ge=1, le=200),
     offset: int = Query(default=0, ge=0),
     _: dict[str, Any] = Depends(require_permissions(
@@ -844,17 +849,22 @@ def list_species_proposals(
 ):
     # Mở tài nguyên trong phạm vi được quản lý tự động.
     with psycopg.connect(get_dsn(), connect_timeout=10) as conn, conn.cursor() as cur:
+        where = "" if proposal_status == "all" else "WHERE status=%s"
+        params = () if proposal_status == "all" else (proposal_status,)
         # Gọi cur.execute để thực hiện bước xử lý.
         cur.execute(
-            """SELECT id,proposed_by,suggested_species_key,common_name,scientific_name,description,
+            f"""SELECT id,proposed_by,suggested_species_key,common_name,scientific_name,description,
                       habitat_description,distribution_description,status,review_notes,created_at
-               FROM biodiversity.species_proposals WHERE status=%s ORDER BY created_at DESC LIMIT %s OFFSET %s""",
-            (proposal_status, limit, offset),
+               FROM biodiversity.species_proposals {where} ORDER BY created_at DESC LIMIT %s OFFSET %s""",
+            (*params, limit, offset),
         )
         # Gán giá trị cho items.
         items = [_record(cur, row) for row in cur.fetchall()]
         # Gọi cur.execute để thực hiện bước xử lý.
-        cur.execute("SELECT count(*) FROM biodiversity.species_proposals WHERE status=%s", (proposal_status,))
+        cur.execute(
+            "SELECT count(*) FROM biodiversity.species_proposals" + ("" if proposal_status == "all" else " WHERE status=%s"),
+            params,
+        )
         # Gán giá trị cho total.
         total = cur.fetchone()[0]
     # Trả kết quả cho nơi gọi hàm.
