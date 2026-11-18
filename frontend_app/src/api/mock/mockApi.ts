@@ -462,6 +462,25 @@ export async function fetchNotifications(): Promise<NotificationItem[]> {
   return notifications;
 }
 
+export interface SpeciesProposalRecord {
+  id: string;
+  commonName: string;
+  scientificName?: string | null;
+  status: 'pending' | 'approved' | 'rejected';
+  createdAt?: string;
+}
+
+export async function fetchMySpeciesProposalsApi(): Promise<SpeciesProposalRecord[]> {
+  if (!isLive) return [];
+  try {
+    const res = await client.get<{ items: SpeciesProposalRecord[] }>('/species-proposals/mine');
+    return Array.isArray(res.data?.items) ? res.data.items : [];
+  } catch (err) {
+    console.warn('Live /species-proposals/mine failed:', err);
+    return [];
+  }
+}
+
 export async function submitSpeciesProposalApi(input: {
   speciesKey?: string;
   commonName: string;

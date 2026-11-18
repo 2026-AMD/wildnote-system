@@ -15,10 +15,12 @@ import { IUCN_LABELS, IUCN_TONE } from '../types';
 const PAGE_SIZE = 10;
 
 export function SpeciesCatalogue() {
+  const user = useAuthStore((state) => state.user);
   const permissionCodes = useAuthStore((state) => state.permissionCodes);
-  const canCreateSpecies = permissionCodes.includes('biodiversity.species.create');
-  const canEditSpecies = permissionCodes.includes('biodiversity.species.update');
-  const canManageMedia = permissionCodes.includes('biodiversity.media.manage');
+  const isSuperAdmin = user?.role === 'SUPER_ADMIN';
+  const canCreateSpecies = isSuperAdmin || permissionCodes.includes('biodiversity.species.create');
+  const canEditSpecies = isSuperAdmin || permissionCodes.includes('biodiversity.species.update') || permissionCodes.includes('biodiversity.species.create');
+  const canManageMedia = isSuperAdmin || permissionCodes.includes('biodiversity.media.manage');
   const [query, setQuery] = useState('');
   const [threatenedOnly, setThreatenedOnly] = useState(false);
   const [missingImages, setMissingImages] = useState(false);

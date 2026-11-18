@@ -38,17 +38,28 @@ interface AuthState {
   permissionsError: string | null;
 
   hydrate: () => void;
+  refreshPermissions: () => Promise<void>;
   login: (username: string, password: string) => Promise<boolean>;
   logout: () => Promise<void>;
 }
 
-export const useAuthStore = create<AuthState>((set) => ({
+export const useAuthStore = create<AuthState>((set, get) => ({
   status: 'loading',
   user: null,
   loginError: null,
   loggingIn: false,
   permissionCodes: [],
   permissionsError: null,
+
+  async refreshPermissions() {
+    if (get().status !== 'authenticated') return;
+    try {
+      const permissionCodes = await driver.getMyPermissionCodes();
+      set({ permissionCodes, permissionsError: null });
+    } catch {
+      // Keep existing permissionCodes on transient network error
+    }
+  },
 
   hydrate() {
     const stored = readStored();

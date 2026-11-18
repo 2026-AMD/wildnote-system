@@ -84,7 +84,9 @@ export function Sidebar({ user }: SidebarProps) {
       {/* Footer: to citizen app + admin profile */}
       <div className="border-t border-white/10 p-3 space-y-2">
         <a
-          href="http://localhost:19006"
+          href="http://localhost:8081"
+          target="_blank"
+          rel="noreferrer"
           className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-medium text-white/70 hover:bg-white/8 hover:text-white transition-colors"
         >
           <ExternalLink size={18} />

@@ -186,17 +186,6 @@ export default function AILoading({
           image: photoItem,
         });
 
-        useCitizenStore.getState().addJournalEntry({
-          id: `jr-${Date.now()}`,
-          speciesId: matchedKey,
-          speciesName: displayName,
-          date: formatObservationDate(now),
-          createdAt: now.toISOString(),
-          location: detail?.distribution || 'Vietnam',
-          notes: detail?.description || `Scanned ${displayName}`,
-          photos: [photoItem],
-        });
-
         // Kiểm tra hoàn thành Thử thách (Gamification Challenge)
         const store = useCitizenStore.getState();
         const activeChallenge = store.activeChallenge;

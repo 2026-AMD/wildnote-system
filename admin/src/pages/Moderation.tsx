@@ -180,7 +180,9 @@ export function Moderation() {
                     ? 'Community post'
                     : item.contentType === 'comment'
                       ? 'Comment'
-                      : 'Observation'}
+                      : item.contentType === 'species_proposal'
+                        ? 'New species proposal'
+                        : 'Observation'}
                 </p>
                 <p className="text-[12px] italic text-ink-muted">{item.scientificName}</p>
 

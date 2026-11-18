@@ -576,9 +576,16 @@ def admin_login(
     body: AdminLoginRequest,
     db: Session = Depends(get_db),
 ):
-    """Provisioned admins use username/password; email is only for recovery."""
+    """Provisioned admins use username/password (or email/password); email is also for recovery."""
     # Gán giá trị cho user.
-    user = db.scalar(select(User).where(User.username == body.username))
+    user = db.scalar(
+        select(User).where(
+            or_(
+                func.lower(User.username) == body.username.lower(),
+                func.lower(User.email) == body.username.lower(),
+            )
+        )
+    )
     # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
     if user is None or not verify_password(body.password, user.password_hash):
         # Báo lỗi để nơi gọi xử lý.
@@ -1112,6 +1119,10 @@ def get_avatar(filename: str):
 
 @router.get("/me/permissions")
 def get_my_permissions(current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    if any(role.code == ROLE_SUPER_ADMIN for role in current_user.roles):
+        if db.get_bind().dialect.name == "postgresql":
+            all_rows = db.execute(text("SELECT DISTINCT code FROM auth.permissions ORDER BY code")).all()
+            return {"permissionCodes": [row.code for row in all_rows]}
     # Gán giá trị cho rows.
     rows = db.execute(
         text(
@@ -1233,7 +1244,7 @@ def list_users(
     roleCode: str | None = None,
     offset: int = Query(default=0, ge=0),
     limit: int = Query(default=50, ge=1, le=100),
-    _: User = Depends(require_permissions("auth.users.view")),
+    _: User = Depends(require_permissions("auth.users.view", "auth.users.manage")),
     db: Session = Depends(get_db),
 ):
     # Gán giá trị cho stmt.
@@ -1289,7 +1300,7 @@ def list_users(
 @admin_router.get("/{user_id}", response_model=AdminUserResponse)
 def get_user(
     user_id: str,
-    _: User = Depends(require_permissions("auth.users.view")),
+    _: User = Depends(require_permissions("auth.users.view", "auth.users.manage")),
     db: Session = Depends(get_db),
 ):
     # Gán giá trị cho user.
@@ -1414,10 +1425,15 @@ def _permanently_delete_user(
     # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
     if db.get_bind().dialect.name == "postgresql":
         # User-owned data spans multiple service schemas in the shared DB.
+        # Delete child rows before parent rows to satisfy all foreign keys.
         for stmt in (
-            "DELETE FROM community.post_reactions WHERE user_id = CAST(:uid AS uuid)",
-            "DELETE FROM community.comments WHERE author_user_id = CAST(:uid AS uuid)",
+            "DELETE FROM auth.api_tokens WHERE user_id = :uid",
+            "DELETE FROM community.post_reactions WHERE user_id = CAST(:uid AS uuid) OR post_id IN (SELECT id FROM community.posts WHERE author_user_id = CAST(:uid AS uuid))",
+            "UPDATE community.comments SET parent_comment_id = NULL WHERE parent_comment_id IN (SELECT id FROM community.comments WHERE author_user_id = CAST(:uid AS uuid) OR post_id IN (SELECT id FROM community.posts WHERE author_user_id = CAST(:uid AS uuid)))",
+            "DELETE FROM community.comments WHERE author_user_id = CAST(:uid AS uuid) OR post_id IN (SELECT id FROM community.posts WHERE author_user_id = CAST(:uid AS uuid))",
+            "DELETE FROM community.post_media WHERE post_id IN (SELECT id FROM community.posts WHERE author_user_id = CAST(:uid AS uuid))",
             "DELETE FROM community.posts WHERE author_user_id = CAST(:uid AS uuid)",
+            "DELETE FROM community.journal_entries WHERE journal_id IN (SELECT id FROM community.field_journals WHERE owner_user_id = CAST(:uid AS uuid))",
             "DELETE FROM community.field_journals WHERE owner_user_id = CAST(:uid AS uuid)",
             "DELETE FROM community.event_participants WHERE user_id = CAST(:uid AS uuid)",
             "DELETE FROM community.challenge_participants WHERE user_id = CAST(:uid AS uuid)",
@@ -1426,11 +1442,15 @@ def _permanently_delete_user(
             "DELETE FROM community.user_xp WHERE user_id = CAST(:uid AS uuid)",
             "DELETE FROM community.support_tickets WHERE user_id = :uid",
             "DELETE FROM community.content_reports WHERE reporter_user_id = :uid",
+            "DELETE FROM biodiversity.moderation_actions WHERE moderator_user_id = CAST(:uid AS uuid) OR observation_id IN (SELECT id FROM biodiversity.observations WHERE user_id = CAST(:uid AS uuid))",
+            "DELETE FROM biodiversity.observation_media WHERE observation_id IN (SELECT id FROM biodiversity.observations WHERE user_id = CAST(:uid AS uuid))",
             "DELETE FROM biodiversity.observations WHERE user_id = CAST(:uid AS uuid)",
             "DELETE FROM biodiversity.species_proposals WHERE proposed_by = :uid",
-            "DELETE FROM ai_vision.scan_feedback WHERE user_id = CAST(:uid AS uuid)",
+            "DELETE FROM ai_vision.scan_feedback WHERE user_id = CAST(:uid AS uuid) OR scan_id IN (SELECT id FROM ai_vision.scans WHERE user_id = CAST(:uid AS uuid))",
+            "DELETE FROM ai_vision.scan_predictions WHERE scan_id IN (SELECT id FROM ai_vision.scans WHERE user_id = CAST(:uid AS uuid))",
             "DELETE FROM ai_vision.scans WHERE user_id = CAST(:uid AS uuid)",
-            "DELETE FROM chatbot.message_feedback WHERE user_id = CAST(:uid AS uuid)",
+            "DELETE FROM chatbot.message_feedback WHERE user_id = CAST(:uid AS uuid) OR message_id IN (SELECT id FROM chatbot.messages WHERE conversation_id IN (SELECT id FROM chatbot.conversations WHERE user_id = CAST(:uid AS uuid)))",
+            "DELETE FROM chatbot.messages WHERE conversation_id IN (SELECT id FROM chatbot.conversations WHERE user_id = CAST(:uid AS uuid))",
             "DELETE FROM chatbot.conversations WHERE user_id = CAST(:uid AS uuid)",
         ):
             # Gọi db.execute để thực hiện bước xử lý.
@@ -1439,6 +1459,10 @@ def _permanently_delete_user(
         # Gọi db.execute để thực hiện bước xử lý.
         db.execute(
             text("UPDATE auth.admin_audit_log SET actor_user_id = NULL WHERE actor_user_id = :uid"),
+            {"uid": uid},
+        )
+        db.execute(
+            text("UPDATE auth.admin_audit_log SET target_user_id = NULL WHERE target_user_id = :uid"),
             {"uid": uid},
         )
         # Gọi db.execute để thực hiện bước xử lý.
@@ -1650,11 +1674,13 @@ def admin_dashboard(
     # Gán giá trị cho activity_rows.
     activity_rows = db.execute(
         text(
-            """SELECT a.id, actor.display_name AS actor_name, actor.email AS actor_email,
+            """SELECT a.id,
+                      COALESCE(actor.display_name, 'System Admin') AS actor_name,
+                      COALESCE(actor.email, '') AS actor_email,
                       a.action_code, COALESCE(target.display_name, a.target_user_id, '') AS target,
                       a.created_at
                FROM auth.admin_audit_log a
-               JOIN auth.users actor ON actor.id = a.actor_user_id
+               LEFT JOIN auth.users actor ON actor.id = a.actor_user_id
                LEFT JOIN auth.users target ON target.id = a.target_user_id
                ORDER BY a.created_at DESC LIMIT 10"""
         )
@@ -1691,7 +1717,7 @@ def admin_dashboard(
 
 
 @system_admin_router.get("/roles")
-def list_system_roles(_: User = Depends(require_admin), db: Session = Depends(get_db)):
+def list_system_roles(_: User = Depends(require_permissions("auth.roles.assign")), db: Session = Depends(get_db)):
     # Gán giá trị cho rows.
     rows = db.execute(
         select(Role, func.count(UserRole.user_id))
@@ -1714,7 +1740,7 @@ def list_system_roles(_: User = Depends(require_admin), db: Session = Depends(ge
 
 
 @system_admin_router.get("/permissions")
-def list_system_permissions(_: User = Depends(require_admin), db: Session = Depends(get_db)):
+def list_system_permissions(_: User = Depends(require_permissions("auth.roles.assign")), db: Session = Depends(get_db)):
     """Permission catalogue plus which roles hold each permission (RBAC matrix)."""
     # Gán giá trị cho rows.
     rows = db.execute(
@@ -1747,7 +1773,7 @@ def list_system_permissions(_: User = Depends(require_admin), db: Session = Depe
 def update_role_permissions(
     role_code: str,
     body: RolePermissionsRequest,
-    admin: User = Depends(require_admin),
+    admin: User = Depends(require_permissions("auth.roles.assign")),
     db: Session = Depends(get_db),
 ):
     # Gán giá trị cho role.
@@ -1810,16 +1836,16 @@ def update_role_permissions(
 @system_admin_router.get("/audit")
 def list_admin_audit(
     limit: int = Query(default=20, ge=1, le=100),
-    _: User = Depends(require_admin),
+    _: User = Depends(require_permissions("auth.roles.assign")),
     db: Session = Depends(get_db),
 ):
     # Gán giá trị cho rows.
     rows = db.execute(
         text(
             """SELECT a.id, a.action_code, a.payload, a.created_at,
-                      actor.display_name AS actor_name
+                      COALESCE(actor.display_name, 'System Admin') AS actor_name
                FROM auth.admin_audit_log a
-               JOIN auth.users actor ON actor.id = a.actor_user_id
+               LEFT JOIN auth.users actor ON actor.id = a.actor_user_id
                ORDER BY a.created_at DESC LIMIT :limit"""
         ),
         {"limit": limit},
@@ -1856,10 +1882,18 @@ def assign_user_role(
     if user.id == admin.id and any(r.code == ROLE_SUPER_ADMIN for r in user.roles):
         # Báo lỗi để nơi gọi xử lý.
         raise ApiError(ERROR_FORBIDDEN, "You cannot remove your own Super Admin role.", 403)
-    # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
     if body.roleCode != ROLE_CUSTOMER and not user.is_verified and not user.username:
-        # Báo lỗi để nơi gọi xử lý.
         raise ApiError(ERROR_UNKNOWN, "Verify this user's email before granting an admin role.", 409)
+    if body.roleCode != ROLE_CUSTOMER and not user.username:
+        base_username = re.sub(r"[^a-z0-9._-]+", "", user.email.split("@")[0].lower()).strip("._-")
+        if len(base_username) < 3:
+            base_username = f"admin.{base_username or 'user'}"
+        candidate = base_username[:45]
+        suffix = 1
+        while db.scalar(select(User.id).where(func.lower(User.username) == candidate)):
+            candidate = f"{base_username[:40]}.{suffix}"
+            suffix += 1
+        user.username = candidate
     # Gán giá trị cho role.
     role = db.scalar(select(Role).where(Role.code == body.roleCode))
     # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.

@@ -9,6 +9,7 @@ import { Card } from '../components/ui/Card';
 import { EmptyState } from '../components/ui/EmptyState';
 import { useCan } from '../rbac/permissions';
 import { permissionLabel } from '../rbac/permissionLabels';
+import { useAuthStore } from '../store/authStore';
 import type { RoleSummary } from '../types';
 
 // Permission chips get a deterministic tint so the same permission
@@ -70,6 +71,7 @@ export function Roles() {
       const updated = await driver.updateRolePermissions(editing.id, permissions);
       setRoles((prev) => prev.map((r) => (r.id === updated.id ? updated : r)));
       setAudit(await driver.getAdminAudit());
+      await useAuthStore.getState().refreshPermissions();
       setEditing(null);
       setError(null);
     } catch (err) {
@@ -137,7 +139,7 @@ export function Roles() {
                     )}
                   </div>
                 </div>
-                {canEdit && (
+                {canEdit && role.id !== 'super_admin' && role.id !== 'customer' ? (
                   <Button
                     variant="secondary"
                     size="sm"
@@ -146,7 +148,15 @@ export function Roles() {
                   >
                     Edit permissions
                   </Button>
-                )}
+                ) : role.id === 'super_admin' ? (
+                  <span className="rounded-full bg-forest-900/10 px-3 py-1 text-[11.5px] font-semibold text-forest-900">
+                    Full system access
+                  </span>
+                ) : role.id === 'customer' ? (
+                  <span className="rounded-full bg-cream border border-line px-3 py-1 text-[11.5px] font-medium text-ink-muted">
+                    Citizen app role
+                  </span>
+                ) : null}
               </div>
             </Card>
           ))}

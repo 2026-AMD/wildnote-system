@@ -1,5 +1,6 @@
 import { Flag, Gauge, ClipboardCheck, Inbox, LogOut, ShieldCheck, Sparkles, Target, Trees, Trophy, Users } from 'lucide-react';
-import { Navigate, NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Navigate, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 
 import { Sidebar } from './Sidebar';
 import { Topbar } from './Topbar';
@@ -23,10 +24,26 @@ export function AdminLayout() {
   const status = useAuthStore((s) => s.status);
   const user = useAuthStore((s) => s.user);
   const permissionsError = useAuthStore((s) => s.permissionsError);
+  const refreshPermissions = useAuthStore((s) => s.refreshPermissions);
   const logout = useAuthStore((s) => s.logout);
   const can = useCan();
   const navigate = useNavigate();
+  const location = useLocation();
   const visibleMobileNav = MOBILE_NAV.filter((item) => can(item.perm));
+
+  useEffect(() => {
+    if (status === 'authenticated') {
+      void refreshPermissions();
+    }
+  }, [status, location.pathname, refreshPermissions]);
+
+  useEffect(() => {
+    function onFocus() {
+      void refreshPermissions();
+    }
+    window.addEventListener('focus', onFocus);
+    return () => window.removeEventListener('focus', onFocus);
+  }, [refreshPermissions]);
 
   if (status === 'loading') {
     return (

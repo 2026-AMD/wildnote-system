@@ -836,17 +836,8 @@ Xem [hướng dẫn OAuth của Expo](https://docs.expo.dev/guides/authenticatio
 | POST | `/auth/oauth/exchange` | JSON `{code, codeVerifier, redirectUri}`; trả `{user, tokens}` |
 
 `provider` là `google` hoặc `facebook`. Backend dọn phiên SSO hết hạn mỗi giờ.
-Chạy test bằng Python environment của Auth Service:
-
-```powershell
-cd backend_services/service_auth
-$env:AUTH_TEST_DB_PATH = Join-Path $env:TEMP 'wildnote-sso-tests.db'
-python -m pytest tests/test_oauth.py -q
-```
-
-Test mô phỏng provider để kiểm tra chữ ký, audience, expiry, state/cookie, PKCE,
-chống dùng lại mã, email trùng và tài khoản bị khóa. Test này không thay thế lần đăng
-nhập thật trên Google/Meta sau khi đã điền credentials và cấu hình callback.
+Sau khi điền credentials và cấu hình callback, kiểm tra đăng nhập thật trên
+Google/Meta để xác nhận luồng hoạt động.
 
 ---
 

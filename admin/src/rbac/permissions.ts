@@ -23,27 +23,38 @@ export type Perm =
 const PERMISSION_CODES: Record<Perm, string[]> = {
   'dashboard.view': [
     'auth.users.view',
+    'auth.users.manage',
+    'auth.roles.assign',
     'biodiversity.observations.review',
     'biodiversity.species.create',
+    'biodiversity.species.update',
+    'biodiversity.species.approve',
+    'biodiversity.media.manage',
     'community.posts.moderate',
+    'community.comments.moderate',
+    'community.events.manage',
     'community.challenges.manage',
+    'ai.feedback.review',
+    'ai.quota.view',
   ],
-  'users.view': ['auth.users.view'],
+  'users.view': ['auth.users.view', 'auth.users.manage'],
   'users.manage': ['auth.users.manage'],
   'users.ban': ['auth.users.manage'],
-  'challenges.manage': ['community.challenges.manage'],
-  'gamification.manage': ['community.events.manage'],
+  'challenges.manage': ['community.challenges.manage', 'community.events.manage'],
+  'gamification.manage': ['community.events.manage', 'community.challenges.manage'],
   'roles.manage': ['auth.roles.assign'],
   'ai.configure': [],
   'ai.quota': ['ai.quota.view'],
   'moderation.review': [
     'biodiversity.observations.review',
+    'biodiversity.species.approve',
     'community.posts.moderate',
     'community.comments.moderate',
   ],
   'species.view': [
     'biodiversity.species.create',
     'biodiversity.species.update',
+    'biodiversity.species.approve',
     'biodiversity.media.manage',
   ],
   'reports.view': [
@@ -61,7 +72,7 @@ export function can(
 ): boolean {
   if (!role) return false;
   if (role === 'SUPER_ADMIN') return true;
-  if (perm === 'roles.manage' || perm === 'ai.configure') {
+  if (perm === 'ai.configure') {
     return false;
   }
   const required = PERMISSION_CODES[perm];

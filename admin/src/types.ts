@@ -246,7 +246,7 @@ export interface ContentReport {
 
 export interface ModerationItem {
   id: string;
-  contentType: 'observation' | 'post' | 'comment';
+  contentType: 'observation' | 'post' | 'comment' | 'species_proposal';
   species: string;
   scientificName: string;
   thumbnail: string | null;

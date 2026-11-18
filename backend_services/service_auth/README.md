@@ -256,17 +256,6 @@ EXPO_PUBLIC_API_URL=http://<your-LAN-IP>:8000
 Use the machine's LAN IP when testing on a physical phone (localhost
 only works in an emulator running on the same machine).
 
-## Tests
-
-```
-.venv\Scripts\python -m pytest tests -q
-```
-
-Tests cover register/verify/login, OTP expiry and
-lockout, resend cooldown, forgot/reset flow, refresh rotation with
-reuse-detection, logout (incl. the 7-day sign-out cooldown), profile persistence,
-email-confirmed self-deletion, access-token invalidation, `/auth/me`
-and the admin user management.
 Admin tests also cover username login without signup OTP, normalized duplicate
 usernames/emails, Super Admin-only provisioning, disabled accounts, password
 recovery and refresh-token revocation, and preventing self-demotion of Super Admin.

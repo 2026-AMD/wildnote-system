@@ -4,6 +4,7 @@ from __future__ import annotations
 
 # Nạp thành phần cần dùng: re.
 import re
+import unicodedata
 # Nạp thành phần cần dùng: uuid.
 import uuid
 # Nạp thành phần cần dùng: datetime.
@@ -18,8 +19,8 @@ from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Upload
 # Nạp thành phần cần dùng: BaseModel, ConfigDict, Field.
 from pydantic import BaseModel, ConfigDict, Field
 
-# Nạp thành phần cần dùng: require_permissions, require_roles.
-from app.core.authentication import require_permissions, require_roles
+# Nạp thành phần cần dùng: current_principal, require_permissions, require_roles.
+from app.core.authentication import current_principal, require_permissions, require_roles
 # Nạp thành phần cần dùng: get_dsn.
 from app.core.config import get_dsn
 # Nạp thành phần cần dùng: StorageError, delete_object, save_species_image.
@@ -84,7 +85,7 @@ class ObservationReviewRequest(BaseModel):
 # Định nghĩa lớp ProposalReviewRequest để nhóm dữ liệu và hành vi liên quan.
 class ProposalReviewRequest(BaseModel):
     # Gán giá trị cho status.
-    status: Literal["approved", "rejected"]
+    status: Literal["approved", "rejected", "pending"]
     # Gán giá trị cho speciesKey.
     speciesKey: str | None = Field(default=None, alias="speciesKey", max_length=120)
     # Gán giá trị cho reviewNotes.
@@ -179,8 +180,16 @@ def _has_color_hex_column(cur) -> bool:
                  AND column_name='color_hex'
            )"""
     )
-    # Trả kết quả cho nơi gọi hàm.
-    return cur.fetchone()[0]
+    if cur.fetchone()[0]:
+        return True
+    try:
+        cur.execute("SAVEPOINT sp_color_hex")
+        cur.execute("ALTER TABLE biodiversity.species ADD COLUMN IF NOT EXISTS color_hex VARCHAR(7)")
+        cur.execute("RELEASE SAVEPOINT sp_color_hex")
+        return True
+    except psycopg.Error:
+        cur.execute("ROLLBACK TO SAVEPOINT sp_color_hex")
+        return False
 
 
 # Định nghĩa hàm media_public_url và các bước xử lý của hàm.
@@ -301,6 +310,7 @@ def admin_species(
     _: dict[str, Any] = Depends(require_permissions(
         "biodiversity.species.create",
         "biodiversity.species.update",
+        "biodiversity.species.approve",
         "biodiversity.media.manage",
     )),
 ):
@@ -500,6 +510,7 @@ def species_admin_detail(
     _: dict[str, Any] = Depends(require_permissions(
         "biodiversity.species.create",
         "biodiversity.species.update",
+        "biodiversity.species.approve",
         "biodiversity.media.manage",
     )),
 ):
@@ -708,7 +719,7 @@ def observation_detail(
 @router.delete("/species/{species_key}")
 def delete_species(
     species_key: str,
-    _: dict[str, Any] = Depends(require_permissions("biodiversity.species.update")),
+    _: dict[str, Any] = Depends(require_permissions("biodiversity.species.update", "biodiversity.species.create")),
 ):
     """Remove a catalogue record (client content configuration).
 
@@ -760,19 +771,60 @@ def delete_species(
     return {"deleted": True, "speciesKey": row[0]}
 
 
+def _slugify_species_key(text: str | None, fallback_id: uuid.UUID) -> str:
+    if text:
+        ascii_text = unicodedata.normalize("NFKD", text.replace("đ", "d").replace("Đ", "d")).encode("ascii", "ignore").decode("ascii")
+        slug = re.sub(r"[^a-z0-9\-_]+", "_", ascii_text.lower()).strip("_-")
+        if slug:
+            return slug[:120]
+    return f"species_{str(fallback_id).replace('-', '')[:12]}"
+
+
+@client_router.get("/species-proposals/mine")
+def list_my_species_proposals(
+    principal: dict[str, Any] = Depends(current_principal),
+):
+    with psycopg.connect(get_dsn(), connect_timeout=10) as conn, conn.cursor() as cur:
+        cur.execute(
+            """SELECT id,proposed_by,suggested_species_key,common_name,scientific_name,description,
+                      habitat_description,distribution_description,status,review_notes,created_at
+               FROM biodiversity.species_proposals
+               WHERE proposed_by=%s
+               ORDER BY created_at DESC LIMIT 100""",
+            (principal["id"],),
+        )
+        items = [_record(cur, row) for row in cur.fetchall()]
+    return {"items": items, "count": len(items)}
+
+
 @client_router.post("/species-proposals", status_code=status.HTTP_201_CREATED)
 def submit_species_proposal(
     body: ProposalRequest,
-    principal: dict[str, Any] = Depends(require_roles("customer")),
+    principal: dict[str, Any] = Depends(current_principal),
 ):
+    clean_common = body.commonName.strip()
+    suggested_key = (body.speciesKey or "").strip() or None
+    if not suggested_key:
+        ascii_text = unicodedata.normalize("NFKD", clean_common.replace("đ", "d").replace("Đ", "d")).encode("ascii", "ignore").decode("ascii")
+        suggested_key = re.sub(r"[^a-z0-9\-_]+", "_", ascii_text.lower()).strip("_-")[:120] or None
     # Mở tài nguyên trong phạm vi được quản lý tự động.
     with psycopg.connect(get_dsn(), connect_timeout=10) as conn, conn.cursor() as cur:
+        cur.execute(
+            """SELECT id,status,created_at
+               FROM biodiversity.species_proposals
+               WHERE proposed_by=%s AND lower(common_name)=lower(%s) AND status='pending'
+               ORDER BY created_at DESC LIMIT 1""",
+            (principal["id"], clean_common),
+        )
+        existing = cur.fetchone()
+        if existing is not None:
+            return _record(cur, existing)
         # Gọi cur.execute để thực hiện bước xử lý.
         cur.execute(
             """INSERT INTO biodiversity.species_proposals
                (proposed_by,suggested_species_key,common_name,scientific_name,description,habitat_description,distribution_description)
                VALUES (%s,%s,%s,%s,%s,%s,%s) RETURNING id,status,created_at""",
-            (principal["id"], body.speciesKey, body.commonName.strip(), body.scientificName,
+            (principal["id"], suggested_key, clean_common, body.scientificName,
              body.description, body.habitatDescription, body.distributionDescription),
         )
         # Trả kết quả cho nơi gọi hàm.
@@ -784,7 +836,11 @@ def list_species_proposals(
     proposal_status: str = Query(default="pending", alias="status", pattern="^(pending|approved|rejected)$"),
     limit: int = Query(default=50, ge=1, le=200),
     offset: int = Query(default=0, ge=0),
-    _: dict[str, Any] = Depends(require_permissions("biodiversity.species.approve")),
+    _: dict[str, Any] = Depends(require_permissions(
+        "biodiversity.species.approve",
+        "biodiversity.observations.review",
+        "moderation.review",
+    )),
 ):
     # Mở tài nguyên trong phạm vi được quản lý tự động.
     with psycopg.connect(get_dsn(), connect_timeout=10) as conn, conn.cursor() as cur:
@@ -809,17 +865,17 @@ def list_species_proposals(
 def review_species_proposal(
     proposal_id: uuid.UUID,
     body: ProposalReviewRequest,
-    principal: dict[str, Any] = Depends(require_permissions("biodiversity.species.approve")),
+    principal: dict[str, Any] = Depends(require_permissions(
+        "biodiversity.species.approve",
+        "biodiversity.observations.review",
+        "moderation.review",
+    )),
 ):
-    # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
-    if body.status == "approved" and not body.speciesKey:
-        # Báo lỗi để nơi gọi xử lý.
-        raise HTTPException(status_code=422, detail="speciesKey is required when approving a proposal")
     # Mở tài nguyên trong phạm vi được quản lý tự động.
     with psycopg.connect(get_dsn(), connect_timeout=10) as conn, conn.cursor() as cur:
         # Gọi cur.execute để thực hiện bước xử lý.
         cur.execute(
-            """SELECT common_name,scientific_name,description,habitat_description,distribution_description
+            """SELECT suggested_species_key,common_name,scientific_name,description,habitat_description,distribution_description
                FROM biodiversity.species_proposals WHERE id=%s FOR UPDATE""",
             (proposal_id,),
         )
@@ -829,18 +885,22 @@ def review_species_proposal(
         if proposal is None:
             # Báo lỗi để nơi gọi xử lý.
             raise HTTPException(status_code=404, detail="Species proposal not found")
+        suggested_key, common_name, scientific_name, description, habitat_description, distribution_description = proposal
         # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
         if body.status == "approved":
+            resolved_key = (body.speciesKey or "").strip() or (suggested_key or "").strip() or _slugify_species_key(common_name, proposal_id)
             # Gọi cur.execute để thực hiện bước xử lý.
             cur.execute(
                 """INSERT INTO biodiversity.species
                    (species_key,common_name,scientific_name,description,habitat_description,distribution_description)
                    VALUES (%s,%s,%s,%s,%s,%s)
                    ON CONFLICT (species_key) DO UPDATE SET common_name=EXCLUDED.common_name,
-                     scientific_name=EXCLUDED.scientific_name,description=EXCLUDED.description,
-                     habitat_description=EXCLUDED.habitat_description,
-                     distribution_description=EXCLUDED.distribution_description,updated_at=now()""",
-                (body.speciesKey, *proposal),
+                     scientific_name=COALESCE(EXCLUDED.scientific_name, biodiversity.species.scientific_name),
+                     description=COALESCE(EXCLUDED.description, biodiversity.species.description),
+                     habitat_description=COALESCE(EXCLUDED.habitat_description, biodiversity.species.habitat_description),
+                     distribution_description=COALESCE(EXCLUDED.distribution_description, biodiversity.species.distribution_description),
+                     updated_at=now()""",
+                (resolved_key, common_name, scientific_name, description, habitat_description, distribution_description),
             )
         # Gọi cur.execute để thực hiện bước xử lý.
         cur.execute(

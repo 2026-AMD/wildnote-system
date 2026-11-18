@@ -154,6 +154,14 @@ def normalize_admin_username(value: str) -> str:
     return value
 
 
+# Định nghĩa hàm normalize_admin_login_identifier và các bước xử lý của hàm.
+def normalize_admin_login_identifier(value: str) -> str:
+    value = value.strip().lower()
+    if "@" in value:
+        return value
+    return normalize_admin_username(value)
+
+
 # Định nghĩa lớp AdminLoginRequest để nhóm dữ liệu và hành vi liên quan.
 class AdminLoginRequest(BaseModel):
     # Gán giá trị cho username.
@@ -162,7 +170,7 @@ class AdminLoginRequest(BaseModel):
     password: str = Field(min_length=1, max_length=128)
 
     # Gán giá trị cho _normalize_username.
-    _normalize_username = field_validator("username")(normalize_admin_username)
+    _normalize_username = field_validator("username")(normalize_admin_login_identifier)
 
 
 # Định nghĩa lớp VerifyOtpRequest để nhóm dữ liệu và hành vi liên quan.

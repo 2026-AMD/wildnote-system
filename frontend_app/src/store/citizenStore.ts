@@ -69,6 +69,67 @@ function persistProfile(userId: string | null, profile: CitizenProfile): void {
   setItem(userKey(PROFILE_KEY, userId), JSON.stringify(payload)).catch(() => {});
 }
 
+function imageSignature(img: unknown): string {
+  if (!img) return '';
+  if (typeof img === 'number' || typeof img === 'string') return String(img);
+  if (typeof img === 'object' && 'uri' in (img as Record<string, unknown>)) {
+    return String((img as { uri?: unknown }).uri ?? '');
+  }
+  try {
+    return JSON.stringify(img);
+  } catch {
+    return '';
+  }
+}
+
+function journalSignature(entry: JournalEntry): string {
+  const sp = (entry.speciesId || entry.speciesName || '').toLowerCase().trim();
+  const dt = (entry.date || '').trim();
+  const ph = imageSignature(entry.photos?.[0]);
+  return `${sp}|${dt}|${ph}`;
+}
+
+function dedupeJournal(entries: JournalEntry[]): JournalEntry[] {
+  const seenIds = new Set<string>();
+  const seenSigs = new Set<string>();
+  const out: JournalEntry[] = [];
+  for (const item of entries) {
+    if (!item || typeof item !== 'object') continue;
+    const sig = journalSignature(item);
+    if (seenIds.has(item.id) || (sig !== '||' && seenSigs.has(sig))) {
+      continue;
+    }
+    seenIds.add(item.id);
+    if (sig !== '||') seenSigs.add(sig);
+    out.push(item);
+  }
+  return out;
+}
+
+function observationSignature(obs: Observation): string {
+  const sp = (obs.speciesId || '').toLowerCase().trim();
+  const dt = (obs.date || '').trim();
+  const ph = imageSignature(obs.image);
+  return `${sp}|${dt}|${ph}`;
+}
+
+function dedupeObservations(items: Observation[]): Observation[] {
+  const seenIds = new Set<string>();
+  const seenSigs = new Set<string>();
+  const out: Observation[] = [];
+  for (const item of items) {
+    if (!item || typeof item !== 'object') continue;
+    const sig = observationSignature(item);
+    if (seenIds.has(item.id) || (sig !== '||' && seenSigs.has(sig))) {
+      continue;
+    }
+    seenIds.add(item.id);
+    if (sig !== '||') seenSigs.add(sig);
+    out.push(item);
+  }
+  return out;
+}
+
 function persistJournal(userId: string | null, journal: JournalEntry[]): void {
   if (!userId) return;
   setItem(userKey(JOURNAL_KEY, userId), JSON.stringify(journal)).catch(() => {});
@@ -286,7 +347,11 @@ export const useCitizenStore = create<CitizenState>((set, get) => ({
     }
     try {
       const saved = JSON.parse(raw) as JournalEntry[];
-      set({ journal: Array.isArray(saved) ? saved : [] });
+      const cleaned = Array.isArray(saved) ? dedupeJournal(saved) : [];
+      set({ journal: cleaned });
+      if (Array.isArray(saved) && cleaned.length !== saved.length) {
+        persistJournal(uid, cleaned);
+      }
     } catch {
       set({ journal: [] });
     }
@@ -304,7 +369,11 @@ export const useCitizenStore = create<CitizenState>((set, get) => ({
     }
     try {
       const saved = JSON.parse(raw) as Observation[];
-      set({ observations: Array.isArray(saved) ? saved : [] });
+      const cleaned = Array.isArray(saved) ? dedupeObservations(saved) : [];
+      set({ observations: cleaned });
+      if (Array.isArray(saved) && cleaned.length !== saved.length) {
+        persistObservations(uid, cleaned);
+      }
     } catch {
       set({ observations: [] });
     }
@@ -325,13 +394,13 @@ export const useCitizenStore = create<CitizenState>((set, get) => ({
     }),
   addObservation: (obs) =>
     set((s) => {
-      const observations = [obs, ...s.observations];
+      const observations = dedupeObservations([obs, ...s.observations]);
       persistObservations(s.currentUserId, observations);
       return { observations };
     }),
   addJournalEntry: (entry) =>
     set((s) => {
-      const journal = [entry, ...s.journal];
+      const journal = dedupeJournal([entry, ...s.journal]);
       persistJournal(s.currentUserId, journal);
       return { journal };
     }),

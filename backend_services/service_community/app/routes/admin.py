@@ -123,8 +123,8 @@ def admin_posts(content_status:str=Query(default="pending",alias="status",patter
                               (SELECT '/posts/media/' || pm.object_key FROM community.post_media pm
                                WHERE pm.post_id=p.id AND pm.media_type='image' ORDER BY pm.sort_order LIMIT 1) AS image_url
                        FROM community.posts p LEFT JOIN auth.users u ON u.id=p.author_user_id::text
-                       # Gán giá trị cho items.
-                       WHERE p.status=%s ORDER BY p.created_at DESC LIMIT %s OFFSET %s""",(content_status,limit,offset));items=[_record(cur,r) for r in cur.fetchall()]
+                       WHERE p.status=%s ORDER BY p.created_at DESC LIMIT %s OFFSET %s""",(content_status,limit,offset))
+        items=[_record(cur,r) for r in cur.fetchall()]
         # Gọi cur.execute để thực hiện bước xử lý.
         cur.execute("SELECT count(*) FROM community.posts WHERE status=%s",(content_status,));total=cur.fetchone()[0]
     # Trả kết quả cho nơi gọi hàm.
@@ -192,8 +192,8 @@ def admin_events(limit:int=Query(default=100,ge=1,le=200),offset:int=Query(defau
         # Gọi cur.execute để thực hiện bước xử lý.
         cur.execute("""SELECT e.id,e.title,e.description,e.starts_at,e.ends_at,e.location_label,e.status,e.created_at,
                               (SELECT count(*) FROM community.event_participants p WHERE p.event_id=e.id) AS participants
-                       # Gán giá trị cho items.
-                       FROM community.events e ORDER BY e.starts_at DESC LIMIT %s OFFSET %s""",(limit,offset));items=[_record(cur,r) for r in cur.fetchall()]
+                       FROM community.events e ORDER BY e.starts_at DESC LIMIT %s OFFSET %s""",(limit,offset))
+        items=[_record(cur,r) for r in cur.fetchall()]
         # Gọi cur.execute để thực hiện bước xử lý.
         cur.execute("SELECT count(*) FROM community.events");total=cur.fetchone()[0]
     # Trả kết quả cho nơi gọi hàm.
@@ -236,8 +236,8 @@ def admin_challenges(limit:int=Query(default=100,ge=1,le=200),offset:int=Query(d
         # Gọi cur.execute để thực hiện bước xử lý.
         cur.execute("""SELECT c.id,c.title,c.description,c.starts_at,c.ends_at,c.reward_xp,c.status,c.badge_code,c.badge_code AS target_species_key,c.created_at,
                               (SELECT count(*) FROM community.challenge_participants p WHERE p.challenge_id=c.id) AS participants
-                       # Gán giá trị cho items.
-                       FROM community.conservation_challenges c ORDER BY c.starts_at DESC LIMIT %s OFFSET %s""",(limit,offset));items=[_record(cur,r) for r in cur.fetchall()]
+                       FROM community.conservation_challenges c ORDER BY c.starts_at DESC LIMIT %s OFFSET %s""",(limit,offset))
+        items=[_record(cur,r) for r in cur.fetchall()]
         # Gọi cur.execute để thực hiện bước xử lý.
         cur.execute("SELECT count(*) FROM community.conservation_challenges");total=cur.fetchone()[0]
     # Trả kết quả cho nơi gọi hàm.

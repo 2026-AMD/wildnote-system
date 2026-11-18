@@ -328,6 +328,40 @@ export const liveDriver: AdminDriver = {
       })))));
     }
 
+    if (
+      permissionCodes.includes('biodiversity.species.approve') ||
+      permissionCodes.includes('biodiversity.observations.review')
+    ) {
+      const statuses = ['pending', 'approved', 'rejected'] as const;
+      requests.push(Promise.all(statuses.map((status) =>
+        request<{ items: {
+          id: string;
+          proposedBy: string;
+          suggestedSpeciesKey: string | null;
+          commonName: string;
+          scientificName: string | null;
+          description: string | null;
+          habitatDescription: string | null;
+          distributionDescription: string | null;
+          status: 'pending' | 'approved' | 'rejected';
+          createdAt: string;
+        }[] }>(() => client.get('/admin/science/species-proposals', {
+          params: { status, limit: 200 },
+        })),
+      )).then((results) => results.flatMap(({ items }) => items.map((item): ModerationItem => ({
+        id: item.id,
+        contentType: 'species_proposal',
+        species: item.commonName,
+        scientificName: item.scientificName ?? (item.suggestedSpeciesKey ? `Key: ${item.suggestedSpeciesKey}` : ''),
+        thumbnail: null,
+        location: item.distributionDescription || item.habitatDescription || item.description || 'Client species proposal',
+        confidence: null,
+        uploaderRef: item.proposedBy ? `User ${item.proposedBy.slice(0, 8)}` : 'Citizen contributor',
+        submittedAt: item.createdAt,
+        status: item.status,
+      })))));
+    }
+
     if (permissionCodes.includes('community.posts.moderate')) {
       const statuses = ['pending', 'active', 'hidden', 'deleted'] as const;
       requests.push(Promise.all(statuses.map((status) =>
@@ -384,7 +418,8 @@ export const liveDriver: AdminDriver = {
       })))));
     }
 
-    return (await Promise.all(requests)).flat();
+    const merged = (await Promise.all(requests)).flat();
+    return merged.sort((a, b) => new Date(b.submittedAt).getTime() - new Date(a.submittedAt).getTime());
   },
 
   async setModerationStatus(id, status: ModerationStatus, contentType) {
@@ -399,6 +434,12 @@ export const liveDriver: AdminDriver = {
       await request(() =>
         client.patch(`/admin/community/comments/${encodeURIComponent(id)}`, {
           status: status === 'rejected' ? 'hidden' : 'active',
+        }),
+      );
+    } else if (contentType === 'species_proposal') {
+      await request(() =>
+        client.patch(`/admin/science/species-proposals/${encodeURIComponent(id)}/review`, {
+          status: status === 'deleted' ? 'rejected' : status,
         }),
       );
     } else {

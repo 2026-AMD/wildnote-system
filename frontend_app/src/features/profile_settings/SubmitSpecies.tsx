@@ -44,6 +44,9 @@ export default function SubmitSpecies() {
   const [location, setLocation] = useState('');
   const [permission, requestPermission] = ImagePicker.useMediaLibraryPermissions();
   const [photoUri, setPhotoUri] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [successMsg, setSuccessMsg] = useState<string | null>(null);
 
   const { colors, family } = useTheme();
   const isDesktop = useIsDesktop();
@@ -232,35 +235,75 @@ export default function SubmitSpecies() {
     }
   };
 
+  const goToMySubmissions = () => {
+    const state = navigation.getState?.();
+    const routeNames: string[] = state?.routeNames ?? [];
+    if (routeNames.includes('MySubmissions')) {
+      navigation.navigate('MySubmissions');
+    } else {
+      navigation.navigate('Profile', {
+        screen: 'MySubmissions',
+        initial: false,
+      });
+    }
+  };
+
   const submit = async () => {
+    if (submitting) return;
     if (!requireAuth()) return;
-    const finalCommon = commonName.trim() || scientificName.trim() || 'Unnamed species';
-    const suggestedKey = finalCommon.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-    const apiRes = await submitSpeciesProposalApi({
-      speciesKey: suggestedKey || undefined,
-      commonName: finalCommon,
-      scientificName: scientificName.trim() || undefined,
-      description: `Group: ${group}`,
-      distributionDescription: location.trim() || 'Vietnam',
-    });
-    addSubmission({
-      id: apiRes?.id ?? `sub-${Date.now()}`,
-      name: finalCommon,
-      image: photoUri ? { uri: photoUri } : speciesImages.unknownplant,
-      submittedAt: 'Submitted just now',
-      status: (apiRes?.status as any) || 'pending',
-    });
-    Alert.alert('Submitted!', 'Your species is pending review.', [
-      {
-        text: 'View my submissions',
-        onPress: () =>
-          navigation.navigate('Profile', {
-            screen: 'MySubmissions',
-            initial: false,
-          }),
-      },
-      { text: 'Done', style: 'cancel' },
-    ]);
+    const trimmedCommon = commonName.trim();
+    const trimmedScientific = scientificName.trim();
+    if (!trimmedCommon && !trimmedScientific) {
+      setErrorMsg('Please enter a common name or scientific name.');
+      setSuccessMsg(null);
+      return;
+    }
+    setSubmitting(true);
+    setErrorMsg(null);
+    setSuccessMsg(null);
+    try {
+      const finalCommon = trimmedCommon || trimmedScientific;
+      const suggestedKey = finalCommon
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[đĐ]/g, 'd')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '_')
+        .replace(/^_|_$/g, '');
+      const apiRes = await submitSpeciesProposalApi({
+        speciesKey: suggestedKey || undefined,
+        commonName: finalCommon,
+        scientificName: trimmedScientific || undefined,
+        description: `Group: ${group}`,
+        distributionDescription: location.trim() || 'Vietnam',
+      });
+      addSubmission({
+        id: apiRes?.id ?? `sub-${Date.now()}`,
+        name: finalCommon,
+        image: photoUri ? { uri: photoUri } : speciesImages.unknownplant,
+        submittedAt: 'Submitted just now',
+        status: (apiRes?.status as any) || 'pending',
+      });
+      setCommonName('');
+      setScientificName('');
+      setLocation('');
+      setPhotoUri(null);
+      setSuccessMsg(`"${finalCommon}" has been submitted for moderator review!`);
+      Alert.alert('Submitted!', 'Your species is pending review.', [
+        {
+          text: 'View my submissions',
+          onPress: goToMySubmissions,
+        },
+        { text: 'Done', style: 'cancel' },
+      ]);
+      setTimeout(() => {
+        goToMySubmissions();
+      }, 600);
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'Could not submit species.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const formBlock = (
@@ -300,12 +343,12 @@ export default function SubmitSpecies() {
       <Text style={styles.label}>Specific Group</Text>
       <PillTabs items={GROUP_TABS} value={group} onChange={setGroup} />
 
-      <Text style={styles.label}>Location</Text>
-      <View style={styles.select}>
-        <Feather name="map-pin" size={17} color={colors.textMuted} />
-        <Text style={styles.selectText}>{location || 'Select on map or enter manually'}</Text>
-        <Feather name="chevron-down" size={17} color={colors.textMuted} />
-      </View>
+      <InputField
+        label="Location (optional)"
+        value={location}
+        onChangeText={setLocation}
+        placeholder="e.g. Tao Dan Park, Ho Chi Minh City"
+      />
 
       <Text style={styles.label}>Date of Observation</Text>
       <View style={styles.select}>
@@ -314,10 +357,22 @@ export default function SubmitSpecies() {
         <Feather name="chevron-down" size={17} color={colors.textMuted} />
       </View>
 
+      {errorMsg ? (
+        <Text style={{ color: colors.error, fontFamily: fontFamilies.bodyMedium, fontSize: 13, marginBottom: spacing.xs }}>
+          {errorMsg}
+        </Text>
+      ) : null}
+      {successMsg ? (
+        <Text style={{ color: colors.primary, fontFamily: fontFamilies.bodyMedium, fontSize: 13, marginBottom: spacing.xs }}>
+          {successMsg}
+        </Text>
+      ) : null}
+
       <Button
-        label="Submit Species"
+        label={submitting ? 'Submitting...' : 'Submit Species'}
         icon="arrow-right"
         onPress={submit}
+        disabled={submitting}
         style={styles.submit}
       />
       {!isDesktop ? (

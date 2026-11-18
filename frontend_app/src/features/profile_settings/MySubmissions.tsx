@@ -1,7 +1,9 @@
 // MySubmissions
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
 
+import { fetchMySpeciesProposalsApi, SpeciesProposalRecord } from '../../api/mock/mockApi';
+import { speciesImages } from '../../api/mock/mockData';
 import { AppScreen } from '../../components/app/AppScreen';
 import { PillTabs } from '../../components/app/PillTabs';
 import { useIsDesktop } from '../../hooks/useIsDesktop';
@@ -10,6 +12,7 @@ import { useCitizenStore } from '../../store/citizenStore';
 import { useTheme } from '../../theme/useTheme';
 import { radius, shadows, spacing } from '../../theme/layout';
 import { fontFamilies } from '../../theme/typography';
+import { formatObservationDate } from '../../utils/dates';
 
 const STATUS_TABS = [
   { key: 'pending', label: 'Pending' },
@@ -21,8 +24,41 @@ export default function MySubmissions({
   navigation,
 }: ProfileStackScreenProps<'MySubmissions'>) {
   const submissions = useCitizenStore((s) => s.submissions);
+  const [remoteProposals, setRemoteProposals] = useState<SpeciesProposalRecord[]>([]);
   const [tab, setTab] = useState('pending');
   const isDesktop = useIsDesktop();
+
+  useEffect(() => {
+    let cancelled = false;
+    void fetchMySpeciesProposalsApi().then((items) => {
+      if (!cancelled && items.length > 0) {
+        setRemoteProposals(items);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [submissions.length]);
+
+  const mergedSubmissions = useMemo(() => {
+    const byId = new Map<string, typeof submissions[number]>();
+    for (const local of submissions) {
+      byId.set(local.id, local);
+    }
+    for (const remote of remoteProposals) {
+      const existing = byId.get(remote.id);
+      byId.set(remote.id, {
+        id: remote.id,
+        name: remote.commonName,
+        image: existing?.image ?? speciesImages.unknownplant,
+        submittedAt: remote.createdAt
+          ? formatObservationDate(new Date(remote.createdAt))
+          : (existing?.submittedAt ?? 'Submitted recently'),
+        status: remote.status,
+      });
+    }
+    return Array.from(byId.values());
+  }, [submissions, remoteProposals]);
 
   const { colors, mode } = useTheme();
   const STATUS_META: Record<string, { label: string; color: string; bg: string }> = {
@@ -101,7 +137,7 @@ export default function MySubmissions({
     },
   }), [colors, isDesktop]);
 
-  const list = submissions.filter((s) => s.status === tab);
+  const list = mergedSubmissions.filter((s) => s.status === tab);
 
   return (
     <AppScreen title="My Submissions">
