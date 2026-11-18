@@ -288,6 +288,27 @@ def upload_post_image_base64(
     return _attach_media_to_post(post_id, principal["id"], filename)
 
 
+@router.get("/posts/moderation-notifications/mine")
+def list_my_moderation_notifications(principal: dict[str, Any] = Depends(current_principal)):
+    uid = uuid.UUID(principal["id"])
+    with psycopg.connect(get_dsn(), connect_timeout=10) as conn, conn.cursor() as cur:
+        cur.execute(
+            """SELECT c.id, 'comment' AS subject_type, c.post_id, c.body, c.status,
+                      c.moderation_reason, COALESCE(c.moderated_at, c.created_at) AS moderated_at
+               FROM community.comments c
+               WHERE c.author_user_id=%s AND c.status='hidden'
+               UNION ALL
+               SELECT p.id, 'post' AS subject_type, p.id AS post_id, p.body, p.status,
+                      p.moderation_reason, COALESCE(p.moderated_at, p.created_at) AS moderated_at
+               FROM community.posts p
+               WHERE p.author_user_id=%s AND p.status='hidden'
+               ORDER BY moderated_at DESC LIMIT 30""",
+            (uid, uid),
+        )
+        rows = [_record(cur, row) for row in cur.fetchall()]
+    return {"items": rows, "count": len(rows)}
+
+
 @router.get("/posts/{post_id}/comments")
 def list_comments(post_id: uuid.UUID, limit: int = Query(default=50, ge=1, le=200), offset: int = Query(default=0, ge=0)):
     # Mở tài nguyên trong phạm vi được quản lý tự động.
@@ -299,7 +320,16 @@ def list_comments(post_id: uuid.UUID, limit: int = Query(default=50, ge=1, le=20
             # Báo lỗi để nơi gọi xử lý.
             raise HTTPException(status_code=404, detail="Post not found")
         # Gọi cur.execute để thực hiện bước xử lý.
-        cur.execute("SELECT id,post_id,author_user_id,parent_comment_id,body,status,created_at FROM community.comments WHERE post_id=%s AND status='active' ORDER BY created_at LIMIT %s OFFSET %s", (post_id, limit, offset))
+        cur.execute(
+            """SELECT c.id,c.post_id,c.author_user_id,c.parent_comment_id,c.body,c.status,
+                      c.moderation_reason,c.moderated_at,c.created_at,
+                      u.display_name AS author_display_name
+               FROM community.comments c
+               LEFT JOIN auth.users u ON u.id=c.author_user_id::text
+               WHERE c.post_id=%s AND c.status IN ('active', 'hidden')
+               ORDER BY c.created_at LIMIT %s OFFSET %s""",
+            (post_id, limit, offset),
+        )
         # Gán giá trị cho rows.
         rows = [_record(cur, row) for row in cur.fetchall()]
     # Trả kết quả cho nơi gọi hàm.
@@ -331,9 +361,61 @@ def create_comment(post_id: uuid.UUID, body: CreateComment, principal: dict[str,
                 # Báo lỗi để nơi gọi xử lý.
                 raise HTTPException(status_code=404, detail="Parent comment not found")
         # Gọi cur.execute để thực hiện bước xử lý.
-        cur.execute("INSERT INTO community.comments(post_id,author_user_id,parent_comment_id,body) VALUES(%s,%s,%s,%s) RETURNING id,post_id,author_user_id,parent_comment_id,body,status,created_at", (post_id, uuid.UUID(principal["id"]), body.parentCommentId, content))
-        # Trả kết quả cho nơi gọi hàm.
-        return _record(cur, cur.fetchone())
+        cur.execute(
+            """INSERT INTO community.comments(post_id,author_user_id,parent_comment_id,body)
+               VALUES(%s,%s,%s,%s)
+               RETURNING id,post_id,author_user_id,parent_comment_id,body,status,created_at""",
+            (post_id, uuid.UUID(principal["id"]), body.parentCommentId, content),
+        )
+        rec = _record(cur, cur.fetchone())
+        cur.execute("SELECT display_name FROM auth.users WHERE id=%s", (principal["id"],))
+        u_row = cur.fetchone()
+        rec["authorDisplayName"] = u_row[0] if u_row else None
+        return rec
+
+
+@router.patch("/posts/{post_id}/comments/{comment_id}")
+def update_comment(
+    post_id: uuid.UUID,
+    comment_id: uuid.UUID,
+    body: CreateComment,
+    principal: dict[str, Any] = Depends(current_principal),
+):
+    content = body.body.strip()
+    if not content:
+        raise HTTPException(status_code=422, detail="Comment cannot be empty")
+    with psycopg.connect(get_dsn(), connect_timeout=10) as conn, conn.cursor() as cur:
+        cur.execute(
+            """UPDATE community.comments
+               SET body=%s, updated_at=now()
+               WHERE id=%s AND post_id=%s AND author_user_id=%s
+               RETURNING id,post_id,author_user_id,parent_comment_id,body,status,created_at""",
+            (content, comment_id, post_id, uuid.UUID(principal["id"])),
+        )
+        row = cur.fetchone()
+        if row is None:
+            raise HTTPException(status_code=404, detail="Comment not found")
+        return _record(cur, row)
+
+
+@router.delete("/posts/{post_id}/comments/{comment_id}")
+def delete_own_comment(
+    post_id: uuid.UUID,
+    comment_id: uuid.UUID,
+    principal: dict[str, Any] = Depends(current_principal),
+):
+    with psycopg.connect(get_dsn(), connect_timeout=10) as conn, conn.cursor() as cur:
+        cur.execute(
+            """UPDATE community.comments
+               SET status='deleted', updated_at=now()
+               WHERE id=%s AND post_id=%s AND author_user_id=%s
+               RETURNING id,status""",
+            (comment_id, post_id, uuid.UUID(principal["id"])),
+        )
+        row = cur.fetchone()
+        if row is None:
+            raise HTTPException(status_code=404, detail="Comment not found")
+        return _record(cur, row)
 
 
 @router.post("/reports", status_code=status.HTTP_201_CREATED)

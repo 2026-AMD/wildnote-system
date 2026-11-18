@@ -255,6 +255,7 @@ export interface ModerationItem {
   uploaderRef: string;
   submittedAt: string;
   status: ModerationStatus;
+  moderationReason?: string | null;
 }
 
 export type ScanReportStatus = 'open' | 'accepted' | 'dismissed';

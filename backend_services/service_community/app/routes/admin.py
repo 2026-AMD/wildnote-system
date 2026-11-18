@@ -147,12 +147,22 @@ def moderate_post(post_id:uuid.UUID,body:ContentModeration,principal:dict[str,An
 def admin_comments(content_status:str=Query(default="active",alias="status",pattern="^(all|active|hidden|deleted)$"),limit:int=Query(default=50,ge=1,le=200),offset:int=Query(default=0,ge=0),_:dict[str,Any]=Depends(require_permissions("community.comments.moderate"))):
     # Mở tài nguyên trong phạm vi được quản lý tự động.
     with psycopg.connect(get_dsn(),connect_timeout=10) as conn,conn.cursor() as cur:
-        where = "" if content_status == "all" else "WHERE status=%s"
+        where = "" if content_status == "all" else "WHERE c.status=%s"
         params = () if content_status == "all" else (content_status,)
         # Gọi cur.execute để thực hiện bước xử lý.
-        cur.execute(f"SELECT id,post_id,author_user_id,parent_comment_id,body,status,created_at,moderation_reason FROM community.comments {where} ORDER BY created_at DESC LIMIT %s OFFSET %s",(*params,limit,offset));items=[_record(cur,r) for r in cur.fetchall()]
+        cur.execute(
+            f"""SELECT c.id,c.post_id,c.author_user_id,c.parent_comment_id,c.body,c.status,c.created_at,c.moderation_reason,
+                       u.display_name AS author_display_name,
+                       (SELECT '/posts/media/' || pm.object_key FROM community.post_media pm
+                        WHERE pm.post_id=c.post_id AND pm.media_type='image' ORDER BY pm.sort_order LIMIT 1) AS image_url
+                FROM community.comments c
+                LEFT JOIN auth.users u ON u.id=c.author_user_id::text
+                {where} ORDER BY c.created_at DESC LIMIT %s OFFSET %s""",
+            (*params,limit,offset),
+        )
+        items=[_record(cur,r) for r in cur.fetchall()]
         # Gọi cur.execute để thực hiện bước xử lý.
-        cur.execute("SELECT count(*) FROM community.comments"+("" if content_status == "all" else " WHERE status=%s"),params);total=cur.fetchone()[0]
+        cur.execute("SELECT count(*) FROM community.comments c"+("" if content_status == "all" else " WHERE c.status=%s"),params);total=cur.fetchone()[0]
     # Trả kết quả cho nơi gọi hàm.
     return {"items":items,"total":total,"limit":limit,"offset":offset}
 

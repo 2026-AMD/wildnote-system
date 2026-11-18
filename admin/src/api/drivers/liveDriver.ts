@@ -310,6 +310,7 @@ export const liveDriver: AdminDriver = {
         matchScore: number | null;
         createdAt: string;
         status: ModerationStatus;
+        imageUrl?: string | null;
         }[] }>(() => client.get('/admin/science/observations', {
           params: { status: 'all', limit: 200 },
         })).then(({ items }) => items.map((item): ModerationItem => ({
@@ -317,7 +318,9 @@ export const liveDriver: AdminDriver = {
         contentType: 'observation',
         species: item.commonName ?? item.scientificName ?? 'Unidentified species',
         scientificName: item.scientificName ?? '',
-        thumbnail: null,
+        thumbnail: item.imageUrl
+          ? new URL(item.imageUrl, client.defaults.baseURL ?? window.location.origin).toString()
+          : null,
         location: `${item.latitude}, ${item.longitude}`,
         confidence: item.matchScore === null ? null : Math.round(item.matchScore * 100),
         uploaderRef: `User ${item.userId.slice(0, 8)}`,
@@ -341,7 +344,9 @@ export const liveDriver: AdminDriver = {
           habitatDescription: string | null;
           distributionDescription: string | null;
           status: 'pending' | 'approved' | 'rejected';
+          reviewNotes?: string | null;
           createdAt: string;
+          imageUrl?: string | null;
         }[] }>(() => client.get('/admin/science/species-proposals', {
           params: { status: 'all', limit: 200 },
         })).then(({ items }) => items.map((item): ModerationItem => ({
@@ -349,12 +354,15 @@ export const liveDriver: AdminDriver = {
         contentType: 'species_proposal',
         species: item.commonName,
         scientificName: item.scientificName ?? (item.suggestedSpeciesKey ? `Key: ${item.suggestedSpeciesKey}` : ''),
-        thumbnail: null,
+        thumbnail: item.imageUrl
+          ? new URL(item.imageUrl, client.defaults.baseURL ?? window.location.origin).toString()
+          : null,
         location: item.distributionDescription || item.habitatDescription || item.description || 'Client species proposal',
         confidence: null,
         uploaderRef: item.proposedBy ? `User ${item.proposedBy.slice(0, 8)}` : 'Citizen contributor',
         submittedAt: item.createdAt,
         status: item.status,
+        moderationReason: item.reviewNotes ?? null,
       }))));
     }
 
@@ -367,6 +375,7 @@ export const liveDriver: AdminDriver = {
           createdAt: string;
           status: 'pending' | 'active' | 'hidden' | 'deleted';
           imageUrl: string | null;
+          moderationReason?: string | null;
         }[] }>(() => client.get('/admin/community/posts', {
           params: { status: 'all', limit: 200 },
         })).then(({ items }) => items.map((item): ModerationItem => ({
@@ -382,6 +391,7 @@ export const liveDriver: AdminDriver = {
         uploaderRef: item.authorDisplayName ?? 'Community member',
         submittedAt: item.createdAt,
         status: POST_STATUS_MAP[item.status],
+        moderationReason: item.moderationReason ?? null,
       }))));
     }
 
@@ -391,9 +401,12 @@ export const liveDriver: AdminDriver = {
           id: string;
           postId: string;
           authorUserId: string | null;
+          authorDisplayName?: string | null;
           body: string;
           status: 'active' | 'hidden' | 'deleted';
           createdAt: string;
+          imageUrl?: string | null;
+          moderationReason?: string | null;
         }[] }>(() => client.get('/admin/community/comments', {
           params: { status: 'all', limit: 200 },
         })).then(({ items }) => items.map((item): ModerationItem => ({
@@ -401,12 +414,15 @@ export const liveDriver: AdminDriver = {
         contentType: 'comment',
         species: item.body,
         scientificName: '',
-        thumbnail: null,
+        thumbnail: item.imageUrl
+          ? new URL(item.imageUrl, client.defaults.baseURL ?? window.location.origin).toString()
+          : null,
         location: 'Community comment',
         confidence: null,
-        uploaderRef: item.authorUserId ? `User ${item.authorUserId.slice(0, 8)}` : 'Community member',
+        uploaderRef: item.authorDisplayName ?? (item.authorUserId ? `User ${item.authorUserId.slice(0, 8)}` : 'Community member'),
         submittedAt: item.createdAt,
         status: COMMENT_STATUS_MAP[item.status],
+        moderationReason: item.moderationReason ?? null,
       }))));
     }
 
@@ -414,33 +430,48 @@ export const liveDriver: AdminDriver = {
     return merged.sort((a, b) => new Date(b.submittedAt).getTime() - new Date(a.submittedAt).getTime());
   },
 
-  async setModerationStatus(item, status: ModerationStatus) {
+  async setModerationStatus(item, status: ModerationStatus, reason?: string | null) {
     const { id, contentType } = item;
+    const cleanReason = reason?.trim() || null;
     if (contentType === 'post') {
       const postStatus = status === 'approved' ? 'active' : status === 'rejected' ? 'hidden' : 'pending';
       await request(() =>
-        client.patch(`/admin/community/posts/${encodeURIComponent(id)}`, { status: postStatus }),
+        client.patch(`/admin/community/posts/${encodeURIComponent(id)}`, {
+          status: postStatus,
+          reason: postStatus === 'hidden' ? cleanReason : null,
+        }),
       );
     } else if (contentType === 'comment') {
       // Never send 'pending' for comments: the queue only lists
       // active|hidden|deleted, so a pending comment would vanish entirely.
+      const commentStatus = status === 'rejected' ? 'hidden' : 'active';
       await request(() =>
         client.patch(`/admin/community/comments/${encodeURIComponent(id)}`, {
-          status: status === 'rejected' ? 'hidden' : 'active',
+          status: commentStatus,
+          reason: commentStatus === 'hidden' ? cleanReason : null,
         }),
       );
     } else if (contentType === 'species_proposal') {
+      const propStatus = status === 'deleted' ? 'rejected' : status;
       await request(() =>
         client.patch(`/admin/science/species-proposals/${encodeURIComponent(id)}/review`, {
-          status: status === 'deleted' ? 'rejected' : status,
+          status: propStatus,
+          reviewNotes: propStatus === 'rejected' ? cleanReason : null,
         }),
       );
     } else {
       await request(() =>
-        client.patch(`/admin/science/observations/${encodeURIComponent(id)}/review`, { status }),
+        client.patch(`/admin/science/observations/${encodeURIComponent(id)}/review`, {
+          status,
+          reason: status === 'rejected' ? cleanReason : null,
+        }),
       );
     }
-    return { ...item, status: contentType === 'comment' && status === 'pending' ? 'approved' : status };
+    return {
+      ...item,
+      status: contentType === 'comment' && status === 'pending' ? 'approved' : status,
+      moderationReason: status === 'rejected' ? cleanReason : null,
+    };
   },
 
   async listReports(status: ReportStatus) {

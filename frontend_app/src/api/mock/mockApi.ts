@@ -267,6 +267,81 @@ export async function fetchCommunityFeed(): Promise<CommunityPost[]> {
   return communityFeed;
 }
 
+export interface CommunityCommentRecord {
+  id: string;
+  postId: string;
+  authorUserId?: string | null;
+  authorDisplayName?: string | null;
+  body: string;
+  status: string;
+  moderationReason?: string | null;
+  createdAt?: string;
+}
+
+export async function fetchPostCommentsApi(postId: string): Promise<CommunityCommentRecord[] | null> {
+  if (!isLive || !/^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(postId)) return null;
+  try {
+    const res = await client.get<{ items: CommunityCommentRecord[] }>(
+      `/posts/${encodeURIComponent(postId)}/comments?limit=100`,
+    );
+    return Array.isArray(res.data?.items) ? res.data.items : [];
+  } catch (err) {
+    console.warn('Live fetchPostCommentsApi failed:', err);
+    return null;
+  }
+}
+
+export async function createPostCommentApi(
+  postId: string,
+  body: string,
+): Promise<CommunityCommentRecord | null> {
+  if (!isLive || !/^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(postId)) return null;
+  try {
+    const res = await client.post<CommunityCommentRecord>(
+      `/posts/${encodeURIComponent(postId)}/comments`,
+      { body: body.trim() },
+    );
+    return res.data;
+  } catch (err) {
+    console.warn('Live createPostCommentApi failed:', err);
+    return null;
+  }
+}
+
+export async function updatePostCommentApi(
+  postId: string,
+  commentId: string,
+  body: string,
+): Promise<CommunityCommentRecord | null> {
+  if (!isLive || !/^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(postId)) return null;
+  try {
+    const res = await client.patch<CommunityCommentRecord>(
+      `/posts/${encodeURIComponent(postId)}/comments/${encodeURIComponent(commentId)}`,
+      { body: body.trim() },
+    );
+    return res.data;
+  } catch (err) {
+    console.warn('Live updatePostCommentApi failed:', err);
+    return null;
+  }
+}
+
+export async function deletePostCommentApi(
+  postId: string,
+  commentId: string,
+): Promise<boolean> {
+  if (!isLive || !/^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(postId)) return false;
+  try {
+    await client.delete(
+      `/posts/${encodeURIComponent(postId)}/comments/${encodeURIComponent(commentId)}`,
+    );
+    return true;
+  } catch (err) {
+    console.warn('Live deletePostCommentApi failed:', err);
+    return false;
+  }
+}
+
 export async function submitCommunityPost(
   body: string,
   imageUri?: string,
@@ -429,6 +504,30 @@ export async function fetchNotifications(): Promise<NotificationItem[]> {
   if (isLive) {
     const items: NotificationItem[] = [];
     try {
+      const modRes = await client.get<{
+        items: Array<{
+          id: string;
+          subjectType: 'comment' | 'post';
+          body: string;
+          moderationReason?: string | null;
+          moderatedAt?: string;
+        }>;
+      }>('/posts/moderation-notifications/mine');
+      for (const m of modRes.data?.items ?? []) {
+        const label = m.subjectType === 'comment' ? 'comment' : 'post';
+        const reason = m.moderationReason?.trim() || 'Violates community guidelines';
+        items.push({
+          id: `mod-notif-${m.id}`,
+          kind: 'alert',
+          icon: 'alert-triangle',
+          title: `Your ${label} was hidden by a moderator`,
+          subtitle: `"${m.body}" — Reason: ${reason}`,
+          time: 'Moderator notice',
+          unread: true,
+        });
+      }
+    } catch {}
+    try {
       const obsRes = await client.get<{ items: Array<{ id: string; species_key: string; common_name?: string; status: string; created_at?: string }> }>('/observations/mine?limit=5');
       for (const obs of obsRes.data?.items ?? []) {
         items.push({
@@ -468,6 +567,7 @@ export interface SpeciesProposalRecord {
   scientificName?: string | null;
   status: 'pending' | 'approved' | 'rejected';
   createdAt?: string;
+  imageUrl?: string | null;
 }
 
 export async function fetchMySpeciesProposalsApi(): Promise<SpeciesProposalRecord[]> {
@@ -487,10 +587,11 @@ export async function submitSpeciesProposalApi(input: {
   scientificName?: string;
   description?: string;
   distributionDescription?: string;
-}): Promise<{ id: string; status: string; createdAt?: string } | null> {
+  imageBase64?: string;
+}): Promise<{ id: string; status: string; createdAt?: string; imageUrl?: string } | null> {
   if (!isLive) return null;
   try {
-    const res = await client.post<{ id: string; status: string; createdAt?: string }>(
+    const res = await client.post<{ id: string; status: string; createdAt?: string; imageUrl?: string }>(
       '/species-proposals',
       input,
     );

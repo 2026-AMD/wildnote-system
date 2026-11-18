@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
 
+import { API_BASE } from '../../api/base';
 import { fetchMySpeciesProposalsApi, SpeciesProposalRecord } from '../../api/mock/mockApi';
 import { speciesImages } from '../../api/mock/mockData';
 import { AppScreen } from '../../components/app/AppScreen';
@@ -47,10 +48,13 @@ export default function MySubmissions({
     }
     for (const remote of remoteProposals) {
       const existing = byId.get(remote.id);
+      const remoteImg = remote.imageUrl
+        ? { uri: remote.imageUrl.startsWith('http') ? remote.imageUrl : `${API_BASE}${remote.imageUrl}` }
+        : null;
       byId.set(remote.id, {
         id: remote.id,
         name: remote.commonName,
-        image: existing?.image ?? speciesImages.unknownplant,
+        image: remoteImg ?? existing?.image ?? speciesImages.unknownplant,
         submittedAt: remote.createdAt
           ? formatObservationDate(new Date(remote.createdAt))
           : (existing?.submittedAt ?? 'Submitted recently'),

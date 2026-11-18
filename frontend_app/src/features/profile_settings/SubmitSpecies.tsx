@@ -44,6 +44,7 @@ export default function SubmitSpecies() {
   const [location, setLocation] = useState('');
   const [permission, requestPermission] = ImagePicker.useMediaLibraryPermissions();
   const [photoUri, setPhotoUri] = useState<string | null>(null);
+  const [photoBase64, setPhotoBase64] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
@@ -229,9 +230,18 @@ export default function SubmitSpecies() {
     const result = await ImagePicker.launchImageLibraryAsync({
       mediaTypes: ['images'],
       quality: 1,
+      base64: true,
     });
     if (!result.canceled && result.assets?.[0]) {
-      setPhotoUri(result.assets[0].uri);
+      const asset = result.assets[0];
+      setPhotoUri(asset.uri);
+      if (asset.base64) {
+        setPhotoBase64(asset.base64);
+      } else if (asset.uri.startsWith('data:image/')) {
+        setPhotoBase64(asset.uri);
+      } else {
+        setPhotoBase64(null);
+      }
     }
   };
 
@@ -276,6 +286,7 @@ export default function SubmitSpecies() {
         scientificName: trimmedScientific || undefined,
         description: `Group: ${group}`,
         distributionDescription: location.trim() || 'Vietnam',
+        imageBase64: photoBase64 || undefined,
       });
       addSubmission({
         id: apiRes?.id ?? `sub-${Date.now()}`,
@@ -288,6 +299,7 @@ export default function SubmitSpecies() {
       setScientificName('');
       setLocation('');
       setPhotoUri(null);
+      setPhotoBase64(null);
       setSuccessMsg(`"${finalCommon}" has been submitted for moderator review!`);
       Alert.alert('Submitted!', 'Your species is pending review.', [
         {

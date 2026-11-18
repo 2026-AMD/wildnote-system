@@ -68,6 +68,7 @@ export interface AdminDriver {
   setModerationStatus(
     item: ModerationItem,
     status: ModerationStatus,
+    reason?: string | null,
   ): Promise<ModerationItem>;
 
   listReports(status: ReportStatus): Promise<ContentReport[]>;

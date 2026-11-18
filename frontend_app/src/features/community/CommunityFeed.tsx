@@ -18,7 +18,13 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { fetchCommunityFeed } from '../../api/mock/mockApi';
+import {
+  createPostCommentApi,
+  deletePostCommentApi,
+  fetchCommunityFeed,
+  fetchPostCommentsApi,
+  updatePostCommentApi,
+} from '../../api/mock/mockApi';
 import { AppScreen } from '../../components/app/AppScreen';
 import { EmptyState } from '../../components/app/EmptyState';
 import { ErrorState } from '../../components/app/ErrorState';
@@ -84,6 +90,8 @@ export default function CommunityFeed() {
         text: string;
         createdAt: string;
         mine: boolean;
+        status?: string;
+        moderationReason?: string | null;
       }>
     >
   >({
@@ -119,17 +127,47 @@ export default function CommunityFeed() {
     let alive = true;
     setPosts(null);
     setError(false);
-    fetchCommunityFeed()
-      .then((d) => {
-        if (alive) setPosts(d);
-      })
-      .catch(() => {
-        if (alive) setError(true);
-      });
+
+    const loadFeedAndComments = (isInitial: boolean) => {
+      fetchCommunityFeed()
+        .then((d) => {
+          if (!alive) return;
+          setPosts(d);
+          for (const p of d) {
+            if (/^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(p.id)) {
+              void fetchPostCommentsApi(p.id).then((remote) => {
+                if (!alive || !remote) return;
+                const mapped = remote.map((rc) => ({
+                  id: rc.id,
+                  postId: p.id,
+                  author: rc.authorDisplayName || 'Citizen',
+                  text: rc.body,
+                  createdAt: rc.createdAt ? new Date(rc.createdAt).toLocaleDateString() : 'Recent',
+                  mine: !!authUser?.id && rc.authorUserId === authUser.id,
+                  status: rc.status,
+                  moderationReason: rc.moderationReason ?? null,
+                }));
+                setCommentsByPost((prev) => {
+                  const updated = { ...prev, [p.id]: mapped };
+                  setItem('wildnote.post_comments_map', JSON.stringify(updated)).catch(() => {});
+                  return updated;
+                });
+              });
+            }
+          }
+        })
+        .catch(() => {
+          if (alive && isInitial) setError(true);
+        });
+    };
+
+    loadFeedAndComments(true);
+    const interval = setInterval(() => loadFeedAndComments(false), 10000);
     return () => {
       alive = false;
+      clearInterval(interval);
     };
-  }, [retryTick]);
+  }, [retryTick, authUser?.id]);
 
   const colors = useTheme().colors;
   const styles = useMemo(() => StyleSheet.create({
@@ -406,10 +444,16 @@ export default function CommunityFeed() {
     if (!posts && userPosts.length === 0) return null;
     if (tab === 'yours') return userPosts;
     if (tab === 'likes') return allPosts.filter((p) => !!likedPosts[p.id]);
-    if (tab === 'comments') return allPosts.filter((p) => !!commentedPostIds[p.id] || p.comments > 0);
+    if (tab === 'comments') {
+      return allPosts.filter((p) =>
+        Object.prototype.hasOwnProperty.call(commentsByPost, p.id)
+          ? (commentsByPost[p.id]?.length ?? 0) > 0
+          : p.comments > 0,
+      );
+    }
     if (tab === 'saved') return allPosts.filter((p) => !!savedPosts[p.id]);
     return allPosts;
-  }, [tab, allPosts, userPosts, likedPosts, commentedPostIds, savedPosts, posts]);
+  }, [tab, allPosts, userPosts, likedPosts, commentsByPost, savedPosts, posts]);
 
   const openCommentModal = (postId: string) => {
     if (!requireAuth()) return;
@@ -417,12 +461,33 @@ export default function CommunityFeed() {
     setCommentInput('');
     setEditingCommentId(null);
     setCommentModalVisible(true);
+    if (/^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(postId)) {
+      void fetchPostCommentsApi(postId).then((remote) => {
+        if (!remote) return;
+        const mapped = remote.map((rc) => ({
+          id: rc.id,
+          postId,
+          author: rc.authorDisplayName || 'Citizen',
+          text: rc.body,
+          createdAt: rc.createdAt ? new Date(rc.createdAt).toLocaleDateString() : 'Recent',
+          mine: !!authUser?.id && rc.authorUserId === authUser.id,
+          status: rc.status,
+          moderationReason: rc.moderationReason ?? null,
+        }));
+        setCommentsByPost((prev) => {
+          const updated = { ...prev, [postId]: mapped };
+          setItem('wildnote.post_comments_map', JSON.stringify(updated)).catch(() => {});
+          return updated;
+        });
+      });
+    }
   };
 
   // Delete a comment
   const deleteComment = (commentId: string) => {
     if (!commentTargetPostId) return;
     const postId = commentTargetPostId;
+    void deletePostCommentApi(postId, commentId);
     setCommentsByPost((prev) => {
       const updatedComments = prev[postId]?.filter((c) => c.id !== commentId) ?? [];
       const updated = { ...prev, [postId]: updatedComments };
@@ -438,14 +503,16 @@ export default function CommunityFeed() {
   };
 
   // Submit new comment or save edited comment
-  const submitComment = () => {
+  const submitComment = async () => {
     if (!commentTargetPostId || !commentInput.trim()) return;
     const postId = commentTargetPostId;
+    const trimmed = commentInput.trim();
     if (editingCommentId) {
+      void updatePostCommentApi(postId, editingCommentId, trimmed);
       // edit existing comment
       setCommentsByPost((prev) => {
         const comments = prev[postId]?.map((c) =>
-          c.id === editingCommentId ? { ...c, text: commentInput.trim() } : c,
+          c.id === editingCommentId ? { ...c, text: trimmed } : c,
         );
         const updated = { ...prev, [postId]: comments ?? [] };
         setItem('wildnote.post_comments_map', JSON.stringify(updated)).catch(() => {});
@@ -453,12 +520,13 @@ export default function CommunityFeed() {
       });
       setEditingCommentId(null);
     } else {
+      const remoteCreated = await createPostCommentApi(postId, trimmed);
       // create new comment
       const newComment = {
-        id: `c-${Date.now()}`,
+        id: remoteCreated?.id ?? `c-${Date.now()}`,
         postId,
-        author: currentUserName,
-        text: commentInput.trim(),
+        author: remoteCreated?.authorDisplayName || currentUserName,
+        text: trimmed,
         createdAt: 'Just now',
         mine: true,
       };
@@ -484,7 +552,14 @@ export default function CommunityFeed() {
   const renderPost = (post: CommunityPost) => {
     const liked = !!likedPosts[post.id];
     const saved = !!savedPosts[post.id];
-    const postComments = commentsByPost[post.id] ?? [];
+    const hasLoadedComments = Object.prototype.hasOwnProperty.call(commentsByPost, post.id);
+    const allPostComments = commentsByPost[post.id] ?? [];
+    const postComments = allPostComments.filter((c) => c.status !== 'hidden');
+    const myHiddenComments = allPostComments.filter((c) => c.status === 'hidden' && c.mine);
+    const commentCount = hasLoadedComments ? postComments.length : post.comments;
+    const hasMyActiveComment = hasLoadedComments
+      ? postComments.some((c) => c.mine)
+      : !!commentedPostIds[post.id];
     const previewComments = postComments.slice(-2);
     return (
       <View key={post.id} style={styles.card}>
@@ -549,15 +624,15 @@ export default function CommunityFeed() {
             <Feather
               name="message-circle"
               size={17}
-              color={commentedPostIds[post.id] ? colors.primary : colors.textMuted}
+              color={hasMyActiveComment ? colors.primary : colors.textMuted}
             />
             <Text
               style={[
                 styles.actionText,
-                commentedPostIds[post.id] && { color: colors.primary, fontFamily: fontFamilies.bodySemi },
+                hasMyActiveComment && { color: colors.primary, fontFamily: fontFamilies.bodySemi },
               ]}
             >
-              {post.comments + (commentedPostIds[post.id] ? 1 : 0)}
+              {commentCount}
             </Text>
           </Pressable>
 
@@ -604,6 +679,29 @@ export default function CommunityFeed() {
             )}
           </View>
         )}
+
+        {myHiddenComments.map((hc) => (
+          <View
+            key={`hidden-${hc.id}`}
+            style={{
+              marginTop: spacing.xs,
+              marginHorizontal: spacing.md,
+              marginBottom: spacing.sm,
+              padding: spacing.sm,
+              borderRadius: radius.md,
+              backgroundColor: colors.errorBg,
+              borderWidth: 1,
+              borderColor: colors.error,
+            }}
+          >
+            <Text style={{ fontFamily: fontFamilies.bodySemi, fontSize: 12, color: colors.error }}>
+              Your comment &ldquo;{hc.text}&rdquo; was hidden by a moderator
+            </Text>
+            <Text style={{ fontFamily: fontFamilies.body, fontSize: 12, color: colors.textPrimary, marginTop: 2 }}>
+              Reason: {hc.moderationReason || 'Violates community guidelines'}
+            </Text>
+          </View>
+        ))}
       </View>
     );
   };
@@ -687,21 +785,28 @@ export default function CommunityFeed() {
             </View>
 
             {/* Existing comments list */}
-            {commentTargetPostId && (commentsByPost[commentTargetPostId] ?? []).length > 0 && (
+            {commentTargetPostId && (commentsByPost[commentTargetPostId] ?? []).filter((c) => c.status !== 'hidden' || c.mine).length > 0 && (
               <View style={{ gap: spacing.sm, maxHeight: 200 }}>
-                {(commentsByPost[commentTargetPostId] ?? []).map((c) => (
+                {(commentsByPost[commentTargetPostId] ?? []).filter((c) => c.status !== 'hidden' || c.mine).map((c) => (
                   <View key={c.id} style={{ flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm }}>
                     <View style={{ flex: 1 }}>
-                      <Text style={{ fontFamily: fontFamilies.bodySemi, fontSize: 13, color: colors.textPrimary }}>
+                      <Text style={{ fontFamily: fontFamilies.bodySemi, fontSize: 13, color: c.status === 'hidden' ? colors.error : colors.textPrimary }}>
                         {c.author} <Text style={{ fontFamily: fontFamilies.body, fontSize: 11, color: colors.textMuted }}>{c.createdAt}</Text>
                       </Text>
                       <Text style={{ fontFamily: fontFamilies.body, fontSize: 13, color: colors.textSecondary }}>{c.text}</Text>
+                      {c.status === 'hidden' ? (
+                        <Text style={{ fontFamily: fontFamilies.bodyMedium, fontSize: 11, color: colors.error, marginTop: 2 }}>
+                          Hidden by moderator · Reason: {c.moderationReason || 'Violates community guidelines'}
+                        </Text>
+                      ) : null}
                     </View>
                     {c.mine && (
                       <View style={{ flexDirection: 'row', gap: 8 }}>
-                        <Pressable onPress={() => startEditComment(c)} hitSlop={6}>
-                          <Feather name="edit-2" size={14} color={colors.primary} />
-                        </Pressable>
+                        {c.status !== 'hidden' && (
+                          <Pressable onPress={() => startEditComment(c)} hitSlop={6}>
+                            <Feather name="edit-2" size={14} color={colors.primary} />
+                          </Pressable>
+                        )}
                         <Pressable onPress={() => deleteComment(c.id)} hitSlop={6}>
                           <Feather name="trash-2" size={14} color={colors.error} />
                         </Pressable>
