@@ -1,4 +1,4 @@
-# scans_repo.py — ghi lich su scan vao ai_vision.scans + ai_vision.scan_predictions
+# scans_repo.py — ghi lich su scan + image binary vao ai_vision.scans + ai_vision.scan_predictions
 #
 # Chi duoc goi khi co request that (khong ghi DB trong test: test mock module nay).
 # Quy uoc: khong FK xuyen schema -> user_id/ species_key luu tham chieu thuan (UUID/ VARCHAR).
@@ -15,6 +15,29 @@ import psycopg
 from app.core.config import get_dsn
 
 
+# Định nghĩa hàm _ensure_scan_image_columns và các bước xử lý của hàm.
+def _ensure_scan_image_columns(cur) -> None:
+    """Dam bao bang ai_vision.scans da co cot image_data va image_mime_type."""
+    cur.execute(
+        """SELECT count(*) FROM information_schema.columns
+           WHERE table_schema='ai_vision'
+             AND table_name='scans'
+             AND column_name IN ('image_data', 'image_mime_type')"""
+    )
+    if cur.fetchone()[0] >= 2:
+        return
+    try:
+        cur.execute("SAVEPOINT sp_scan_img_cols")
+        cur.execute(
+            """ALTER TABLE ai_vision.scans
+               ADD COLUMN IF NOT EXISTS image_data BYTEA,
+               ADD COLUMN IF NOT EXISTS image_mime_type VARCHAR(64)"""
+        )
+        cur.execute("RELEASE SAVEPOINT sp_scan_img_cols")
+    except psycopg.Error:
+        cur.execute("ROLLBACK TO SAVEPOINT sp_scan_img_cols")
+
+
 # Định nghĩa hàm insert_scan và các bước xử lý của hàm.
 def insert_scan(
     conn,
@@ -24,23 +47,28 @@ def insert_scan(
     selected_species_key: str | None,
     match_score: float | None,
     status: str = "completed",
+    image_data: bytes | None = None,
+    image_mime_type: str | None = None,
 ) -> uuid.UUID:
     # Gán giá trị cho scan_id.
     scan_id = uuid.uuid4()
     # Mở tài nguyên trong phạm vi được quản lý tự động.
     with conn.cursor() as cur:
+        _ensure_scan_image_columns(cur)
         # Gọi cur.execute để thực hiện bước xử lý.
         cur.execute(
             """
             INSERT INTO ai_vision.scans (
-                id, user_id, image_object_key, status, model_version,
-                selected_species_key, match_score, completed_at
-            ) VALUES (%s, %s, %s, %s, %s, %s, %s, now())
+                id, user_id, image_object_key, image_data, image_mime_type,
+                status, model_version, selected_species_key, match_score, completed_at
+            ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, now())
             """,
             (
                 scan_id,
                 user_id,
                 image_object_key,
+                image_data,
+                image_mime_type,
                 status,
                 model_version,
                 selected_species_key,
@@ -89,6 +117,8 @@ def record_scan(
     model_version: str,
     top_matches: list[tuple[str, float]],
     min_confidence: float,
+    image_data: bytes | None = None,
+    image_mime_type: str | None = None,
 ) -> uuid.UUID:
     """Ghi 1 scan + cac prediction. Return scan_id. Bat buoc DB phai ket noi duoc."""
     # Gán giá trị cho (best_key, best_score).
@@ -107,6 +137,8 @@ def record_scan(
             selected_species_key=best_key if matched else None,
             match_score=float(best_score) if best_score is not None else None,
             status="completed" if matched else "no_match",
+            image_data=image_data,
+            image_mime_type=image_mime_type,
         )
         # Gọi insert_predictions để thực hiện bước xử lý.
         insert_predictions(conn, scan_id, top_matches, model_version)

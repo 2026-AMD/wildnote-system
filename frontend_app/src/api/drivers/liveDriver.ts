@@ -52,14 +52,24 @@ export const liveDriver: AuthDriver = {
     );
   },
 
-  verifyOtp(email, otp, purpose: OtpPurpose) {
-    return request<VerifyOtpResult>(() =>
+  async verifyOtp(email, otp, purpose: OtpPurpose) {
+    const result = await request<VerifyOtpResult>(() =>
       client.post('/auth/verify-otp', {
         email: email.trim().toLowerCase(),
         otp,
         purpose,
       }),
     );
+    if (result.kind === 'session') {
+      return {
+        ...result,
+        session: {
+          ...result.session,
+          user: withAbsoluteAvatarUrl(result.session.user),
+        },
+      };
+    }
+    return result;
   },
 
   resendOtp(email, purpose) {
@@ -79,13 +89,14 @@ export const liveDriver: AuthDriver = {
     );
   },
 
-  login(email, password) {
-    return request<AuthSession>(() =>
+  async login(email, password) {
+    const session = await request<AuthSession>(() =>
       client.post('/auth/login', {
         email: email.trim().toLowerCase(),
         password,
       }),
     );
+    return { ...session, user: withAbsoluteAvatarUrl(session.user) };
   },
 
   refresh(refreshToken) {

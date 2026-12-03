@@ -3,8 +3,6 @@
 from __future__ import annotations
 
 # Nạp thành phần cần dùng: re.
-import base64
-import binascii
 import re
 import unicodedata
 # Nạp thành phần cần dùng: uuid.
@@ -18,7 +16,7 @@ from typing import Any, Literal
 import psycopg
 # Nạp thành phần cần dùng: APIRouter, Depends, File.
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile, status
-from fastapi.responses import FileResponse
+from fastapi.responses import Response
 # Nạp thành phần cần dùng: BaseModel, ConfigDict, Field.
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -26,8 +24,13 @@ from pydantic import BaseModel, ConfigDict, Field
 from app.core.authentication import current_principal, require_permissions, require_roles
 # Nạp thành phần cần dùng: get_dsn.
 from app.core.config import get_dsn
-# Nạp thành phần cần dùng: StorageError, delete_object, get_path, save_species_image.
-from app.core.storage import StorageError, delete_object, get_path, save_species_image
+# Nạp thành phần cần dùng: StorageError, build_species_object_key, decode_base64_image, validate_image_bytes.
+from app.core.storage import (
+    StorageError,
+    build_species_object_key,
+    decode_base64_image,
+    validate_image_bytes,
+)
 
 # Gán giá trị cho router.
 router = APIRouter(prefix="/admin", tags=["Admin - Biodiversity"])
@@ -201,6 +204,29 @@ def _has_color_hex_column(cur) -> bool:
         return False
 
 
+# Định nghĩa hàm _ensure_media_binary_columns và các bước xử lý của hàm.
+def _ensure_media_binary_columns(cur) -> None:
+    """Dam bao bang biodiversity.species_media da co cot image_data va mime_type."""
+    cur.execute(
+        """SELECT count(*) FROM information_schema.columns
+           WHERE table_schema='biodiversity'
+             AND table_name='species_media'
+             AND column_name IN ('image_data', 'mime_type')"""
+    )
+    if cur.fetchone()[0] >= 2:
+        return
+    try:
+        cur.execute("SAVEPOINT sp_species_media_cols")
+        cur.execute(
+            """ALTER TABLE biodiversity.species_media
+               ADD COLUMN IF NOT EXISTS image_data BYTEA,
+               ADD COLUMN IF NOT EXISTS mime_type VARCHAR(64)"""
+        )
+        cur.execute("RELEASE SAVEPOINT sp_species_media_cols")
+    except psycopg.Error:
+        cur.execute("ROLLBACK TO SAVEPOINT sp_species_media_cols")
+
+
 # Định nghĩa hàm media_public_url và các bước xử lý của hàm.
 def media_public_url(species_key: str, media_id: Any) -> str:
     """URL cong khai (relative den gateway) ma client/app/website dung de hinh.
@@ -267,10 +293,20 @@ def list_observations(
             f"""SELECT o.id,o.user_id,o.species_key,s.common_name,s.scientific_name,
                       o.latitude,o.longitude,o.scan_id,sc.match_score,
                       o.observed_at,o.notes,o.visibility,o.status,o.created_at,
-                      (SELECT '/species/' || o.species_key || '/media/' || m.id
-                       FROM biodiversity.species_media m
-                       WHERE m.species_key=o.species_key
-                       ORDER BY m.created_at DESC LIMIT 1) AS image_url
+                      COALESCE(
+                          (SELECT '/observations/' || o.id || '/image'
+                           FROM biodiversity.observation_media om
+                           WHERE om.observation_id=o.id AND om.image_data IS NOT NULL
+                           ORDER BY om.created_at DESC LIMIT 1),
+                          (SELECT '/scans/' || o.scan_id || '/image'
+                           FROM ai_vision.scans sc2
+                           WHERE sc2.id=o.scan_id AND sc2.image_data IS NOT NULL
+                           LIMIT 1),
+                          (SELECT '/species/' || o.species_key || '/media/' || m.id
+                           FROM biodiversity.species_media m
+                           WHERE m.species_key=o.species_key
+                           ORDER BY m.created_at DESC LIMIT 1)
+                      ) AS image_url
                FROM biodiversity.observations o
                LEFT JOIN biodiversity.species s ON s.species_key=o.species_key
                LEFT JOIN ai_vision.scans sc ON sc.id=o.scan_id
@@ -567,47 +603,40 @@ async def upload_species_media(
     licenseName: str | None = Form(default=None),
     _: dict[str, Any] = Depends(require_permissions("biodiversity.media.manage")),
 ):
-    """Upload file anh tham chieu cho 1 loai (admin web chon file, khong can nhap tay object key)."""
+    """Upload file anh tham chieu cho 1 loai va luu truc tiep vao PostgreSQL."""
     # Gán giá trị cho data.
     data = await file.read()
     # Thực hiện xử lý và chuẩn bị bắt lỗi nếu thao tác thất bại.
     try:
+        # Gán giá trị cho ext, mime_type.
+        ext, mime_type = validate_image_bytes(data)
         # Gán giá trị cho object_key.
-        object_key = save_species_image(species_key, data)
+        object_key = build_species_object_key(species_key, ext)
     except StorageError as exc:
         # Báo lỗi để nơi gọi xử lý.
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 
-    # Gán giá trị cho media.
-    media = None
     # Mở tài nguyên trong phạm vi được quản lý tự động.
     with psycopg.connect(get_dsn(), connect_timeout=10) as conn, conn.cursor() as cur:
         # Gọi cur.execute để thực hiện bước xử lý.
         cur.execute("SELECT species_key FROM biodiversity.species WHERE species_key=%s", (species_key,))
         # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
         if cur.fetchone() is None:
-            # Gọi delete_object để thực hiện bước xử lý.
-            delete_object(object_key)  # khong de file moi khi loai khong ton tai
             # Báo lỗi để nơi gọi xử lý.
             raise HTTPException(status_code=404, detail="Species not found")
-        # Thực hiện xử lý và chuẩn bị bắt lỗi nếu thao tác thất bại.
-        try:
-            # Gọi cur.execute để thực hiện bước xử lý.
-            cur.execute(
-                """INSERT INTO biodiversity.species_media (species_key,object_key,alt_text,photographer,license_name)
-                   VALUES (%s,%s,%s,%s,%s)
-                   RETURNING id,object_key,alt_text,photographer,license_name,created_at""",
-                (species_key, object_key, altText, photographer, licenseName),
-            )
-            # Gán giá trị cho row.
-            row = cur.fetchone()
-            # Gán giá trị cho media.
-            media = _media_record(cur, species_key, row)
-        except psycopg.Error:
-            # Gọi delete_object để thực hiện bước xử lý.
-            delete_object(object_key)  # rollback DB thi file cung khong o lai
-            # Báo lỗi để nơi gọi xử lý.
-            raise
+        _ensure_media_binary_columns(cur)
+        # Gọi cur.execute để thực hiện bước xử lý.
+        cur.execute(
+            """INSERT INTO biodiversity.species_media
+               (species_key,object_key,alt_text,photographer,license_name,image_data,mime_type)
+               VALUES (%s,%s,%s,%s,%s,%s,%s)
+               RETURNING id,object_key,alt_text,photographer,license_name,created_at""",
+            (species_key, object_key, altText, photographer, licenseName, data, mime_type),
+        )
+        # Gán giá trị cho row.
+        row = cur.fetchone()
+        # Gán giá trị cho media.
+        media = _media_record(cur, species_key, row)
     # Trả kết quả cho nơi gọi hàm.
     return media
 
@@ -649,7 +678,7 @@ def delete_species_media(
     with psycopg.connect(get_dsn(), connect_timeout=10) as conn, conn.cursor() as cur:
         # Gọi cur.execute để thực hiện bước xử lý.
         cur.execute(
-            "DELETE FROM biodiversity.species_media WHERE id=%s AND species_key=%s RETURNING id,object_key",
+            "DELETE FROM biodiversity.species_media WHERE id=%s AND species_key=%s RETURNING id",
             (media_id, species_key),
         )
         # Gán giá trị cho row.
@@ -658,8 +687,6 @@ def delete_species_media(
         if row is None:
             # Báo lỗi để nơi gọi xử lý.
             raise HTTPException(status_code=404, detail="Media not found")
-    # Gọi delete_object để thực hiện bước xử lý.
-    delete_object(row[1])  # xoa luon file tren dia khi bo media
     # Trả kết quả cho nơi gọi hàm.
     return {"deleted": True, "id": str(row[0])}
 
@@ -694,11 +721,16 @@ def observation_detail(
         # Gọi cur.execute để thực hiện bước xử lý.
         cur.execute(
             """SELECT id,object_key,caption,created_at
-               FROM biodiversity.observation_media WHERE observation_id=%s ORDER BY created_at""",
+               FROM biodiversity.observation_media
+               WHERE observation_id=%s AND image_data IS NOT NULL
+               ORDER BY created_at""",
             (observation_id,),
         )
         # Gán giá trị cho observation['media'].
-        observation["media"] = [_record(cur, media_row) for media_row in cur.fetchall()]
+        observation["media"] = [
+            {**_record(cur, media_row), "imageUrl": f"/observations/{observation_id}/image"}
+            for media_row in cur.fetchall()
+        ]
 
         # Gán giá trị cho scan_id.
         scan_id = observation.get("scanId")
@@ -720,7 +752,9 @@ def observation_detail(
             # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
             if scan_row is not None:
                 # Gán giá trị cho observation['scan'].
-                observation["scan"] = _record(cur, scan_row)
+                scan_item = _record(cur, scan_row)
+                scan_item["imageUrl"] = f"/scans/{scan_id}/image"
+                observation["scan"] = scan_item
                 # Gọi cur.execute để thực hiện bước xử lý.
                 cur.execute(
                     """SELECT species_key,similarity_score,model_version,created_at
@@ -744,8 +778,6 @@ def delete_species(
     Blocked with409 while field observations still reference the species;
     reference images are removed together with the record.
     """
-    # Gán giá trị cho object_keys.
-    object_keys: list[str] = []
     # Mở tài nguyên trong phạm vi được quản lý tự động.
     with psycopg.connect(get_dsn(), connect_timeout=10) as conn, conn.cursor() as cur:
         # Gọi cur.execute để thực hiện bước xử lý.
@@ -766,13 +798,6 @@ def delete_species(
                 detail=f"Cannot delete: {observations} field observation(s) still reference this species.",
             )
         # Gọi cur.execute để thực hiện bước xử lý.
-        cur.execute(
-            "SELECT object_key FROM biodiversity.species_media WHERE species_key=%s",
-            (species_key,),
-        )
-        # Gán giá trị cho object_keys.
-        object_keys = [row[0] for row in cur.fetchall()]
-        # Gọi cur.execute để thực hiện bước xử lý.
         cur.execute("DELETE FROM biodiversity.species_media WHERE species_key=%s", (species_key,))
         # Gọi cur.execute để thực hiện bước xử lý.
         cur.execute(
@@ -781,10 +806,6 @@ def delete_species(
         )
         # Gán giá trị cho row.
         row = cur.fetchone()
-    # Duyệt lần lượt các phần tử qua object_key.
-    for object_key in object_keys:
-        # Gọi delete_object để thực hiện bước xử lý.
-        delete_object(object_key)
     # Trả kết quả cho nơi gọi hàm.
     return {"deleted": True, "speciesKey": row[0]}
 
@@ -800,18 +821,21 @@ def _slugify_species_key(text: str | None, fallback_id: uuid.UUID) -> str:
 
 def _ensure_proposal_image_column(cur) -> bool:
     cur.execute(
-        """SELECT EXISTS (
-               SELECT 1 FROM information_schema.columns
-               WHERE table_schema='biodiversity'
-                 AND table_name='species_proposals'
-                 AND column_name='image_object_key'
-           )"""
+        """SELECT count(*) FROM information_schema.columns
+           WHERE table_schema='biodiversity'
+             AND table_name='species_proposals'
+             AND column_name IN ('image_object_key', 'image_data', 'image_mime_type')"""
     )
-    if cur.fetchone()[0]:
+    if cur.fetchone()[0] >= 3:
         return True
     try:
         cur.execute("SAVEPOINT sp_proposal_image")
-        cur.execute("ALTER TABLE biodiversity.species_proposals ADD COLUMN IF NOT EXISTS image_object_key TEXT")
+        cur.execute(
+            """ALTER TABLE biodiversity.species_proposals
+               ADD COLUMN IF NOT EXISTS image_object_key TEXT,
+               ADD COLUMN IF NOT EXISTS image_data BYTEA,
+               ADD COLUMN IF NOT EXISTS image_mime_type VARCHAR(64)"""
+        )
         cur.execute("RELEASE SAVEPOINT sp_proposal_image")
         return True
     except psycopg.Error:
@@ -819,37 +843,23 @@ def _ensure_proposal_image_column(cur) -> bool:
         return False
 
 
-def _decode_proposal_base64(raw: str | None) -> bytes | None:
-    if not raw or not raw.strip():
-        return None
-    cleaned = raw.strip()
-    if "," in cleaned and cleaned.lower().startswith("data:"):
-        cleaned = cleaned.split(",", 1)[1]
-    try:
-        return base64.b64decode(cleaned, validate=False)
-    except (binascii.Error, ValueError) as exc:
-        raise HTTPException(status_code=422, detail="Invalid base64 image data") from exc
-
-
 @client_router.get("/species-proposals/{proposal_id}/image")
 def get_species_proposal_image(proposal_id: uuid.UUID):
     with psycopg.connect(get_dsn(), connect_timeout=10) as conn, conn.cursor() as cur:
         _ensure_proposal_image_column(cur)
         cur.execute(
-            "SELECT image_object_key FROM biodiversity.species_proposals WHERE id=%s",
+            "SELECT image_data, image_mime_type, image_object_key FROM biodiversity.species_proposals WHERE id=%s",
             (proposal_id,),
         )
         row = cur.fetchone()
-        if row is None or not row[0]:
+        if row is None or row[0] is None:
             raise HTTPException(status_code=404, detail="Proposal image not found")
-        object_key = row[0]
-    try:
-        path = get_path(object_key)
-    except StorageError as exc:
-        raise HTTPException(status_code=404, detail="Proposal image not found") from exc
-    if not path.is_file():
-        raise HTTPException(status_code=404, detail="Proposal image not found")
-    return FileResponse(path)
+        image_bytes, image_mime = bytes(row[0]), row[1]
+    return Response(
+        content=image_bytes,
+        media_type=image_mime or "image/jpeg",
+        headers={"Cache-Control": "public, max-age=3600"},
+    )
 
 
 @client_router.get("/species-proposals/mine")
@@ -862,7 +872,7 @@ def list_my_species_proposals(
             """SELECT sp.id,sp.proposed_by,sp.suggested_species_key,sp.common_name,sp.scientific_name,sp.description,
                       sp.habitat_description,sp.distribution_description,sp.status,sp.review_notes,sp.created_at,
                       CASE
-                        WHEN sp.image_object_key IS NOT NULL THEN '/species-proposals/' || sp.id || '/image?v=' || COALESCE(extract(epoch from sp.updated_at)::bigint::text, '1')
+                        WHEN sp.image_data IS NOT NULL THEN '/species-proposals/' || sp.id || '/image?v=' || COALESCE(extract(epoch from sp.updated_at)::bigint::text, '1')
                         ELSE (SELECT '/species/' || sp.suggested_species_key || '/media/' || m.id
                               FROM biodiversity.species_media m
                               WHERE m.species_key=sp.suggested_species_key
@@ -888,19 +898,21 @@ def submit_species_proposal(
         ascii_text = unicodedata.normalize("NFKD", clean_common.replace("đ", "d").replace("Đ", "d")).encode("ascii", "ignore").decode("ascii")
         suggested_key = re.sub(r"[^a-z0-9\-_]+", "_", ascii_text.lower()).strip("_-")[:120] or None
 
-    image_bytes = _decode_proposal_base64(body.imageBase64)
-    saved_object_key: str | None = None
-    if image_bytes:
-        try:
-            saved_object_key = save_species_image(suggested_key or "proposal", image_bytes)
-        except StorageError as exc:
-            raise HTTPException(status_code=422, detail=str(exc)) from exc
+    try:
+        image_bytes = decode_base64_image(body.imageBase64)
+        saved_object_key: str | None = None
+        image_mime: str | None = None
+        if image_bytes is not None:
+            ext, image_mime = validate_image_bytes(image_bytes)
+            saved_object_key = build_species_object_key(suggested_key or "proposal", ext)
+    except StorageError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
 
     # Mở tài nguyên trong phạm vi được quản lý tự động.
     with psycopg.connect(get_dsn(), connect_timeout=10) as conn, conn.cursor() as cur:
         _ensure_proposal_image_column(cur)
         cur.execute(
-            """SELECT id,status,created_at,image_object_key
+            """SELECT id,status,created_at,image_object_key,(image_data IS NOT NULL) AS has_image
                FROM biodiversity.species_proposals
                WHERE proposed_by=%s AND lower(common_name)=lower(%s) AND status='pending'
                ORDER BY created_at DESC LIMIT 1""",
@@ -908,30 +920,31 @@ def submit_species_proposal(
         )
         existing = cur.fetchone()
         if existing is not None:
-            if saved_object_key:
+            if image_bytes is not None:
                 cur.execute(
                     """UPDATE biodiversity.species_proposals
-                       SET image_object_key=%s, updated_at=now()
+                       SET image_object_key=%s, image_data=%s, image_mime_type=%s, updated_at=now()
                        WHERE id=%s RETURNING id,status,created_at""",
-                    (saved_object_key, existing[0]),
+                    (saved_object_key, image_bytes, image_mime, existing[0]),
                 )
                 rec = _record(cur, cur.fetchone())
                 rec["imageUrl"] = f"/species-proposals/{rec['id']}/image"
                 return rec
             rec = _record(cur, existing[:3])
-            if existing[3]:
+            if existing[3] or existing[4]:
                 rec["imageUrl"] = f"/species-proposals/{rec['id']}/image"
             return rec
         # Gọi cur.execute để thực hiện bước xử lý.
         cur.execute(
             """INSERT INTO biodiversity.species_proposals
-               (proposed_by,suggested_species_key,common_name,scientific_name,description,habitat_description,distribution_description,image_object_key)
-               VALUES (%s,%s,%s,%s,%s,%s,%s,%s) RETURNING id,status,created_at""",
+               (proposed_by,suggested_species_key,common_name,scientific_name,description,habitat_description,distribution_description,image_object_key,image_data,image_mime_type)
+               VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) RETURNING id,status,created_at""",
             (principal["id"], suggested_key, clean_common, body.scientificName,
-             body.description, body.habitatDescription, body.distributionDescription, saved_object_key),
+             body.description, body.habitatDescription, body.distributionDescription,
+             saved_object_key, image_bytes, image_mime),
         )
         rec = _record(cur, cur.fetchone())
-        if saved_object_key:
+        if image_bytes is not None:
             rec["imageUrl"] = f"/species-proposals/{rec['id']}/image"
         return rec
 
@@ -957,7 +970,7 @@ def list_species_proposals(
             f"""SELECT sp.id,sp.proposed_by,sp.suggested_species_key,sp.common_name,sp.scientific_name,sp.description,
                       sp.habitat_description,sp.distribution_description,sp.status,sp.review_notes,sp.created_at,
                       CASE
-                        WHEN sp.image_object_key IS NOT NULL THEN '/species-proposals/' || sp.id || '/image?v=' || COALESCE(extract(epoch from sp.updated_at)::bigint::text, '1')
+                        WHEN sp.image_data IS NOT NULL THEN '/species-proposals/' || sp.id || '/image?v=' || COALESCE(extract(epoch from sp.updated_at)::bigint::text, '1')
                         ELSE (SELECT '/species/' || sp.suggested_species_key || '/media/' || m.id
                               FROM biodiversity.species_media m
                               WHERE m.species_key=sp.suggested_species_key
@@ -994,7 +1007,7 @@ def review_species_proposal(
         _ensure_proposal_image_column(cur)
         # Gọi cur.execute để thực hiện bước xử lý.
         cur.execute(
-            """SELECT suggested_species_key,common_name,scientific_name,description,habitat_description,distribution_description,image_object_key
+            """SELECT suggested_species_key,common_name,scientific_name,description,habitat_description,distribution_description,image_object_key,image_data,image_mime_type
                FROM biodiversity.species_proposals WHERE id=%s FOR UPDATE""",
             (proposal_id,),
         )
@@ -1004,7 +1017,7 @@ def review_species_proposal(
         if proposal is None:
             # Báo lỗi để nơi gọi xử lý.
             raise HTTPException(status_code=404, detail="Species proposal not found")
-        suggested_key, common_name, scientific_name, description, habitat_description, distribution_description, image_object_key = proposal
+        suggested_key, common_name, scientific_name, description, habitat_description, distribution_description, image_object_key, image_data, image_mime_type = proposal
         # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
         if body.status == "approved":
             resolved_key = (body.speciesKey or "").strip() or (suggested_key or "").strip() or _slugify_species_key(common_name, proposal_id)
@@ -1021,16 +1034,18 @@ def review_species_proposal(
                      updated_at=now()""",
                 (resolved_key, common_name, scientific_name, description, habitat_description, distribution_description),
             )
-            if image_object_key:
+            if image_data is not None:
+                _ensure_media_binary_columns(cur)
+                media_key = image_object_key or f"species/{resolved_key}/{uuid.uuid4().hex}.jpg"
                 cur.execute(
                     "SELECT 1 FROM biodiversity.species_media WHERE species_key=%s AND object_key=%s",
-                    (resolved_key, image_object_key),
+                    (resolved_key, media_key),
                 )
                 if cur.fetchone() is None:
                     cur.execute(
-                        """INSERT INTO biodiversity.species_media (species_key,object_key,alt_text)
-                           VALUES (%s,%s,%s)""",
-                        (resolved_key, image_object_key, common_name),
+                        """INSERT INTO biodiversity.species_media (species_key,object_key,alt_text,image_data,mime_type)
+                           VALUES (%s,%s,%s,%s,%s)""",
+                        (resolved_key, media_key, common_name, bytes(image_data), image_mime_type or "image/jpeg"),
                     )
         # Gọi cur.execute để thực hiện bước xử lý.
         cur.execute(

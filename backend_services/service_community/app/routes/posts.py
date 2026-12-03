@@ -9,16 +9,14 @@ import binascii
 import re
 # Nạp thành phần cần dùng: uuid.
 import uuid
-# Nạp thành phần cần dùng: Path.
-from pathlib import Path
 # Nạp thành phần cần dùng: Any, Literal.
 from typing import Any, Literal
 # Nạp thành phần cần dùng: psycopg.
 import psycopg
 # Nạp thành phần cần dùng: APIRouter, Depends, File.
 from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile, status
-# Nạp thành phần cần dùng: FileResponse.
-from fastapi.responses import FileResponse
+# Nạp thành phần cần dùng: Response.
+from fastapi.responses import Response
 # Nạp thành phần cần dùng: BaseModel, Field.
 from pydantic import BaseModel, Field
 # Nạp thành phần cần dùng: current_principal.
@@ -30,10 +28,15 @@ from app.db.models_social import row_to_dict as _record
 
 # Gán giá trị cho router.
 router = APIRouter(tags=["Community - Posts"])
-# Gán giá trị cho POST_MEDIA_DIR.
-POST_MEDIA_DIR = Path(__file__).resolve().parents[2] / "uploads" / "posts"
 # Gán giá trị cho MAX_POST_IMAGE_BYTES.
 MAX_POST_IMAGE_BYTES = 10 * 1024 * 1024
+# Mapping phan mo rong sang MIME type de luu vao PostgreSQL.
+_EXT_TO_MIME = {
+    ".jpg": "image/jpeg",
+    ".png": "image/png",
+    ".webp": "image/webp",
+    ".gif": "image/gif",
+}
 
 
 # Định nghĩa hàm _detect_image_ext và các bước xử lý của hàm.
@@ -75,8 +78,32 @@ def _decode_base64_image(raw: str) -> bytes:
         raise HTTPException(status_code=415, detail="Invalid base64 image data") from exc
 
 
-# Định nghĩa hàm _store_post_image_bytes và các bước xử lý của hàm.
-def _store_post_image_bytes(contents: bytes) -> str:
+# Định nghĩa hàm _ensure_post_media_columns và các bước xử lý của hàm.
+def _ensure_post_media_columns(cur) -> None:
+    """Dam bao bang community.post_media da co cot image_data va mime_type."""
+    cur.execute(
+        """SELECT count(*) FROM information_schema.columns
+           WHERE table_schema='community'
+             AND table_name='post_media'
+             AND column_name IN ('image_data', 'mime_type')"""
+    )
+    if cur.fetchone()[0] >= 2:
+        return
+    try:
+        cur.execute("SAVEPOINT sp_post_media_cols")
+        cur.execute(
+            """ALTER TABLE community.post_media
+               ADD COLUMN IF NOT EXISTS image_data BYTEA,
+               ADD COLUMN IF NOT EXISTS mime_type VARCHAR(64)"""
+        )
+        cur.execute("RELEASE SAVEPOINT sp_post_media_cols")
+    except psycopg.Error:
+        cur.execute("ROLLBACK TO SAVEPOINT sp_post_media_cols")
+
+
+# Định nghĩa hàm _prepare_post_image và các bước xử lý của hàm.
+def _prepare_post_image(contents: bytes) -> tuple[str, str]:
+    """Kiem tra dinh dang & kich thuoc anh, tra ve (object_key, mime_type) khong ghi ra disk."""
     # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
     if not contents:
         # Báo lỗi để nơi gọi xử lý.
@@ -94,16 +121,8 @@ def _store_post_image_bytes(contents: bytes) -> str:
             status_code=415,
             detail="Only JPEG, PNG, WebP or GIF images are supported",
         )
-    # Gán giá trị cho filename.
-    filename = f"{uuid.uuid4().hex}{extension}"
-    # Gọi POST_MEDIA_DIR.mkdir để thực hiện bước xử lý.
-    POST_MEDIA_DIR.mkdir(parents=True, exist_ok=True)
-    # Gán giá trị cho destination.
-    destination = POST_MEDIA_DIR / filename
-    # Gọi destination.write_bytes để thực hiện bước xử lý.
-    destination.write_bytes(contents)
     # Trả kết quả cho nơi gọi hàm.
-    return filename
+    return f"{uuid.uuid4().hex}{extension}", _EXT_TO_MIME[extension]
 
 
 # Định nghĩa lớp CreatePost để nhóm dữ liệu và hành vi liên quan.
@@ -148,14 +167,26 @@ def get_post_image(filename: str):
     if not re.fullmatch(r"[a-f0-9]{32}\.(?:jpg|png|webp|gif)", filename):
         # Báo lỗi để nơi gọi xử lý.
         raise HTTPException(status_code=404, detail="Image not found")
-    # Gán giá trị cho path.
-    path = POST_MEDIA_DIR / filename
+    # Mở tài nguyên trong phạm vi được quản lý tự động.
+    with psycopg.connect(get_dsn(), connect_timeout=10) as conn, conn.cursor() as cur:
+        cur.execute(
+            """SELECT image_data, mime_type
+               FROM community.post_media
+               WHERE object_key=%s AND image_data IS NOT NULL
+               ORDER BY created_at DESC LIMIT 1""",
+            (filename,),
+        )
+        row = cur.fetchone()
     # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
-    if not path.is_file():
+    if row is None or row[0] is None:
         # Báo lỗi để nơi gọi xử lý.
         raise HTTPException(status_code=404, detail="Image not found")
     # Trả kết quả cho nơi gọi hàm.
-    return FileResponse(path)
+    return Response(
+        content=bytes(row[0]),
+        media_type=row[1] or "image/jpeg",
+        headers={"Cache-Control": "public, max-age=86400"},
+    )
 
 
 @router.get("/posts")
@@ -187,75 +218,69 @@ def create_post(body: CreatePost, principal: dict[str, Any] = Depends(current_pr
     if not text:
         # Báo lỗi để nơi gọi xử lý.
         raise HTTPException(status_code=422, detail="Post body cannot be empty")
-    # Gán giá trị cho saved_filename.
+    # Gán giá trị cho saved_filename, image_bytes, image_mime.
     saved_filename: str | None = None
+    image_bytes: bytes | None = None
+    image_mime: str | None = None
     # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
     if body.imageBase64:
-        # Gán giá trị cho saved_filename.
-        saved_filename = _store_post_image_bytes(_decode_base64_image(body.imageBase64))
-    # Thực hiện xử lý và chuẩn bị bắt lỗi nếu thao tác thất bại.
-    try:
-        # Mở tài nguyên trong phạm vi được quản lý tự động.
-        with psycopg.connect(get_dsn(), connect_timeout=10) as conn, conn.cursor() as cur:
+        # Gán giá trị cho image_bytes.
+        image_bytes = _decode_base64_image(body.imageBase64)
+        # Gán giá trị cho saved_filename, image_mime.
+        saved_filename, image_mime = _prepare_post_image(image_bytes)
+    # Mở tài nguyên trong phạm vi được quản lý tự động.
+    with psycopg.connect(get_dsn(), connect_timeout=10) as conn, conn.cursor() as cur:
+        # Gọi cur.execute để thực hiện bước xử lý.
+        cur.execute(
+            "INSERT INTO community.posts(author_user_id,body,visibility,status) VALUES(%s,%s,%s,'pending') RETURNING id,author_user_id,body,visibility,status,created_at",
+            (uuid.UUID(principal["id"]), text, body.visibility),
+        )
+        # Gán giá trị cho post.
+        post = _record(cur, cur.fetchone())
+        # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
+        if saved_filename and image_bytes is not None:
+            _ensure_post_media_columns(cur)
             # Gọi cur.execute để thực hiện bước xử lý.
             cur.execute(
-                "INSERT INTO community.posts(author_user_id,body,visibility,status) VALUES(%s,%s,%s,'pending') RETURNING id,author_user_id,body,visibility,status,created_at",
-                (uuid.UUID(principal["id"]), text, body.visibility),
+                """INSERT INTO community.post_media(post_id,object_key,media_type,image_data,mime_type)
+                   VALUES(%s,%s,'image',%s,%s)""",
+                (uuid.UUID(post["id"]), saved_filename, image_bytes, image_mime),
             )
-            # Gán giá trị cho post.
-            post = _record(cur, cur.fetchone())
-            # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
-            if saved_filename:
-                # Gọi cur.execute để thực hiện bước xử lý.
-                cur.execute(
-                    """INSERT INTO community.post_media(post_id,object_key,media_type)
-                       VALUES(%s,%s,'image')""",
-                    (uuid.UUID(post["id"]), saved_filename),
-                )
-                # Gán giá trị cho post['imageUrl'].
-                post["imageUrl"] = f"/posts/media/{saved_filename}"
-            # Trả kết quả cho nơi gọi hàm.
-            return post
-    except Exception:
-        # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
-        if saved_filename:
-            # Gọi (POST_MEDIA_DIR / saved_filename).unlink để thực hiện bước xử lý.
-            (POST_MEDIA_DIR / saved_filename).unlink(missing_ok=True)
-        # Báo lỗi để nơi gọi xử lý.
-        raise
+            # Gán giá trị cho post['imageUrl'].
+            post["imageUrl"] = f"/posts/media/{saved_filename}"
+        # Trả kết quả cho nơi gọi hàm.
+        return post
 
 
 # Định nghĩa hàm _attach_media_to_post và các bước xử lý của hàm.
-def _attach_media_to_post(post_id: uuid.UUID, author_id: str, filename: str) -> dict[str, Any]:
-    # Gán giá trị cho destination.
-    destination = POST_MEDIA_DIR / filename
-    # Thực hiện xử lý và chuẩn bị bắt lỗi nếu thao tác thất bại.
-    try:
-        # Mở tài nguyên trong phạm vi được quản lý tự động.
-        with psycopg.connect(get_dsn(), connect_timeout=10) as conn, conn.cursor() as cur:
-            # Gọi cur.execute để thực hiện bước xử lý.
-            cur.execute(
-                """SELECT id FROM community.posts
-                   WHERE id=%s AND author_user_id=%s AND status IN ('pending', 'active')""",
-                (post_id, uuid.UUID(author_id)),
-            )
-            # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
-            if cur.fetchone() is None:
-                # Báo lỗi để nơi gọi xử lý.
-                raise HTTPException(status_code=404, detail="Post not found")
-            # Gọi cur.execute để thực hiện bước xử lý.
-            cur.execute(
-                """INSERT INTO community.post_media(post_id,object_key,media_type)
-                   VALUES(%s,%s,'image') RETURNING id,post_id,object_key,media_type,created_at""",
-                (post_id, filename),
-            )
-            # Gán giá trị cho media.
-            media = _record(cur, cur.fetchone())
-    except Exception:
-        # Gọi destination.unlink để thực hiện bước xử lý.
-        destination.unlink(missing_ok=True)
-        # Báo lỗi để nơi gọi xử lý.
-        raise
+def _attach_media_to_post(
+    post_id: uuid.UUID,
+    author_id: str,
+    filename: str,
+    contents: bytes,
+    mime_type: str,
+) -> dict[str, Any]:
+    # Mở tài nguyên trong phạm vi được quản lý tự động.
+    with psycopg.connect(get_dsn(), connect_timeout=10) as conn, conn.cursor() as cur:
+        # Gọi cur.execute để thực hiện bước xử lý.
+        cur.execute(
+            """SELECT id FROM community.posts
+               WHERE id=%s AND author_user_id=%s AND status IN ('pending', 'active')""",
+            (post_id, uuid.UUID(author_id)),
+        )
+        # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
+        if cur.fetchone() is None:
+            # Báo lỗi để nơi gọi xử lý.
+            raise HTTPException(status_code=404, detail="Post not found")
+        _ensure_post_media_columns(cur)
+        # Gọi cur.execute để thực hiện bước xử lý.
+        cur.execute(
+            """INSERT INTO community.post_media(post_id,object_key,media_type,image_data,mime_type)
+               VALUES(%s,%s,'image',%s,%s) RETURNING id,post_id,object_key,media_type,created_at""",
+            (post_id, filename, contents, mime_type),
+        )
+        # Gán giá trị cho media.
+        media = _record(cur, cur.fetchone())
     # Trả kết quả cho nơi gọi hàm.
     return {**media, "imageUrl": f"/posts/media/{filename}"}
 
@@ -268,10 +293,10 @@ async def upload_post_image(
 ):
     # Gán giá trị cho contents.
     contents = await file.read(MAX_POST_IMAGE_BYTES + 1)
-    # Gán giá trị cho filename.
-    filename = _store_post_image_bytes(contents)
+    # Gán giá trị cho filename, mime_type.
+    filename, mime_type = _prepare_post_image(contents)
     # Trả kết quả cho nơi gọi hàm.
-    return _attach_media_to_post(post_id, principal["id"], filename)
+    return _attach_media_to_post(post_id, principal["id"], filename, contents, mime_type)
 
 
 @router.post("/posts/{post_id}/media/base64", status_code=status.HTTP_201_CREATED)
@@ -282,10 +307,10 @@ def upload_post_image_base64(
 ):
     # Gán giá trị cho contents.
     contents = _decode_base64_image(body.imageBase64)
-    # Gán giá trị cho filename.
-    filename = _store_post_image_bytes(contents)
+    # Gán giá trị cho filename, mime_type.
+    filename, mime_type = _prepare_post_image(contents)
     # Trả kết quả cho nơi gọi hàm.
-    return _attach_media_to_post(post_id, principal["id"], filename)
+    return _attach_media_to_post(post_id, principal["id"], filename, contents, mime_type)
 
 
 @router.get("/posts/moderation-notifications/mine")

@@ -34,6 +34,7 @@ export interface AdminDriver {
   verifyResetOtp(email: string, otp: string): Promise<string>;
   resetPassword(resetToken: string, newPassword: string): Promise<void>;
   refreshSession(refreshToken: string): Promise<AuthSession['tokens']>;
+  logout(refreshToken: string): Promise<void>;
   getDashboard(): Promise<DashboardData>;
   getAdminAudit(): Promise<AdminAuditEntry[]>;
   getApiHealth(): Promise<ApiHealth>;

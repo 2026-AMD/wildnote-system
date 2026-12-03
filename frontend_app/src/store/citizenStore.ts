@@ -1,4 +1,5 @@
 // citizenStore
+import { Platform } from 'react-native';
 import { create } from 'zustand';
 
 import {
@@ -10,7 +11,9 @@ import {
   IdentificationAnalysis,
   Submission,
 } from '../types/app';
+import { fetchMyObservationsApi } from '../api/mock/mockApi';
 import {
+  getSpeciesById,
   seedProfile,
   speciesImages,
 } from '../api/mock/mockData';
@@ -19,6 +22,37 @@ import { formatObservationDate } from '../utils/dates';
 import { API_BASE } from '../api/base';
 import { usePostsStore } from './postsStore';
 import { useSavedItemsStore } from './savedItemsStore';
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function isEphemeralBlobSource(img: unknown): boolean {
+  if (!img || typeof img !== 'object' || !('uri' in (img as Record<string, unknown>))) {
+    return false;
+  }
+  const uri = (img as { uri?: unknown }).uri;
+  return typeof uri === 'string' && uri.startsWith('blob:');
+}
+
+function resolveServerImageUrl(rawUrl?: string | null): string | null {
+  if (!rawUrl) return null;
+  if (/^https?:\/\//i.test(rawUrl) || rawUrl.startsWith('data:')) return rawUrl;
+  return `${API_BASE}${rawUrl.startsWith('/') ? '' : '/'}${rawUrl}`;
+}
+
+function sanitizeJournalEntry(entry: JournalEntry): JournalEntry {
+  const cleanPhotos = (entry.photos ?? []).filter((p) => !isEphemeralBlobSource(p));
+  if (cleanPhotos.length > 0) {
+    return { ...entry, photos: cleanPhotos };
+  }
+  const fallbackImg = entry.speciesId ? getSpeciesById(entry.speciesId).image : speciesImages.unknownplant;
+  return { ...entry, photos: [fallbackImg] };
+}
+
+function sanitizeObservation(obs: Observation): Observation {
+  if (!isEphemeralBlobSource(obs.image)) return obs;
+  const fallbackImg = obs.speciesId ? getSpeciesById(obs.speciesId).image : speciesImages.unknownplant;
+  return { ...obs, image: fallbackImg };
+}
 
 const PROFILE_KEY = 'wildnote.profile';
 const FOCUS_KEY = 'wildnote.focus';
@@ -56,12 +90,18 @@ type ProfilePatch = Partial<Pick<CitizenProfile, 'name' | 'email' | 'phone' | 'l
 
 function persistProfile(userId: string | null, profile: CitizenProfile): void {
   if (!userId) return;
+  const safeAvatarUri =
+    Platform.OS !== 'web' &&
+    profile.avatarUri &&
+    (profile.avatarUri.startsWith('data:') || profile.avatarUri.length > 512)
+      ? undefined
+      : profile.avatarUri;
   const payload: ProfilePatch = {
     name: profile.name,
     email: profile.email,
     phone: profile.phone,
     location: profile.location,
-    avatarUri: profile.avatarUri,
+    avatarUri: safeAvatarUri,
     xp: profile.xp,
     xpMax: profile.xpMax,
     level: profile.level,
@@ -340,20 +380,47 @@ export const useCitizenStore = create<CitizenState>((set, get) => ({
       set({ journal: [] });
       return;
     }
+    let localCleaned: JournalEntry[] = [];
     const raw = await getItem(userKey(JOURNAL_KEY, uid));
-    if (!raw) {
-      set({ journal: [] });
-      return;
-    }
-    try {
-      const saved = JSON.parse(raw) as JournalEntry[];
-      const cleaned = Array.isArray(saved) ? dedupeJournal(saved) : [];
-      set({ journal: cleaned });
-      if (Array.isArray(saved) && cleaned.length !== saved.length) {
-        persistJournal(uid, cleaned);
+    if (raw) {
+      try {
+        const saved = JSON.parse(raw) as JournalEntry[];
+        if (Array.isArray(saved)) {
+          localCleaned = dedupeJournal(saved.map(sanitizeJournalEntry));
+          set({ journal: localCleaned });
+        }
+      } catch {
+        localCleaned = [];
       }
-    } catch {
+    } else {
       set({ journal: [] });
+    }
+
+    const remoteItems = await fetchMyObservationsApi();
+    if (get().currentUserId !== uid) return;
+    if (remoteItems !== null) {
+      const remoteEntries: JournalEntry[] = remoteItems.map((item) => {
+        const species = getSpeciesById(item.species_key);
+        const resolvedUrl = resolveServerImageUrl(item.image_url);
+        const photo = resolvedUrl ? ({ uri: resolvedUrl } as any) : species.image;
+        const createdIso = item.observed_at || item.created_at || new Date().toISOString();
+        return {
+          id: item.id,
+          speciesId: item.species_key,
+          speciesName: item.common_name || species.common,
+          date: formatObservationDate(new Date(createdIso)),
+          createdAt: createdIso,
+          location: item.distribution_description || species.locationText || 'Vietnam',
+          notes: item.notes || '',
+          photos: [photo],
+        };
+      });
+      const localOnly = localCleaned.filter((item) => !UUID_RE.test(item.id));
+      const merged = dedupeJournal([...remoteEntries, ...localOnly]);
+      set({ journal: merged });
+      persistJournal(uid, merged);
+    } else if (raw) {
+      persistJournal(uid, localCleaned);
     }
   },
   hydrateObservations: async () => {
@@ -362,20 +429,45 @@ export const useCitizenStore = create<CitizenState>((set, get) => ({
       set({ observations: [] });
       return;
     }
+    let localCleaned: Observation[] = [];
     const raw = await getItem(userKey(OBSERVATIONS_KEY, uid));
-    if (!raw) {
-      set({ observations: [] });
-      return;
-    }
-    try {
-      const saved = JSON.parse(raw) as Observation[];
-      const cleaned = Array.isArray(saved) ? dedupeObservations(saved) : [];
-      set({ observations: cleaned });
-      if (Array.isArray(saved) && cleaned.length !== saved.length) {
-        persistObservations(uid, cleaned);
+    if (raw) {
+      try {
+        const saved = JSON.parse(raw) as Observation[];
+        if (Array.isArray(saved)) {
+          localCleaned = dedupeObservations(saved.map(sanitizeObservation));
+          set({ observations: localCleaned });
+        }
+      } catch {
+        localCleaned = [];
       }
-    } catch {
+    } else {
       set({ observations: [] });
+    }
+
+    const remoteItems = await fetchMyObservationsApi();
+    if (get().currentUserId !== uid) return;
+    if (remoteItems !== null) {
+      const remoteObs: Observation[] = remoteItems.map((item) => {
+        const species = getSpeciesById(item.species_key);
+        const resolvedUrl = resolveServerImageUrl(item.image_url);
+        const photo = resolvedUrl ? ({ uri: resolvedUrl } as any) : species.image;
+        const createdIso = item.observed_at || item.created_at || new Date().toISOString();
+        return {
+          id: item.id,
+          speciesId: item.species_key,
+          date: formatObservationDate(new Date(createdIso)),
+          location: item.distribution_description || species.locationText || 'Vietnam',
+          status: item.status === 'rejected' ? 'fail' : 'success',
+          image: photo,
+        };
+      });
+      const localOnly = localCleaned.filter((item) => !UUID_RE.test(item.id));
+      const merged = dedupeObservations([...remoteObs, ...localOnly]);
+      set({ observations: merged });
+      persistObservations(uid, merged);
+    } else if (raw) {
+      persistObservations(uid, localCleaned);
     }
   },
   addXp: (amount) =>
@@ -400,7 +492,10 @@ export const useCitizenStore = create<CitizenState>((set, get) => ({
     }),
   addJournalEntry: (entry) =>
     set((s) => {
-      const journal = dedupeJournal([entry, ...s.journal]);
+      const existsById = s.journal.some((j) => j.id === entry.id);
+      const journal = existsById
+        ? s.journal.map((j) => (j.id === entry.id ? entry : j))
+        : dedupeJournal([entry, ...s.journal]);
       persistJournal(s.currentUserId, journal);
       return { journal };
     }),

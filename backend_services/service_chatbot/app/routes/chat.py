@@ -74,13 +74,16 @@ def current_user_id(
         )
         # Gán giá trị cho user_id.
         user_id = UUID(str(payload["sub"]))
+        token_version = payload.get("ver", 0)
+        if isinstance(token_version, bool) or not isinstance(token_version, int):
+            raise ValueError("Invalid token version")
     except (JWTError, KeyError, ValueError) as exc:
         # Báo lỗi để nơi gọi xử lý.
         raise HTTPException(status_code=401, detail="Invalid access token") from exc
     # Thực hiện xử lý và chuẩn bị bắt lỗi nếu thao tác thất bại.
     try:
         # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
-        if not repository.user_is_active(user_id):
+        if not repository.user_is_active(user_id, token_version):
             # Báo lỗi để nơi gọi xử lý.
             raise HTTPException(status_code=401, detail="Account is not active")
     except HTTPException:

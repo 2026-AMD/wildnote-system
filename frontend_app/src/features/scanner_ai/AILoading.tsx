@@ -173,9 +173,17 @@ export default function AILoading({
         const matchedKey = detail?.speciesKey || result.speciesKey || 'unknownplant';
         const displayName = detail?.name || matchedKey;
         const now = new Date();
-        const photoItem = pickedPhotoUri
-          ? ({ uri: pickedPhotoUri } as any)
-          : speciesImages.sunflower;
+        const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+        const serverScanImg =
+          result.imageUrl ||
+          (result.scanId && isUuid.test(result.scanId)
+            ? `${API_BASE}/scans/${result.scanId}/image`
+            : null);
+        const photoItem = serverScanImg
+          ? ({ uri: serverScanImg } as any)
+          : pickedPhotoUri
+            ? ({ uri: pickedPhotoUri } as any)
+            : speciesImages.sunflower;
 
         useCitizenStore.getState().addObservation({
           id: `obs-${Date.now()}`,

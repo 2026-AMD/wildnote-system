@@ -173,6 +173,13 @@ export default function SpeciesDetail({
         )}
       </View>
 
+      <SectionTitle small style={styles.label}>
+        Habitat
+      </SectionTitle>
+      <Text style={[typography.subtitle, { color: colors.textSecondary }]}>
+        {species.habitat || 'No habitat information has been set in the catalogue yet.'}
+      </Text>
+
       {species.warning ? (
         <>
           <SectionTitle small style={styles.label}>

@@ -131,6 +131,7 @@ def get_current_user(
     if (
         user is None
         or not user.is_active
+        or isinstance(token_version, bool)
         or not isinstance(token_version, int)
         or token_version != user.session_version
     ):

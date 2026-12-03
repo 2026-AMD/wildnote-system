@@ -24,14 +24,21 @@ class ChatRepository:
         return psycopg.connect(psycopg_dsn(), connect_timeout=10, row_factory=dict_row)
 
     # Định nghĩa hàm user_is_active và các bước xử lý của hàm.
-    def user_is_active(self, user_id: UUID) -> bool:
+    def user_is_active(self, user_id: UUID, session_version: int | None = None) -> bool:
         # Mở tài nguyên trong phạm vi được quản lý tự động.
         with self._connect() as connection, connection.cursor() as cursor:
-            # Gọi cursor.execute để thực hiện bước xử lý.
-            cursor.execute(
-                "SELECT 1 FROM auth.users WHERE id = %s AND is_active = true",
-                (str(user_id),),
-            )
+            if session_version is None:
+                # Gọi cursor.execute để thực hiện bước xử lý.
+                cursor.execute(
+                    "SELECT 1 FROM auth.users WHERE id = %s AND is_active = true",
+                    (str(user_id),),
+                )
+            else:
+                # Gọi cursor.execute để thực hiện bước xử lý.
+                cursor.execute(
+                    "SELECT 1 FROM auth.users WHERE id = %s AND is_active = true AND session_version = %s",
+                    (str(user_id), session_version),
+                )
             # Trả kết quả cho nơi gọi hàm.
             return cursor.fetchone() is not None
 

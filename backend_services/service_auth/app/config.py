@@ -111,10 +111,8 @@ RESEND_COOLDOWN_SECONDS = _int("RESEND_COOLDOWN_SECONDS", 60)
 # Console OTP delivery is opt-in; real email is the default for non-test runs.
 AUTH_DEV_MODE = _bool("AUTH_DEV_MODE", False)
 
-# A freshly registered account must wait this many days before it may call
-# /auth/logout (business rule: avoids burning sign-in/sign-out token churn
-# on throwaway accounts). 0 disables the restriction.
-AUTH_SIGNOUT_COOLDOWN_DAYS = _int("AUTH_SIGNOUT_COOLDOWN_DAYS", 7)
+# Sign-out cooldown is disabled by default (0) so users on shared browsers can always sign out.
+AUTH_SIGNOUT_COOLDOWN_DAYS = _int("AUTH_SIGNOUT_COOLDOWN_DAYS", 0)
 
 # ---------- SMTP (used when AUTH_DEV_MODE=0) ----------
 SMTP_HOST = os.getenv("SMTP_HOST", "")

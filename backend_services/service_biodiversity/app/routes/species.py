@@ -19,15 +19,13 @@ from typing import Any
 import psycopg
 # Nạp thành phần cần dùng: APIRouter, HTTPException.
 from fastapi import APIRouter, HTTPException
-# Nạp thành phần cần dùng: FileResponse.
-from fastapi.responses import FileResponse
+# Nạp thành phần cần dùng: Response.
+from fastapi.responses import Response
 # Nạp thành phần cần dùng: BaseModel.
 from pydantic import BaseModel
 
 # Nạp thành phần cần dùng: get_dsn.
 from app.core.config import get_dsn
-# Nạp thành phần cần dùng: StorageError, get_path.
-from app.core.storage import StorageError, get_path
 
 # Gán giá trị cho router.
 router = APIRouter()
@@ -376,37 +374,30 @@ def list_species(limit: int = 50, offset: int = 0, q: str | None = None):
 
 @router.get("/species/{species_key}/media/{media_id}")
 def species_media_file(species_key: str, media_id: uuid.UUID):
-    """Phuc vu file anh tham chieu (public — app/web client xai chung mot URL)."""
+    """Phuc vu file anh tham chieu truc tiep tu PostgreSQL."""
     # Mở tài nguyên trong phạm vi được quản lý tự động.
     with psycopg.connect(get_dsn(), connect_timeout=10) as conn:
         # Mở tài nguyên trong phạm vi được quản lý tự động.
         with conn.cursor() as cur:
             # Gọi cur.execute để thực hiện bước xử lý.
             cur.execute(
-                "SELECT object_key FROM biodiversity.species_media WHERE id=%s AND species_key=%s",
+                "SELECT image_data, mime_type, object_key FROM biodiversity.species_media WHERE id=%s AND species_key=%s",
                 (media_id, species_key),
             )
             # Gán giá trị cho row.
             row = cur.fetchone()
     # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
-    if row is None:
+    if row is None or row[0] is None:
         # Báo lỗi để nơi gọi xử lý.
         raise HTTPException(status_code=404, detail=f"Khong tim thay anh '{media_id}'")
-    # Thực hiện xử lý và chuẩn bị bắt lỗi nếu thao tác thất bại.
-    try:
-        # Gán giá trị cho path.
-        path = get_path(row[0])
-    except StorageError as exc:
-        # Báo lỗi để nơi gọi xử lý.
-        raise HTTPException(status_code=404, detail="File anh khong ton tai") from exc
-    # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
-    if not path.is_file():
-        # Báo lỗi để nơi gọi xử lý.
-        raise HTTPException(status_code=404, detail="File anh khong ton tai")
     # Gán giá trị cho media_type.
-    media_type = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
+    media_type = row[1] or (mimetypes.guess_type(row[2] or "")[0] if row[2] else None) or "image/jpeg"
     # Trả kết quả cho nơi gọi hàm.
-    return FileResponse(path, media_type=media_type, headers={"Cache-Control": "public, max-age=86400"})
+    return Response(
+        content=bytes(row[0]),
+        media_type=media_type,
+        headers={"Cache-Control": "public, max-age=86400"},
+    )
 
 
 # ---------- Ban do (PostGIS) ----------

@@ -129,8 +129,9 @@ flowchart TB
 - **Luồng hoạt động**:
   - **Đăng ký (`POST /auth/register`)**: Nhận email và mật khẩu $\rightarrow$ kiểm tra chính sách mật khẩu ($\ge 8$ ký tự, có cả chữ và số) $\rightarrow$ băm mật khẩu bằng thuật toán **Argon2** (`pwdlib`) $\rightarrow$ tạo bản ghi chưa kích hoạt với role `customer` $\rightarrow$ sinh mã OTP 6 số ngẫu nhiên có hiệu lực 5 phút (tối đa 3 lần nhập sai, gửi lại sau 60 giây) $\rightarrow$ gửi email kích hoạt qua Gmail SMTP (hoặc log console khi bật `AUTH_DEV_MODE=1`).
   - **Xác thực OTP (`POST /auth/verify-otp`)**: So sánh mã OTP băm SHA-256 bằng `hmac.compare_digest` $\rightarrow$ kích hoạt tài khoản `is_verified = TRUE` (mục đích `signup`), hoặc cấp token dùng một lần (`resetToken` / `deletionToken`) cho luồng quên mật khẩu và xóa tài khoản.
-  - **Đăng nhập (`POST /auth/login` & `POST /admin/auth/login`)**: Tách biệt cổng đăng nhập cho người dùng phổ thông (`customer`, qua email/mật khẩu hoặc SSO Google/Facebook) và quản trị viên (`super_admin`, `science_moderator`, `community_manager`, qua username/email). Khi hợp lệ, cấp cặp mã: **Access Token** (JWT `HS256`, thời hạn mặc định **30 phút**, cấu hình qua `ACCESS_TOKEN_EXPIRE_MINUTES`) và **Refresh Token** (opaque token băm SHA-256, thời hạn mặc định **14 ngày**, cấu hình qua `REFRESH_TOKEN_TTL_DAYS`, lưu trong bảng `auth.refresh_tokens`).
-  - **Xoay vòng Refresh Token (`POST /auth/refresh`)**: Nhận token cũ $\rightarrow$ thu hồi token cũ bằng cách gán `revoked_at` và `replaced_by` $\rightarrow$ cấp cặp token mới. Nếu phát hiện token đã bị xoay vòng được trình lại (Token Reuse/Replay), hệ thống tự động thu hồi toàn bộ refresh token đang hoạt động của người dùng đó.
+  - **Đăng nhập (`POST /auth/login` & `POST /admin/auth/login`)**: Tách biệt cổng đăng nhập cho người dùng phổ thông (`customer`, qua email/mật khẩu hoặc SSO Google/Facebook) và quản trị viên (`super_admin`, `science_moderator`, `community_manager`, qua username/email). Khi hợp lệ, cấp cặp mã: **Access Token** (JWT `HS256`, mang `sub`, `ver` = `session_version`, `iat`, `exp`, thời hạn mặc định **30 phút**, cấu hình qua `ACCESS_TOKEN_EXPIRE_MINUTES`) và **Refresh Token** (opaque token băm SHA-256, thời hạn mặc định **14 ngày**, cấu hình qua `REFRESH_TOKEN_TTL_DAYS`, lưu trong bảng `auth.refresh_tokens`).
+  - **Xoay vòng Refresh Token (`POST /auth/refresh`)**: Nhận token cũ $\rightarrow$ thu hồi token cũ bằng cách gán `revoked_at` và `replaced_by` $\rightarrow$ cấp cặp token mới. Nếu phát hiện token đã bị xoay vòng được trình lại (Token Reuse/Replay), hệ thống thu hồi toàn bộ refresh token **và** tăng `session_version` để vô hiệu hóa tức thì mọi access JWT trên toàn bộ 5 microservice.
+  - **Khôi phục mật khẩu, Avatar & Đăng xuất**: `POST /auth/forgot-password` áp dụng cooldown im lặng 60 giây (chống spam SMTP mà không làm lộ email tồn tại); ảnh đại diện nén 256×256 JPEG lưu trong PostgreSQL và phục vụ qua `GET /auth/users/{id}/avatar?v=<hash>`; `POST /auth/logout` luôn thu hồi refresh token ngay lập tức trên cả web lẫn mobile (`AUTH_SIGNOUT_COOLDOWN_DAYS` mặc định `0`).
 
 ### 3.3. AI Vision Service (`backend_services/service_ai_vision` — Port `8012`)
 
@@ -182,6 +183,8 @@ Mọi request từ phía Client đều được gửi tới API Gateway tại đ
 |                   |   `POST`    | `/auth/login`                        | `service_auth (:8010)`         | Public           | Đăng nhập bằng Email/Password, nhận Access & Refresh Token   |
 |                   |   `POST`    | `/auth/refresh`                      | `service_auth (:8010)`         | Public           | Cấp mới Access Token bằng Refresh Token (Token Rotation)     |
 |                   | `GET/PATCH` | `/auth/me`                           | `service_auth (:8010)`         | Bearer JWT       | Xem và cập nhật thông tin cá nhân, ảnh đại diện              |
+|                   |   `POST`    | `/auth/me/avatar` (`/base64`)        | `service_auth (:8010)`         | Bearer JWT       | Tải lên ảnh đại diện (tối đa 15 MB, nén JPEG 256×256)        |
+|                   |    `GET`    | `/auth/users/{id}/avatar`            | `service_auth (:8010)`         | Public           | Phục vụ ảnh đại diện lưu trong PostgreSQL dạng nhị phân      |
 | **Quản trị User** |    `GET`    | `/admin/users`                       | `service_auth (:8010)`         | Super Admin      | Danh sách người dùng, lọc theo trạng thái kích hoạt và role  |
 |                   |    `PUT`    | `/admin/users/{id}/role`             | `service_auth (:8010)`         | Super Admin      | Phân quyền vai trò người dùng (Mod, Manager, Admin)          |
 |                   |    `GET`    | `/admin/dashboard`                   | `service_auth (:8010)`         | Super Admin      | Số liệu thống kê người dùng, phiên hoạt động và log hệ thống |
@@ -471,8 +474,9 @@ Hệ thống định nghĩa 4 vai trò chuẩn với quyền hạn được phâ
 
 1. **Xác thực Token chuẩn RFC 7519**:
    - Sử dụng JWT ký bằng thuật toán `HS256` với khóa bí mật cấu hình trong file `.env` (`JWT_SECRET_KEY`).
-   - Payload token chứa `sub` (User ID), `ver` (`session_version` dùng để thu hồi access token ngay khi đổi mật khẩu hoặc khóa tài khoản tại `service_auth`), `iat` (thời điểm phát hành) và `exp` (thời gian hết hạn, mặc định 30 phút). Vai trò và quyền hạn không nhúng cứng vào JWT mà được tra cứu trực tiếp từ bảng RBAC trong PostgreSQL.
-   - Hệ thống áp dụng **Token Rotation**: Khi gọi `/auth/refresh`, refresh token cũ (lưu dạng băm SHA-256, mặc định 14 ngày) lập tức bị vô hiệu hóa và đánh dấu `replaced_by`; nếu bị tái sử dụng sẽ thu hồi toàn bộ refresh token của tài khoản.
+   - Payload token chứa `sub` (User ID), `ver` (`session_version` dùng để thu hồi access token ngay khi đổi mật khẩu, khóa tài khoản hoặc phát hiện replay), `iat` (thời điểm phát hành) và `exp` (thời gian hết hạn, mặc định 30 phút). Vai trò và quyền hạn không nhúng cứng vào JWT mà được tra cứu trực tiếp từ bảng RBAC trong PostgreSQL.
+   - Cả 5 microservice (`service_auth`, `service_ai_vision`, `service_biodiversity`, `service_community`, `service_chatbot`) đều kiểm tra đồng bộ `ver == auth.users.session_version` cùng trạng thái `is_active` trên mỗi request.
+   - Hệ thống áp dụng **Token Rotation**: Khi gọi `/auth/refresh`, refresh token cũ (lưu dạng băm SHA-256, mặc định 14 ngày) lập tức bị vô hiệu hóa và đánh dấu `replaced_by`; nếu bị tái sử dụng sẽ thu hồi toàn bộ refresh token **và** tăng `session_version` để vô hiệu hóa các access JWT hiện hành. Phía client (`frontend_app` và `admin`) áp dụng khóa single-flight refresh để tránh race condition khi nhiều request `401` xảy ra đồng thời.
 2. **Mã hóa Mật khẩu**:
    - Mật khẩu người dùng được băm bằng thuật toán **Argon2** qua thư viện `pwdlib` (`PasswordHash.recommended()`) trước khi lưu vào CSDL. Mật khẩu không bao giờ xuất hiện ở dạng plain-text trên log.
 3. **Phòng chống Tấn công Truy cập Chéo Dữ liệu (IDOR Prevention)**:
@@ -483,8 +487,8 @@ Hệ thống định nghĩa 4 vai trò chuẩn với quyền hạn được phâ
      ```
    - Người dùng không thể tạo scan hoặc xóa bình luận mạo danh UUID của người khác.
 4. **Bảo mật Tải lên Tệp tin (Upload Sanitization & Path Traversal Prevention)**:
-   - Các module upload ảnh (`storage.py` cho loài/bài viết/scan) không sử dụng tên tệp gốc từ phía client mà tạo tên ngẫu nhiên dạng mã băm UUID (`filename = f"{uuid4().hex}.jpg"`), kiểm tra định dạng qua giải mã nhị phân ảnh (PIL Image inspection) và giới hạn dung lượng.
-   - Riêng ảnh đại diện tại `service_auth` (`/auth/me/avatar`, `/auth/me/avatar/base64`) giới hạn tối đa `15 MB` đầu vào, kiểm tra định dạng JPEG/PNG/WebP bằng Pillow, chuẩn hóa hướng EXIF, thu nhỏ về `256×256` JPEG và lưu trực tiếp dưới dạng `data:image/jpeg;base64,...` trong cột `auth.users.avatar_url` (đường dẫn legacy `/auth/avatars/{filename}` chặn path traversal bằng regex nghiêm ngặt `[a-f0-9]{32}\.(?:jpg|png|webp)`).
+   - Ảnh upload (loài, quan sát, bài viết, lượt quét AI) được kiểm tra định dạng qua giải mã nhị phân ảnh (PIL Image inspection), giới hạn dung lượng và lưu trực tiếp vào PostgreSQL (thay vì phụ thuộc tệp đĩa local dễ đoán tên).
+   - Riêng ảnh đại diện tại `service_auth` (`/auth/me/avatar`, `/auth/me/avatar/base64`) giới hạn tối đa `15 MB` đầu vào, kiểm tra định dạng JPEG/PNG/WebP bằng Pillow, chuẩn hóa hướng EXIF, thu nhỏ về `256×256` JPEG lưu trong cột `auth.users.avatar_url` và trả về URL ngắn có cache `GET /auth/users/{id}/avatar?v=<hash>` (kèm cơ chế bảo vệ chống ghi đè trên `PATCH /auth/me` & `PATCH /admin/users/{id}` và guard 2 KB cho `expo-secure-store` trên mobile; đường dẫn legacy `/auth/avatars/{filename}` chặn path traversal bằng regex nghiêm ngặt `[a-f0-9]{32}\.(?:jpg|png|webp)`).
 5. **Chống Tấn công SQL Injection**:
    - Toàn bộ thao tác cơ sở dữ liệu trên các dịch vụ đều sử dụng cú pháp tham số hóa (Parameterized queries) thông qua thư viện `psycopg` v3 hoặc ORM `SQLAlchemy`, hoàn toàn ngăn chặn chèn mã SQL độc hại.
 
@@ -1135,3 +1139,15 @@ gửi OTP đến Gmail thật vì máy chưa cấu hình SMTP; chưa có Super A
   dữ liệu biểu đồ. Chỉ cần tải lại trang Admin; không cần đổi mật khẩu.
 - Các file thay đổi trong lần sửa này: migration `003`, `README.md` và
   `backend_services/service_auth/README.md`.
+
+### 14.9. Tăng cường bảo mật & độ ổn định xác thực (Auth Hardening)
+
+Cập nhật đồng bộ trên 5 microservice backend, `admin/` và `frontend_app/`:
+
+1. **Đồng bộ `session_version` trên cả 5 microservice**: `service_ai_vision`, `service_biodiversity`, `service_community` và `service_chatbot` kiểm tra `claims.get("ver", 0) == auth.users.session_version` (loại bỏ `bool`/non-`int`) tương tự `service_auth`, giúp thu hồi access JWT tức thì khi đổi mật khẩu, vô hiệu hóa tài khoản hoặc phát hiện replay.
+2. **Khóa single-flight refresh & chặn retry public auth (`frontend_app`)**: gộp các lần gọi `refreshTokens()` đồng thời khi nhiều request cùng gặp `401` vào một promise `refreshInFlight` duy nhất, và bỏ qua interceptor refresh cho các endpoint auth public.
+3. **Cooldown im lặng cho `POST /auth/forgot-password`**: không gửi lại email OTP reset trong thời gian `RESEND_COOLDOWN_SECONDS` (60 giây) nhưng vẫn trả HTTP `200` để chống spam SMTP mà không làm lộ thông tin tài khoản (đồng bộ cả `devDriver`).
+4. **Thu hồi toàn bộ phiên khi phát hiện Refresh Token Reuse**: khi replay một refresh token đã bị xoay vòng (`replaced_by IS NOT NULL`), `service_auth` gọi `_invalidate_all_sessions` để vừa revoke mọi refresh token vừa tăng `session_version`.
+5. **Phục vụ avatar qua HTTP URL ngắn & bảo vệ `SecureStore`**: ảnh đại diện vẫn nén JPEG 256×256 lưu trong PostgreSQL, nhưng `user_payload` và `/auth/me/avatar*` trả URL ngắn `/auth/users/{id}/avatar?v=<hash12>` được phục vụ qua `GET /auth/users/{id}/avatar`, bảo vệ `PATCH /auth/me` & `PATCH /admin/users/{id}` không ghi đè dữ liệu base64 trong DB bằng URL tự tham chiếu, và thêm guard kích thước khi ghi `SecureStore` trên mobile.
+6. **Hoàn thiện logout & auto-refresh 401 cho Admin Console (`admin/`)**: `logout()` gọi `POST /auth/logout` để thu hồi refresh token phía server; bổ sung response interceptor tự refresh khi `401` kèm single-flight lock và silent refresh timer.
+7. **Gỡ bỏ chặn đăng xuất 7 ngày trên Web**: đặt mặc định `AUTH_SIGNOUT_COOLDOWN_DAYS=0` và để `POST /auth/logout` luôn thu hồi refresh token ngay lập tức (cả backend lẫn `devDriver`).

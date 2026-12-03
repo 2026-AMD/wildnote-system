@@ -1,5 +1,3 @@
-import { Platform } from 'react-native';
-
 import {
   ApiError,
   AuthSession,
@@ -15,8 +13,6 @@ const REFRESH_TTL_MS = 14 * 24 * 60 * 60 * 1000;
 const OTP_TTL_MS = 5 * 60 * 1000;
 const OTP_MAX_ATTEMPTS = 3;
 const RESEND_COOLDOWN_MS = 60 * 1000;
-// Khớp AUTH_SIGNOUT_COOLDOWN_DAYS=7 của service_auth (chỉ áp trên web).
-const SIGN_OUT_COOLDOWN_MS = 7 * 24 * 60 * 60 * 1000;
 
 interface StoredUser {
   user: User;
@@ -205,6 +201,10 @@ export const devDriver: AuthDriver = {
     if (!stored) {
       return;
     }
+    const existing = otps.get(otpKey(key, 'reset'));
+    if (existing && Date.now() - existing.lastSentAt < RESEND_COOLDOWN_MS) {
+      return;
+    }
     issueOtp(key, 'reset');
   },
 
@@ -237,20 +237,6 @@ export const devDriver: AuthDriver = {
   },
 
   async logout(refreshToken) {
-    const record = refreshTokens.get(refreshToken);
-    // Khớp backend: chặn sign-out trên WEB khi tài khoản < 7 ngày.
-    // Mobile (ios/android) unrestricted. Xem service_auth /auth/logout.
-    if (record && Platform.OS === 'web') {
-      const stored = findByUserId(record.userId);
-      const age = Date.now() - (stored?.createdAt ?? 0);
-      if (stored && age < SIGN_OUT_COOLDOWN_MS) {
-        throw new ApiError(
-          'SIGN_OUT_RESTRICTED',
-          'Sign-out is not allowed until 7 days after account creation.',
-          403,
-        );
-      }
-    }
     refreshTokens.delete(refreshToken);
   },
 

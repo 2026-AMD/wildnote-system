@@ -1,8 +1,9 @@
 // JournalDetail
 import { Feather } from '@expo/vector-icons';
 import { useMemo } from 'react';
-import { Alert, Image, StyleSheet, Text, View } from 'react-native';
+import { Alert, Image, Platform, StyleSheet, Text, View } from 'react-native';
 
+import { deleteObservationApi } from '../../api/mock/mockApi';
 import { getSpeciesById } from '../../api/mock/mockData';
 import { AppScreen } from '../../components/app/AppScreen';
 import { EmptyState } from '../../components/app/EmptyState';
@@ -121,15 +122,26 @@ export default function JournalDetail({
   const speciesName = entry.speciesName ?? species?.common ?? 'Unknown species';
 
   const confirmDelete = () => {
+    const uuidRe = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    const performDelete = () => {
+      removeJournalEntry(entry.id);
+      if (uuidRe.test(entry.id)) {
+        void deleteObservationApi(entry.id);
+      }
+      navigation.goBack();
+    };
+    if (Platform.OS === 'web' && typeof window !== 'undefined') {
+      if (window.confirm(`Delete "${speciesName}" from your journal?`)) {
+        performDelete();
+      }
+      return;
+    }
     Alert.alert('Delete entry?', `${speciesName} will be removed.`, [
       { text: 'Cancel', style: 'cancel' },
       {
         text: 'Delete',
         style: 'destructive',
-        onPress: () => {
-          removeJournalEntry(entry.id);
-          navigation.goBack();
-        },
+        onPress: performDelete,
       },
     ]);
   };
@@ -175,7 +187,7 @@ export default function JournalDetail({
           onPress={() =>
             navigation.navigate('Scan', {
               screen: 'SaveObservation',
-              params: { fromJournal: true },
+              params: { fromJournal: true, entryId: entry.id },
             } as never)
           }
           style={styles.actionBtn}

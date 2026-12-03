@@ -10,6 +10,8 @@ from typing import Any
 import psycopg
 # Nạp thành phần cần dùng: APIRouter, Depends, HTTPException.
 from fastapi import APIRouter, Depends, HTTPException, Query
+# Nạp thành phần cần dùng: Response.
+from fastapi.responses import Response
 # Nạp thành phần cần dùng: current_principal.
 from app.core.authentication import current_principal
 # Nạp thành phần cần dùng: BaseModel.
@@ -221,6 +223,8 @@ def list_scans(
     for item in items:
         # Gán giá trị cho item['id'].
         item["id"] = str(item["id"])
+        # Gán giá trị cho item['image_url'].
+        item["image_url"] = f"/scans/{item['id']}/image"
         # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
         if item.get("user_id") is not None:
             # Gán giá trị cho item['user_id'].
@@ -234,3 +238,26 @@ def list_scans(
 
     # Trả kết quả cho nơi gọi hàm.
     return {"items": items, "total": total, "limit": limit, "offset": offset}
+
+
+@router.get("/scans/{scan_id}/image")
+def get_scan_image(scan_id: uuid.UUID):
+    """Phuc vu anh da scan truc tiep tu PostgreSQL."""
+    try:
+        with psycopg.connect(get_dsn(), connect_timeout=10) as conn, conn.cursor() as cur:
+            cur.execute(
+                "SELECT image_data, image_mime_type FROM ai_vision.scans WHERE id = %s AND image_data IS NOT NULL",
+                (scan_id,),
+            )
+            row = cur.fetchone()
+    except psycopg.Error as exc:
+        raise HTTPException(status_code=500, detail=f"DB_LOI: khong doc duoc anh scan ({exc})") from exc
+
+    if row is None or row[0] is None:
+        raise HTTPException(status_code=404, detail="Scan image not found")
+
+    return Response(
+        content=bytes(row[0]),
+        media_type=row[1] or "image/jpeg",
+        headers={"Cache-Control": "public, max-age=86400"},
+    )

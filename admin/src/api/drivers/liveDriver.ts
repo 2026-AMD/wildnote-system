@@ -113,6 +113,10 @@ export const liveDriver: AdminDriver = {
     );
   },
 
+  async logout(refreshToken) {
+    await request(() => client.post('/auth/logout', { refreshToken }));
+  },
+
   getDashboard() {
     return request<DashboardData>(() => client.get('/admin/dashboard'));
   },

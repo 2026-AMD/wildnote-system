@@ -115,8 +115,9 @@ Flow → module mapping (①②③ = the three diagrams):
 | ③ Middleware Token Verified | `Authorization: Bearer <token>` → decode + expiry + active-user check → let through or 401 | `core/jwt_handler.py` (`get_current_user`, wired per-route via `Depends`); other services (community, biodiversity, …) reuse the same module with the shared `JWT_SECRET_KEY` |
 
 Extensions beyond the diagrams (required by the frontend contract):
-refresh-token rotation with reuse detection, resend cooldown, forgot/reset
-password, sign-out cooldown, admin endpoints, OTP rate limits.
+refresh-token rotation with reuse detection, `session_version` verification
+across microservices, resend and forgot-password cooldowns, forgot/reset
+password, DB-backed avatar delivery, admin endpoints, OTP rate limits.
 
 ## Endpoints
 
@@ -131,12 +132,14 @@ mobile client's `AUTH_ERROR_MESSAGES`). Responses are camelCase.
 | POST | `/admin/users` | `{username, email, displayName, password, roleCode}` + Super Admin bearer | `201 {userId, username, email, role, verificationEmailQueued:false, note}` | `FORBIDDEN` 403, duplicate username/email 409 |
 | POST | `/auth/verify-otp` | `{email, otp, purpose}` | signup session · reset token · delete token | `OTP_INVALID` 400, `OTP_EXPIRED` 400, `TOO_MANY_ATTEMPTS` 429 |
 | POST | `/auth/resend-otp` | `{email, purpose}` | `200` | `RESEND_TOO_FAST` 429, `UNKNOWN` 404 (signup only) |
-| POST | `/auth/forgot-password` | `{email}` | `200` (always — no email disclosure) | — |
+| POST | `/auth/forgot-password` | `{email}` | `200` (always — no email disclosure; silent 60 s cooldown) | — |
 | POST | `/auth/refresh` | `{refreshToken}` | `TokenPair` (rotated) | `REFRESH_INVALID` 400 |
-| POST | `/auth/logout` | `{refreshToken}` | `200` (idempotent) | `SIGN_OUT_RESTRICTED` 403 — accounts younger than `AUTH_SIGNOUT_COOLDOWN_DAYS` (default 7 days) may not sign out yet |
+| POST | `/auth/logout` | `{refreshToken}` | `200` (idempotent — immediate revocation) | — |
 | POST | `/auth/reset-password` | `{resetToken, newPassword}` | `200` | `RESET_TOKEN_INVALID` 400, `PASSWORD_TOO_WEAK` 422 |
 | GET | `/auth/me` | `Authorization: Bearer` | `User` | `UNAUTHORIZED` 401 |
 | PATCH | `/auth/me` | `{displayName?, avatarUrl?, phone?, location?}` | `User` | `UNAUTHORIZED` 401 |
+| POST | `/auth/me/avatar` (`/base64`) | Multipart file or `{dataUrl}` + Bearer token | `{avatarUrl}` (`/auth/users/{id}/avatar?v=...`) | `UNAUTHORIZED` 401, 413/415 |
+| GET | `/auth/users/{user_id}/avatar` | — | Image bytes (`Cache-Control: public, max-age=300`) | 404 |
 | POST | `/auth/me/delete-code` | Bearer token | `200` and email OTP | `RESEND_TOO_FAST` 429 |
 | DELETE | `/auth/me` | `{deletionToken}` + Bearer token | deleted account summary | `DELETE_TOKEN_INVALID` 400 |
 | GET/PATCH | `/admin/users[/{id}]` | Bearer (super admin) | user lists / `AdminUser` | `FORBIDDEN` 403 |
@@ -154,13 +157,16 @@ Security notes:
   and `/auth/reset-password` answer **400** on bad tokens so the mobile
   axios interceptor cannot enter a refresh retry loop.
 - Refresh tokens rotate. Replaying a rotated token revokes the whole
-  token family (theft detection); logout/password-reset revocations do
-  not.
-- OTP: 6 digits, TTL 5 min, max 3 wrong attempts, 60 s resend cooldown.
-  Password reset revokes every active refresh token.
-- Sign-out cooldown: an account younger than `AUTH_SIGNOUT_COOLDOWN_DAYS`
-  (default 7 days) cannot call `/auth/logout` — answers
-  `403 SIGN_OUT_RESTRICTED`. Set `0` to disable.
+  token family **and** increments `session_version` (invalidating active
+  access JWTs immediately); logout/password-reset revocations do not
+  trigger reuse detection, and password reset also bumps `session_version`.
+- `session_version` (`ver` JWT claim) is verified across `service_auth`,
+  `service_ai_vision`, `service_biodiversity`, `service_community`, and
+  `service_chatbot`.
+- OTP: 6 digits, TTL 5 min, max 3 wrong attempts, 60 s resend cooldown
+  (including silent cooldown on `/auth/forgot-password`).
+- Sign-out cooldown: disabled by default (`AUTH_SIGNOUT_COOLDOWN_DAYS=0`);
+  `/auth/logout` always allows immediate sign-out on both web and mobile.
 - Passwords: >=8 chars with at least one letter and one number
   (mirrors the app's PasswordRules). Hashed with Argon2 (pwdlib).
 

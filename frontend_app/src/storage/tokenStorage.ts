@@ -1,3 +1,5 @@
+import { Platform } from 'react-native';
+
 import { getItem, removeItem, setItem } from './persist';
 
 import { TokenPair, User } from '../types/auth';
@@ -23,7 +25,13 @@ export const tokenStorage = {
   },
 
   async saveUser(user: User): Promise<void> {
-    await setItem(KEYS.user, JSON.stringify(user));
+    const safeUser =
+      Platform.OS !== 'web' &&
+      user.avatarUrl &&
+      (user.avatarUrl.startsWith('data:') || user.avatarUrl.length > 512)
+        ? { ...user, avatarUrl: null }
+        : user;
+    await setItem(KEYS.user, JSON.stringify(safeUser));
   },
 
   async getUser(): Promise<User | null> {

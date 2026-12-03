@@ -36,10 +36,16 @@ export function createApiClient(baseURL: string): AxiosInstance {
       const original = error.config as
         | (typeof error.config & { _retried?: boolean })
         | undefined;
+      const url = original?.url ?? '';
+      const isPublicAuth =
+        /\/auth\/(login|register|refresh|logout|verify-otp|resend-otp|forgot-password|reset-password|oauth\/exchange)\b/.test(
+          url,
+        );
       if (
         error.response?.status === 401 &&
         original &&
         !original._retried &&
+        !isPublicAuth &&
         unauthorizedHandler
       ) {
         original._retried = true;
@@ -47,7 +53,14 @@ export function createApiClient(baseURL: string): AxiosInstance {
         if (refreshed) {
           const token = authTokenProvider();
           if (token) {
-            original.headers = { ...original.headers, Authorization: `Bearer ${token}` };
+            if (original.headers && typeof (original.headers as { set?: unknown }).set === 'function') {
+              (original.headers as { set: (k: string, v: string) => void }).set(
+                'Authorization',
+                `Bearer ${token}`,
+              );
+            } else {
+              original.headers = { ...original.headers, Authorization: `Bearer ${token}` };
+            }
           }
           return client(original);
         }

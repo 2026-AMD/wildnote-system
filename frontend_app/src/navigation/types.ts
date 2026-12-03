@@ -48,7 +48,7 @@ export type ScanStackParamList = {
   UploadPhoto: undefined;
   AILoading: { picked?: boolean } | undefined;
   IdentificationResult: undefined;
-  SaveObservation: { fromJournal?: boolean } | undefined;
+  SaveObservation: { fromJournal?: boolean; entryId?: string } | undefined;
   ObservationSaved: { journal: boolean; eventBonusXp?: number; eventTitle?: string } | undefined;
   ScanHistory: undefined;
 };

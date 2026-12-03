@@ -1,31 +1,24 @@
-# storage.py — luu/tra ve anh loai (biodiversity.species_media) tren dia cua dich vu.
-#
-# Hien tai: luu thu muc uploads/ ben trong service_biodiversity (demo/ nho quy mo).
-# Khi len production: doi sang S3/ object storage — chi can thay module nay,
-# cac noi goi save_species_image/get_path/delete_object khong doi.
-#
-# Object key dang "species/{species_key}/{uuid}.{ext}" de de quan ly theo loai.
+# storage.py — kiem tra dinh dang, giai ma Base64 va tao object_key cho anh luu trong PostgreSQL.
 
+# Nạp thành phần cần dùng: base64.
+import base64
+# Nạp thành phần cần dùng: binascii.
+import binascii
 # Nạp thành phần cần dùng: re.
 import re
 # Nạp thành phần cần dùng: uuid.
 import uuid
-# Nạp thành phần cần dùng: Path.
-from pathlib import Path
-
-# Gán giá trị cho UPLOAD_DIR.
-UPLOAD_DIR = Path(__file__).resolve().parents[2] / "uploads"
-
-# Nhan dien dinh dang qua magic bytes (khong tin header do client gui)
-_MAGIC_SIGNATURES: tuple[tuple[bytes, str], ...] = (
-    (b"\xff\xd8\xff", "jpg"),
-    (b"\x89PNG\r\n\x1a\n", "png"),
-    (b"RIFF", "webp"),  # RIFF....WEBP
-    (b"GIF8", "gif"),
-)
 
 # Gán giá trị cho MAX_IMAGE_BYTES.
 MAX_IMAGE_BYTES = 10 * 1024 * 1024  # 10MB
+
+# Mapping phan mo rong sang MIME type de luu vao PostgreSQL.
+EXT_TO_MIME: dict[str, str] = {
+    "jpg": "image/jpeg",
+    "png": "image/png",
+    "webp": "image/webp",
+    "gif": "image/gif",
+}
 
 # species_key va moi segment trong object_key chi duoc chua chu/so/dau . _ -
 _SAFE_SEGMENT = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
@@ -38,13 +31,15 @@ class StorageError(ValueError):
 
 # Định nghĩa hàm sniff_extension và các bước xử lý của hàm.
 def sniff_extension(data: bytes) -> str | None:
-    # Duyệt lần lượt các phần tử qua (magic, ext).
-    for magic, ext in _MAGIC_SIGNATURES:
-        # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
-        if data.startswith(magic):
-            # Trả kết quả cho nơi gọi hàm.
-            return ext
-    # Trả kết quả cho nơi gọi hàm.
+    """Nhan dien dinh dang qua magic bytes (khong tin header do client gui)."""
+    if data.startswith(b"\xff\xd8\xff"):
+        return "jpg"
+    if data.startswith(b"\x89PNG\r\n\x1a\n"):
+        return "png"
+    if len(data) >= 12 and data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        return "webp"
+    if data.startswith((b"GIF87a", b"GIF89a")):
+        return "gif"
     return None
 
 
@@ -60,74 +55,43 @@ def _safe_segment(value: str, label: str) -> str:
     return segment
 
 
-# Định nghĩa hàm save_species_image và các bước xử lý của hàm.
-def save_species_image(species_key: str, data: bytes) -> str:
-    """Luu bytes anh cua 1 loai, tra ve object_key (duong dan tu UPLOAD_DIR)."""
-    # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
+# Định nghĩa hàm validate_image_bytes và các bước xử lý của hàm.
+def validate_image_bytes(data: bytes) -> tuple[str, str]:
+    """Kiem tra kich thuoc va dinh dang anh, tra ve (ext, mime_type)."""
     if not data:
-        # Báo lỗi để nơi gọi xử lý.
         raise StorageError("Anh rong")
-    # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
     if len(data) > MAX_IMAGE_BYTES:
-        # Báo lỗi để nơi gọi xử lý.
         raise StorageError(f"Anh qua lon (toi da {MAX_IMAGE_BYTES // (1024 * 1024)}MB)")
-    # Gán giá trị cho ext.
     ext = sniff_extension(data)
-    # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
     if ext is None:
-        # Báo lỗi để nơi gọi xử lý.
         raise StorageError("Dinh dang anh khong ho tro (chi chap nhan jpg/png/webp/gif)")
+    return ext, EXT_TO_MIME[ext]
 
-    # Gán giá trị cho key.
+
+# Định nghĩa hàm build_species_object_key và các bước xử lý của hàm.
+def build_species_object_key(species_key: str, ext: str) -> str:
+    """Tao object_key dinh danh cho anh loai luu trong DB."""
     key = _safe_segment(species_key, "species_key")
-    # Gán giá trị cho folder.
-    folder = UPLOAD_DIR / "species" / key
-    # Gọi folder.mkdir để thực hiện bước xử lý.
-    folder.mkdir(parents=True, exist_ok=True)
-    # Gán giá trị cho object_key.
-    object_key = f"species/{key}/{uuid.uuid4().hex}.{ext}"
-    # Gọi (UPLOAD_DIR / object_key).write_bytes để thực hiện bước xử lý.
-    (UPLOAD_DIR / object_key).write_bytes(data)
-    # Trả kết quả cho nơi gọi hàm.
-    return object_key
+    return f"species/{key}/{uuid.uuid4().hex}.{ext}"
 
 
-# Định nghĩa hàm get_path và các bước xử lý của hàm.
-def get_path(object_key: str) -> Path:
-    """Tra ve duong dan file; chan path traversal."""
-    # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
-    if not object_key or "\\" in object_key:
-        # Báo lỗi để nơi gọi xử lý.
-        raise StorageError(f"object_key khong hop le: {object_key!r}")
-    # Duyệt lần lượt các phần tử qua segment.
-    for segment in object_key.split("/"):
-        # Gọi _safe_segment để thực hiện bước xử lý.
-        _safe_segment(segment, "object_key")
-    # Gán giá trị cho candidate.
-    candidate = (UPLOAD_DIR / object_key).resolve()
-    # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
-    if not candidate.is_relative_to(UPLOAD_DIR.resolve()):
-        # Báo lỗi để nơi gọi xử lý.
-        raise StorageError(f"object_key khong hop le: {object_key!r}")
-    # Trả kết quả cho nơi gọi hàm.
-    return candidate
+# Định nghĩa hàm build_observation_object_key và các bước xử lý của hàm.
+def build_observation_object_key(observation_id: str, ext: str) -> str:
+    """Tao object_key dinh danh cho anh observation luu trong DB."""
+    key = _safe_segment(observation_id, "observation_id")
+    return f"observations/{key}/{uuid.uuid4().hex}.{ext}"
 
 
-# Định nghĩa hàm delete_object và các bước xử lý của hàm.
-def delete_object(object_key: str) -> bool:
-    """Xoa file theo object_key. Tra ve True neu thuc su xoa duoc (khong huy le)."""
-    # Thực hiện xử lý và chuẩn bị bắt lỗi nếu thao tác thất bại.
+# Định nghĩa hàm decode_base64_image và các bước xử lý của hàm.
+def decode_base64_image(raw: str | None) -> bytes | None:
+    """Giai ma chuoi Base64 (co the kem prefix data:image/...;base64,) thanh bytes."""
+    if not raw or not raw.strip():
+        return None
+    cleaned = raw.strip()
+    if "," in cleaned and cleaned.lower().startswith("data:"):
+        cleaned = cleaned.split(",", 1)[1]
+    cleaned = "".join(cleaned.split())
     try:
-        # Gán giá trị cho path.
-        path = get_path(object_key)
-    except StorageError:
-        # Trả kết quả cho nơi gọi hàm.
-        return False
-    # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
-    if path.is_file():
-        # Gọi path.unlink để thực hiện bước xử lý.
-        path.unlink()
-        # Trả kết quả cho nơi gọi hàm.
-        return True
-    # Trả kết quả cho nơi gọi hàm.
-    return False
+        return base64.b64decode(cleaned, validate=True)
+    except (binascii.Error, ValueError) as exc:
+        raise StorageError("Du lieu anh Base64 khong hop le") from exc

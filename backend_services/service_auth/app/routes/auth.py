@@ -15,6 +15,10 @@ Rules applied here:
 # Nạp thành phần cần dùng: annotations.
 from __future__ import annotations
 
+# Nạp thành phần cần dùng: base64.
+import base64
+# Nạp thành phần cần dùng: hashlib.
+import hashlib
 # Nạp thành phần cần dùng: hmac.
 import hmac
 # Nạp thành phần cần dùng: json.
@@ -31,8 +35,10 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 # Nạp thành phần cần dùng: Any, Literal.
 from typing import Any, Literal
+# Nạp thành phần cần dùng: urlsplit.
+from urllib.parse import urlsplit
 # Nạp thành phần cần dùng: APIRouter, BackgroundTasks, Depends.
-from fastapi import APIRouter, BackgroundTasks, Depends, File, HTTPException, Query, UploadFile, status
+from fastapi import APIRouter, BackgroundTasks, Depends, File, HTTPException, Query, Response, UploadFile, status
 # Nạp thành phần cần dùng: FileResponse.
 from fastapi.responses import FileResponse
 # Nạp thành phần cần dùng: delete, func, or_.
@@ -227,6 +233,24 @@ def _to_uuid(value: Any) -> uuid.UUID:
 
 # ---------- Serializers ----------
 
+def _public_avatar_url(user: User) -> str | None:
+    """Expose stored data-URI avatars as a short cacheable URL."""
+    raw = user.avatar_url
+    if not raw:
+        return None
+    if raw.startswith("data:image/"):
+        digest = hashlib.sha256(raw.encode("utf-8")).hexdigest()[:12]
+        return f"/auth/users/{user.id}/avatar?v={digest}"
+    return raw
+
+
+def _is_self_avatar_url(user_id: str, value: str | None) -> bool:
+    if not value:
+        return False
+    parsed = urlsplit(value.strip())
+    return parsed.path.rstrip("/") == f"/auth/users/{user_id}/avatar"
+
+
 # Định nghĩa hàm user_payload và các bước xử lý của hàm.
 def user_payload(user: User) -> UserResponse:
     """Public user fields only; prefer a privileged role when one is assigned."""
@@ -243,7 +267,7 @@ def user_payload(user: User) -> UserResponse:
         displayName=user.display_name,
         role=ROLE_TO_FRONTEND.get(primary_role, "CITIZEN"),
         emailVerified=user.is_verified,
-        avatarUrl=user.avatar_url,
+        avatarUrl=_public_avatar_url(user),
         phone=user.phone,
         location=user.location,
     )
@@ -770,6 +794,14 @@ def forgot_password(
         # Silent success — do not disclose whether the email is registered.
         return None
 
+    record = db.get(OtpCode, {"email": body.email, "purpose": "reset"})
+    if record is not None:
+        sent_at = _aware(record.last_sent_at)
+        if sent_at and (_now() - sent_at).total_seconds() < config.RESEND_COOLDOWN_SECONDS:
+            # Silent cooldown: prevent SMTP flooding without leaking account existence
+            # and without invalidating the still-valid OTP just sent.
+            return None
+
     # Gọi _issue_otp để thực hiện bước xử lý.
     _issue_otp(
         db,
@@ -848,8 +880,12 @@ def refresh(
         # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
         if record.replaced_by is not None:
             # Replay of a token retired by rotation → assume theft and
-            # kill every active session of this user.
-            _revoke_all_refresh_tokens(db, record.user_id)
+            # kill every active session (both access JWTs and refresh tokens).
+            owner = db.get(User, str(record.user_id))
+            if owner is not None:
+                _invalidate_all_sessions(db, owner)
+            else:
+                _revoke_all_refresh_tokens(db, record.user_id)
             # Gọi db.commit để thực hiện bước xử lý.
             db.commit()
         # Báo lỗi để nơi gọi xử lý.
@@ -888,33 +924,6 @@ def logout(
     token_hash = hash_opaque_token(body.refreshToken)
     # Gán giá trị cho record.
     record = db.scalar(select(RefreshToken).where(RefreshToken.token_hash == token_hash))
-
-    # Business rule (web only): on the web build, a freshly registered
-    # account cannot sign out until it is AUTH_SIGNOUT_COOLDOWN_DAYS old
-    # (default 7). This guards against cookie/token churn from throwaway
-    # accounts. Mobile (or a missing platform) is never restricted.
-    # 0 disables the rule entirely.
-    is_web = (body.platform or "").lower() == "web"
-    # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
-    if is_web and record is not None and config.AUTH_SIGNOUT_COOLDOWN_DAYS > 0:
-        # Gán giá trị cho owner.
-        owner = db.get(User, str(record.user_id))
-        # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
-        if owner is not None:
-            # Gán giá trị cho created.
-            created = _aware(owner.created_at)
-            # Gán giá trị cho min_age.
-            min_age = timedelta(days=config.AUTH_SIGNOUT_COOLDOWN_DAYS)
-            # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
-            if (_now() - created) < min_age:
-                # Báo lỗi để nơi gọi xử lý.
-                raise ApiError(
-                    ERROR_SIGN_OUT_RESTRICTED,
-                    "Sign-out is not allowed until "
-                    f"{config.AUTH_SIGNOUT_COOLDOWN_DAYS} days after "
-                    "account creation.",
-                    status.HTTP_403_FORBIDDEN,
-                )
 
     # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
     if record is not None and record.revoked_at is None:
@@ -1056,7 +1065,7 @@ def _detect_and_save_avatar(contents: bytes, current_user: User, db: Session) ->
                 pass
 
     # Trả kết quả cho nơi gọi hàm.
-    return {"avatarUrl": avatar_data_url}
+    return {"avatarUrl": _public_avatar_url(current_user)}
 
 
 @router.post("/me/avatar")
@@ -1117,6 +1126,29 @@ def get_avatar(filename: str):
     return FileResponse(path, media_type=media_type, headers={"Cache-Control": "public, max-age=300"})
 
 
+@router.get("/users/{user_id}/avatar")
+def get_user_avatar(user_id: str, db: Session = Depends(get_db)):
+    user = db.get(User, user_id)
+    if user is None or not user.avatar_url:
+        raise HTTPException(status_code=404, detail="Profile photo not found")
+    raw = user.avatar_url
+    match = re.fullmatch(r"data:(image/(?:jpeg|png|webp));base64,(.+)", raw, re.DOTALL)
+    if match:
+        media_type, b64_payload = match.group(1), match.group(2)
+        try:
+            image_bytes = base64.b64decode(b64_payload, validate=True)
+        except Exception:
+            raise HTTPException(status_code=404, detail="Profile photo not found") from None
+        return Response(
+            content=image_bytes,
+            media_type=media_type,
+            headers={"Cache-Control": "public, max-age=300"},
+        )
+    if re.fullmatch(r"/auth/avatars/[a-f0-9]{32}\.(?:jpg|png|webp)", raw):
+        return get_avatar(raw.rsplit("/", 1)[1])
+    raise HTTPException(status_code=404, detail="Profile photo not found")
+
+
 @router.get("/me/permissions")
 def get_my_permissions(current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     if any(role.code == ROLE_SUPER_ADMIN for role in current_user.roles):
@@ -1153,8 +1185,13 @@ def update_my_profile(
         current_user.display_name = data["displayName"]
     # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
     if "avatarUrl" in data:
-        # Gán giá trị cho current_user.avatar_url.
-        current_user.avatar_url = data["avatarUrl"]
+        incoming_avatar = data["avatarUrl"]
+        if not (
+            _is_self_avatar_url(str(current_user.id), incoming_avatar)
+            and (current_user.avatar_url or "").startswith("data:image/")
+        ):
+            # Gán giá trị cho current_user.avatar_url.
+            current_user.avatar_url = incoming_avatar
     # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
     if "phone" in data:
         # Gán giá trị cho current_user.phone.
@@ -1333,8 +1370,12 @@ def admin_update_user(
         user.display_name = body.displayName
     # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
     if "avatarUrl" in body.model_fields_set:
-        # Gán giá trị cho user.avatar_url.
-        user.avatar_url = body.avatarUrl
+        if not (
+            _is_self_avatar_url(str(user.id), body.avatarUrl)
+            and (user.avatar_url or "").startswith("data:image/")
+        ):
+            # Gán giá trị cho user.avatar_url.
+            user.avatar_url = body.avatarUrl
 
     # Gọi db.commit để thực hiện bước xử lý.
     db.commit()

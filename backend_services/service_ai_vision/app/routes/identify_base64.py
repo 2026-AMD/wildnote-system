@@ -152,10 +152,10 @@ def identify_base64(body: IdentifyBase64Request, principal: dict = Depends(curre
         # Báo lỗi để nơi gọi xử lý.
         raise HTTPException(status_code=500, detail="Image identification failed.") from exc
 
-    # 3. Luu anh (object_key) + ghi lich su scan vao PostgreSQL
+    # 3. Chuan bi metadata anh + ghi anh BYTEA va lich su scan vao PostgreSQL
     try:
-        # Gán giá trị cho object_key.
-        object_key = storage.save_image(raw)
+        # Gán giá trị cho (object_key, image_mime).
+        object_key, image_mime = storage.prepare_scan_image(raw)
     except ValueError as exc:
         # Báo lỗi để nơi gọi xử lý.
         raise HTTPException(status_code=400, detail=f"IMAGE_INVALID: {exc}") from exc
@@ -171,6 +171,8 @@ def identify_base64(body: IdentifyBase64Request, principal: dict = Depends(curre
                 (p["species_key"], p["similarity"]) for p in predictions
             ],
             min_confidence=MIN_CONFIDENCE,
+            image_data=raw,
+            image_mime_type=image_mime,
         )
     except Exception as exc:  # noqa: BLE001 - loi DB phai ro cho client biet
         # Báo lỗi để nơi gọi xử lý.
@@ -184,6 +186,8 @@ def identify_base64(body: IdentifyBase64Request, principal: dict = Depends(curre
     return {
         "scanId": str(scan_id),
         "scan_id": str(scan_id),
+        "imageUrl": f"/scans/{scan_id}/image",
+        "image_url": f"/scans/{scan_id}/image",
         "matched": matched,
         "confidence": confidence,
         "speciesKey": best_key if matched else None,

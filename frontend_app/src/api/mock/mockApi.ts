@@ -50,6 +50,7 @@ type SpeciesRecord = {
   color_hex?: string | null;
   description?: string | null;
   color_description?: string | null;
+  habitat_description?: string | null;
   distribution_description?: string | null;
   warning_text?: string | null;
   image_url?: string | null;
@@ -71,6 +72,7 @@ function mapSpeciesRecord(item: SpeciesRecord): Species {
     group,
     image: imageSource(item.image_url, local.image),
     overview: item.description || local.overview || item.common_name,
+    habitat: item.habitat_description?.trim() || undefined,
     quickFacts: item.color_description || local.quickFacts,
     tags: isAnimal ? ['Animal', 'Wildlife', 'Vietnam'] : [group.charAt(0).toUpperCase() + group.slice(1), 'Wildlife', 'Vietnam'],
     colorSwatches: item.color_hex ? [item.color_hex] : [],
@@ -163,11 +165,12 @@ export async function fetchSpeciesDetail(speciesKey: string): Promise<Species> {
         : undefined,
       imageSourceUrl: details.media?.[0]?.alt_text?.split(' — Source: ')[1],
       overview: details.description || details.wikipedia_summary || local.overview,
+      habitat: details.habitat_description?.trim() || undefined,
       quickFacts: details.color_description || local.quickFacts,
       tags: isAnimal ? ['Animal', 'Wildlife', 'Vietnam'] : (local.tags || ['wildlife']),
       colorSwatches: details.color_hex ? [details.color_hex] : [],
       warning: details.warning_text || local.warning,
-      locationText: details.distribution_description || details.habitat_description || local.locationText,
+      locationText: details.distribution_description || local.locationText,
     };
   }
   return local;
@@ -220,7 +223,7 @@ function arrayBufferToBase64(buffer: ArrayBuffer): string {
   return result;
 }
 
-async function imageUriToBase64(imageUri: string): Promise<string> {
+export async function imageUriToBase64(imageUri: string): Promise<string> {
   if (imageUri.startsWith('data:')) {
     return imageUri;
   }
@@ -617,20 +620,85 @@ export async function createSupportTicketApi(input: {
   }
 }
 
+export interface ObservationApiRecord {
+  id: string;
+  user_id: string;
+  species_key: string;
+  common_name?: string | null;
+  scientific_name?: string | null;
+  distribution_description?: string | null;
+  scan_id?: string | null;
+  latitude: number;
+  longitude: number;
+  observed_at?: string | null;
+  notes?: string | null;
+  visibility?: string;
+  status?: string;
+  created_at?: string | null;
+  image_url?: string | null;
+}
+
 export async function createObservationApi(input: {
   species_key: string;
   latitude: number;
   longitude: number;
   notes?: string;
   visibility?: 'public' | 'private' | 'followers';
-}): Promise<{ id: string; status: string } | null> {
+  scan_id?: string | null;
+  image_base64?: string | null;
+}): Promise<{
+  id: string;
+  status: string;
+  image_url?: string | null;
+  created_at?: string;
+  observed_at?: string;
+} | null> {
   if (!isLive) return null;
   try {
-    const res = await client.post<{ id: string; status: string }>('/observations', input);
+    const res = await client.post<{
+      id: string;
+      status: string;
+      image_url?: string | null;
+      created_at?: string;
+      observed_at?: string;
+    }>('/observations', input);
     return res.data;
   } catch (err) {
     console.warn('Live /observations post failed:', err);
     return null;
+  }
+}
+
+export async function fetchMyObservationsApi(): Promise<ObservationApiRecord[] | null> {
+  if (!isLive) return null;
+  try {
+    const res = await client.get<{ items: ObservationApiRecord[] }>('/observations/mine?limit=100');
+    return Array.isArray(res.data?.items) ? res.data.items : [];
+  } catch (err) {
+    console.warn('Live /observations/mine fetch failed:', err);
+    return null;
+  }
+}
+
+export async function updateObservationNotesApi(id: string, notes: string): Promise<boolean> {
+  if (!isLive) return false;
+  try {
+    await client.patch(`/observations/${encodeURIComponent(id)}`, { notes });
+    return true;
+  } catch (err) {
+    console.warn('Live /observations patch failed:', err);
+    return false;
+  }
+}
+
+export async function deleteObservationApi(id: string): Promise<boolean> {
+  if (!isLive) return false;
+  try {
+    await client.delete(`/observations/${encodeURIComponent(id)}`);
+    return true;
+  } catch (err) {
+    console.warn('Live /observations delete failed:', err);
+    return false;
   }
 }
 

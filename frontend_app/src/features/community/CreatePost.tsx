@@ -121,7 +121,7 @@ export default function CreatePost() {
             location.trim() ||
             (speciesId ? getSpeciesById(speciesId).locationText : 'Unknown location'),
           notes: post.text,
-          photos: imageUri ? [{ uri: imageUri }] : [],
+          photos: resolvedImageUri ? [{ uri: resolvedImageUri }] : [],
         });
       }
       if (result.imageError) Alert.alert('Post submitted for review', result.imageError);

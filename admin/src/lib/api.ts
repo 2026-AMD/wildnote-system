@@ -5,9 +5,14 @@ import type { AxiosInstance } from 'axios';
 // Same interceptor shape as the mobile app (frontend_app/src/api/client.ts).
 
 let authToken: string | null = null;
+let unauthorizedHandler: (() => Promise<boolean>) | null = null;
 
 export function setAuthToken(token: string | null) {
   authToken = token;
+}
+
+export function setUnauthorizedHandler(handler: (() => Promise<boolean>) | null) {
+  unauthorizedHandler = handler;
 }
 
 const baseURL = import.meta.env.VITE_API_URL ?? 'http://localhost:8000';
@@ -24,6 +29,42 @@ client.interceptors.request.use((config) => {
   }
   return config;
 });
+
+client.interceptors.response.use(
+  (response) => response,
+  async (error) => {
+    const original = error.config as
+      | (typeof error.config & { _retried?: boolean })
+      | undefined;
+    const url = original?.url ?? '';
+    const isPublicAuth =
+      /\/(admin\/auth\/login|auth\/(login|refresh|logout|forgot-password|verify-otp|reset-password))\b/.test(
+        url,
+      );
+    if (
+      error.response?.status === 401 &&
+      original &&
+      !original._retried &&
+      !isPublicAuth &&
+      unauthorizedHandler
+    ) {
+      original._retried = true;
+      const refreshed = await unauthorizedHandler();
+      if (refreshed && authToken) {
+        if (original.headers && typeof (original.headers as { set?: unknown }).set === 'function') {
+          (original.headers as { set: (k: string, v: string) => void }).set(
+            'Authorization',
+            `Bearer ${authToken}`,
+          );
+        } else {
+          original.headers = { ...original.headers, Authorization: `Bearer ${authToken}` };
+        }
+        return client(original);
+      }
+    }
+    return Promise.reject(error);
+  },
+);
 
 export class ApiError extends Error {
   code: string;

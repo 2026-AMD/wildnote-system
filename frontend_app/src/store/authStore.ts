@@ -45,6 +45,7 @@ interface AuthState {
 }
 
 let refreshTimer: ReturnType<typeof setTimeout> | null = null;
+let refreshInFlight: Promise<boolean> | null = null;
 
 function scheduleSilentRefresh(tokens: TokenPair, refresh: () => Promise<boolean>) {
   if (refreshTimer) clearTimeout(refreshTimer);
@@ -96,6 +97,16 @@ export const useAuthStore = create<AuthState>((set, get) => {
         const ok = await get().refreshTokens();
         if (!ok) {
           set({ status: 'unauthenticated', user: null });
+          return;
+        }
+        const token = get().accessToken;
+        if (token) {
+          try {
+            const freshUser = await api.me(token);
+            await get().updateUser(freshUser);
+          } catch {
+            // Keep cached user on transient /auth/me failure
+          }
         }
       } catch {
         await clearSession();
@@ -128,21 +139,27 @@ export const useAuthStore = create<AuthState>((set, get) => {
     },
 
     async refreshTokens() {
-      try {
-        const refreshToken = await tokenStorage.getRefreshToken();
-        if (!refreshToken) {
+      if (refreshInFlight) return refreshInFlight;
+      refreshInFlight = (async () => {
+        try {
+          const refreshToken = await tokenStorage.getRefreshToken();
+          if (!refreshToken) {
+            await clearSession();
+            return false;
+          }
+          const tokens = await api.refresh(refreshToken);
+          await tokenStorage.saveTokens(tokens);
+          set({ accessToken: tokens.accessToken });
+          scheduleSilentRefresh(tokens, () => get().refreshTokens());
+          return true;
+        } catch {
           await clearSession();
           return false;
+        } finally {
+          refreshInFlight = null;
         }
-        const tokens = await api.refresh(refreshToken);
-        await tokenStorage.saveTokens(tokens);
-        set({ accessToken: tokens.accessToken });
-        scheduleSilentRefresh(tokens, () => get().refreshTokens());
-        return true;
-      } catch {
-        await clearSession();
-        return false;
-      }
+      })();
+      return refreshInFlight;
     },
 
     async updateUser(user) {

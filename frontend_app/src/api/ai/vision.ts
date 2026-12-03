@@ -32,6 +32,8 @@ interface ApiPrediction {
 interface ApiResponse {
   scanId?: string;
   scan_id?: string;
+  imageUrl?: string | null;
+  image_url?: string | null;
   matched?: boolean;
   confidence?: number;
   speciesKey?: string | null;
@@ -85,6 +87,7 @@ export async function identifySpeciesOnline(imageBase64: string): Promise<Identi
 
   return {
     scanId: data.scanId ?? data.scan_id,
+    imageUrl: resolveCatalogImageUrl(data.imageUrl ?? data.image_url),
     matched: Boolean(data.matched),
     confidence: Number(data.confidence ?? 0),
     speciesKey: speciesKey ?? predictions[0]?.speciesKey ?? null,

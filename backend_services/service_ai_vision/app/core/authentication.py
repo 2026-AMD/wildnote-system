@@ -81,6 +81,9 @@ def current_principal(
         claims = jwt.decode(credentials.credentials, JWT_SECRET_KEY, algorithms=[JWT_ALGORITHM])
         # Gán giá trị cho user_id.
         user_id = str(claims["sub"])
+        token_version = claims.get("ver", 0)
+        if isinstance(token_version, bool) or not isinstance(token_version, int):
+            raise ValueError("Invalid token version")
     except (JWTError, KeyError, TypeError, ValueError) as exc:
         # Báo lỗi để nơi gọi xử lý.
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid access token") from exc
@@ -93,7 +96,7 @@ def current_principal(
                 # Gọi cur.execute để thực hiện bước xử lý.
                 cur.execute(
                     """
-                    SELECT u.id, u.email, u.is_active,
+                    SELECT u.id, u.email, u.is_active, u.session_version,
                            COALESCE(array_agg(DISTINCT r.code) FILTER (WHERE r.code IS NOT NULL), ARRAY[]::text[]),
                            COALESCE(array_agg(DISTINCT p.code) FILTER (WHERE p.code IS NOT NULL), ARRAY[]::text[])
                     FROM auth.users u
@@ -102,7 +105,7 @@ def current_principal(
                     LEFT JOIN auth.role_permissions rp ON rp.role_id = r.id
                     LEFT JOIN auth.permissions p ON p.id = rp.permission_id
                     WHERE u.id = %s
-                    GROUP BY u.id, u.email, u.is_active
+                    GROUP BY u.id, u.email, u.is_active, u.session_version
                     """,
                     (user_id,),
                 )
@@ -112,15 +115,15 @@ def current_principal(
         # Báo lỗi để nơi gọi xử lý.
         raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail="Account status is unavailable") from exc
     # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
-    if row is None or not row[2]:
+    if row is None or not row[2] or row[3] != token_version:
         # Báo lỗi để nơi gọi xử lý.
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Account is not active")
     # Trả kết quả cho nơi gọi hàm.
     return {
         "id": str(row[0]),
         "email": row[1],
-        "roles": list(row[3] or []),
-        "permissions": list(row[4] or []),
+        "roles": list(row[4] or []),
+        "permissions": list(row[5] or []),
     }
 
 

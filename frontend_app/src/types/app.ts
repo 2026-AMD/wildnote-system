@@ -13,6 +13,7 @@ export interface Species {
   imageCredit?: string;
   imageSourceUrl?: string;
   overview: string;
+  habitat?: string;
   quickFacts?: string;
   tags: string[];
   colorSwatches: string[];
@@ -148,6 +149,7 @@ export interface SpeciesPrediction {
 
 export interface IdentificationAnalysis {
   scanId?: string;
+  imageUrl?: string | null;
   matched: boolean;
   confidence: number;
   speciesKey: string | null;

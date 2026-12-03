@@ -295,7 +295,7 @@ export default function IdentificationResult({
     detail?.description ||
     'No detailed species record is available for this result.';
   const colorText = detail?.color || catalogSpecies?.quickFacts || '';
-  const habitatText = detail?.habitat || '';
+  const habitatText = catalogSpecies?.habitat || detail?.habitat || '';
   const distributionText =
     detail?.distribution || catalogSpecies?.locationText || 'Việt Nam';
   const warningText = detail?.warning || catalogSpecies?.warning || '';
