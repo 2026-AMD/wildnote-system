@@ -69,7 +69,7 @@ flowchart TB
 
     subgraph DataStorage["TẦNG DỮ LIỆU & LƯU TRỮ VẬT LÝ"]
         Postgres[("🐘 PostgreSQL 16 + Tiện ích PostGIS\nCổng :5432 (5 Schema - 36 Bảng)\n• auth • ai_vision • biodiversity\n• community • chatbot")]
-        LocalStorage[("📁 Local Object Storage\n• uploads/avatars/ • uploads/species/\n• uploads/scans/ • uploads/posts/")]
+        LocalStorage[("📁 Local Object Storage\n• uploads/species/ • uploads/scans/\n• uploads/posts/ (avatar mới lưu Base64 trong DB)")]
     end
 
     subgraph ExternalAPIs["DỊCH VỤ NGOẠI VI (3rd Party Integrations)"]
@@ -127,10 +127,10 @@ flowchart TB
 
 - **Nhiệm vụ**: Xác thực danh tính, cấp phát phiên làm việc, quản lý thông tin tài khoản và kiểm soát quyền hạn.
 - **Luồng hoạt động**:
-  - **Đăng ký (`POST /auth/register`)**: Nhận email và mật khẩu $\rightarrow$ băm mật khẩu bằng thuật toán `bcrypt` $\rightarrow$ tạo bản ghi chưa kích hoạt $\rightarrow$ sinh mã OTP 6 số ngẫu nhiên có hiệu lực 5 phút $\rightarrow$ gửi email kích hoạt qua Gmail SMTP.
-  - **Xác thực OTP (`POST /auth/verify-otp`)**: Kiểm tra mã OTP khớp với email $\rightarrow$ đánh dấu tài khoản `is_verified = TRUE`.
-  - **Đăng nhập (`POST /auth/login`)**: Kiểm tra mật khẩu $\rightarrow$ cấp cặp mã: **Access Token** (JWT `HS256`, thời hạn 60 phút) và **Refresh Token** (thời hạn 30 ngày lưu trong bảng `auth.refresh_tokens`).
-  - **Xoay vòng Refresh Token (`POST /auth/refresh`)**: Nhận token cũ $\rightarrow$ thu hồi token cũ bằng cách gán `replaced_by` $\rightarrow$ cấp cặp token mới nhằm ngăn chặn tấn công Token Replay.
+  - **Đăng ký (`POST /auth/register`)**: Nhận email và mật khẩu $\rightarrow$ kiểm tra chính sách mật khẩu ($\ge 8$ ký tự, có cả chữ và số) $\rightarrow$ băm mật khẩu bằng thuật toán **Argon2** (`pwdlib`) $\rightarrow$ tạo bản ghi chưa kích hoạt với role `customer` $\rightarrow$ sinh mã OTP 6 số ngẫu nhiên có hiệu lực 5 phút (tối đa 3 lần nhập sai, gửi lại sau 60 giây) $\rightarrow$ gửi email kích hoạt qua Gmail SMTP (hoặc log console khi bật `AUTH_DEV_MODE=1`).
+  - **Xác thực OTP (`POST /auth/verify-otp`)**: So sánh mã OTP băm SHA-256 bằng `hmac.compare_digest` $\rightarrow$ kích hoạt tài khoản `is_verified = TRUE` (mục đích `signup`), hoặc cấp token dùng một lần (`resetToken` / `deletionToken`) cho luồng quên mật khẩu và xóa tài khoản.
+  - **Đăng nhập (`POST /auth/login` & `POST /admin/auth/login`)**: Tách biệt cổng đăng nhập cho người dùng phổ thông (`customer`, qua email/mật khẩu hoặc SSO Google/Facebook) và quản trị viên (`super_admin`, `science_moderator`, `community_manager`, qua username/email). Khi hợp lệ, cấp cặp mã: **Access Token** (JWT `HS256`, thời hạn mặc định **30 phút**, cấu hình qua `ACCESS_TOKEN_EXPIRE_MINUTES`) và **Refresh Token** (opaque token băm SHA-256, thời hạn mặc định **14 ngày**, cấu hình qua `REFRESH_TOKEN_TTL_DAYS`, lưu trong bảng `auth.refresh_tokens`).
+  - **Xoay vòng Refresh Token (`POST /auth/refresh`)**: Nhận token cũ $\rightarrow$ thu hồi token cũ bằng cách gán `revoked_at` và `replaced_by` $\rightarrow$ cấp cặp token mới. Nếu phát hiện token đã bị xoay vòng được trình lại (Token Reuse/Replay), hệ thống tự động thu hồi toàn bộ refresh token đang hoạt động của người dùng đó.
 
 ### 3.3. AI Vision Service (`backend_services/service_ai_vision` — Port `8012`)
 
@@ -245,7 +245,8 @@ Cơ sở dữ liệu tập trung được xây dựng trên **PostgreSQL 16** v�
 DATABASE wildnote
 ├── 📁 schema auth (Quản lý định danh & phân quyền)
 │   ├── users, roles, user_roles, permissions, role_permissions
-│   ├── refresh_tokens, audit_logs, otp_codes
+│   ├── refresh_tokens, password_reset_tokens, account_deletion_tokens
+│   ├── otp_codes, oauth_accounts, oauth_login_attempts, admin_audit_log
 ├── 📁 schema ai_vision (Dữ liệu thị giác máy tính)
 │   ├── scans (lưu vết mỗi lần chụp)
 │   ├── scan_predictions (kết quả Top-N ứng viên và xác suất)
@@ -469,11 +470,11 @@ Hệ thống định nghĩa 4 vai trò chuẩn với quyền hạn được phâ
 ### 8.2. Các Cơ chế Bảo mật Trọng yếu Đã Triển khai
 
 1. **Xác thực Token chuẩn RFC 7519**:
-   - Sử dụng JWT ký bằng thuật toán `HS256` với khóa bí mật bảo mật trong file `.env`.
-   - Token chứa `sub` (User UUID), `role` (Vai trò hiện tại) và `exp` (Thời gian hết hạn).
-   - Hệ thống áp dụng **Token Rotation**: Khi gọi `/auth/refresh`, refresh token cũ lập tức bị vô hiệu hóa để ngăn chặn kẻ gian chiếm đoạt phiên.
+   - Sử dụng JWT ký bằng thuật toán `HS256` với khóa bí mật cấu hình trong file `.env` (`JWT_SECRET_KEY`).
+   - Payload token chứa `sub` (User ID), `ver` (`session_version` dùng để thu hồi access token ngay khi đổi mật khẩu hoặc khóa tài khoản tại `service_auth`), `iat` (thời điểm phát hành) và `exp` (thời gian hết hạn, mặc định 30 phút). Vai trò và quyền hạn không nhúng cứng vào JWT mà được tra cứu trực tiếp từ bảng RBAC trong PostgreSQL.
+   - Hệ thống áp dụng **Token Rotation**: Khi gọi `/auth/refresh`, refresh token cũ (lưu dạng băm SHA-256, mặc định 14 ngày) lập tức bị vô hiệu hóa và đánh dấu `replaced_by`; nếu bị tái sử dụng sẽ thu hồi toàn bộ refresh token của tài khoản.
 2. **Mã hóa Mật khẩu**:
-   - Mật khẩu người dùng được băm qua thư viện `bcrypt` với `salt_rounds = 12` trước khi lưu vào CSDL. Mật khẩu không bao giờ xuất hiện ở dạng plain-text trên log.
+   - Mật khẩu người dùng được băm bằng thuật toán **Argon2** qua thư viện `pwdlib` (`PasswordHash.recommended()`) trước khi lưu vào CSDL. Mật khẩu không bao giờ xuất hiện ở dạng plain-text trên log.
 3. **Phòng chống Tấn công Truy cập Chéo Dữ liệu (IDOR Prevention)**:
    - Trong `identify_base64.py` và các API cập nhật quan sát/bình luận, hệ thống kiểm tra đối chiếu bắt buộc:
      ```python
@@ -482,9 +483,8 @@ Hệ thống định nghĩa 4 vai trò chuẩn với quyền hạn được phâ
      ```
    - Người dùng không thể tạo scan hoặc xóa bình luận mạo danh UUID của người khác.
 4. **Bảo mật Tải lên Tệp tin (Upload Sanitization & Path Traversal Prevention)**:
-   - Các module upload ảnh (`storage.py`) không sử dụng tên tệp gốc từ phía client.
-   - Luôn tạo tên ngẫu nhiên dạng mã băm UUID: `filename = f"{uuid4().hex}.jpg"`.
-   - Kiểm tra định dạng tệp thông qua giải mã nhị phân ảnh (PIL Image inspection), giới hạn dung lượng tối đa `10 MB` cho mỗi ảnh tải lên.
+   - Các module upload ảnh (`storage.py` cho loài/bài viết/scan) không sử dụng tên tệp gốc từ phía client mà tạo tên ngẫu nhiên dạng mã băm UUID (`filename = f"{uuid4().hex}.jpg"`), kiểm tra định dạng qua giải mã nhị phân ảnh (PIL Image inspection) và giới hạn dung lượng.
+   - Riêng ảnh đại diện tại `service_auth` (`/auth/me/avatar`, `/auth/me/avatar/base64`) giới hạn tối đa `15 MB` đầu vào, kiểm tra định dạng JPEG/PNG/WebP bằng Pillow, chuẩn hóa hướng EXIF, thu nhỏ về `256×256` JPEG và lưu trực tiếp dưới dạng `data:image/jpeg;base64,...` trong cột `auth.users.avatar_url` (đường dẫn legacy `/auth/avatars/{filename}` chặn path traversal bằng regex nghiêm ngặt `[a-f0-9]{32}\.(?:jpg|png|webp)`).
 5. **Chống Tấn công SQL Injection**:
    - Toàn bộ thao tác cơ sở dữ liệu trên các dịch vụ đều sử dụng cú pháp tham số hóa (Parameterized queries) thông qua thư viện `psycopg` v3 hoặc ORM `SQLAlchemy`, hoàn toàn ngăn chặn chèn mã SQL độc hại.
 
