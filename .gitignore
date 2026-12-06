@@ -14,3 +14,7 @@ __pycache__/
 # User-generated / regenerable assets (seeded by scripts/seed_commons_media.py)
 backend_services/service_biodiversity/uploads/
 frontend_app/expo_qr.png
+
+# Local Word documents
+*.doc
+*.docx
