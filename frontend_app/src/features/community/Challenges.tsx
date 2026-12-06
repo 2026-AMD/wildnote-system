@@ -21,10 +21,10 @@ import { Challenge } from '../../types/app';
 import { useCitizenStore } from '../../store/citizenStore';
 
 const PERIOD_TABS = [
-  { key: 'ongoing', label: 'Đang diễn ra' },
-  { key: 'completed', label: 'Đã hoàn thành' },
-  { key: 'upcoming', label: 'Sắp tới' },
-  { key: 'past', label: 'Đã qua' },
+  { key: 'ongoing', label: 'Ongoing' },
+  { key: 'completed', label: 'Completed' },
+  { key: 'upcoming', label: 'Upcoming' },
+  { key: 'past', label: 'Past' },
 ];
 
 export default function Challenges() {
@@ -197,7 +197,7 @@ export default function Challenges() {
     if (!requireAuth()) return;
 
     if (completedChallenges[c.id]) {
-      Alert.alert('Thử thách đã hoàn thành', `Bạn đã nhận +${c.xp} XP cho thử thách này rồi!`);
+      Alert.alert('Challenge Completed', `You already earned +${c.xp} XP for this challenge!`);
       return;
     }
 
@@ -236,7 +236,7 @@ export default function Challenges() {
   });
 
   return (
-    <AppScreen title="Thử thách & Nhiệm vụ">
+    <AppScreen title="Challenges & Quests">
       <PillTabs items={PERIOD_TABS} value={tab} onChange={setTab} />
 
       {error ? (
@@ -249,8 +249,8 @@ export default function Challenges() {
       ) : list.length === 0 ? (
         <EmptyState
           icon="zap"
-          title="Chưa có thử thách trong mục này"
-          message="Hãy quay lại sau hoặc kiểm tra các mục khác để nhận thử thách mới!"
+          title="No challenges here yet"
+          message="Check back later or explore other tabs for new challenges!"
         />
       ) : (
         <View style={styles.list}>
@@ -263,7 +263,7 @@ export default function Challenges() {
                 {isActive && (
                   <View style={styles.activeBanner}>
                     <Feather name="crosshair" size={13} color={colors.primary} />
-                    <Text style={styles.activeBannerText}>Đang thực hiện thử thách này</Text>
+                    <Text style={styles.activeBannerText}>Active challenge</Text>
                   </View>
                 )}
                 <Image source={c.image} style={styles.thumb} resizeMode="cover" />
@@ -276,7 +276,7 @@ export default function Challenges() {
                   {/* Target Species Badge */}
                   <View style={styles.targetBadge}>
                     <Text style={styles.targetBadgeText}>
-                      🎯 Mục tiêu: {c.targetSpeciesKey ? c.targetSpeciesKey.toUpperCase() : 'Bất kỳ loài nào'}
+                      🎯 Target: {c.targetSpeciesKey ? c.targetSpeciesKey.toUpperCase() : 'Any species'}
                     </Text>
                   </View>
 
@@ -308,10 +308,10 @@ export default function Challenges() {
                       />
                       <Text style={[styles.actionText, isCompleted && styles.completedText]}>
                         {isCompleted
-                          ? 'Đã xong ✓'
+                          ? 'Done ✓'
                           : isActive
-                          ? 'Quét ngay'
-                          : 'Tham gia & Quét'}
+                          ? 'Scan now'
+                          : 'Join & Scan'}
                       </Text>
                     </Pressable>
                   </View>

@@ -297,7 +297,7 @@ export default function IdentificationResult({
   const colorText = detail?.color || catalogSpecies?.quickFacts || '';
   const habitatText = catalogSpecies?.habitat || detail?.habitat || '';
   const distributionText =
-    detail?.distribution || catalogSpecies?.locationText || 'Việt Nam';
+    detail?.distribution || catalogSpecies?.locationText || 'Vietnam';
   const warningText = detail?.warning || catalogSpecies?.warning || '';
 
   const selectCandidate = (index: number) => {
@@ -359,7 +359,7 @@ export default function IdentificationResult({
           <Feather name="award" size={26} color="#4D7C0F" />
           <View style={{ flex: 1 }}>
             <Text style={{ fontFamily: fontFamilies.headingSemi, fontSize: 15, color: '#14532D' }}>
-              🎉 Hoàn thành thử thách!
+              🎉 Challenge Completed!
             </Text>
             <Text style={{ fontFamily: fontFamilies.body, fontSize: 13, color: '#166534', marginTop: 2 }}>
               {lastCompletedChallenge.title} (+{lastCompletedChallenge.xp} XP)
@@ -407,7 +407,7 @@ export default function IdentificationResult({
 
       <View style={styles.infoCard}>
         <View style={styles.infoRow}>
-          <Text style={styles.infoLabel}>Mô tả & Đặc điểm sinh học (Overview)</Text>
+          <Text style={styles.infoLabel}>Overview &amp; Biology</Text>
           <Text style={[typography.subtitle, { color: colors.textSecondary }]}>
             {overviewText}
           </Text>
@@ -415,7 +415,7 @@ export default function IdentificationResult({
 
         {colorText ? (
           <View style={styles.infoRow}>
-            <Text style={styles.infoLabel}>Hình thái & Màu sắc (Appearance)</Text>
+            <Text style={styles.infoLabel}>Appearance &amp; Colors</Text>
             <Text style={[typography.subtitle, { color: colors.textSecondary }]}>
               {colorText}
             </Text>
@@ -424,7 +424,7 @@ export default function IdentificationResult({
 
         {habitatText ? (
           <View style={styles.infoRow}>
-            <Text style={styles.infoLabel}>Môi trường sống (Habitat)</Text>
+            <Text style={styles.infoLabel}>Habitat</Text>
             <Text style={[typography.subtitle, { color: colors.textSecondary }]}>
               {habitatText}
             </Text>
@@ -433,7 +433,7 @@ export default function IdentificationResult({
 
         {distributionText ? (
           <View style={styles.infoRow}>
-            <Text style={styles.infoLabel}>Phân bố (Distribution)</Text>
+            <Text style={styles.infoLabel}>Distribution</Text>
             <Text style={[typography.subtitle, { color: colors.textSecondary }]}>
               {distributionText}
             </Text>
@@ -442,7 +442,7 @@ export default function IdentificationResult({
 
         {detail?.conservationStatus ? (
           <View style={styles.infoRow}>
-            <Text style={styles.infoLabel}>Tình trạng bảo tồn (Conservation)</Text>
+            <Text style={styles.infoLabel}>Conservation Status</Text>
             <Text style={[typography.subtitle, { color: colors.textSecondary }]}>
               {detail.conservationStatus}
             </Text>
@@ -454,14 +454,14 @@ export default function IdentificationResult({
         <View style={styles.warningBox}>
           <Feather name="alert-triangle" size={18} color={colors.error} />
           <Text style={[typography.subtitle, { color: colors.error, flex: 1 }]}>
-            {`Lưu ý an toàn: ${warningText}`}
+            {`Safety note: ${warningText}`}
           </Text>
         </View>
       ) : null}
 
       {predictions.length > 1 ? (
         <View style={styles.candidatesWrap}>
-          <SectionTitle small>Top AI Matches (Chạm để xem loài)</SectionTitle>
+          <SectionTitle small>Top AI Matches (Tap to inspect)</SectionTitle>
           {predictions.map((prediction, idx) => {
             const pct = Math.round(
               prediction.similarity <= 1

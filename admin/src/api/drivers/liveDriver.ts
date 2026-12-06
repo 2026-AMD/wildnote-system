@@ -23,6 +23,8 @@ import type {
   Species,
   SpeciesInput,
   SpeciesMedia,
+  SupportTicket,
+  SupportTicketDetail,
 } from '../../types';
 import type { AdminDriver, UserUpdatePatch } from './types';
 
@@ -493,6 +495,34 @@ export const liveDriver: AdminDriver = {
         status,
         resolution: resolution ?? null,
       }),
+    );
+  },
+
+  async listSupportTickets() {
+    const result = await request<{ items: SupportTicket[] }>(() =>
+      client.get('/support', { params: { limit: 200 } }),
+    );
+    return result.items;
+  },
+
+  async getSupportTicket(id) {
+    return request<SupportTicketDetail>(() =>
+      client.get(`/support/${encodeURIComponent(id)}`),
+    );
+  },
+
+  async replySupportTicket(id, body, status) {
+    await request(() =>
+      client.post(`/support/${encodeURIComponent(id)}/reply`, {
+        body,
+        ...(status ? { status } : {}),
+      }),
+    );
+  },
+
+  async updateSupportTicketStatus(id, status) {
+    await request(() =>
+      client.patch(`/support/${encodeURIComponent(id)}`, { status }),
     );
   },
 

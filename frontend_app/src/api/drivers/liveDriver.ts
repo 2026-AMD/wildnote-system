@@ -8,11 +8,11 @@ import {
   User,
   VerifyOtpResult,
 } from '../../types/auth';
+import { API_BASE } from '../base';
 import { createApiClient, extractApiError } from '../client';
 import { AuthDriver, RegisterInput } from './types';
 
-const baseURL =
-  process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:8000';
+const baseURL = API_BASE;
 
 const client = createApiClient(baseURL);
 

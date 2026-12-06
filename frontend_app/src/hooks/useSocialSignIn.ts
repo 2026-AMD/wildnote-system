@@ -4,7 +4,7 @@ import * as Crypto from 'expo-crypto';
 import { useRef, useState } from 'react';
 import { Platform } from 'react-native';
 
-import { API_BASE, NGROK_SKIP_HEADERS } from '../api/base';
+import { OAUTH_API_BASE, OAUTH_NGROK_SKIP_HEADERS } from '../api/base';
 import { extractApiError } from '../api/client';
 import { useAuthStore } from '../store/authStore';
 import { ApiError, AuthSession as WildnoteSession } from '../types/auth';
@@ -45,7 +45,7 @@ export function useSocialSignIn(provider: SocialProvider) {
     usePKCE: true,
     codeChallengeMethod: AuthSession.CodeChallengeMethod.S256,
     state,
-  }, state ? { authorizationEndpoint: `${API_BASE}/auth/oauth/${provider}/authorize` } : null);
+  }, state ? { authorizationEndpoint: `${OAUTH_API_BASE}/auth/oauth/${provider}/authorize` } : null);
 
   async function signIn() {
     if (!supported) {
@@ -69,9 +69,9 @@ export function useSocialSignIn(provider: SocialProvider) {
       if (result.type !== 'success' || !result.params.code || !request.codeVerifier) {
         throw new ApiError('SSO_INVALID_CODE', 'Could not complete sign-in. Please try again.');
       }
-      const { data } = await axios.post<WildnoteSession>(`${API_BASE}/auth/oauth/exchange`, {
+      const { data } = await axios.post<WildnoteSession>(`${OAUTH_API_BASE}/auth/oauth/exchange`, {
         code: result.params.code, codeVerifier: request.codeVerifier, redirectUri,
-      }, { timeout: 15000, headers: { ...NGROK_SKIP_HEADERS } });
+      }, { timeout: 15000, headers: { ...OAUTH_NGROK_SKIP_HEADERS } });
       await useAuthStore.getState().startSession(data);
     } catch (error) {
       if (error instanceof ApiError) throw error;

@@ -152,7 +152,7 @@ export default function Settings({
   );
 
   const notImplemented = (label: string) =>
-    Alert.alert(label, 'Tính năng này sẽ mở trong bản sau (mock tĩnh).');
+    Alert.alert(label, 'This feature will be available in a future update.');
 
   const rows: RowDef[] = [
     { key: 'notif', icon: 'bell', label: 'Notifications', onPress: () => navigation.navigate('Notifications') },

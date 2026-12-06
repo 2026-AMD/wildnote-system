@@ -21,6 +21,9 @@ import type {
   Species,
   SpeciesInput,
   SpeciesMedia,
+  SupportTicket,
+  SupportTicketDetail,
+  SupportTicketStatus,
 } from '../../types';
 
 export interface UserUpdatePatch {
@@ -78,6 +81,11 @@ export interface AdminDriver {
     status: Exclude<ReportStatus, 'open'>,
     resolution?: string | null,
   ): Promise<void>;
+
+  listSupportTickets(): Promise<SupportTicket[]>;
+  getSupportTicket(id: string): Promise<SupportTicketDetail>;
+  replySupportTicket(id: string, body: string, status?: SupportTicketStatus): Promise<void>;
+  updateSupportTicketStatus(id: string, status: SupportTicketStatus): Promise<void>;
 
   listSpecies(params: ListSpeciesParams): Promise<ListSpeciesResult>;
   getSpecies(id: string): Promise<Species>;

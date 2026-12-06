@@ -244,6 +244,36 @@ export interface ContentReport {
   updatedAt: string;
 }
 
+export type SupportTicketStatus = 'open' | 'in_progress' | 'resolved' | 'closed';
+export type SupportTicketCategory = 'bug' | 'account' | 'feature' | 'other';
+
+export interface SupportTicket {
+  id: string;
+  userId: string | null;
+  subject: string;
+  category: SupportTicketCategory;
+  status: SupportTicketStatus;
+  assignedTo: string | null;
+  createdAt: string;
+  updatedAt: string;
+  displayName: string | null;
+  messageCount: number;
+}
+
+export interface SupportTicketMessage {
+  id: string;
+  authorUserId: string | null;
+  isStaff: boolean;
+  body: string;
+  createdAt: string;
+  displayName: string | null;
+}
+
+export interface SupportTicketDetail extends Omit<SupportTicket, 'messageCount'> {
+  message: string;
+  messages: SupportTicketMessage[];
+}
+
 export interface ModerationItem {
   id: string;
   contentType: 'observation' | 'post' | 'comment' | 'species_proposal';

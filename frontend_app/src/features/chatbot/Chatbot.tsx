@@ -19,6 +19,7 @@ import { useTheme } from '../../theme/useTheme';
 import { radius, shadows, spacing } from '../../theme/layout';
 import { fontFamilies } from '../../theme/typography';
 import { useCitizenStore } from '../../store/citizenStore';
+import { MarkdownMessage } from './MarkdownMessage';
 
 export default function Chatbot() {
   const chat = useCitizenStore((s) => s.chat);
@@ -92,19 +93,14 @@ export default function Chatbot() {
   },
   botBubble: {
     flexShrink: 1,
+    maxWidth: '88%',
     backgroundColor: colors.surface,
     borderRadius: radius.lg,
     borderWidth: 1,
     borderColor: colors.border,
     paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
+    paddingVertical: spacing.sm + 2,
     ...shadows.card,
-  },
-  botText: {
-    fontFamily: fontFamilies.body,
-    fontSize: 14,
-    lineHeight: 21,
-    color: colors.textPrimary,
   },
   typingText: {
     fontFamily: fontFamilies.body,
@@ -225,7 +221,7 @@ export default function Chatbot() {
                   />
                 </View>
                 <View style={styles.botBubble}>
-                  <Text style={styles.botText}>{msg.text}</Text>
+                  <MarkdownMessage content={msg.text} />
                 </View>
               </View>
             ) : (

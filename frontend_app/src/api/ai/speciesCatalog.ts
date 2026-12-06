@@ -23,18 +23,15 @@ export function getOfflineSpeciesDetails(speciesKey: string): SpeciesAnalysis | 
   if (!record && !fallback) return null;
 
   const rawTitle = record?.ten_loai ?? fallback?.common ?? speciesKey;
-  const titleParts = rawTitle.split(' — ');
-  const englishOrSci = titleParts[0]?.trim() || '';
-  const vietnameseName = titleParts[1]?.trim() || rawTitle;
 
   return {
     speciesKey: record?.species_id ?? speciesKey,
     name: rawTitle,
-    scientificName: record?.scientific_name || fallback?.scientific || englishOrSci,
-    localName: vietnameseName,
+    scientificName: record?.scientific_name || fallback?.scientific || '',
+    localName: '',
     color: record?.color ?? fallback?.quickFacts ?? '',
     habitat: record?.habitat ?? '',
-    distribution: record?.location ?? fallback?.locationText ?? 'Việt Nam',
+    distribution: record?.location ?? fallback?.locationText ?? 'Vietnam',
     warning: record?.warning ?? fallback?.warning ?? '',
     description: record?.description ?? fallback?.overview ?? '',
   };

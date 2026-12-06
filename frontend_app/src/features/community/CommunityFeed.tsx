@@ -19,6 +19,8 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
+  ContentReportReason,
+  createContentReportApi,
   createPostCommentApi,
   deletePostCommentApi,
   fetchCommunityFeed,
@@ -47,6 +49,14 @@ const FEED_TABS = [
   { key: 'comments', label: 'Comments' },
   { key: 'saved', label: 'Saved Post' },
   { key: 'yours', label: 'Your Post' },
+];
+
+const REPORT_REASONS: { code: ContentReportReason; label: string }[] = [
+  { code: 'spam', label: 'Spam or misleading' },
+  { code: 'inappropriate_content', label: 'Inappropriate content' },
+  { code: 'harassment', label: 'Harassment or abuse' },
+  { code: 'misinformation', label: 'Incorrect species info' },
+  { code: 'other', label: 'Other' },
 ];
 
 export default function CommunityFeed() {
@@ -79,6 +89,16 @@ export default function CommunityFeed() {
   const [commentTargetPostId, setCommentTargetPostId] = useState<string | null>(null);
   const [commentInput, setCommentInput] = useState('');
   const [editingCommentId, setEditingCommentId] = useState<string | null>(null);
+  const [reportTarget, setReportTarget] = useState<{
+    subjectType: 'post' | 'comment';
+    subjectId: string;
+    preview: string;
+  } | null>(null);
+  const [reportReason, setReportReason] = useState<ContentReportReason>('inappropriate_content');
+  const [reportDetails, setReportDetails] = useState('');
+  const [reportSubmitting, setReportSubmitting] = useState(false);
+  const [reportError, setReportError] = useState<string | null>(null);
+  const [reportSuccess, setReportSuccess] = useState(false);
 
   const [commentsByPost, setCommentsByPost] = useState<
     Record<
@@ -96,10 +116,10 @@ export default function CommunityFeed() {
     >
   >({
     'p-1': [
-      { id: 'c-seed-1', postId: 'p-1', author: 'Minh Châu', text: 'Hoa sen nở đẹp và bình yên quá!', createdAt: '2h ago', mine: false },
+      { id: 'c-seed-1', postId: 'p-1', author: 'Minh Chau', text: 'The lotus blossoms look so peaceful and vibrant!', createdAt: '2h ago', mine: false },
     ],
     'p-2': [
-      { id: 'c-seed-2', postId: 'p-2', author: 'Thảo Nguyên', text: 'Màu sắc rất rực rỡ và tươi tắn!', createdAt: '5h ago', mine: false },
+      { id: 'c-seed-2', postId: 'p-2', author: 'Thao Nguyen', text: 'Such bright, vivid colors!', createdAt: '5h ago', mine: false },
     ],
   });
 
@@ -483,6 +503,43 @@ export default function CommunityFeed() {
     }
   };
 
+  const openReportModal = (target: {
+    subjectType: 'post' | 'comment';
+    subjectId: string;
+    preview: string;
+  }) => {
+    if (!requireAuth()) return;
+    setCommentModalVisible(false);
+    setReportReason('inappropriate_content');
+    setReportDetails('');
+    setReportError(null);
+    setReportSuccess(false);
+    setReportTarget(target);
+  };
+
+  const submitReport = async () => {
+    if (!reportTarget || reportSubmitting) return;
+    setReportSubmitting(true);
+    setReportError(null);
+    try {
+      await createContentReportApi({
+        subjectType: reportTarget.subjectType,
+        subjectId: reportTarget.subjectId,
+        reasonCode: reportReason,
+        details: reportDetails,
+      });
+      setReportSuccess(true);
+    } catch (err) {
+      const msg =
+        (err as { response?: { data?: { detail?: string } }; message?: string })?.response?.data?.detail ??
+        (err instanceof Error ? err.message : null) ??
+        'Could not submit your report. Please try again.';
+      setReportError(msg);
+    } finally {
+      setReportSubmitting(false);
+    }
+  };
+
   // Delete a comment
   const deleteComment = (commentId: string) => {
     if (!commentTargetPostId) return;
@@ -581,16 +638,32 @@ export default function CommunityFeed() {
               {post.moderationStatus === 'pending' ? ' · Awaiting review' : ''}
             </Text>
           </View>
-          {post.mine ? (
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 2 }}>
             <Pressable
-              onPress={() => openSheet(post.id)}
+              onPress={() =>
+                openReportModal({
+                  subjectType: 'post',
+                  subjectId: post.id,
+                  preview: post.text,
+                })
+              }
               hitSlop={8}
               style={({ pressed }) => [styles.moreBtn, pressed && styles.morePressed]}
-              accessibilityLabel="Post options"
+              accessibilityLabel="Report post"
             >
-              <Feather name="more-horizontal" size={18} color={colors.textMuted} />
+              <Feather name="flag" size={16} color={colors.textMuted} />
             </Pressable>
-          ) : null}
+            {post.mine ? (
+              <Pressable
+                onPress={() => openSheet(post.id)}
+                hitSlop={8}
+                style={({ pressed }) => [styles.moreBtn, pressed && styles.morePressed]}
+                accessibilityLabel="Post options"
+              >
+                <Feather name="more-horizontal" size={18} color={colors.textMuted} />
+              </Pressable>
+            ) : null}
+          </View>
         </View>
 
         <Text style={styles.text}>{post.text}</Text>
@@ -800,16 +873,33 @@ export default function CommunityFeed() {
                         </Text>
                       ) : null}
                     </View>
-                    {c.mine && (
+                    {(c.status !== 'hidden' || c.mine) && (
                       <View style={{ flexDirection: 'row', gap: 8 }}>
                         {c.status !== 'hidden' && (
+                          <Pressable
+                            onPress={() =>
+                              openReportModal({
+                                subjectType: 'comment',
+                                subjectId: c.id,
+                                preview: c.text,
+                              })
+                            }
+                            hitSlop={6}
+                            accessibilityLabel="Report comment"
+                          >
+                            <Feather name="flag" size={14} color={colors.textMuted} />
+                          </Pressable>
+                        )}
+                        {c.mine && c.status !== 'hidden' && (
                           <Pressable onPress={() => startEditComment(c)} hitSlop={6}>
                             <Feather name="edit-2" size={14} color={colors.primary} />
                           </Pressable>
                         )}
-                        <Pressable onPress={() => deleteComment(c.id)} hitSlop={6}>
-                          <Feather name="trash-2" size={14} color={colors.error} />
-                        </Pressable>
+                        {c.mine && (
+                          <Pressable onPress={() => deleteComment(c.id)} hitSlop={6}>
+                            <Feather name="trash-2" size={14} color={colors.error} />
+                          </Pressable>
+                        )}
                       </View>
                     )}
                   </View>
@@ -874,6 +964,174 @@ export default function CommunityFeed() {
                 </Text>
               </Pressable>
             </View>
+          </View>
+        </View>
+      </Modal>
+
+      {/* Report Modal */}
+      <Modal
+        visible={!!reportTarget}
+        transparent
+        animationType="fade"
+        onRequestClose={() => {
+          if (!reportSubmitting) setReportTarget(null);
+        }}
+      >
+        <View style={[styles.backdrop, { opacity: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'center', alignItems: 'center', padding: spacing.lg }]}>
+          <View style={{ backgroundColor: colors.surface, borderRadius: radius.xl, padding: spacing.xl, width: '100%', maxWidth: 440, gap: spacing.md, ...shadows.card }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+              <Text style={{ fontFamily: fontFamilies.headingSemi, fontSize: 18, color: colors.textPrimary }}>
+                {reportTarget?.subjectType === 'comment' ? 'Report Comment' : 'Report Post'}
+              </Text>
+              <Pressable
+                onPress={() => {
+                  if (!reportSubmitting) setReportTarget(null);
+                }}
+                hitSlop={8}
+              >
+                <Feather name="x" size={20} color={colors.textMuted} />
+              </Pressable>
+            </View>
+
+            {reportTarget?.preview ? (
+              <Text
+                numberOfLines={2}
+                style={{
+                  fontFamily: fontFamilies.body,
+                  fontSize: 13,
+                  color: colors.textSecondary,
+                  backgroundColor: colors.bg,
+                  padding: spacing.sm,
+                  borderRadius: radius.md,
+                }}
+              >
+                {reportTarget.preview}
+              </Text>
+            ) : null}
+
+            {reportSuccess ? (
+              <>
+                <View
+                  style={{
+                    backgroundColor: colors.primaryLight,
+                    borderRadius: radius.md,
+                    padding: spacing.md,
+                    gap: 4,
+                  }}
+                >
+                  <Text style={{ fontFamily: fontFamilies.bodySemi, fontSize: 14, color: colors.primary }}>
+                    Report submitted
+                  </Text>
+                  <Text style={{ fontFamily: fontFamilies.body, fontSize: 13, color: colors.textPrimary }}>
+                    Report submitted. Our moderators will review it shortly.
+                  </Text>
+                </View>
+                <View style={{ flexDirection: 'row', justifyContent: 'flex-end' }}>
+                  <Pressable
+                    onPress={() => setReportTarget(null)}
+                    style={{
+                      backgroundColor: colors.primary,
+                      paddingHorizontal: spacing.xl,
+                      paddingVertical: 10,
+                      borderRadius: radius.pill,
+                    }}
+                  >
+                    <Text style={{ fontFamily: fontFamilies.bodySemi, color: colors.onPrimary, fontSize: 14 }}>
+                      Done
+                    </Text>
+                  </Pressable>
+                </View>
+              </>
+            ) : (
+              <>
+                <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs }}>
+                  {REPORT_REASONS.map((reason) => {
+                    const selected = reportReason === reason.code;
+                    return (
+                      <Pressable
+                        key={reason.code}
+                        onPress={() => setReportReason(reason.code)}
+                        style={{
+                          paddingHorizontal: spacing.md,
+                          paddingVertical: 7,
+                          borderRadius: radius.pill,
+                          borderWidth: 1,
+                          borderColor: selected ? colors.primary : colors.border,
+                          backgroundColor: selected ? colors.primaryLight : colors.bg,
+                        }}
+                      >
+                        <Text
+                          style={{
+                            fontFamily: selected ? fontFamilies.bodySemi : fontFamilies.bodyMedium,
+                            fontSize: 12.5,
+                            color: selected ? colors.primary : colors.textSecondary,
+                          }}
+                        >
+                          {reason.label}
+                        </Text>
+                      </Pressable>
+                    );
+                  })}
+                </View>
+
+                <TextInput
+                  style={{
+                    backgroundColor: colors.bg,
+                    borderRadius: radius.md,
+                    borderWidth: 1,
+                    borderColor: colors.border,
+                    padding: spacing.md,
+                    color: colors.textPrimary,
+                    fontFamily: fontFamilies.body,
+                    fontSize: 14,
+                    minHeight: 80,
+                    textAlignVertical: 'top',
+                  }}
+                  placeholder="Additional details (optional)..."
+                  placeholderTextColor={colors.textMuted}
+                  value={reportDetails}
+                  onChangeText={setReportDetails}
+                  maxLength={2000}
+                  multiline
+                />
+
+                {reportError ? (
+                  <Text style={{ fontFamily: fontFamilies.bodyMedium, fontSize: 12.5, color: colors.error }}>
+                    {reportError}
+                  </Text>
+                ) : null}
+
+                <View style={{ flexDirection: 'row', justifyContent: 'flex-end', gap: spacing.sm }}>
+                  <Pressable
+                    onPress={() => setReportTarget(null)}
+                    disabled={reportSubmitting}
+                    style={{ paddingHorizontal: spacing.lg, paddingVertical: 10, borderRadius: radius.pill }}
+                  >
+                    <Text style={{ fontFamily: fontFamilies.bodySemi, color: colors.textSecondary, fontSize: 14 }}>
+                      Cancel
+                    </Text>
+                  </Pressable>
+                  <Pressable
+                    onPress={() => void submitReport()}
+                    disabled={reportSubmitting}
+                    style={({ pressed }) => [
+                      {
+                        backgroundColor: colors.error,
+                        paddingHorizontal: spacing.xl,
+                        paddingVertical: 10,
+                        borderRadius: radius.pill,
+                        opacity: reportSubmitting ? 0.6 : 1,
+                      },
+                      pressed && { opacity: 0.8 },
+                    ]}
+                  >
+                    <Text style={{ fontFamily: fontFamilies.bodySemi, color: '#FFFFFF', fontSize: 14 }}>
+                      {reportSubmitting ? 'Submitting...' : 'Submit Report'}
+                    </Text>
+                  </Pressable>
+                </View>
+              </>
+            )}
           </View>
         </View>
       </Modal>

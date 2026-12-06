@@ -24,23 +24,23 @@ const STATUS_TONE: Record<ChallengeStatus, 'ok' | 'neutral' | 'warn'> = {
 };
 
 const SPECIES_OPTIONS = [
-  { key: '', label: '🌐 Any Species (Bất kỳ loài nào)' },
-  { key: 'grape', label: '🍇 Nho (Grape / Vitis vinifera)' },
-  { key: 'lotus', label: '🪷 Hoa sen (Lotus / Nelumbo nucifera)' },
-  { key: 'rose', label: '🌹 Hoa hồng (Rose / Rosa)' },
-  { key: 'sunflower', label: '🌻 Hoa hướng dương (Sunflower / Helianthus annuus)' },
-  { key: 'orchid', label: '🌸 Hoa lan (Orchid / Orchidaceae)' },
-  { key: 'mango', label: '🥭 Cây xoài (Mango / Mangifera indica)' },
-  { key: 'tiger', label: '🐅 Hổ (Tiger / Panthera tigris)' },
-  { key: 'elephant', label: '🐘 Voi (Asian Elephant / Elephas maximus)' },
-  { key: 'panda', label: '🐼 Gấu trúc (Giant Panda)' },
-  { key: 'red_panda', label: '🦊 Gấu trúc đỏ (Red Panda)' },
-  { key: 'monkey', label: '🐒 Voọc / Khỉ (Golden Monkey)' },
-  { key: 'saola', label: '🦌 Sao la (Saola)' },
-  { key: 'sea_turtle', label: '🐢 Rùa biển (Sea Turtle)' },
-  { key: 'peacock', label: '🦚 Chim công (Peacock)' },
-  { key: 'cobra', label: '🐍 Rắn hổ mang (King Cobra)' },
-  { key: 'hornbill', label: '🦜 Chim hồng hoàng (Hornbill)' },
+  { key: '', label: '🌐 Any Species' },
+  { key: 'grape', label: '🍇 Grape (Vitis vinifera)' },
+  { key: 'lotus', label: '🪷 Lotus (Nelumbo nucifera)' },
+  { key: 'rose', label: '🌹 Rose (Rosa)' },
+  { key: 'sunflower', label: '🌻 Sunflower (Helianthus annuus)' },
+  { key: 'orchid', label: '🌸 Orchid (Orchidaceae)' },
+  { key: 'mango', label: '🥭 Mango (Mangifera indica)' },
+  { key: 'tiger', label: '🐅 Tiger (Panthera tigris)' },
+  { key: 'elephant', label: '🐘 Asian Elephant (Elephas maximus)' },
+  { key: 'panda', label: '🐼 Giant Panda' },
+  { key: 'red_panda', label: '🦊 Red Panda' },
+  { key: 'monkey', label: '🐒 Golden Monkey' },
+  { key: 'saola', label: '🦌 Saola' },
+  { key: 'sea_turtle', label: '🐢 Sea Turtle' },
+  { key: 'peacock', label: '🦚 Peacock' },
+  { key: 'cobra', label: '🐍 King Cobra' },
+  { key: 'hornbill', label: '🦜 Hornbill' },
 ];
 
 function toIsoDate(value: string): string {
@@ -140,7 +140,7 @@ export function Gamification() {
       setCDescription('');
       setCTargetSpeciesKey('');
       setCRewardXp(150);
-      setSuccessMsg(`Thử thách "${created.title}" đã được tạo thành công!`);
+      setSuccessMsg(`Challenge "${created.title}" created successfully!`);
       setTimeout(() => setSuccessMsg(null), 4000);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not save the challenge.');
@@ -167,7 +167,7 @@ export function Gamification() {
       setETitle('');
       setEDescription('');
       setELocation('');
-      setSuccessMsg(`Sự kiện "${created.title}" đã được tạo thành công!`);
+      setSuccessMsg(`Event "${created.title}" created successfully!`);
       setTimeout(() => setSuccessMsg(null), 4000);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not save event.');
@@ -183,7 +183,7 @@ export function Gamification() {
         <div>
           <h2 className="text-xl font-bold text-ink">Gamification &amp; Challenges</h2>
           <p className="mt-0.5 text-[13px] text-ink-muted">
-            Quản lý thử thách cộng đồng (Challenges), quét nhận thưởng XP, sự kiện và bảng xếp hạng.
+            Manage community challenges, scan XP rewards, conservation events, and the leaderboard.
           </p>
         </div>
       </div>
@@ -199,7 +199,7 @@ export function Gamification() {
               : 'bg-white text-ink-muted hover:bg-forest-50 hover:text-ink'
           }`}
         >
-          <Target size={16} /> Thử thách &amp; Quét ảnh ({challenges.length})
+          <Target size={16} /> Challenges &amp; Photo Quests ({challenges.length})
         </button>
         <button
           type="button"
@@ -210,7 +210,7 @@ export function Gamification() {
               : 'bg-white text-ink-muted hover:bg-forest-50 hover:text-ink'
           }`}
         >
-          <Trophy size={16} /> Bảng xếp hạng XP ({leaderboard.length})
+          <Trophy size={16} /> XP Leaderboard ({leaderboard.length})
         </button>
         <button
           type="button"
@@ -221,7 +221,7 @@ export function Gamification() {
               : 'bg-white text-ink-muted hover:bg-forest-50 hover:text-ink'
           }`}
         >
-          <Calendar size={16} /> Sự kiện cộng đồng ({events.length})
+          <Calendar size={16} /> Community Events ({events.length})
         </button>
       </div>
 
@@ -244,25 +244,25 @@ export function Gamification() {
           <form onSubmit={(e) => void handleCreateChallenge(e)} className="grid gap-4 xl:grid-cols-3">
             <Card className="space-y-4 px-5 py-5 xl:col-span-2">
               <h3 className="flex items-center gap-2 text-[15px] font-semibold text-ink">
-                <Target size={17} className="text-forest-700" /> Tạo thử thách mới (New Challenge)
+                <Target size={17} className="text-forest-700" /> New Challenge
               </h3>
               <Input
-                label="Tiêu đề thử thách (Challenge Title)"
-                placeholder="VD: Thử thách truy tìm Cây Nho Tím..."
+                label="Challenge Title"
+                placeholder="e.g., Find Wild Lotus Blossoms..."
                 value={cTitle}
                 onChange={(e) => setCTitle(e.target.value)}
                 required
                 maxLength={200}
               />
               <Textarea
-                label="Mô tả thử thách (Description)"
-                placeholder="Mô tả chi tiết nội dung, hướng dẫn người dùng quét loài này để nhận thưởng..."
+                label="Description"
+                placeholder="Describe the challenge goal and how users can scan this species to earn rewards..."
                 value={cDescription}
                 onChange={(e) => setCDescription(e.target.value)}
               />
               <div className="grid gap-4 sm:grid-cols-2">
                 <Select
-                  label="🎯 Loài cần quét (Target Species)"
+                  label="🎯 Target Species"
                   value={cTargetSpeciesKey}
                   onChange={(e) => setCTargetSpeciesKey(e.target.value)}
                 >
@@ -273,7 +273,7 @@ export function Gamification() {
                   ))}
                 </Select>
                 <Input
-                  label="Điểm thưởng (Reward XP)"
+                  label="Reward XP"
                   type="number"
                   min={10}
                   max={10000}
@@ -284,23 +284,23 @@ export function Gamification() {
               </div>
               <div className="grid gap-4 sm:grid-cols-3">
                 <Select
-                  label="Trạng thái"
+                  label="Status"
                   value={cStatus}
                   onChange={(e) => setCStatus(e.target.value as ChallengeStatus)}
                 >
-                  <option value="active">Active (Kích hoạt ngay)</option>
-                  <option value="draft">Draft (Bản nháp)</option>
-                  <option value="cancelled">Cancelled (Hủy bỏ)</option>
+                  <option value="active">Active</option>
+                  <option value="draft">Draft</option>
+                  <option value="cancelled">Cancelled</option>
                 </Select>
                 <Input
-                  label="Ngày bắt đầu"
+                  label="Start Date"
                   type="date"
                   value={cStartsAt}
                   onChange={(e) => setCStartsAt(e.target.value)}
                   required
                 />
                 <Input
-                  label="Ngày kết thúc"
+                  label="End Date"
                   type="date"
                   value={cEndsAt}
                   onChange={(e) => setCEndsAt(e.target.value)}
@@ -308,22 +308,22 @@ export function Gamification() {
                 />
               </div>
               <Button type="submit" loading={savingChallenge} icon={<Plus size={15} />}>
-                Lưu và phát hành thử thách
+                Save &amp; Publish Challenge
               </Button>
             </Card>
 
             <div className="space-y-4">
               <Card className="px-5 py-5">
-                <h3 className="text-[15px] font-semibold text-ink">Cơ chế Gamification Scan</h3>
+                <h3 className="text-[15px] font-semibold text-ink">Gamification Scan Flow</h3>
                 <p className="mt-2 text-[13px] leading-relaxed text-ink-muted">
-                  Khi client ấn <strong>&quot;Tham gia &amp; Quét&quot;</strong>, ứng dụng sẽ mở ngay camera scan. Sau khi hệ thống AI nhận diện đúng loài mục tiêu đã chỉ định, người dùng sẽ tự động nhận số điểm XP thưởng tương ứng.
+                  When a citizen taps <strong>&quot;Join &amp; Scan&quot;</strong>, the app opens the camera scanner. Once the AI identifies the assigned target species, the user automatically receives the configured XP reward.
                 </p>
                 <div className="mt-4 border-t border-line pt-3 flex items-center justify-between">
-                  <span className="text-[13px] text-ink-muted">Tổng số thử thách:</span>
+                  <span className="text-[13px] text-ink-muted">Total challenges:</span>
                   <span className="text-xl font-bold text-forest-900">{challenges.length}</span>
                 </div>
                 <div className="mt-2 flex items-center justify-between">
-                  <span className="text-[13px] text-ink-muted">Thử thách đang Active:</span>
+                  <span className="text-[13px] text-ink-muted">Active challenges:</span>
                   <span className="text-xl font-bold text-forest-700">
                     {challenges.filter((c) => c.status === 'active').length}
                   </span>
@@ -335,32 +335,32 @@ export function Gamification() {
           {/* Challenge List Table */}
           <Card className="overflow-hidden">
             <div className="px-5 py-4 border-b border-line flex items-center justify-between">
-              <h3 className="text-[15px] font-semibold text-ink">Danh sách thử thách hiện tại</h3>
-              <span className="text-xs text-ink-muted">{challenges.length} thử thách</span>
+              <h3 className="text-[15px] font-semibold text-ink">Current Challenges</h3>
+              <span className="text-xs text-ink-muted">{challenges.length} challenges</span>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[700px] text-left">
                 <thead>
                   <tr className="border-b border-line text-[12px] uppercase tracking-wide text-ink-muted">
-                    <th className="px-5 py-3 font-semibold">Thử thách</th>
-                    <th className="px-5 py-3 font-semibold">Mục tiêu quét</th>
-                    <th className="px-5 py-3 font-semibold">Thưởng XP</th>
-                    <th className="px-5 py-3 font-semibold">Người tham gia</th>
-                    <th className="px-5 py-3 font-semibold">Thời hạn</th>
-                    <th className="px-5 py-3 font-semibold">Trạng thái</th>
+                    <th className="px-5 py-3 font-semibold">Challenge</th>
+                    <th className="px-5 py-3 font-semibold">Target Species</th>
+                    <th className="px-5 py-3 font-semibold">Reward XP</th>
+                    <th className="px-5 py-3 font-semibold">Participants</th>
+                    <th className="px-5 py-3 font-semibold">Duration</th>
+                    <th className="px-5 py-3 font-semibold">Status</th>
                   </tr>
                 </thead>
                 <tbody>
                   {loading ? (
                     <tr>
                       <td colSpan={6} className="px-5 py-8 text-center text-[13px] text-ink-muted">
-                        Đang tải danh sách thử thách...
+                        Loading challenges...
                       </td>
                     </tr>
                   ) : challenges.length === 0 ? (
                     <tr>
                       <td colSpan={6} className="px-5 py-8 text-center text-[13px] text-ink-muted">
-                        Chưa có thử thách nào trong hệ thống.
+                        No challenges in the system yet.
                       </td>
                     </tr>
                   ) : (
@@ -369,7 +369,7 @@ export function Gamification() {
                         <td className="px-5 py-3.5">
                           <p className="text-[13.5px] font-semibold text-ink">{challenge.title}</p>
                           <p className="mt-0.5 max-w-md truncate text-xs text-ink-muted">
-                            {challenge.description || 'Không có mô tả'}
+                            {challenge.description || 'No description'}
                           </p>
                         </td>
                         <td className="px-5 py-3.5">
@@ -379,7 +379,7 @@ export function Gamification() {
                             </span>
                           ) : (
                             <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-ink-muted">
-                              🌐 Bất kỳ
+                              🌐 Any species
                             </span>
                           )}
                         </td>
@@ -413,16 +413,16 @@ export function Gamification() {
         <div className="grid gap-6 xl:grid-cols-3">
           <Card className="px-5 py-5 xl:col-span-2">
             <h3 className="flex items-center gap-2 text-[15px] font-semibold text-ink">
-              <Trophy size={17} className="text-forest-700" /> Bảng xếp hạng cộng đồng (Leaderboard)
+              <Trophy size={17} className="text-forest-700" /> Community Leaderboard
             </h3>
             <p className="mt-0.5 text-[13px] text-ink-muted">
-              Xếp hạng thành viên theo tổng điểm kinh nghiệm (XP) tích lũy từ việc quét mẫu và hoàn thành thử thách.
+              Member rankings by total XP earned from scanning specimens and completing challenges.
             </p>
 
             {loading ? (
-              <p className="mt-4 text-[13px] text-ink-muted">Đang tải bảng xếp hạng...</p>
+              <p className="mt-4 text-[13px] text-ink-muted">Loading leaderboard...</p>
             ) : leaderboard.length === 0 ? (
-              <p className="mt-4 text-[13px] text-ink-muted">Chưa có bản ghi điểm XP nào.</p>
+              <p className="mt-4 text-[13px] text-ink-muted">No XP records yet.</p>
             ) : (
               <ol className="mt-5 divide-y divide-line/70">
                 {leaderboard.map((entry) => (
@@ -453,19 +453,19 @@ export function Gamification() {
           </Card>
 
           <Card className="h-fit px-5 py-5">
-            <h3 className="text-[15px] font-semibold text-ink">Cơ chế tích lũy XP</h3>
+            <h3 className="text-[15px] font-semibold text-ink">How XP Is Earned</h3>
             <ul className="mt-3 space-y-2.5 text-[13px] text-ink-muted">
               <li className="flex items-start gap-2">
                 <span className="font-bold text-forest-700">•</span>
-                Quét AI và nhận diện thành công loài mới: +20 XP
+                Scan and identify a new species with AI: +20 XP
               </li>
               <li className="flex items-start gap-2">
                 <span className="font-bold text-forest-700">•</span>
-                Đăng bài quan sát thiên nhiên vào cộng đồng: +10 XP
+                Share a nature observation post with the community: +10 XP
               </li>
               <li className="flex items-start gap-2">
                 <span className="font-bold text-forest-700">•</span>
-                Tham gia và hoàn thành thử thách bảo tồn: +50 đến +500 XP
+                Join and complete conservation challenges: +50 to +500 XP
               </li>
             </ul>
           </Card>
@@ -478,45 +478,45 @@ export function Gamification() {
           <form onSubmit={(e) => void handleCreateEvent(e)} className="grid gap-4 xl:grid-cols-3">
             <Card className="space-y-4 px-5 py-5 xl:col-span-2">
               <h3 className="flex items-center gap-2 text-[15px] font-semibold text-ink">
-                <Plus size={17} className="text-forest-700" /> Tạo sự kiện bảo tồn (Community Event)
+                <Plus size={17} className="text-forest-700" /> Create Community Event
               </h3>
               <Input
-                label="Tên sự kiện"
-                placeholder="VD: Ngày hội trồng cây bảo tồn thiên nhiên..."
+                label="Event Name"
+                placeholder="e.g., Nature Conservation Tree Planting Day..."
                 value={eTitle}
                 onChange={(e) => setETitle(e.target.value)}
                 required
                 maxLength={200}
               />
               <Textarea
-                label="Mô tả sự kiện"
-                placeholder="Thông tin chi tiết về sự kiện..."
+                label="Event Description"
+                placeholder="Details about the event..."
                 value={eDescription}
                 onChange={(e) => setEDescription(e.target.value)}
               />
               <Input
-                label="Địa điểm tổ chức"
-                placeholder="VD: Vườn Quốc gia Cúc Phương..."
+                label="Location"
+                placeholder="e.g., Cuc Phuong National Park..."
                 value={eLocation}
                 onChange={(e) => setELocation(e.target.value)}
                 maxLength={255}
               />
               <div className="grid gap-4 sm:grid-cols-3">
                 <Input
-                  label="Ngày bắt đầu"
+                  label="Start Date"
                   type="date"
                   value={eStartsAt}
                   onChange={(e) => setEStartsAt(e.target.value)}
                   required
                 />
                 <Input
-                  label="Ngày kết thúc"
+                  label="End Date"
                   type="date"
                   value={eEndsAt}
                   onChange={(e) => setEEndsAt(e.target.value)}
                 />
                 <Select
-                  label="Trạng thái"
+                  label="Status"
                   value={eStatus}
                   onChange={(e) => setEStatus(e.target.value as GameEvent['status'])}
                 >
@@ -526,27 +526,27 @@ export function Gamification() {
                 </Select>
               </div>
               <Button type="submit" loading={savingEvent} icon={<Plus size={15} />}>
-                Lưu sự kiện
+                Save Event
               </Button>
             </Card>
 
             <Card className="h-fit px-5 py-5">
-              <h3 className="text-[15px] font-semibold text-ink">Tổng quan sự kiện</h3>
+              <h3 className="text-[15px] font-semibold text-ink">Events Overview</h3>
               <p className="mt-1 text-[13px] text-ink-muted">
-                Các sự kiện cộng đồng được đồng bộ trực tiếp với ứng dụng di động Wildnote.
+                Community events sync directly with the Wildnote mobile and web apps.
               </p>
               <p className="mt-4 text-3xl font-bold text-forest-900">{events.length}</p>
-              <p className="text-[13px] text-ink-muted">Sự kiện đã lên lịch</p>
+              <p className="text-[13px] text-ink-muted">Scheduled events</p>
             </Card>
           </form>
 
           {/* Events List */}
           <Card className="px-5 py-5">
-            <h3 className="mb-3 text-[15px] font-semibold text-ink">Danh sách sự kiện cộng đồng</h3>
+            <h3 className="mb-3 text-[15px] font-semibold text-ink">Community Events List</h3>
             {loading ? (
-              <p className="text-[13px] text-ink-muted">Đang tải...</p>
+              <p className="text-[13px] text-ink-muted">Loading...</p>
             ) : events.length === 0 ? (
-              <p className="text-[13px] text-ink-muted">Chưa có sự kiện nào.</p>
+              <p className="text-[13px] text-ink-muted">No events yet.</p>
             ) : (
               <ul className="divide-y divide-line/70">
                 {events.map((event) => (
@@ -556,7 +556,7 @@ export function Gamification() {
                     </span>
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-[13.5px] font-semibold text-ink">{event.title}</p>
-                      <p className="truncate text-xs text-ink-muted">{event.description || 'Không có mô tả'}</p>
+                      <p className="truncate text-xs text-ink-muted">{event.description || 'No description'}</p>
                       {event.locationLabel && (
                         <p className="text-xs text-ink-muted">📍 {event.locationLabel}</p>
                       )}

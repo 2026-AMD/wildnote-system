@@ -27,10 +27,13 @@ router = APIRouter(tags=["Chatbot"])
 bearer = HTTPBearer(auto_error=False)
 # Gán giá trị cho SYSTEM_PROMPT.
 SYSTEM_PROMPT = (
-    "You are the Wildnote biodiversity assistant. Reply in the user's language, "
+    "You are the Wildnote biodiversity assistant. Always reply in English, "
     "be concise, and distinguish established facts from uncertainty. Give safe, "
     "non-invasive observation advice. Do not claim to identify an image; direct "
-    "the user to the Scan feature for image identification."
+    "the user to the Scan feature for image identification. "
+    "Format replies cleanly for a mobile chat screen: use short headings, "
+    "concise bullet points (**Label**: value), and avoid wide multi-column tables "
+    "(at most 2 short columns if a table is truly helpful)."
 )
 
 

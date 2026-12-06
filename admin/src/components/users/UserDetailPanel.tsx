@@ -14,6 +14,7 @@ interface UserDetailPanelProps {
   canBan: boolean;
   /** users.manage — hide the edit action without it (RBAC). */
   canManage: boolean;
+  isSelf?: boolean;
   onClose: () => void;
   onEdit: () => void;
   onChanged: (user: AdminUser) => void;
@@ -23,6 +24,7 @@ export function UserDetailPanel({
   user,
   canBan,
   canManage,
+  isSelf = false,
   onClose,
   onEdit,
   onChanged,
@@ -82,7 +84,9 @@ export function UserDetailPanel({
                   <CheckCircle2 size={12} /> Active
                 </Badge>
               ) : (
-                <Badge tone="neutral">Inactive</Badge>
+                <Badge tone="danger">
+                  <Ban size={12} /> Suspended
+                </Badge>
               )}
               {user.emailVerified ? (
                 <Badge tone="info">Verified</Badge>
@@ -116,7 +120,7 @@ export function UserDetailPanel({
           </div>
 
           {/* Actions */}
-          {(canManage || canBan) && (
+          {(canManage || (canBan && !isSelf)) && (
             <div className="space-y-2 border-t border-line pt-4">
               {canManage && (
                 <Button
@@ -133,7 +137,7 @@ export function UserDetailPanel({
                   {error}
                 </p>
               )}
-              {canBan && (
+              {canBan && !isSelf && (
                 <Button
                   variant={user.isActive ? 'danger' : 'primary'}
                   className="w-full"

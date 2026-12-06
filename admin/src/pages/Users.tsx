@@ -1,4 +1,5 @@
 import {
+  Ban,
   CheckCircle2,
   ChevronDown,
   Eye,
@@ -7,7 +8,6 @@ import {
   Search,
   ShieldCheck,
   Trash2,
-  XCircle,
 } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 
@@ -50,6 +50,7 @@ export function Users() {
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState<AdminUser | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [suspendingId, setSuspendingId] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -118,6 +119,30 @@ export function Users() {
     }
   }
 
+  async function toggleSuspend(user: AdminUser) {
+    if (user.id === currentUserId) return;
+    const message = user.isActive
+      ? `Suspend ${user.displayName} (${user.email})? All active sessions will be signed out immediately.`
+      : `Reactivate ${user.displayName} (${user.email})?`;
+    if (!window.confirm(message)) return;
+    setSuspendingId(user.id);
+    setError(null);
+    try {
+      if (user.isActive) {
+        await driver.deactivateUser(user.id);
+      } else {
+        await driver.activateUser(user.id);
+      }
+      setItems((prev) =>
+        prev.map((item) => (item.id === user.id ? { ...item, isActive: !user.isActive } : item)),
+      );
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not update account status.');
+    } finally {
+      setSuspendingId(null);
+    }
+  }
+
   const selected = items.find((u) => u.id === selectedId) ?? null;
 
   return (
@@ -164,7 +189,7 @@ export function Users() {
             [
               { label: 'All', value: null },
               { label: 'Active', value: true },
-              { label: 'Inactive', value: false },
+              { label: 'Suspended', value: false },
             ] as const
           ).map(({ label, value }) => (
             <button
@@ -264,8 +289,8 @@ export function Users() {
                           <CheckCircle2 size={12} /> Active
                         </Badge>
                       ) : (
-                        <Badge tone="neutral">
-                          <XCircle size={12} /> Inactive
+                        <Badge tone="danger">
+                          <Ban size={12} /> Suspended
                         </Badge>
                       )}
                     </td>
@@ -292,6 +317,25 @@ export function Users() {
                             title="Edit account"
                           >
                             <Pencil size={16} />
+                          </button>
+                        )}
+                        {canBan && user.id !== currentUserId && (
+                          <button
+                            onClick={() => void toggleSuspend(user)}
+                            disabled={suspendingId === user.id}
+                            className={`rounded-lg p-2 transition-colors disabled:opacity-50 ${
+                              user.isActive
+                                ? 'text-danger hover:bg-danger-bg'
+                                : 'text-forest-700 hover:bg-lime-100'
+                            }`}
+                            title={user.isActive ? 'Suspend account' : 'Reactivate account'}
+                            aria-label={
+                              user.isActive
+                                ? `Suspend ${user.displayName}'s account`
+                                : `Reactivate ${user.displayName}'s account`
+                            }
+                          >
+                            {user.isActive ? <Ban size={16} /> : <CheckCircle2 size={16} />}
                           </button>
                         )}
                         {canDelete && user.id !== currentUserId && (
@@ -328,6 +372,7 @@ export function Users() {
           user={selected}
           canBan={canBan}
           canManage={canManage}
+          isSelf={selected.id === currentUserId}
           onClose={() => setSelectedId(null)}
           onEdit={() => openEdit(selected)}
           onChanged={(u) => setItems((prev) => prev.map((x) => (x.id === u.id ? u : x)))}

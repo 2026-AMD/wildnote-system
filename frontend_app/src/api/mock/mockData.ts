@@ -581,7 +581,7 @@ export function classifySpeciesGroup(
   ];
   if (
     animalTokens.some((kw) => new RegExp(`(^|_|\\b)${kw}($|_|\\b)`).test(keyLow)) ||
-    /động vật|thú |chim |rắn |cá |ếch |cóc |bướm |ong |kiến |nhện |cua |tôm |ốc |rùa |khỉ |voọc |dơi |sóc |hổ |gấu |voi |hươu |nai |cò |sếu |đại bàng|cầy |chồn |kỳ đà|sò |hến |mực |bạch tuộc/.test(
+    /\b(animal|mammal|bird|snake|fish|frog|toad|butterfly|bee|ant|spider|crab|shrimp|prawn|snail|turtle|tortoise|monkey|ape|bat|squirrel|tiger|bear|elephant|deer|crane|eagle|civet|monitor|clam|mussel|squid|octopus|reptile|amphibian|insect|crustacean|mollusk|coral|jellyfish)\b/.test(
       text,
     )
   ) {
@@ -594,7 +594,8 @@ export function classifySpeciesGroup(
   ];
   if (
     flowerTokens.some((kw) => keyLow.includes(kw)) ||
-    (/hoa /.test(name.toLowerCase()) && !/cây gỗ/.test(description.toLowerCase()))
+    (/\b(flower|blossom|bloom|orchid|rose|lily|lotus)\b/.test(name.toLowerCase()) &&
+      !/\b(tree|woody)\b/.test(description.toLowerCase()))
   ) {
     return 'flowers';
   }
@@ -606,7 +607,7 @@ export function classifySpeciesGroup(
   ];
   if (
     treeTokens.some((kw) => keyLow.includes(kw)) ||
-    /cây gỗ|thân gỗ|rừng ngập mặn|cây ăn quả/.test(text)
+    /\b(tree|woody|mangrove|timber|palm|fruit tree|canopy)\b/.test(text)
   ) {
     return 'trees';
   }

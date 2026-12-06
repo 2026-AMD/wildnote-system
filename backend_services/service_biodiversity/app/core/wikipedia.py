@@ -39,11 +39,10 @@ def _get(url: str, params: dict | None = None) -> httpx.Response | None:
 
 
 # Định nghĩa hàm get_summary và các bước xử lý của hàm.
-def get_summary(name: str, langs: tuple[str, ...] = ("vi", "en")) -> dict[str, Any] | None:
-    """Lay tom tat theo ten loai/ten khoa hoc.
+def get_summary(name: str, langs: tuple[str, ...] = ("en",)) -> dict[str, Any] | None:
+    """Fetch a Wikipedia summary by common or scientific name.
 
-    Tra ve {lang, title, extract, url} hoac None neu khong co bai nao.
-    Thu tieng Viet truoc, roi tieng Anh.
+    Returns {lang, title, extract, url} or None if no article is found.
     """
     # Gán giá trị cho title.
     title = name.replace(" ", "_").strip("_")

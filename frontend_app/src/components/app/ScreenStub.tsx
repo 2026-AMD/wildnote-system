@@ -22,7 +22,7 @@ export function ScreenStub({ title }: { title: string }) {
     <View style={styles.wrap}>
       <Text style={[typography.h3, { color: colors.textPrimary }]}>{title}</Text>
       <Text style={[typography.subtitle, { color: colors.textSecondary }]}>
-        Sắp ra mắt trong phase tiếp theo.
+        Coming soon in an upcoming release.
       </Text>
     </View>
   );

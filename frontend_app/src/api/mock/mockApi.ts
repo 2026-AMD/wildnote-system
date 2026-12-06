@@ -620,6 +620,34 @@ export async function createSupportTicketApi(input: {
   }
 }
 
+export type ContentReportReason =
+  | 'spam'
+  | 'inappropriate_content'
+  | 'harassment'
+  | 'misinformation'
+  | 'other';
+
+export async function createContentReportApi(input: {
+  subjectType: 'post' | 'comment';
+  subjectId: string;
+  reasonCode: ContentReportReason;
+  details?: string | null;
+}): Promise<{ id: string; status: string; createdAt?: string }> {
+  const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+    input.subjectId,
+  );
+  if (!isLive || !isUuid) {
+    return { id: `local-${Date.now()}`, status: 'open' };
+  }
+  const res = await client.post<{ id: string; status: string; createdAt?: string }>('/reports', {
+    subjectType: input.subjectType,
+    subjectId: input.subjectId,
+    reasonCode: input.reasonCode,
+    details: input.details?.trim() || null,
+  });
+  return res.data;
+}
+
 export interface ObservationApiRecord {
   id: string;
   user_id: string;

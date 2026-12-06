@@ -156,7 +156,7 @@ def species_details(species_key: str | None) -> dict[str, Any] | None:
     # Gán giá trị cho scientific_name.
     scientific_name = str(db_rec.get("scientific_name") or record.get("scientific_name") or "")
     # Gán giá trị cho local_name.
-    local_name = str(db_rec.get("local_name") or record.get("ten_loai") or name)
+    local_name = str(db_rec.get("local_name") or "")
     # Gán giá trị cho color.
     color = str(db_rec.get("color_description") or record.get("color") or "")
     # Gán giá trị cho color_hex.

@@ -47,7 +47,7 @@ def load_db_env() -> dict:
         # Gán giá trị cho missing.
         missing = [k for k, v in vals.items() if not v]
         # Báo lỗi để nơi gọi xử lý.
-        raise SystemExit(f"Thieu bien DB: {missing}. Khong tim thay {AUTH_ENV}")
+        raise SystemExit(f"Missing DB env vars: {missing}. File not found: {AUTH_ENV}")
     # Duyệt lần lượt các phần tử qua line.
     for line in AUTH_ENV.read_text(encoding="utf-8").splitlines():
         # Gán giá trị cho line.
@@ -65,7 +65,7 @@ def load_db_env() -> dict:
     # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
     if still_missing:
         # Báo lỗi để nơi gọi xử lý.
-        raise SystemExit(f"Thieu bien DB sau khi doc .env: {still_missing}")
+        raise SystemExit(f"Missing DB env vars after reading .env: {still_missing}")
     # Trả kết quả cho nơi gọi hàm.
     return vals
 
@@ -101,9 +101,9 @@ ON CONFLICT (species_key) DO UPDATE SET
 # Định nghĩa hàm main và các bước xử lý của hàm.
 def main() -> int:
     # Gán giá trị cho parser.
-    parser = argparse.ArgumentParser(description="Seed biodiversity.species tu species_data.json")
+    parser = argparse.ArgumentParser(description="Seed biodiversity.species from species_data.json")
     # Gọi parser.add_argument để thực hiện bước xử lý.
-    parser.add_argument("--check", action="store_true", help="Chi dem record, khong ket noi DB")
+    parser.add_argument("--check", action="store_true", help="Count records only without connecting to DB")
     # Gán giá trị cho args.
     args = parser.parse_args()
 
@@ -112,12 +112,12 @@ def main() -> int:
     # Gán giá trị cho records.
     records = [map_record(rec) for rec in data.values()]
     # Gọi print để thực hiện bước xử lý.
-    print(f"Doc {len(records)} loai tu {SPECIES_JSON.name}")
+    print(f"Loaded {len(records)} species from {SPECIES_JSON.name}")
 
     # Kiểm tra điều kiện để chọn nhánh xử lý phù hợp.
     if args.check:
         # Gọi print để thực hiện bước xử lý.
-        print("Che do --check: KHONG ket noi DB.")
+        print("Check mode (--check): skipping DB connection.")
         # Trả kết quả cho nơi gọi hàm.
         return 0
 
@@ -135,7 +135,7 @@ def main() -> int:
             # Gọi cur.executemany để thực hiện bước xử lý.
             cur.executemany(UPSERT_SQL, records)
             # Gọi print để thực hiện bước xử lý.
-            print(f"Da upsert {cur.rowcount} dong vao biodiversity.species")
+            print(f"Upserted {cur.rowcount} rows into biodiversity.species")
         # conn context = commit tu dong
 
     # Mở tài nguyên trong phạm vi được quản lý tự động.
@@ -145,7 +145,7 @@ def main() -> int:
             # Gọi cur.execute để thực hiện bước xử lý.
             cur.execute("SELECT count(*) FROM biodiversity.species")
             # Gọi print để thực hiện bước xử lý.
-            print("So dong hien tai trong biodiversity.species:", cur.fetchone()[0])
+            print("Current row count in biodiversity.species:", cur.fetchone()[0])
     # Trả kết quả cho nơi gọi hàm.
     return 0
 
